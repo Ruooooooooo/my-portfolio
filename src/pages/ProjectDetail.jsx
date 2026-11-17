@@ -62,7 +62,7 @@ const DataLoadingImage = ({ src, alt, className }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
-    <div className="relative overflow-hidden w-full h-full bg-zinc-50 border border-zinc-100 rounded-xl shadow-sm">
+    <div className="project-detail-image relative overflow-hidden w-full h-full bg-zinc-50 border border-zinc-300">
       <AnimatePresence>
         {!isLoaded && (
           <motion.div
@@ -136,26 +136,7 @@ function ProjectDetail() {
 
   if (!project) return null;
 
-  const getThemeColors = () => {
-    const pTheme = (project.theme || '').toLowerCase();
-    const tags = (project.tags || []).join(' ').toLowerCase();
-    const title = (project.title || '').toLowerCase();
-
-    if (pTheme === 'minimal' || tags.includes('minimal') || tags.includes('simple')) {
-      return { tl: 'bg-zinc-200/50', tr: 'bg-gray-200/50', bl: 'bg-stone-200/50', br: 'bg-slate-200/50', accent: 'bg-zinc-900 hover:bg-black text-white shadow-md shadow-gray-200/50', tagBg: 'bg-white text-zinc-600 border border-zinc-200' };
-    }
-    if (pTheme === 'industrial' || tags.includes('cyberpunk') || title.includes('echo')) {
-      return { tl: 'bg-[#510074]/5', tr: 'bg-[#84FF6B]/15', bl: 'bg-[#84FF6B]/10', br: 'bg-[#510074]/10', accent: 'bg-[#510074] hover:bg-[#3d0058] text-[#84FF6B] shadow-md shadow-purple-900/20', tagBg: 'bg-[#510074]/5 text-[#510074] border border-[#510074]/20' };
-    }
-    if (pTheme === 'horror' || pTheme === 'game' || tags.includes('horror') || tags.includes('game') || title.includes('恐怖')) {
-      return { tl: 'bg-red-800/20', tr: 'bg-stone-800/20', bl: 'bg-red-600/10', br: 'bg-stone-900/30', accent: 'bg-red-950 hover:bg-red-900 text-red-50 shadow-md shadow-red-900/20', tagBg: 'bg-stone-100 text-red-900 border border-red-200' };
-    }
-    if (pTheme === 'elderly' || pTheme === 'care' || tags.includes('elderly') || tags.includes('care') || title.includes('老人')) {
-      return { tl: 'bg-emerald-100/40', tr: 'bg-teal-100/40', bl: 'bg-green-50/60', br: 'bg-emerald-200/30', accent: 'bg-emerald-700 hover:bg-emerald-600 text-white shadow-md', tagBg: 'bg-emerald-50 text-emerald-800 border border-emerald-100' };
-    }
-    return { tl: 'bg-blue-100/50', tr: 'bg-indigo-100/40', bl: 'bg-slate-100/60', br: 'bg-blue-200/30', accent: 'bg-slate-800 hover:bg-slate-700 text-white shadow-md', tagBg: 'bg-slate-50 text-slate-600 border border-slate-200' };
-  };
-  const theme = getThemeColors();
+  const theme = { accent: 'bg-zinc-950 hover:bg-zinc-800 text-white', tagBg: 'bg-transparent text-zinc-300 border border-zinc-600' };
 
   const getVariants = (mode, effect) => {
     if (mode === 'normal') {
@@ -265,16 +246,8 @@ function ProjectDetail() {
       />
 
       {/* 黑客文本选中高亮保留 */}
-      <div className="min-h-screen flex flex-col bg-white text-gray-900 relative selection:bg-zinc-900 selection:text-[#84FF6B]">
+      <div className="project-detail-page min-h-screen flex flex-col bg-zinc-50 text-zinc-900 relative selection:bg-zinc-900 selection:text-white">
         
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-          <div className={`absolute -top-[20%] -left-[20%] w-[70vw] h-[70vw] rounded-full blur-[120px] mix-blend-multiply transition-colors duration-1000 ${theme.tl}`} />
-          <div className={`absolute -top-[20%] -right-[20%] w-[60vw] h-[60vw] rounded-full blur-[100px] mix-blend-multiply transition-colors duration-1000 ${theme.tr}`} />
-          <div className={`absolute -bottom-[20%] -left-[20%] w-[60vw] h-[60vw] rounded-full blur-[100px] mix-blend-multiply transition-colors duration-1000 ${theme.bl}`} />
-          <div className={`absolute -bottom-[20%] -right-[20%] w-[70vw] h-[70vw] rounded-full blur-[120px] mix-blend-multiply transition-colors duration-1000 ${theme.br}`} />
-          <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
-        </div>
-
         <div className="relative z-50">
           <Navbar />
         </div>
@@ -299,27 +272,29 @@ function ProjectDetail() {
 
             <motion.div key={`${id}-${replayKey}`} variants={activeContainer} initial="hidden" animate="show">
               
+              <header className="project-page-header">
               <motion.div variants={activeItem} className="flex flex-wrap gap-2 mb-4">
                 {(project.tags || []).map((tag, index) => (
-                  <span key={index} className={`text-sm px-3 py-1 rounded-full font-mono backdrop-blur-sm cursor-default ${theme.tagBg}`}>
+                  <span key={index} className={`project-tag text-xs px-2 py-1 cursor-default ${theme.tagBg}`}>
                     <DecryptText text={tag} />
                   </span>
                 ))}
               </motion.div>
 
-              <motion.h1 variants={activeItem} className="text-3xl md:text-4xl lg:text-5xl font-light mb-6 italic text-zinc-900 drop-shadow-sm cursor-default">
+              <motion.h1 variants={activeItem} className="text-3xl md:text-4xl font-bold cursor-default">
                 <DecryptText text={project.title} as="span" />
               </motion.h1>
+              </header>
 
               <motion.div variants={activeItem} className="mb-12 mt-8">
                 <p className="text-base md:text-lg text-zinc-700 leading-relaxed whitespace-pre-line border-l-4 border-zinc-200 pl-5 py-1">
                   {project.description}
                 </p>
                 
-                <motion.div variants={activeItem} className="mt-8 ml-5 flex flex-wrap gap-4">
+                <motion.div variants={activeItem} className="project-actions mt-8 ml-5 flex flex-wrap gap-4">
                   {project.links && project.links.live && project.links.live !== "#" && (
                     <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-zinc-900 rounded-full transition-all duration-300 hover:bg-zinc-800 hover:shadow-lg hover:-translate-y-0.5">
-                      ✨ <DecryptText text="在线体验 Demo" className="ml-1" />
+                      <DecryptText text="在线体验 Demo" />
                     </a>
                   )}
                   {project.extraRenders && project.extraRenders.length > 0 && (
@@ -332,7 +307,7 @@ function ProjectDetail() {
               </motion.div>
 
               {showTabs && (
-                <div className="flex gap-4 mb-10 border-b border-zinc-100 pb-6 sticky top-20 z-20 pt-4 bg-white/80 backdrop-blur-md overflow-x-auto whitespace-nowrap">
+                <div className="project-detail-tabs flex gap-4 mb-10 border-b border-zinc-300 pb-6 sticky top-16 z-20 pt-4 bg-zinc-50 overflow-x-auto whitespace-nowrap">
                   {categories.map((cat) => (
                     <button key={cat} onClick={() => setActiveTab(cat)} className={`relative px-5 py-2 rounded-full text-sm transition-all duration-300 font-medium ${activeTab === cat ? `${theme.accent} shadow-md scale-105` : 'bg-white/50 text-zinc-500 hover:bg-zinc-100 border border-transparent hover:border-zinc-200'}`}>
                       <DecryptText text={cat} />
@@ -368,7 +343,7 @@ function ProjectDetail() {
               {currentRawUrl && (
                 <motion.div variants={activeItem} className="mt-24 pt-20 border-t border-zinc-100 flex flex-col items-center relative">
                   <div className="mb-10 text-center relative z-10">
-                    <h3 className="text-2xl font-light italic mb-2 flex items-center justify-center gap-2 text-zinc-800">
+                    <h3 className="text-2xl font-bold mb-2 flex items-center justify-center gap-2 text-zinc-800">
                       <Smartphone className="w-6 h-6" /> <DecryptText text="可交互原型演示" />
                     </h3>
                     <p className="text-zinc-500 text-sm mt-2">当前预览版本: {activeTab === 'all' ? '默认' : activeTab}</p>

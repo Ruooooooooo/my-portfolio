@@ -96,7 +96,7 @@ function Gallery() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 text-gray-900 selection:bg-zinc-900 selection:text-[#84FF6B]">
+    <div className="portfolio-collection-page min-h-screen flex flex-col bg-zinc-50 text-gray-900 selection:bg-zinc-900 selection:text-white">
       <Navbar />
       
       <main className="flex-1 pt-24 pb-20">
@@ -107,20 +107,22 @@ function Gallery() {
               <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
               <DecryptText text="返回首页" />
             </Link>
-            <h1 className="text-3xl md:text-5xl font-light italic text-gray-900 flex items-center gap-4 cursor-default">
+            <header className="project-page-header">
+            <h1 className="text-3xl md:text-4xl font-bold flex items-center gap-4 cursor-default">
               <Camera className="w-8 h-8 md:w-10 md:h-10 text-gray-400" />
               <DecryptText text="光影日常 / Photography" />
             </h1>
             <p className="mt-4 text-gray-500 text-sm md:text-base max-w-2xl cursor-default">
               <DecryptText text="这里没有复杂的交互逻辑，只有我平时记录的一些瞬间。构图、色彩与光影的练习场。" />
             </p>
+            </header>
           </div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="w-full mb-8 overflow-hidden rounded-2xl shadow-sm bg-white"
+            className="collection-frame w-full mb-8 overflow-hidden bg-white"
           >
             {/* 恢复清爽 */}
             <img
@@ -138,7 +140,7 @@ function Gallery() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "50px" }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="break-inside-avoid inline-block w-full mb-3 sm:mb-6 rounded-lg sm:rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 group bg-white overflow-hidden"
+                className="collection-frame break-inside-avoid inline-block w-full mb-3 sm:mb-6 transition-all duration-500 group bg-white overflow-hidden"
               >
                 {/* 恢复清爽，保留原有的 hover 放大效果 */}
                 <img 

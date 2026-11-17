@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Github, Mail, Linkedin, Globe, Crosshair, Camera } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -6,8 +6,19 @@ import ProjectCard from '../components/ProjectCard';
 import projectsData from '../data/projects.json';
 import profileData from '../data/profile.json';
 import TechStack from "../components/TechStack";
+import { allWorks, groups } from '../data/portfolio';
+
+const orderedGroups = ['rendering', 'interaction', 'experience'].map(id => groups.find(group => group.id === id));
+const homeProjects = allWorks.map(work => {
+  const original = projectsData.find(project => project.id === work.id);
+  return original
+    ? { ...original, title: work.title, cardDescription: work.cardDescription, href: work.href, coverImage: work.cover, group: work.group }
+    : { id: work.id, title: work.title, cardDescription: work.cardDescription, coverImage: work.cover, href: work.href, group: work.group };
+});
 
 const Home = () => {
+  const [activeGroup, setActiveGroup] = useState('all');
+  const visibleGroups = activeGroup === 'all' ? orderedGroups : orderedGroups.filter(group => group.id === activeGroup);
   return (
     <div className="min-h-screen flex flex-col lg:flex-row font-sans bg-black">
       
@@ -118,7 +129,7 @@ const Home = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="mb-16 lg:mb-24"
+          className="mb-6"
         >
           <Link 
             to="/gallery" 
@@ -159,14 +170,28 @@ const Home = () => {
           </Link>
         </motion.div>
 
-        {/* Grid System */}
-        <div className="grid grid-cols-1 gap-y-20 lg:gap-y-32 pb-20">
-          {projectsData?.map((project, index) => (
-            <ProjectCard 
-              key={project.id} 
-              project={project} 
-              index={index} 
-            />
+        <nav aria-label="作品分组" className="flex flex-wrap gap-x-6 gap-y-3 border-b border-zinc-300 pb-4 mb-6 font-mono text-xs">
+          {[{ id: 'all', short: '全部作品' }, ...orderedGroups].map(group => (
+            <button key={group.id} onClick={() => setActiveGroup(group.id)} aria-pressed={activeGroup === group.id}
+              className={`relative py-1 transition-colors ${activeGroup === group.id ? 'text-zinc-950 font-semibold after:absolute after:left-0 after:right-0 after:-bottom-[17px] after:h-px after:bg-zinc-950' : 'text-zinc-400 hover:text-zinc-900'}`}>
+              {group.short}
+            </button>
+          ))}
+        </nav>
+        <div className="space-y-24 lg:space-y-32 pb-20">
+          {visibleGroups.map(group => (
+            <section key={group.id} aria-labelledby={`group-${group.id}`}>
+              <header className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-8">
+                <h2 id={`group-${group.id}`} className="text-base font-bold text-zinc-900">{group.label}</h2>
+                <span className="text-[9px] font-mono tracking-widest text-zinc-400">[ {group.english} ]</span>
+                <span aria-hidden="true" className="flex-1 min-w-[24px] border-t border-dashed border-zinc-300" />
+              </header>
+              <div className="grid grid-cols-1 gap-y-9 lg:gap-y-10">
+                {homeProjects.filter(project => project.group === group.id).map(project => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
 

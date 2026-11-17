@@ -11,7 +11,7 @@ const GalleryGroup = ({ title, images }) => (
   <div className="mb-20 last:mb-0">
     
     {/* 极简风分割线：左侧等宽小字，右侧 1px 细线延展 */}
-    <div className="flex items-center gap-4 mb-8">
+    <div className="collection-section-heading flex items-center gap-4 mb-8">
       <h2 className="text-xs md:text-sm font-mono text-zinc-400 uppercase tracking-widest whitespace-nowrap">
         {title}
       </h2>
@@ -27,7 +27,7 @@ const GalleryGroup = ({ title, images }) => (
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "50px" }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="break-inside-avoid inline-block w-full mb-3 sm:mb-6 overflow-hidden rounded-lg sm:rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 group bg-white"
+          className="collection-frame break-inside-avoid inline-block w-full mb-3 sm:mb-6 overflow-hidden transition-all duration-500 group bg-white"
         >
           <img 
             src={src} 
@@ -66,7 +66,7 @@ function ProjectRenders() {
     : project.extraRenders;
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 text-gray-900">
+    <div className="portfolio-collection-page min-h-screen flex flex-col bg-zinc-50 text-gray-900">
       <Navbar />
       
       <main className="flex-1 pt-24 pb-20">
@@ -79,13 +79,15 @@ function ProjectRenders() {
               返回项目正文
             </Link>
             
-            <h1 className="text-2xl md:text-4xl font-bold text-gray-900 flex items-center gap-4 mb-4">
+            <header className="project-page-header">
+            <h1 className="text-2xl md:text-4xl font-bold flex items-center gap-4 mb-4">
               <Camera className="w-6 h-6 md:w-8 md:h-8 text-gray-400" />
               幕后渲染与概念探索
             </h1>
             <p className="text-gray-500 text-sm md:text-base max-w-2xl font-mono">
               PROJECT // {project.title}
             </p>
+            </header>
           </div>
 
           {/* ================= 循环渲染所有的“画廊组” ================= */}

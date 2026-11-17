@@ -1,0 +1,26 @@
+/* Shared detail-page language: one family, solid planes, anchored rules and corner points. */
+.project-page-header{position:relative;isolation:isolate;display:block;padding:28px 12% 28px 36px;margin-bottom:28px;background:linear-gradient(to right,#eeeeee 0 84%,#e2e2e2 84% 100%);color:#222;border:1px solid #dedede}
+.project-page-header::before,.project-page-header::after{content:'';position:absolute;z-index:-1;width:15px;height:15px;border-color:#a6a6a6;pointer-events:none}
+.project-page-header::before{left:12px;top:12px;border-top:1px solid;border-left:1px solid}
+.project-page-header::after{right:12px;bottom:12px;border-right:1px solid;border-bottom:1px solid}
+.project-page-header h1{margin:12px 0 0;font-family:var(--font-ui);font-size:32px;line-height:1.4;font-weight:700;font-style:normal;letter-spacing:-.025em;color:#222;max-width:95%}
+.project-page-header p{margin:16px 0 0;font-family:var(--font-ui);font-size:13px;line-height:1.85;font-weight:400;color:#666;max-width:65ch}
+.project-page-header .ta-eyebrow{font-family:var(--font-ui);font-size:11px;font-weight:400;letter-spacing:.1em;color:#777}
+.project-page-header .ta-eyebrow::after{content:'';display:block;width:42px;height:1px;background:#777;margin-left:9px}
+.project-page-header .project-tag{font-family:var(--font-ui);font-weight:400;letter-spacing:.025em;border-radius:0;color:#666;border-color:#bbb}
+.project-detail-page{font-family:var(--font-ui);background:#fafafa;color:#181818}
+.project-detail-page .project-actions a,.project-detail-page main button{border-radius:0;box-shadow:none;font-family:var(--font-ui)}
+.project-detail-page .project-actions a{font-weight:600}
+.project-detail-page .project-detail-tabs{border-top:1px solid #bfbfbf;border-bottom:1px solid #222;padding:12px 0}
+.project-detail-page .project-detail-tabs button{border-radius:0;font-size:12px;transform:none}
+.project-detail-image::before,.project-detail-image::after,.collection-frame::before,.collection-frame::after{content:'';position:absolute;z-index:4;width:6px;height:6px;background:#111;pointer-events:none}
+.project-detail-image::before,.collection-frame::before{left:0;top:0}
+.project-detail-image::after,.collection-frame::after{right:0;bottom:0}
+.collection-frame{position:relative;border:1px solid #ccc;border-radius:0;box-shadow:none}
+.portfolio-collection-page{font-family:var(--font-ui);background:#fafafa}
+.portfolio-collection-page .project-page-header h1{display:flex;align-items:center;gap:14px}
+.portfolio-collection-page .project-page-header p{color:#666}
+.collection-section-heading{position:relative;border-bottom:1px solid #aaa;padding-bottom:14px}
+.collection-section-heading::before{content:'';width:6px;height:6px;flex-shrink:0;background:#111}
+.collection-section-heading h2{font-family:var(--font-ui);font-size:15px;font-weight:600;color:#222}
+@media(max-width:640px){.project-page-header{padding:25px 14% 25px 24px}.project-page-header h1{font-size:26px;max-width:100%;line-height:1.45}.project-page-header p{font-size:12px}.project-page-header .ta-eyebrow{font-size:10px;letter-spacing:.03em}.project-page-header .ta-eyebrow::after{display:none}.project-page-header::before,.project-page-header::after{width:11px;height:11px;left:8px;top:8px}.project-page-header::after{left:auto;top:auto;right:8px;bottom:8px}}

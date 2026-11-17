@@ -5,7 +5,11 @@
     "entranceEffect": "gravity",
     "subtitle": "数据可视化 / 交互仪式感 / 隐喻设计",
     "coverImage": "/images/project-01/cover.png",
-    "tags": ["Data Visualization", "UI/UX", "Interactive Metaphor"],
+    "tags": [
+      "Data Visualization",
+      "UI/UX",
+      "Interactive Metaphor"
+    ],
     "date": "2026",
     "theme": "geology",
     "description": "对抗轻量化的信息流，用空间沉积重塑个人史的厚度。在无尽的瀑布流中，文字失去了物理附着力，沦为不断向上挥发、被遗忘的数据碎片。这个项目旨在打破现有的 UI 框架，把大自然中“看得见、摸得着”的物理属性（重力、时间、风化），移植到个人的习惯记录中去。你敲下的每一个字都是在往下垫一块有重量的“砖”，字数决定土层的厚度。当按下“深埋”键，数据瞬间实体化成一块土层，结结实实地砸在屏幕最底端，让情绪和记忆拥有看得见的“体积”。",
@@ -50,7 +54,12 @@
     "entranceEffect": "z-depth",
     "subtitle": "空间叙事 / AR交互 / 多维体验闭环",
     "coverImage": "/images/project-02/cover.png",
-    "tags": ["Spatial Design", "AR Interaction", "Service Design", "Culture"],
+    "tags": [
+      "Spatial Design",
+      "AR Interaction",
+      "Service Design",
+      "Culture"
+    ],
     "date": "2026",
     "theme": "culture",
     "description": "全国超 2800 座古城景区空间呈现同质化样态，传统游客中心沦为单一的“售票与过境”通道。本项目试图把唐诗和土地变成空间，将鹳雀楼距市区 15 公里的枯燥车程转化为“登楼序章”。提取《登鹳雀楼》从“平远”到“高远”的视角切换，结合黄河原生态冲积黏土与唐代木构形制，打造不可复制的地域空间。针对青年、亲子及银发族规划了包含 AR 实景探索、线下造物工坊、数字光影环幕在内的三条专属路线，用数字沉浸与实体器物构建跨媒介的文化体验场域。",
@@ -142,7 +151,12 @@
     "entranceEffect": "breathe",
     "subtitle": "系统深化 / 数据可视化 / 情感化交互",
     "coverImage": "/images/project-03/cover.png",
-    "tags": ["UX Research", "System Design", "Data Visualization", "Elderly Care"],
+    "tags": [
+      "UX Research",
+      "System Design",
+      "Data Visualization",
+      "Elderly Care"
+    ],
     "date": "2026-01",
     "theme": "elderly",
     "description": "这个项目的起点源于我自己的真实焦虑。作为一个离家在外的毕业生，我无法时刻陪在父母身边，最大的担忧就是'看不见'他们的生活。市面上的老人手环虽然多，但大多像冷冰冰的监控器，或者操作复杂得让老人产生科技畏惧感。\n\n最初我尝试了很硬核的工业风，但很快发现那对老人来说是种'负担'。于是我推翻重来，基于菲茨定律(Fitts's Law)重构了交互逻辑，把按钮做成了温润的鹅卵石，配色也从'科技蓝'换成了更有温度的'苔藓绿'与'米色'。对我来说，如常（FamilyLink）不仅仅是一个监测心率的工具，它是客厅里那个能让爸妈随时看到孩子照片的电子相框，也是危急时刻能救命、联动全屋光影预警的一根红线。",
@@ -183,7 +197,7 @@
         "url": "/images/project-03/page-8.png",
         "caption": "设计全览：涵盖三端界面的高对比度无障碍设计与温暖色彩规范体系。"
       }
-    ] 
+    ]
   },
   {
     "id": "p4-unity-corridor",
@@ -191,7 +205,12 @@
     "entranceEffect": "glitch",
     "subtitle": "Unity 3D / 心理恐怖 / 沉浸式交互",
     "coverImage": "/images/project-04/cover.png",
-    "tags": ["Unity", "C#", "Game Design", "Psychological Horror"],
+    "tags": [
+      "Unity",
+      "C#",
+      "Game Design",
+      "Psychological Horror"
+    ],
     "date": "2026-01",
     "theme": "horror",
     "description": "一座映射心理内耗的无限迷宫。从自习室到心理迷宫，堆积如山的复习资料构成了物理上的围墙，隐喻着考研等社会压力带来的信息过载与令人窒息的焦虑感。利用缺乏人情味的现代建筑结构与狭长通道带来的隧道视野，隐喻备考期间单一、封闭的心理状态。开发上采用触发预制体（Prefab）来实现场景无限循环与性能优化。在一次次打卡与逃离的抉择中，玩家将在崩溃边缘体验认知过载的视角扭曲，最终超越系统限制，直面真实的自我。",
@@ -255,7 +274,7 @@
           "/images/project-04/renders/12.png"
         ]
       }
-      ]
+    ]
   },
   {
     "id": "p5-check-in-app",
@@ -263,7 +282,11 @@
     "entranceEffect": "grid-snap",
     "subtitle": "UI/UX Design / Visual Identity",
     "coverImage": "/images/project-05/cover.png",
-    "tags": ["UI/UX Design", "Visual Identity", "React"],
+    "tags": [
+      "UI/UX Design",
+      "Visual Identity",
+      "React"
+    ],
     "theme": "minimal",
     "prototypes": [
       {
@@ -336,40 +359,6 @@
           "/images/project-05/renders/26.png",
           "/images/project-05/renders/27.png"
         ]
-      }
-      ]
-  },
-  {
-    "id": "p6-echo-editor",
-    "title": "ECHO - 剧情逻辑编辑器",
-    "entranceEffect": "terminal",
-    "subtitle": "UI Design / 游戏工具 / 赛博工业风",
-    "coverImage": "/images/project-06/cover.png",
-    "tags": ["UI/UX", "Game Tool", "Cyberpunk", "Dark UI"],
-    "tech": ["Figma", "Unity", "Design System"],
-    "date": "2026-01",
-    "theme": "industrial",
-    "description": "为了拯救策划发际线而做的暗黑风编辑器。把枯燥的Excel脚本变成可视化的节点连线,写剧情逻辑就像在玩赛博连连看。",
-    "links": {
-      "live": "#",
-      "github": "#"
-    },
-    "images": [
-      {
-        "url": "/images/project-06/page-1.png",
-        "caption": "ECHO编辑器首页;拯救Excel策划的暗黑风逻辑连线工具,写剧情就像玩连连看"
-      },
-      {
-        "url": "/images/project-06/page-2.png",
-        "caption": "分屏视图;左边点3D机关,右边逻辑节点自动高亮,所见即所得,专治逻辑找不到"
-      },
-      {
-        "url": "/images/project-06/page-3.png",
-        "caption": "数据监控;实时盯着玩家Sanity值掉没掉,上帝视角Debug专用面板"
-      },
-      {
-        "url": "/images/project-06/page-4.png",
-        "caption": "UI规范;深灰底色撞荧光绿,配合机械感字体"
       }
     ]
   }
