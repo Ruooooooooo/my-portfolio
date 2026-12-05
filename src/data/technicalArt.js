@@ -5,80 +5,194 @@ const works = [
     "title": "叠构",
     "english": "MODULAR PALACE",
     "category": "生成工具",
-    "coverIndex": 3,
+    "coverIndex": 0,
     "description": "以柱梁、屋顶与围护模块搭建中式殿堂，探索可控组合与建筑层次。",
     "images": [
       {
-        "src": "/images/technical-art/palace/01-full.webp",
-        "thumbnail": "/images/technical-art/palace/01-thumb.webp",
-        "caption": "殿前平视",
-        "section": "场景与镜头"
+        "src": "/images/technical-art/palace/20261205-warm-main-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-main-thumb.webp",
+        "caption": "暖金 · 主殿正面",
+        "section": "暖金"
       },
       {
-        "src": "/images/technical-art/palace/02-full.webp",
-        "thumbnail": "/images/technical-art/palace/02-thumb.webp",
-        "caption": "廊下望向门窗",
-        "section": "场景与镜头"
+        "src": "/images/technical-art/palace/20261205-composition-warm-layered-tower-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-warm-layered-tower-thumb.webp",
+        "caption": "暖金 · 廊檐引向楼阁",
+        "section": "暖金"
       },
       {
-        "src": "/images/technical-art/palace/03-full.webp",
-        "thumbnail": "/images/technical-art/palace/03-thumb.webp",
-        "caption": "沿廊柱看重檐",
-        "section": "场景与镜头"
+        "src": "/images/technical-art/palace/20261205-composition-snow-layered-tower-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-snow-layered-tower-thumb.webp",
+        "caption": "雪景 · 廊檐引向楼阁",
+        "section": "雪景"
       },
       {
-        "src": "/images/technical-art/palace/a004-full.webp",
-        "thumbnail": "/images/technical-art/palace/a004-thumb.webp",
-        "caption": "暖景主视角",
-        "section": "场景与镜头"
+        "src": "/images/technical-art/palace/20261205-composition-warm-rear-corridor-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-warm-rear-corridor-thumb.webp",
+        "caption": "暖金 · 折廊纵深",
+        "section": "暖金"
       },
       {
-        "src": "/images/technical-art/palace/a005-full.webp",
-        "thumbnail": "/images/technical-art/palace/a005-thumb.webp",
-        "caption": "雪景主视角",
-        "section": "暖雪对照"
+        "src": "/images/technical-art/palace/20261205-composition-snow-rear-corridor-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-snow-rear-corridor-thumb.webp",
+        "caption": "雪景 · 折廊纵深",
+        "section": "雪景"
       },
       {
-        "src": "/images/technical-art/palace/a006-full.webp",
-        "thumbnail": "/images/technical-art/palace/a006-thumb.webp",
-        "caption": "暖景高处",
-        "section": "场景与镜头"
+        "src": "/images/technical-art/palace/20261205-moon-framing-warm-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-moon-framing-warm-thumb.webp",
+        "caption": "暖金 · 月洞门借景",
+        "section": "暖金"
       },
       {
-        "src": "/images/technical-art/palace/a007-full.webp",
-        "thumbnail": "/images/technical-art/palace/a007-thumb.webp",
-        "caption": "雪景高处",
-        "section": "暖雪对照"
+        "src": "/images/technical-art/palace/20261205-moon-framing-snow-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-moon-framing-snow-thumb.webp",
+        "caption": "雪景 · 月洞门借景",
+        "section": "雪景"
       },
       {
-        "src": "/images/technical-art/palace/a008-full.webp",
-        "thumbnail": "/images/technical-art/palace/a008-thumb.webp",
-        "caption": "雪景檐下",
-        "section": "暖雪对照"
+        "src": "/images/technical-art/palace/20261205-composition-warm-pond-diagonal-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-warm-pond-diagonal-thumb.webp",
+        "caption": "暖金 · 池岸借景",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-composition-snow-pond-diagonal-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-snow-pond-diagonal-thumb.webp",
+        "caption": "雪景 · 池岸借景",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-composition-warm-palace-across-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-warm-palace-across-thumb.webp",
+        "caption": "暖金 · 隔庭望重檐",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-composition-snow-palace-across-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-snow-palace-across-thumb.webp",
+        "caption": "雪景 · 隔庭望重檐",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-composition-warm-hall-axis-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-warm-hall-axis-thumb.webp",
+        "caption": "暖金 · 主殿中轴",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-composition-snow-hall-axis-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-snow-hall-axis-thumb.webp",
+        "caption": "雪景 · 主殿中轴",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-composition-warm-eaves-silhouette-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-warm-eaves-silhouette-thumb.webp",
+        "caption": "暖金 · 檐角与云纹",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-composition-snow-hall-oblique-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-composition-snow-hall-oblique-thumb.webp",
+        "caption": "雪景 · 阶前斜望主殿",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-warm-garden-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-garden-thumb.webp",
+        "caption": "暖金 · 西庭俯瞰",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-warm-pond-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-pond-thumb.webp",
+        "caption": "暖金 · 池边望楼",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-warm-eaves-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-eaves-thumb.webp",
+        "caption": "暖金 · 主殿檐下仰视",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-warm-overview-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-overview-thumb.webp",
+        "caption": "暖金 · 建筑群鸟瞰",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-snow-main-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-snow-main-thumb.webp",
+        "caption": "雪景 · 主殿正面",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-warm-court-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-court-thumb.webp",
+        "caption": "暖金 · 西庭与池岸",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-snow-court-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-snow-court-thumb.webp",
+        "caption": "雪景 · 西庭与池岸",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-warm-gate-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-gate-thumb.webp",
+        "caption": "暖金 · 月洞门向内",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-snow-gate-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-snow-gate-thumb.webp",
+        "caption": "雪景 · 月洞门向内",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-warm-gallery-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-warm-gallery-thumb.webp",
+        "caption": "暖金 · 沿折廊望庭院",
+        "section": "暖金"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-snow-gallery-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-snow-gallery-thumb.webp",
+        "caption": "雪景 · 沿折廊望庭院",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-snow-pond-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-snow-pond-thumb.webp",
+        "caption": "雪景 · 池边望楼",
+        "section": "雪景"
+      },
+      {
+        "src": "/images/technical-art/palace/20261205-snow-steps-full.webp",
+        "thumbnail": "/images/technical-art/palace/20261205-snow-steps-thumb.webp",
+        "caption": "雪景 · 殿侧石阶与台基",
+        "section": "雪景"
       },
       {
         "src": "/images/technical-art/palace/a009-full.webp",
         "thumbnail": "/images/technical-art/palace/a009-thumb.webp",
-        "caption": "暖雪分界25",
+        "caption": "季节切换演示 · 25%",
         "section": "暖雪对照"
       },
       {
         "src": "/images/technical-art/palace/a010-full.webp",
         "thumbnail": "/images/technical-art/palace/a010-thumb.webp",
-        "caption": "暖雪分界50",
+        "caption": "季节切换演示 · 50%",
         "section": "暖雪对照"
       },
       {
         "src": "/images/technical-art/palace/a011-full.webp",
         "thumbnail": "/images/technical-art/palace/a011-thumb.webp",
-        "caption": "暖雪分界75",
+        "caption": "季节切换演示 · 75%",
         "section": "暖雪对照"
-      },
-      {
-        "src": "/images/technical-art/palace/a012-full.webp",
-        "thumbnail": "/images/technical-art/palace/a012-thumb.webp",
-        "caption": "暖景榫卯",
-        "section": "场景与镜头"
       },
       {
         "src": "/images/technical-art/palace/a013-full.webp",
@@ -115,46 +229,11 @@ const works = [
         "thumbnail": "/images/technical-art/palace/a018-thumb.webp",
         "caption": "工具工作台近景",
         "section": "模块与工具"
-      },
-      {
-        "src": "/images/technical-art/palace/a019-full.webp",
-        "thumbnail": "/images/technical-art/palace/a019-thumb.webp",
-        "caption": "宫殿正面",
-        "section": "场景与镜头"
-      },
-      {
-        "src": "/images/technical-art/palace/a020-full.webp",
-        "thumbnail": "/images/technical-art/palace/a020-thumb.webp",
-        "caption": "低机位屋檐",
-        "section": "场景与镜头"
-      },
-      {
-        "src": "/images/technical-art/palace/a021-full.webp",
-        "thumbnail": "/images/technical-art/palace/a021-thumb.webp",
-        "caption": "雪景门窗",
-        "section": "暖雪对照"
-      },
-      {
-        "src": "/images/technical-art/palace/a022-full.webp",
-        "thumbnail": "/images/technical-art/palace/a022-thumb.webp",
-        "caption": "宫殿侧面",
-        "section": "场景与镜头"
-      },
-      {
-        "src": "/images/technical-art/palace/a023-full.webp",
-        "thumbnail": "/images/technical-art/palace/a023-thumb.webp",
-        "caption": "雪景高机位",
-        "section": "暖雪对照"
-      },
-      {
-        "src": "/images/technical-art/palace/a024-full.webp",
-        "thumbnail": "/images/technical-art/palace/a024-thumb.webp",
-        "caption": "宫殿远景",
-        "section": "场景与镜头"
       }
     ],
     "galleryCategories": [
-      "场景与镜头",
+      "暖金",
+      "雪景",
       "暖雪对照",
       "模块与工具"
     ],
