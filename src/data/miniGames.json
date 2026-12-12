@@ -1,0 +1,17 @@
+[
+  {
+    "id": "distance",
+    "no": "001",
+    "title": "距离 · 重庆通勤招租",
+    "subtitle": "DISTANCE / PRESS",
+    "tagline": "报纸上的直线，脚下的路。",
+    "desc": "把八套招租房源做成一张历史报刊：选房、按印、猜脚程、拉纸带走账，最后用一张倍率表看穿「离地铁 5 分钟」的修辞。猜对免单直达结果，猜错就自己一步步走过去。",
+    "path": "/distance/index.html",
+    "cover": "/images/mini-distance-cover.png",
+    "tags": ["Web", "交互叙事", "信息可视化"],
+    "status": "PLAYABLE",
+    "year": "2026",
+    "accent": "#713b31",
+    "paper": "#f1eadd"
+  }
+]

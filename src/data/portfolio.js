@@ -63,6 +63,17 @@ const cardDescriptions = {
   'p4-unity-corridor': '通过无限走廊与触发循环，构建心理密室体验。',
   'p5-check-in-app': '围绕习惯打卡，探索工业视觉与完成反馈。',
 }
+// 标签统一中文：英文技术名在这里一次性翻译，卡片与详情页共用同一份数据
+const tagCN = {
+  'Data Visualization': '数据可视化', 'UI/UX': '交互设计', 'UI/UX Design': '交互设计',
+  'UX Research': '用户研究', 'Visual Identity': '视觉识别', 'System Design': '系统设计',
+  'Spatial Design': '空间设计', 'Service Design': '服务设计', 'Culture': '文化叙事',
+  'Elderly Care': '适老设计', 'Game Design': '游戏设计', 'Interactive Metaphor': '交互隐喻',
+  'Psychological Horror': '心理恐怖', 'AR Interaction': 'AR 交互', 'React': '前端开发',
+  'Unity': 'Unity', 'C#': 'C#',
+}
+const toCN = tag => tagCN[tag] || tag
+
 const originalWorks = projects.map(project => ({
   id: project.id,
   title: project.title.split(' - ')[0],
@@ -72,7 +83,7 @@ const originalWorks = projects.map(project => ({
   overview: overviewById[project.id],
   href: `/project/${project.id}`,
   cover: `/images/portfolio-covers/${project.id}.webp`,
-  tags: (project.tech || project.tags || []).slice(0, 2),
+  tags: (project.tech || project.tags || []).slice(0, 2).map(toCN),
   imageCount: project.images?.length || 0,
   group: interactionIds.includes(project.id) ? 'interaction' : 'experience',
   featured: project.id === 'p1-strata-data-vis',
@@ -99,7 +110,7 @@ const renderWorks = technicalArt.map(work => ({
   cardDescription: cardDescriptions[work.id],
   overview: overviewById[work.id],
   cover: work.images[work.coverIndex].thumbnail,
-  tags: [work.category, 'Unity'],
+  tags: [work.category, toCN('Unity')],
   imageCount: work.images.length,
   group: 'rendering',
   featured: work.id === 'palace',

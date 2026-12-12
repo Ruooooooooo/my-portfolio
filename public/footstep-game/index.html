@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1eadd">
+<title>脚程竞猜 · 距离号外</title>
+<style>
+:root{
+ --paper:#f1eadd;--off:#f8f2e6;--ink:#452924;--wine:#713b31;--red:#a32d21;
+ --rule:#ac8878;--muted:#77584d;--green:#49685a;--serif:"LiSu","STKaiti","KaiTi",serif;
+}
+*{box-sizing:border-box}
+html{background:#ddd2c0}
+body{margin:0;color:var(--ink);font:15px/1.6 var(--serif);
+ background:repeating-linear-gradient(0deg,#ded4c2 0 39px,#d6c9b4 39px 40px);
+ min-height:100vh;display:grid;place-items:center;padding:24px 12px;overflow-x:hidden}
+body>.window{width:min(560px,calc(100vw - 24px))}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.45}
+
+/* 小窗口本体：像一张对折的号外，固定窄幅 */
+.window{width:560px;max-width:100%;background:var(--paper);border:var(--press,3px) double var(--wine);
+ box-shadow:0 4px 0 #b49d84,0 18px 44px #4a2b1c38;position:relative}
+.window::before,.window::after{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
+.window::after{inset:8px;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:10px 16px;background:var(--wine);color:var(--off)}
+.bar .brand{font:700 21px var(--serif);letter-spacing:.14em}
+.bar .no{font-size:12px;letter-spacing:.12em;opacity:.85}
+.bar-tools{display:flex;gap:6px}
+.bar-tools button{width:20px;height:20px;border:1px solid #e9d8c6;background:transparent;color:var(--off);
+ border-radius:50%;font-size:11px;line-height:1;padding:0}
+
+.body{padding:20px clamp(16px,5vw,30px) 24px}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--muted);text-align:center}
+h1{font:700 clamp(28px,8vw,42px)/1.1 var(--serif);color:var(--wine);
+ text-align:center;margin:4px 0 2px;letter-spacing:.08em}
+.lede{text-align:center;color:var(--muted);font-size:13px;margin:0 0 16px}
+
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;
+ border-block:var(--press,3px) double var(--wine);padding:7px 4px;margin-bottom:16px;font-size:13px}
+.hud b{font:700 19px var(--serif);color:var(--wine);font-variant-numeric:tabular-nums}
+.hud .streak.hot b{color:var(--red)}
+
+/* 报纸剪报：题面 */
+.slip{border:2px solid var(--wine);padding:14px 14px 13px;background:var(--off);position:relative}
+.slip .tag{display:inline-block;background:var(--wine);color:var(--off);padding:2px 8px;font-size:12px;letter-spacing:.1em}
+.slip .tag.sale{background:var(--green)}
+.slip h2{font:700 24px/1.25 var(--serif);margin:9px 0 4px}
+.ends{font-size:13px;color:var(--muted)}
+.ends span{color:var(--ink)}
+.quote{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+ margin:12px 0 4px;padding-top:10px;border-top:1px dashed var(--rule)}
+.quote small{color:var(--muted)}
+.quote b{font:700 26px var(--serif);color:var(--red);font-variant-numeric:tabular-nums}
+.ask{font-size:15px;font-weight:700;margin:12px 0 9px}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:6px}
+.opts button{padding:12px 8px;border:2px solid var(--wine);background:transparent;color:var(--wine);
+ font:700 17px var(--serif);font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.opts button:hover:not(:disabled){background:var(--wash,#e7d6c6)}
+.opts button.picked{background:var(--wine);color:var(--off)}
+.opts button.right{background:var(--green);border-color:var(--green);color:var(--off)}
+.opts button.wrong{background:#8a5b52;border-color:#8a5b52;color:var(--off)}
+
+/* 揭晓 */
+.reveal{display:none;margin-top:14px;border-top:var(--press,3px) double var(--wine);padding-top:14px}
+.reveal.show{display:block;animation:fold .32s ease-out}
+@keyframes fold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.verdict{text-align:center;font:700 22px var(--serif);margin-bottom:12px}
+.verdict.hit{color:var(--green)}.verdict.miss{color:var(--red)}
+.big{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 14px}
+.big b{font:700 clamp(40px,12vw,58px)/1 var(--serif);color:var(--wine);font-variant-numeric:tabular-nums}
+.big span{font-size:15px;color:var(--muted)}
+.rows{display:grid;gap:7px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--rule);padding-bottom:5px}
+.rows b{color:var(--wine);font-variant-numeric:tabular-nums}
+.why{margin:13px 0 0;padding:10px 12px;background:#e9ddc9;border-left:4px solid var(--rule);font-size:14px}
+.why b{color:var(--red)}
+.punch{margin:12px 0 0;text-align:center;font-size:15px;color:var(--muted);letter-spacing:.05em}
+.again{display:block;width:100%;margin-top:14px;padding:12px;background:var(--green);color:var(--off);
+ border:2px solid var(--green);font:700 18px var(--serif)}
+.again:hover{background:#385448}
+
+/* 收场 */
+.final{display:none;text-align:center}
+.final.show{display:block}
+.final .score{font:700 clamp(52px,15vw,76px)/1 var(--serif);color:var(--red);font-variant-numeric:tabular-nums}
+.final .cap{color:var(--muted);font-size:13px}
+.final .stamp{margin:14px auto;padding:10px;border:3px double var(--red);color:var(--red);
+ font:700 19px var(--serif);letter-spacing:.08em;transform:rotate(-2deg);width:fit-content}
+
+.foot{text-align:center;font-size:11px;color:var(--muted);padding:0 10px 2px}
+.foot a{color:var(--muted)}
+@media(max-width:430px){.opts{grid-template-columns:1fr}.hud{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="window" role="application" aria-label="脚程竞猜小游戏">
+ <div class="bar">
+  <div><span class="brand">地图报价报 · 号外</span> <span class="no">脚程竞猜</span></div>
+  <div class="bar-tools" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">□</button><button tabindex="-1">×</button></div>
+ </div>
+ <div class="body">
+  <div class="kicker">给租房报价的一张小测试</div>
+  <h1>脚程竞猜</h1>
+  <p class="lede">报上写的是直线。你猜，走过去要迈多少步？</p>
+
+  <div class="hud" id="hud">
+   <span>第 <b id="now">1</b> / 8 套</span>
+   <span>得分 <b id="score">0</b></span>
+   <span class="streak" id="streakBox">连对 <b id="streak">0</b></span>
+  </div>
+
+  <section id="game">
+   <div class="slip">
+    <span class="tag" id="tag">招租</span>
+    <h2 id="name">房源</h2>
+    <div class="ends" id="ends"></div>
+    <div class="quote"><small>报上写的直线</small><b id="straight">—</b></div>
+    <p class="ask">实际走过去，大概要迈多少步？</p>
+    <div class="opts" id="opts"></div>
+   </div>
+
+   <div class="reveal" id="reveal" aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <div class="big"><b id="steps">0</b><span>步</span></div>
+    <div class="rows" id="rows"></div>
+    <p class="why" id="why"></p>
+    <p class="punch">报上的数字没写错，只是没写全。</p>
+    <button class="again" id="next">下一套 →</button>
+   </div>
+  </section>
+
+  <section class="final" id="final" aria-live="polite">
+   <div class="kicker">本期竞猜结束</div>
+   <div class="score" id="finalScore">0</div>
+   <div class="cap">分　·　最长连对 <b id="bestStreak">0</b> 套</div>
+   <div class="stamp" id="stamp">原广告数字无误</div>
+   <p class="why" id="finalWhy"></p>
+   <button class="again" id="restart">再来一期 ↻</button>
+  </section>
+
+  <p class="foot">数据与现场记录来自《距离｜重庆通勤招租》。步数按 0.75 米／步折算，操场一圈按 400 米计。</p>
+ </div>
+</main>
+
+<script>
+(function(){
+'use strict';
+// 精简房源数据：与《距离》主作品一致，独立内嵌，不依赖外部文件。
+const GOODS=[
+ {sku:'CM01',region:'campus',promo:false,name:'龙湖U城北苑 · 4栋',from:'龙湖U城北苑4栋',to:'轨道1号线 · 尖顶坡站',straight:152.5,elev:2,walk:{m:213.4,t:160},bike:{m:213.4,t:64}},
+ {sku:'CM02',region:'campus',promo:false,name:'龙湖U城西苑 · 11栋',from:'龙湖U城西苑11栋',to:'轨道1号线 · 尖顶坡站',straight:345.8,elev:2,walk:{m:510.9,t:383},bike:{m:448.5,t:135}},
+ {sku:'CM03',region:'campus',promo:false,name:'天街南 · 西路青年公寓',from:'大学城西路公寓',to:'轨道1号线 · 尖顶坡站',straight:412.8,elev:2,walk:{m:579.1,t:434},bike:{m:579.1,t:174}},
+ {sku:'BX01',region:'baixiangju',promo:true,name:'白象居 1号楼 · 北栋高层',from:'白象街口（高层）',to:'长滨路滨江出口（低处）',straight:149.3,elev:37,walk:{m:707.2,t:971},bike:{m:2659.2,t:798}},
+ {sku:'BX02',region:'baixiangju',promo:true,name:'白象居 2号楼 · 江景中栋',from:'滨江入口（2F江岸）',to:'白象居2号楼（15F）',straight:84.9,elev:37,walk:{m:99.3,t:240},bike:{m:1880,t:564}},
+ {sku:'BX03',region:'baixiangju',promo:true,name:'白象居 3号楼 · 西侧临街栋',from:'白象街中段（街口）',to:'长滨路滨江低处',straight:134.8,elev:35,walk:{m:247.4,t:314},bike:{m:2735.1,t:821}},
+ {sku:'BX04',region:'baixiangju',promo:true,name:'白象居 5号楼 · 南侧悬崖栋',from:'白象居南侧崖底',to:'白象街上层街口',straight:140.4,elev:35,walk:{m:278,t:279},bike:{m:1900.6,t:570}},
+ {sku:'BX05',region:'baixiangju',promo:true,name:'白象居 4号楼 · 东侧坡口栋',from:'白象居东侧坡口',to:'4号楼南侧通道',straight:60.9,elev:4,walk:{m:61.1,t:46},bike:{m:null,t:null}}
+];
+const WHY={
+ CM01:'大学城地势平，落差才 2 米。走过去基本就是直线，没啥弯弯绕。',
+ CM02:'大学城地势平，落差才 2 米。路网规整，多走一点是绕街。',
+ CM03:'大学城地势平，落差才 2 米。直线到站，实际顺着街走。',
+ BX01:'楼在山上，出口在江边，落差 37 米。人走石梯连廊，车得绕大圈。',
+ BX02:'江边在 2 楼，住处在 15 楼，落差 37 米。楼梯车进不去，只能绕。',
+ BX03:'街口到江边，落差 35 米。人走连廊台阶，车得从别处绕下去。',
+ BX04:'崖底到街口，落差 35 米。人爬坡，车绕远路。',
+ BX05:'坡口到通道，落差才 4 米。走两步就到，骑车反倒进不去。'
+};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-CN');
+const walkSteps=g=>Math.round(g.walk.m/.75/10)*10;   // 0.75 米一步，取整到十位
+const laps=g=>g.bike.m==null?null:g.bike.m/400;
+const saved=()=>{try{return localStorage.getItem('footstep-game-best')}catch{return null}};
+
+let order=[],idx=0,score=0,streak=0,bestStreak=0,current=null,answered=false;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function optionsFor(real){
+ const pool=[real,Math.round(real*.45/10)*10,Math.round(real*.7/10)*10,Math.round(real*1.55/10)*10];
+ return shuffle([...new Set(pool)]);
+}
+function start(){
+ order=shuffle(GOODS);idx=0;score=0;streak=0;bestStreak=0;
+ $('final').classList.remove('show');$('game').style.display='';$('hud').style.display='';
+ $('reveal').classList.remove('show');$('next').textContent='下一套 →';
+ show();
+}
+function show(){
+ answered=false;current=order[idx];
+ $('now').textContent=idx+1;$('score').textContent=score;$('streak').textContent=streak;
+ $('streakBox').classList.toggle('hot',streak>=2);
+ $('tag').textContent=current.promo?'特价招租':'普通招租';
+ $('tag').classList.toggle('sale',!!current.promo);
+ $('name').textContent=current.name;
+ $('ends').innerHTML='<span>'+current.from+'</span> → '+current.to;
+ $('straight').textContent=fmt(current.straight)+' 米';
+ $('reveal').classList.remove('show');
+ const real=walkSteps(current);
+ $('opts').innerHTML=optionsFor(real).map(n=>'<button type="button" data-n="'+n+'">约 '+fmt(n)+' 步</button>').join('');
+}
+function answer(btn){
+ if(answered)return;answered=true;
+ const pick=Number(btn.dataset.n),real=walkSteps(current),hit=pick===real;
+ [...$('opts').children].forEach(b=>{
+  b.disabled=true;
+  const n=Number(b.dataset.n);
+  if(n===real)b.classList.add('right');
+  else if(b===btn)b.classList.add('wrong');
+ });
+ if(hit){streak++;bestStreak=Math.max(bestStreak,streak);score+=10+(streak-1)*2}
+ else{streak=0}
+ $('score').textContent=score;$('streak').textContent=streak;
+ $('streakBox').classList.toggle('hot',streak>=2);
+
+ const v=$('verdict');v.textContent=hit?(streak>=2?'猜对了！连对 '+streak+' 套':'猜对了！'):'差一点，揭晓吧';
+ v.className='verdict '+(hit?'hit':'miss');
+ $('steps').textContent=fmt(real);
+ const L=laps(current);
+ const bikeTxt=current.bike.m==null?'骑车进不去':(L<1?'骑车不到一圈':`骑车绕操场 ${L.toFixed(1)} 圈`);
+ const over=current.bike.m==null?0:Math.round(Math.max(0,current.bike.t-current.straight/3.33)/60);
+ $('rows').innerHTML=
+  '<div><span>报上写的直线</span><b>'+fmt(current.straight)+' 米</b></div>'+
+  '<div><span>实际走过去</span><b>'+fmt(real)+' 步 · 约 '+fmt(current.walk.t/60)+' 分钟</b></div>'+
+  '<div><span>骑车过去</span><b>'+(current.bike.m==null?'进不去':L<1?'不到一圈':'绕操场 '+L.toFixed(1)+' 圈')+'</b></div>'+
+  (over>=1?'<div><span>骑车比直线多花</span><b>约 '+over+' 分钟</b></div>':'')+
+  '<div><span>两端落差</span><b>约 '+current.elev+' 米（'+Math.round(current.elev/3)+' 层楼）</b></div>';
+ $('why').innerHTML='<b>为什么：</b>'+(WHY[current.sku]||'');
+ $('next').textContent=(idx===order.length-1)?'看结果 →':'下一套 →';
+ $('reveal').classList.add('show');
+ $('reveal').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function next(){
+ if(!answered)return;
+ if(idx<order.length-1){idx++;show();return}
+ $('game').style.display='none';$('reveal').classList.remove('show');
+ $('hud').style.display='none';
+ $('final').classList.add('show');
+ $('finalScore').textContent=score;$('bestStreak').textContent=bestStreak;
+ const rank=score>=130?'看报价的老手':score>=80?'走得明白':score>=40?'有点感觉':'路，比纸上长';
+ $('stamp').textContent=rank;
+ $('finalWhy').innerHTML='八套房源里，白象居的报价最"轻"——直线一百多米，走起来能到九百多步，骑车要绕六圈操场。大学城就老实得多，走过去差不多就是直线。';
+ try{const b=saved();if(b==null||score>Number(b))localStorage.setItem('footstep-game-best',String(score))}catch{}
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)answer(b)});
+$('next').addEventListener('click',next);
+$('restart').addEventListener('click',start);
+// 顶栏三个装饰按钮只做视觉，不行为误导：给出明确反馈
+document.querySelectorAll('.bar-tools button').forEach((b,i)=>{
+ b.addEventListener('click',()=>{
+  const tip=['已是最简窗口','窗口就这么大','关掉还会再开'][i];
+  b.title=tip;
+ });
+});
+start();
+})();
+</script>
+</body>
+</html>

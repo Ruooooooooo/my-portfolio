@@ -1,20 +1,14 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Mail, Linkedin, Globe, Crosshair, Camera } from 'lucide-react';
+import { ArrowDown, Github, Mail, Linkedin, Globe, Crosshair, Camera, Gamepad2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
-import projectsData from '../data/projects.json';
 import profileData from '../data/profile.json';
 import TechStack from "../components/TechStack";
 import { allWorks, groups } from '../data/portfolio';
 
 const orderedGroups = ['rendering', 'interaction', 'experience'].map(id => groups.find(group => group.id === id));
-const homeProjects = allWorks.map(work => {
-  const original = projectsData.find(project => project.id === work.id);
-  return original
-    ? { ...original, title: work.title, cardDescription: work.cardDescription, href: work.href, coverImage: work.cover, group: work.group }
-    : { id: work.id, title: work.title, cardDescription: work.cardDescription, coverImage: work.cover, href: work.href, group: work.group };
-});
+const homeProjects = allWorks.map(work => ({ ...work, coverImage: work.cover }));
 
 const Home = () => {
   const [activeGroup, setActiveGroup] = useState('all');
@@ -150,7 +144,7 @@ const Home = () => {
                 </h3>
                 {/* 辅助文字：全用等宽字体 (font-mono) 和大写，像系统日志一样 */}
                 <p className="text-[11px] font-mono text-zinc-500 mt-1 uppercase tracking-widest group-hover:text-zinc-400 transition-colors">
-                  B-Side : Visual fragments of observation.
+                  B-Side : 自己拍的摄影作品。
                 </p>
               </div>
             </div>
@@ -163,6 +157,41 @@ const Home = () => {
             </div>
 
             {/* 🔥 悬浮装饰：四角的细线条，呼应左侧框架风格，鼠标悬停时浮现 🔥 */}
+            <div className="absolute top-0 left-0 w-2 h-2 border-l border-t border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute top-0 right-0 w-2 h-2 border-r border-t border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute bottom-0 left-0 w-2 h-2 border-l border-b border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute bottom-0 right-0 w-2 h-2 border-r border-b border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          </Link>
+        </motion.div>
+
+        {/* 小作品集合入口：与摄影入口同一套视觉语言 */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="mb-6"
+        >
+          <Link
+            to="/mini-labs"
+            className="group relative flex flex-row items-center justify-between p-5 lg:p-6 w-full rounded-sm bg-zinc-950 border border-zinc-800 hover:border-zinc-400 transition-all duration-500 overflow-hidden"
+          >
+            <div className="flex items-center gap-5 relative z-10">
+              <div className="w-12 h-12 rounded bg-zinc-900 flex items-center justify-center group-hover:bg-zinc-800 transition-colors shrink-0 border border-zinc-800">
+                <Gamepad2 className="w-5 h-5 text-zinc-500 group-hover:text-white transition-colors" />
+              </div>
+              <div>
+                <h3 className="text-base lg:text-lg font-bold text-white tracking-tight">
+                  MINI_LABS // 小作品集合
+                </h3>
+                <p className="text-[11px] font-mono text-zinc-500 mt-1 uppercase tracking-widest group-hover:text-zinc-400 transition-colors">
+                  B-Side : 一些还没长成项目的想法，先跑起来。
+                </p>
+              </div>
+            </div>
+            <div className="hidden sm:flex flex-row items-center gap-3 text-zinc-600 group-hover:text-white transition-colors font-mono text-xs pr-2 relative z-10">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+              STATUS: PLAYABLE -&gt;
+            </div>
             <div className="absolute top-0 left-0 w-2 h-2 border-l border-t border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div className="absolute top-0 right-0 w-2 h-2 border-r border-t border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div className="absolute bottom-0 left-0 w-2 h-2 border-l border-b border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -187,8 +216,8 @@ const Home = () => {
                 <span aria-hidden="true" className="flex-1 min-w-[24px] border-t border-dashed border-zinc-300" />
               </header>
               <div className="grid grid-cols-1 gap-y-9 lg:gap-y-10">
-                {homeProjects.filter(project => project.group === group.id).map(project => (
-                  <ProjectCard key={project.id} project={project} />
+                {homeProjects.filter(project => project.group === group.id).map((project, index) => (
+                  <ProjectCard key={project.id} project={project} index={index} />
                 ))}
               </div>
             </section>
