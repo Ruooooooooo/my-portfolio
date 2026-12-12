@@ -7,6 +7,12 @@ import WorkImageViewer from '../components/WorkImageViewer'
 import works from '../data/technicalArt'
 import '../styles/work-gallery.css'
 
+// 渲染过程录屏：只给对应作品挂视频，其余作品不受影响
+const showcaseVideo = {
+  palace: { src: '/videos/palace-raw.mp4', label: '叠构 · Unity 实时渲染录屏' },
+  water: { src: '/videos/water-raw.mp4', label: '一池光 · Unity 水体渲染录屏' },
+}
+
 export default function WorkGallery() {
   const { id } = useParams()
   const work = works.find(item => item.id === id)
@@ -28,6 +34,21 @@ export default function WorkGallery() {
           <img src={work.images[work.coverIndex].src} alt={`${work.title}，${work.images[work.coverIndex].caption}`} />
           <span><Maximize2 size={14} /> 放大查看</span>
         </button>
+
+        {/* 渲染过程录屏：保留 Unity 原画面，点击才加载 */}
+        {showcaseVideo[id] && (
+          <figure className="work-showcase-video">
+            <figcaption>{showcaseVideo[id].label}</figcaption>
+            <video
+              src={showcaseVideo[id].src}
+              poster={work.images[work.coverIndex].thumbnail}
+              controls
+              preload="none"
+              playsInline
+            />
+          </figure>
+        )}
+
         <nav className="work-gallery-nav" aria-label="图集分类">
           <button className={section === '全部' ? 'is-active' : ''} aria-pressed={section === '全部'} onClick={() => setSection('全部')}>全部<span>{work.images.length}</span></button>
           {work.galleryCategories.map(item => <button key={item} className={section === item ? 'is-active' : ''} aria-pressed={section === item} onClick={() => setSection(item)}>{item}<span>{work.images.filter(image => image.section === item).length}</span></button>)}
