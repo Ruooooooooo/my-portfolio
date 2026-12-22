@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Github, Mail, Linkedin, Globe, Crosshair, Camera, Gamepad2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import profileData from '../data/profile.json';
 import TechStack from "../components/TechStack";
@@ -11,7 +11,15 @@ const orderedGroups = ['rendering', 'interaction', 'experience'].map(id => group
 const homeProjects = allWorks.map(work => ({ ...work, coverImage: work.cover }));
 
 const Home = () => {
-  const [activeGroup, setActiveGroup] = useState('all');
+  const { hash } = useLocation();
+  const linkedGroup = orderedGroups.find(group => hash === '#' + group.id);
+  const [activeGroup, setActiveGroup] = useState(linkedGroup?.id || 'all');
+  React.useEffect(() => {
+    if (linkedGroup) {
+      setActiveGroup(linkedGroup.id);
+      document.getElementById('project-groups')?.scrollIntoView();
+    }
+  }, [linkedGroup]);
   const visibleGroups = activeGroup === 'all' ? orderedGroups : orderedGroups.filter(group => group.id === activeGroup);
   return (
     <div className="min-h-screen flex flex-col lg:flex-row font-sans bg-black">
@@ -199,7 +207,7 @@ const Home = () => {
           </Link>
         </motion.div>
 
-        <nav aria-label="作品分组" className="flex flex-wrap gap-x-6 gap-y-3 border-b border-zinc-300 pb-4 mb-6 font-mono text-xs">
+        <nav id="project-groups" aria-label="作品分组" className="scroll-mt-8 flex flex-wrap gap-x-6 gap-y-3 border-b border-zinc-300 pb-4 mb-6 font-mono text-xs">
           {[{ id: 'all', short: '全部作品' }, ...orderedGroups].map(group => (
             <button key={group.id} onClick={() => setActiveGroup(group.id)} aria-pressed={activeGroup === group.id}
               className={`relative py-1 transition-colors ${activeGroup === group.id ? 'text-zinc-950 font-semibold after:absolute after:left-0 after:right-0 after:-bottom-[17px] after:h-px after:bg-zinc-950' : 'text-zinc-400 hover:text-zinc-900'}`}>

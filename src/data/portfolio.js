@@ -1,5 +1,6 @@
 import projects from './projects.json'
 import technicalArt from './technicalArt'
+import { teaRoom } from './teaRoom'
 
 const legacySummary = {
   'p1-strata-data-vis': '把日常记录转化为会沉积、风化与封存的数字地层。',
@@ -121,4 +122,4 @@ export const groups = [
   { id: 'interaction', number: '02', label: '交互与信息设计', short: '交互与信息', english: 'INTERACTION & INFORMATION', description: '从信息组织到界面与工具的使用体验。' },
   { id: 'experience', number: '03', label: '空间与游戏体验', short: '空间与游戏', english: 'SPACE & PLAY', description: '通过空间、行走与互动展开叙事。' },
 ]
-export const allWorks = [...renderWorks, ...originalWorks]
+export const allWorks = [...renderWorks, teaRoom, ...originalWorks]

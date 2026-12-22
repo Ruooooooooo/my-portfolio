@@ -1,0 +1,76 @@
+.tea-page {
+  --tea-blue: #204db5;
+  --tea-paper: #fbf9ec;
+  background: var(--tea-paper);
+  color: #171713;
+  font-family: var(--font-ui);
+}
+.tea-page main { padding-top: 64px }
+.tea-wrap { width: min(1100px, 90%); margin-inline: auto }
+.tea-page main :is(button,a):focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+.tea-bar, .tea-gallery-head { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.tea-bar { padding: 24px 0; border-bottom: 1px solid #18181340; font-size: 13px }
+.tea-bar a, .tea-more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600 }
+.tea-bar a:hover, .tea-more { color: var(--tea-blue) }
+.tea-cover { display: block; width: 100%; cursor: zoom-in; margin: 12px auto 32px }
+.tea-cover img { width: 100% }
+
+.tea-demo, .tea-flow, .tea-pages { padding-block: clamp(48px, 6vw, 84px) }
+.tea-kicker { color: var(--tea-blue); font-size: 13px; font-weight: 700; letter-spacing: .06em }
+.tea-page h2 { font-size: clamp(25px, 3.1vw, 43px); line-height: 1.3; font-weight: 800; letter-spacing: -.045em; text-wrap: balance }
+.tea-kicker + * { margin-top: 16px }
+.tea-copy { font-size: 16px; line-height: 1.95; max-width: 39em; margin-top: 16px; text-wrap: pretty }
+.tea-demo { color: white; background: var(--tea-blue) }
+.tea-demo .tea-kicker { color: #e1eaff }
+.tea-demo-layout { display: grid; grid-template-columns: 57% 1fr; gap: 6%; align-items: center }
+.tea-widget { width: min(65%, 348px); margin-top: 28px }
+.tea-tip { font-size: 13px; margin-block: 30px 14px; color: #e1eaff }
+.tea-icons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.5% }
+.tea-icons button { font-size: clamp(11px, 1.12vw, 13px); padding-bottom: 8px; border-bottom: 3px solid transparent }
+.tea-icons button[aria-pressed="true"] { border-color: white; font-weight: 700 }
+.tea-icons img { margin-bottom: 10px }
+.tea-icons button:hover img { transform: translateY(-4px) }
+.tea-lock { justify-self: center; width: min(90%, 282px); border: 6px solid #171713; border-radius: 14% / 7%; box-shadow: 0 18px 0 #122f733d }
+.tea-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.6%; margin: 38px 0 18px }
+.tea-steps img { border: 1.5px solid #171713; border-radius: 12% / 6% }
+.tea-steps figcaption, .tea-grid span { display: flex; gap: 9px; margin-top: 14px; font-weight: 600; font-size: 14px }
+.tea-steps span, .tea-grid b { font-variant-numeric: tabular-nums; color: var(--tea-blue) }
+.tea-more { font-size: 13px; padding-block: 10px; white-space: nowrap }
+.tea-more:hover { text-decoration: underline; text-underline-offset: 4px }
+.tea-pages { scroll-margin-top: 64px; border-top: 1px solid #18181340 }
+.tea-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 20px; margin: 36px 0 52px }
+.tea-grid button { text-align: left; align-self: start; cursor: zoom-in }
+.tea-grid img { width: 100%; aspect-ratio: 16/9; object-fit: contain; border: 1px solid #18181338 }
+.tea-grid button:hover img { border-color: var(--tea-blue) }
+.tea-grid span { font-size: 13px; line-height: 1.6; margin-top: 10px }
+@media (max-width: 920px) {
+  .tea-demo-layout { grid-template-columns: 63% 1fr; gap: 3% }
+  .tea-lock { width: 100% }
+  .tea-grid { grid-template-columns: repeat(3, 1fr) }
+  .tea-steps figcaption { font-size: 12px; gap: 4px }
+  .tea-icons { gap: 6px }
+}
+@media (max-width: 720px) {
+  .tea-bar { padding: 16px 0; font-size: 11px }
+  .tea-bar a { gap: 4px }
+  .tea-cover { margin: 14px 0 22px }
+  .tea-demo-layout { grid-template-columns: 58% 1fr; gap: 0 7%; align-items: start }
+  .tea-demo-layout > div { display: contents }
+  .tea-demo-layout > div > * { grid-column: 1 / -1 }
+  .tea-demo-layout .tea-widget { grid-area: 4 / 1; width: 100%; align-self: end; margin-top: 0 }
+  .tea-demo-layout .tea-tip { grid-area: 5 / 1; margin-block: 14px 0; line-height: 1.75; font-size: 12px }
+  .tea-demo-layout .tea-copy { margin-bottom: 24px }
+  .tea-lock { grid-area: 4 / 2 / 6 / 3; border-width: 3px; box-shadow: 0 8px 0 #122f733d }
+  .tea-icons { margin-top: 28px; align-items: start }
+  .tea-icons button { font-size: 11px; line-height: 1.4 }
+  .tea-copy { font-size: 14px }
+  .tea-steps { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; margin-top: 26px }
+  .tea-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px }
+  .tea-grid span { font-size: 12px; gap: 5px }
+  .tea-gallery-head { flex-wrap: wrap }
+}
+@media (max-width: 480px) {
+  .tea-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 5% }
+  .tea-icons button { width: 21%; font-size: 12px }
+  .tea-icons img { width: 85%; margin-inline: auto }
+}

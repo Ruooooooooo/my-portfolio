@@ -27,6 +27,7 @@
 }
 .pass-cover{position:relative;margin:0;background:#111}
 .pass-cover img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
+.pass[data-project-id="tea-room"] .pass-cover img{object-fit:contain;background:#fbf9ec}
 
 /* ===== 白色信息条 ===== */
 .pass-white{
