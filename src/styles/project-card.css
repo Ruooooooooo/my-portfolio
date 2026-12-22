@@ -1,75 +1,163 @@
-/* 作品版面 / CONSTRUCTIVIST
-   超大编号用 difference 反色混合跨过黑白交界，缝合成一个整体。纯黑白，一种字体。 */
-.pass{
-  position:relative;width:90%;max-width:860px;margin-inline:auto;
-  --ink:#000;--paper:#fff;
+.work-preview {
+  --ink: #111;
+  --mist: #e4e4e2;
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--ink);
 }
-.pass-link{
-  position:relative;isolation:isolate;container-type:inline-size;
-  display:grid;grid-template-columns:55% 45%;width:100%;min-height:clamp(250px,36cqi,340px);
-  background:var(--paper);color:var(--ink);border:1px solid var(--ink);
-  overflow:hidden;transition:transform .2s;
+.work-preview-link {
+  display: grid;
+  grid-template-columns: 13% 1fr 13%;
+  grid-template-rows: auto minmax(13cqi, auto);
+  border-block: 1px solid var(--ink);
+  background: white;
 }
-.pass-link:hover,.pass-link:focus-visible{transform:translate(-2px,-2px);outline:none}
-.pass-link:focus-visible{box-shadow:4px 4px 0 var(--ink)}
-
-/* ===== 黑色块：顶部档案 + 首页图 ===== */
-.pass-black{
-  position:relative;background:var(--ink);color:var(--paper);
-  padding:clamp(18px,3.2cqi,32px);
-  display:flex;flex-direction:column;
+.work-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--mist);
 }
-.pass-black-meta{
-  display:flex;justify-content:space-between;gap:1rem;
-  padding-bottom:clamp(12px,2cqi,20px);
-  font-family:var(--font-ui);font-size:clamp(8px,1.05cqi,10px);
-  font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+.work-serial, .work-corner {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fff;
 }
-.pass-cover{position:relative;margin:0;background:#111}
-.pass-cover img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
-.pass[data-project-id="tea-room"] .pass-cover img{object-fit:contain;background:#fbf9ec}
-
-/* ===== 白色信息条 ===== */
-.pass-white{
-  display:flex;flex-direction:column;min-width:0;
-  padding:clamp(18px,3.2cqi,32px) clamp(16px,2.8cqi,28px);
+.work-serial {
+  width: 100%;
+  aspect-ratio: 1;
+  font: 700 6cqi/1 Arial, sans-serif;
+  letter-spacing: -.075em;
+  padding-right: .075em;
 }
-.pass-white-top{
-  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
-  font-family:var(--font-ui);font-size:clamp(9px,1.2cqi,11px);
-  font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+.work-axis {
+  position: relative;
+  flex: 1;
+  border-left: 1px solid;
+  margin-bottom: 4cqi;
 }
-.pass-title{
-  margin:clamp(14px,2.6cqi,26px) 0 0;
-  font-family:var(--font-ui);font-weight:900;
-  font-size:clamp(30px,6.6cqi,60px);line-height:.98;letter-spacing:-.06em;
-  overflow-wrap:anywhere;
+.work-axis::after {
+  content: '';
+  position: absolute;
+  left: -.5px;
+  bottom: 0;
+  width: 2.3cqi;
+  aspect-ratio: 1;
+  background: currentColor;
+  transform: translate(-50%, 50%);
 }
-.pass-subtitle{
-  margin:clamp(8px,1.5cqi,13px) 0 0;
-  font-family:var(--font-ui);font-size:clamp(11px,1.6cqi,13px);
-  font-weight:600;letter-spacing:.02em;
+.work-series {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 600 1.55cqw/1 Arial, sans-serif;
+  letter-spacing: .14em;
 }
-.pass-tags{
-  margin:clamp(16px,2.6cqi,24px) 0 0;
-  font-family:var(--font-ui);font-size:clamp(9px,1.2cqi,11px);
-  font-weight:600;letter-spacing:.08em;
+.work-cross {
+  width: 2.7cqi;
+  aspect-ratio: 1;
+  margin: 3.5cqi 0;
+  background: linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+              linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
 }
-
-/* ===== 超大编号：白条右下角，纯黑 ===== */
-.pass-giant{
-  position:absolute;z-index:5;right:clamp(14px,2.8cqi,28px);bottom:-.05em;
-  font-family:var(--font-ui);font-weight:900;
-  font-size:clamp(120px,22cqi,200px);line-height:.78;letter-spacing:-.1em;
-  color:var(--ink);pointer-events:none;white-space:nowrap;
+.work-preview-art {
+  grid-column: 2 / -1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--mist);
+  overflow: hidden;
 }
-
-@media(max-width:680px){
-  .pass{width:100%}
-  .pass-link{grid-template-columns:1fr;min-height:0}
-  .pass-black{padding:16px}
-  .pass-white{padding:18px 16px clamp(60px,20vw,90px)}
-  .pass-title{font-size:clamp(30px,9cqi,46px)}
-  .pass-giant{right:14px;bottom:-.04em;font-size:clamp(90px,26cqi,130px)}
+.work-preview-art img, .work-preview-options img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-@media(prefers-reduced-motion:reduce){.pass{opacity:1!important;transform:none!important}.pass-link{transition:none}}
+.work-preview[data-project-id="tea-room"] .work-preview-art img {
+  object-fit: contain;
+  background: #fbf9ec;
+}
+.work-preview-info {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 3cqi;
+  padding: 2.6cqi 32cqi 2.6cqi 3cqi;
+  border-top: 1px solid var(--ink);
+}
+.work-preview-info h3 {
+  font-weight: 900;
+  font-size: 5.6cqi;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.work-caption {
+  font-size: clamp(12px, 2cqi, 18px);
+  line-height: 1.45;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.work-caption span {
+  display: block;
+  margin-top: .85cqi;
+  color: #616161;
+  font-size: clamp(10px, 1.5cqi, 14px);
+  font-weight: 500;
+}
+.work-corner svg { width: 59%; height: auto }
+.work-preview-options, .work-index-count {
+  position: absolute;
+  /* Vertically center in the caption even if the subtitle wraps. */
+  top: calc(87cqi * 9 / 16 + 1px);
+  bottom: 0;
+  right: 16cqi;
+  width: 27cqi;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.15cqi;
+}
+.work-preview-options button {
+  position: relative;
+  width: 8.2cqi;
+  aspect-ratio: 1.3;
+  background: var(--mist);
+}
+.work-preview-options img { filter: grayscale(1); opacity: .62 }
+.work-preview-options [aria-pressed="true"] img { filter: none; opacity: 1 }
+.work-preview-options [aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1cqi;
+  height: 2px;
+  background: var(--ink);
+}
+.work-index-count { font: 600 1.5cqi/1 monospace; letter-spacing: .12em; pointer-events: none }
+.work-index-count::before { content: ''; flex: 1; height: 1px; margin-right: 1cqi; background: currentColor }
+.work-preview :is(a,button):focus-visible { outline: 2px solid #285be5; outline-offset: 4px }
+@media (prefers-reduced-motion: no-preference) {
+  .work-corner svg { transition: transform .2s ease }
+  .work-preview-link:hover .work-corner svg { transform: translate(6%, -6%) }
+}
+@container (max-width: 560px) {
+  .work-preview-link { grid-template-columns: 13% 1fr 16%; grid-template-rows: auto minmax(20cqi, auto) }
+  .work-series { font-size: 1.95cqw; letter-spacing: .07em }
+  .work-preview-info { display: block; padding: 3.5cqi 41cqi 3.5cqi 3cqi }
+  .work-preview-info h3 { font-size: 6cqi }
+  .work-caption { font-size: clamp(11px, 3cqi, 14px); margin-top: 1cqi; font-weight: 500 }
+  .work-caption span { display: none }
+  .work-preview-options, .work-index-count { right: 19cqi; width: 36cqi; gap: 1.5cqi }
+  .work-preview-options button { width: 11cqi; aspect-ratio: 1 }
+  .work-preview:has(.work-index-count) .work-preview-info { padding-right: 29cqi }
+  .work-index-count { width: 24cqi; font-size: 2.5cqi }
+  .work-index-count::before { margin-right: 0 }
+}
+@container (max-width: 326px) {
+  .work-series { font-size: 1.8cqw }
+  .work-preview-options { width: 33cqi }
+  .work-preview-options button { width: 10cqi }
+  .work-preview-info { padding-right: 37cqi }
+}
