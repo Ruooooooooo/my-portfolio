@@ -46,7 +46,7 @@ function MiniGames() {
             <p className="text-zinc-500 text-sm md:text-base max-w-2xl font-mono leading-relaxed">
               一些还没长成完整项目的想法，先在这里跑起来。
               <br className="hidden md:block" />
-              每个都是独立的小窗口，点进去就能玩。
+              点开卡片就能玩，手机和电脑都可以试。
             </p>
 
             <div className="mt-10 flex items-center gap-3 text-[10px] font-mono tracking-widest text-zinc-500">
@@ -78,7 +78,7 @@ function MiniGames() {
 
                 {/* 作品首页图 */}
                 <div
-                  className="h-40 lg:h-48 border-b border-zinc-200 relative overflow-hidden"
+                  className="w-full aspect-[2/1] border-b border-zinc-200 relative overflow-hidden"
                   style={{ backgroundColor: game.paper }}
                 >
                   {game.cover ? (
@@ -143,12 +143,13 @@ function MiniGames() {
               </motion.a>
             ))}
 
-            {/* 占位卡：提示以后往这里加 */}
-            <div className="rounded-sm border border-dashed border-zinc-300 flex flex-col items-center justify-center min-h-[420px] text-zinc-300 gap-4">
-              <div className="w-10 h-10 rounded-sm border border-dashed border-zinc-300 flex items-center justify-center text-xl font-mono">+</div>
-              <p className="text-[10px] font-mono tracking-[0.25em] uppercase">SLOT RESERVED</p>
-              <p className="text-[11px] font-mono text-zinc-400 tracking-wide">更多小作品，做了就往这里挂</p>
-            </div>
+            {games.length % 2 === 1 && (
+              <div className="rounded-sm border border-dashed border-zinc-300 flex flex-col items-center justify-center min-h-[420px] text-zinc-300 gap-4">
+                <div className="w-10 h-10 rounded-sm border border-dashed border-zinc-300 flex items-center justify-center text-xl font-mono">+</div>
+                <p className="text-[10px] font-mono tracking-[0.25em] uppercase">SLOT RESERVED</p>
+                <p className="text-[11px] font-mono text-zinc-400 tracking-wide">更多小作品，做了就往这里挂</p>
+              </div>
+            )}
           </div>
         </div>
       </main>

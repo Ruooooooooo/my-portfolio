@@ -1,0 +1,2722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a21">
+<title>林冲 · 手掌和枪 · 小游戏</title>
+<meta name="description" content="拍画片旁的空地，让掌风掀起片边。趁它还没落地，换一侧接拍。试试关掉「林冲附身」，只用手掌还能翻几张？">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light;background:#101a21;color:#edf1f1;font-family:system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:clamp(10px,2vw,24px);display:grid;place-items:center;background:radial-gradient(ellipse at 50% 18%,#273942,#101a21 80%)}
+main{width:min(100%,1550px);width:min(100%,1550px,max(560px,calc((100dvh - 186px) * 1.84)));min-width:0}
+nav,.tools,.nav-action,.viz-row,.form-check{display:flex;align-items:center}
+nav{display:grid;grid-template-columns:1fr auto 1fr;margin:0 0 14px;gap:8px}
+h1{margin:0;font-size:clamp(15px,1.4vw,21px);font-weight:600;letter-spacing:.08em}
+button, a,input,label{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav-action{gap:6px;text-decoration:none;min-height:38px;width:fit-content;color:#e1e9eb;background:transparent;font-size:14px;padding:0 6px;border:0;cursor:pointer;border-radius:6px;white-space:nowrap}
+nav>a.nav-action{margin-left:-5px}
+.nav-action:hover{background:#ffffff17;color:white}
+.tools{justify-self:end;gap:8px}
+.tools button:last-child{margin-right:-5px}
+.nav-action svg{height:18px;width:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid #f6b668;outline-offset:3px}
+#psl-arena{box-shadow:0 12px 42px #0004}
+#psl-bar{margin-top:12px;min-height:32px;line-height:1.6}
+.viz-row{gap:6px 18px;flex-wrap:wrap}
+.form-check{gap:7px;cursor:pointer;font-size:13px;color:#d7e2e5;min-height:32px}
+.form-check-input{appearance:none;width:30px;height:18px;margin:0;background:#4a575c;border:1px solid #69777a;border-radius:10px;cursor:pointer;padding:2px}
+.form-check-input:after{content:"";display:block;border-radius:50%;width:12px;height:12px;background:#e1e6e8}
+.form-check-input:checked{background:#efb967;border-color:#efb967}
+.form-check-input:checked:after{margin-left:auto;background:#202c31}
+.hint{margin:8px 0 0;color:#bacad0;font-size:13px;line-height:1.7}
+@media(max-width:660px){
+ body{padding:12px}nav{margin-bottom:10px;grid-template-columns:auto 1fr auto}h1{text-align:center;letter-spacing:.025em}
+ .nav-action{min-width:34px;min-height:40px;justify-content:center}
+ .nav-action span{display:none}.tools{gap:0}.viz-row{gap:0 14px}
+ #psl-bar{align-items:flex-start;flex-direction:column}#psl-last{line-height:1.8;min-height:24px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ body{padding:4px 8px}
+ main{width:min(100%,max(300px,calc((100dvh - 88px) * 1.84)))}
+ nav{margin-bottom:2px;grid-template-columns:auto 1fr auto}h1{text-align:center;font-size:15px}
+ .nav-action{min-height:32px}.hint{display:none}
+ #psl-bar{margin-top:3px;min-height:30px;flex-direction:row;align-items:center}
+ #psl-arena{aspect-ratio:1.84 / 1}
+ .form-check,.form-check-label{min-height:26px;line-height:26px}.viz-row{gap:8px}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="游戏操作">
+<a href="/mini-labs" class="nav-action" aria-label="返回小游戏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>小游戏</span></a>
+<h1>林冲 · 手掌和枪</h1>
+<div class="tools">
+<button class="nav-action" id="new-round" type="button" aria-label="重新开始" title="重新开始"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 .7 6"/></svg><span>重来</span></button>
+<button class="nav-action" id="screen-mode" type="button" aria-label="全屏" title="全屏" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg><span>全屏</span></button>
+</div>
+</nav>
+<div id="palm-spear" lang="zh-CN">
+  <button id="psl-arena" type="button" class="cursor-interaction" aria-label="拍画片，点击牌边空地。翻起后点击下一块地面接拍。方向键移动落点，空格拍下。">
+    <canvas id="psl-cv" aria-hidden="true"></canvas>
+  </button>
+  <div id="psl-bar">
+    <span id="psl-last" role="status" aria-live="polite" aria-atomic="true">拍地掀边　·　已赢 0 张</span>
+    <div class="viz-row">
+      <label class="form-check form-switch"><input class="form-check-input" type="checkbox" id="psl-bond" checked><span class="form-check-label">林冲附身</span></label>
+      <label class="form-check form-switch"><input class="form-check-input" type="checkbox" id="psl-fx" checked><span class="form-check-label">音效</span></label>
+      <label class="form-check form-switch"><input class="form-check-input" type="checkbox" id="psl-soft"><span class="form-check-label">轻震</span></label>
+    </div>
+  </div>
+</div>
+<style>
+#palm-spear{--psl-sky:light-dark(#788e95,#526974);--psl-ink:light-dark(#101820,#09121a);--psl-haze:light-dark(#e4e5da,#c4d1ce);--psl-red:light-dark(#ba191c,#da2825);--psl-blood:light-dark(#fa3324,#ff3929);--psl-sheet:light-dark(#f1e5c8,#e7d6b5);--psl-dark:light-dark(#090d11,#04080b);--psl-spark:light-dark(#fff8df,#f5f5e4);--psl-mon:light-dark(#b69453,#c49e5a);--psl-cold:light-dark(#24535f,#224854);--psl-teal:light-dark(#4a7271,#507976);--psl-deep:light-dark(#293f4b,#192d3d);--psl-hill:light-dark(#526977,#374e5c);--psl-bright:light-dark(#d9e7e7,#d3e1e0);--psl-dusk:light-dark(#85755a,#84765f);--psl-gold:light-dark(#eebd70,#ecb964);container-type:inline-size}
+#psl-arena{padding:0;border:0;position:relative;background:var(--psl-deep);display:block;width:100%;aspect-ratio:1.84 / 1;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;isolation:isolate;border-radius:8px;cursor:crosshair}
+#psl-cv{display:block;width:100%;height:100%}
+#psl-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+#psl-last{font-weight:500;font-variant-numeric:tabular-nums;font-size:13px}
+@container(max-width:520px){#psl-arena{aspect-ratio:1.64 / 1}#psl-last{font-size:12px}}
+@container(max-width:380px){#psl-arena{aspect-ratio:1.48 / 1}#psl-bar{gap:2px}#psl-last{min-width:100%}}
+</style>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('palm-spear'),find=s=>root.querySelector('#psl-'+s);
+const arena=find('arena'),cv=find('cv'),ctx=cv.getContext('2d',{alpha:false}),out=find('last'),sound=find('fx'),less=find('soft');
+const W=1080,H=540,TAU=Math.PI*2,PI=Math.PI,rand=Math.random;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t)});
+const ease=t=>1-Math.pow(1-clamp(t),3),smooth=t=>t*t*(3-2*t);
+const polar=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
+const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+const step=(a,theta,r)=>({x:a.x+Math.cos(theta)*r,y:a.y+Math.sin(theta)*r});
+function seeded(seed){let v=seed|0;return ()=>{v=(Math.imul(v,1664525)+1013904223)|0;return (v>>>0)/4294967296;};}
+const rnd=(a,b)=>a+rand()*(b-a);
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+less.checked=motion.matches;
+const makeCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+let g=ctx,t={},sw=0,sh=0,view=1,offY=0,background,flashbg,grain,faces=[],backs=[],silver=[];
+const paths=new Map();
+function path(s,color,stroke,width=1){
+  let p=paths.get(s);if(!p){p=new Path2D(s);paths.set(s,p);}
+  if(color){g.fillStyle=color;g.fill(p);}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke(p);}
+}
+function dot(x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill();}
+function oval(x,y,rx,ry,a,color){g.beginPath();g.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),a,0,TAU);g.fillStyle=color;g.fill();}
+function ring(x,y,r,col,w=1,a=0,z=TAU){g.beginPath();g.arc(x,y,r,a,z);g.lineWidth=w;g.strokeStyle=col;g.stroke();}
+function stroke(x,y,xx,yy,col,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.strokeStyle=col;g.lineWidth=w;g.stroke();}
+function taper(x,y,xx,yy,w,col,jag=0){
+  const a=Math.atan2(yy-y,xx-x),u=Math.sin(a)*w,v=Math.cos(a)*w;
+  g.beginPath();g.moveTo(x-u,y+v);
+  g.lineTo(lerp(x,xx,.38)-u*(.58+jag),lerp(y,yy,.38)+v*(.58+jag));
+  g.lineTo(xx,yy);g.lineTo(lerp(x,xx,.2)+u*.8,lerp(y,yy,.2)-v*.8);g.lineTo(x+u,y-v);g.closePath();
+  g.fillStyle=col;g.fill();
+}
+function poly(pts,col,outline,w=1){
+  g.beginPath();g.moveTo(pts[0],pts[1]);
+  for(let k=2;k<pts.length;k+=2)g.lineTo(pts[k],pts[k+1]);
+  g.closePath();if(col){g.fillStyle=col;g.fill();}if(outline){g.lineWidth=w;g.strokeStyle=outline;g.stroke();}
+}
+function arcbrush(x,y,r,start,end,w,color,seed){
+  const f=seeded(seed);g.save();g.translate(x,y);g.strokeStyle=color;
+  for(let n=0;n<8;n++){
+    const rr=r-w*.5+f()*w,st=start+f()*.44,en=end-f()*.24;
+    g.globalAlpha*=.89;g.lineWidth=w*(.075+f()*.27);g.beginPath();
+    for(let j=0;j<=46;j++){
+      const u=j/46,a=lerp(st,en,u),d=rr+w*.18*Math.sin(a*3)+w*(f()-.5)*.17;
+      const ix=Math.cos(a)*d,iy=Math.sin(a)*d;if(!j)g.moveTo(ix,iy);else g.lineTo(ix,iy);
+    }g.stroke();
+  }g.restore();
+}
+const PS={};
+// Original PaperSlam disc physics and yard logic, isolated in this preview.
+// PAPER SLAM - 圆片刚体近似物理引擎（自研轻量模型）
+// 核心：四元数姿态 + 角速度 + 圆周多点触地冲量（真实力矩产生翻面）+ 链表空间网格邻居碰撞/叠放 + 二次冲击波链式传播
+(function () {
+
+
+  const CARD_TYPES = [
+    { key: 'normalA', name: '普通圆卡', r: 0.82, hh: 0.06, mass: 1.0, friction: 3.4, rest: 0.24, drag: 0.22, gScale: 1.0, value: 10, secMul: 1.0, edgePowerMul: 1.0 },
+    { key: 'normalB', name: '普通圆卡', r: 0.82, hh: 0.06, mass: 1.0, friction: 3.4, rest: 0.24, drag: 0.22, gScale: 1.0, value: 10, secMul: 1.0, edgePowerMul: 1.0 },
+    { key: 'light', name: '轻型圆卡', r: 0.79, hh: 0.04, mass: 0.38, friction: 2.2, rest: 0.32, drag: 0.95, gScale: 0.72, value: 14, secMul: 0.5, edgePowerMul: 1.0 },
+    { key: 'heavy', name: '厚重圆卡', r: 0.88, hh: 0.14, mass: 3.4, friction: 4.6, rest: 0.14, drag: 0.14, gScale: 1.0, value: 35, secMul: 2.0, edgePowerMul: 1.0 },
+    { key: 'bouncy', name: '弹性圆卡', r: 0.81, hh: 0.07, mass: 1.1, friction: 2.5, rest: 0.74, drag: 0.18, gScale: 1.0, value: 22, secMul: 1.25, edgePowerMul: 1.0 },
+    { key: 'holo', name: '镭射稀有圆卡', r: 0.82, hh: 0.06, mass: 1.25, friction: 3.2, rest: 0.28, drag: 0.25, gScale: 1.0, value: 150, secMul: 1.15, edgePowerMul: 1.0 }
+  ];
+  PS.CARD_TYPES = CARD_TYPES;
+
+  const GRID_CELL = 3.2;
+  const GRID_HALF = 70;
+  const GRID_DIM = Math.ceil((GRID_HALF * 2) / GRID_CELL);
+  const INERTIA_K = 12;      // 薄圆片游戏化转动惯量系数（决定翻转灵敏度）
+
+  // 四元数旋转向量 v' = q * v * q^-1
+  function rotQ(qx, qy, qz, qw, vx, vy, vz, out) {
+    const tx = 2 * (qy * vz - qz * vy);
+    const ty = 2 * (qz * vx - qx * vz);
+    const tz = 2 * (qx * vy - qy * vx);
+    out.x = vx + qw * tx + (qy * tz - qz * ty);
+    out.y = vy + qw * ty + (qz * tx - qx * tz);
+    out.z = vz + qw * tz + (qx * ty - qy * tx);
+  }
+
+  // 逆四元数旋转向量（q 已归一化，共轭即逆）
+  function rotQInv(qx, qy, qz, qw, vx, vy, vz, out) {
+    rotQ(-qx, -qy, -qz, qw, vx, vy, vz, out);
+  }
+
+  const tmpV = { x: 0, y: 0, z: 0 };
+
+  class PhysicsWorld {
+    constructor(P) {
+      this.P = P;                 // 实时参数引用
+      this.cards = [];
+      this.activeList = [];       // state 0/1 的卡（收集与已收集的不在数组内）
+      this.collecting = [];       // state 2
+      this.waves = [];
+      this.nextWaveId = 1;
+      this.nextCardId = 1;
+      this.time = 0;
+      this.ground = 'concrete';   // 'concrete' | 'metal'
+      this.boundR = 27;           // 场地圆界半径（软反弹边界）
+      this.boundEnabled = true;
+
+      this.cellHead = new Int32Array(GRID_DIM * GRID_DIM);
+      this.cardNext = new Int32Array(4000);
+
+      // 预分配地面碰撞事件缓冲（避免 GC）
+      this.groundEvents = [];
+      for (let i = 0; i < 1500; i++) this.groundEvents.push({ card: null, vy: 0 });
+      this.groundEventCount = 0;
+
+      this.sampleAngles = [];
+      for (let k = 0; k < 8; k++) this.sampleAngles.push((k / 8) * Math.PI * 2);
+
+      // 统计（供测试与 UI）
+      this.stats = {
+        totalFlips: 0, totalCollected: 0, totalMoney: 0,
+        secondarySpawned: 0, maxGen: 0, totalSlamHits: 0,
+        frameFlips: 0, frameCollisions: 0, frameImpulseSum: 0, frameSecondary: 0,
+        impactVySum: 0, lastGroundType: 'concrete'
+      };
+      // 回调（由 game 设置）
+      this.onFlip = null;           // (card) => {}
+      this.onCollectDone = null;    // (card) => {}
+      this.onSlamSound = null;
+    }
+
+    clearAll() {
+      this.cards.length = 0;
+      this.activeList.length = 0;
+      this.collecting.length = 0;
+      this.waves.length = 0;
+      this.groundEventCount = 0;
+    }
+
+    createCard(styleIdx, x, z, y, opts) {
+      const t = CARD_TYPES[styleIdx];
+      const rotJitter = (opts && opts.rotJitter != null) ? opts.rotJitter : 0.05;
+      // 圆片几何局部法线为 +Z，平躺姿态需绕 X 旋转 -π/2（把 +Z 转到世界 +Y）
+      const rx = (Math.random() - 0.5) * 2 * rotJitter;
+      const rz = (Math.random() - 0.5) * 2 * rotJitter;
+      const sx = Math.sin(rx / 2), cx = Math.cos(rx / 2);
+      const sz = Math.sin(rz / 2), cz = Math.cos(rz / 2);
+      const S = 0.7071067811865476, C = 0.7071067811865476;
+      // q = q_tilt(rx, rz) ⊗ q_flat（q_flat = (-S, 0, 0, C)）
+      let qx0 = (-S) * (cx * cz) + sx * C;
+      let qy0 = -sz * S;
+      let qz0 = sz * C;
+      let qw0 = (cx * cz) * C + sx * S;
+      const c = {
+        id: this.nextCardId++,
+        type: styleIdx,
+        x, y: y != null ? y : t.hh, z,
+        vx: 0, vy: 0, vz: 0,
+        qx: qx0, qy: qy0, qz: qz0, qw: qw0,
+        wx: 0, wy: 0, wz: 0,
+        r: t.r, hh: t.hh, mass: t.mass, invM: 1 / t.mass,
+        friction: t.friction, rest: t.rest, drag: t.drag, gScale: t.gScale,
+        value: t.value, secMul: t.secMul,
+        state: 1, // 0 sleep, 1 active, 2 collecting
+        wasAirborne: false,
+        stableTime: 0,
+        sleepTime: 0,
+        supportId: -1,
+        generation: 0,
+        lastSecTime: -10,
+        success: false,
+        successTime: 0,
+        successByAir: false,
+        collectT: 0,
+        sx0: 0, sy0: 0, sz0: 0, sqx: 0, sqy: 0, sqz: 0, sqw: 1,
+        stackIndex: 0
+      };
+      // 归一化四元数
+      const n = Math.hypot(c.qx, c.qy, c.qz, c.qw) || 1;
+      c.qx /= n; c.qy /= n; c.qz /= n; c.qw /= n;
+      this.cards.push(c);
+      this.activeList.push(c);
+      return c;
+    }
+
+    removeCardFromActive(idxInActive) {
+      const arr = this.activeList;
+      const c = arr[idxInActive];
+      const last = arr.pop();
+      if (last !== c) arr[idxInActive] = last;
+      const ci = this.cards.indexOf(c);
+      if (ci >= 0) { this.cards[ci] = this.cards[this.cards.length - 1]; this.cards.pop(); }
+    }
+
+    countUncollected() {
+      return this.activeList.length + this.collecting.length;
+    }
+
+    clearUncollected() {
+      // 移除所有场上未收集卡（保留正在收集途中的卡也能保留，这里全部清空）
+      const removeSet = new Set(this.activeList);
+      this.activeList.length = 0;
+      for (let i = this.collecting.length - 1; i >= 0; i--) {
+        removeSet.add(this.collecting[i]);
+      }
+      this.collecting.length = 0;
+      this.cards = this.cards.filter(c => !removeSet.has(c));
+      this.waves.length = 0;
+    }
+
+    removeOverflow(targetCount) {
+      let excess = this.countUncollected() - targetCount;
+      // 先收走状态已稳定的普通卡，再移除 active
+      const arr = this.activeList;
+      for (let i = arr.length - 1; i >= 0 && excess > 0; i--) {
+        const c = arr[i];
+        if (c.state === 0 || !c.wasAirborne) {
+          this.removeCardFromActive(i);
+          excess--;
+        }
+      }
+      for (let i = this.activeList.length - 1; i >= 0 && excess > 0; i--) {
+        this.removeCardFromActive(i);
+        excess--;
+      }
+    }
+
+
+    clampVel(c) {
+      const sp2 = c.vx * c.vx + c.vy * c.vy + c.vz * c.vz;
+      const MAXS = 750;
+      if (sp2 > MAXS * MAXS) {
+        const s = MAXS / Math.sqrt(sp2);
+        c.vx *= s; c.vy *= s; c.vz *= s;
+      }
+      const w2 = c.wx * c.wx + c.wy * c.wy + c.wz * c.wz;
+      const MAXW = 46;
+      if (w2 > MAXW * MAXW) {
+        const s = MAXW / Math.sqrt(w2);
+        c.wx *= s; c.wy *= s; c.wz *= s;
+      }
+    }
+
+    // 精确刚体冲量（线速度 + 局部惯量张量力矩）
+    applyImpulseExact(c, jx, jy, jz, rx, ry, rz) {
+      c.vx += jx * c.invM;
+      c.vy += jy * c.invM;
+      c.vz += jz * c.invM;
+      const tx = ry * jz - rz * jy;
+      const ty = rz * jx - rx * jz;
+      const tz = rx * jy - ry * jx;
+      rotQInv(c.qx, c.qy, c.qz, c.qw, tx, ty, tz, tmpV);
+      const rEff = Math.max(0.2, c.r * this.P.cardScale);
+      const m = c.mass;
+      const invId = 1 / (3.0 * 0.25 * m * rEff * rEff);
+      const invIn = 1 / (3.0 * 0.5 * m * rEff * rEff);
+      rotQ(c.qx, c.qy, c.qz, c.qw, tmpV.x * invId, tmpV.y * invId, tmpV.z * invIn, tmpV);
+      c.wx += tmpV.x; c.wy += tmpV.y; c.wz += tmpV.z;
+    }
+
+    // 气流/冲击作用：分别给予线速度与"向外翻卷"的角速度增量（角速度由力度、距离、质量决定，之后纯动力学演化）
+    applyLiftAtEdge(c, liftDv, outX, outZ, outDv, edgePointMode) {
+      if (c.state === 2) return;
+      if (c.state === 0) { c.state = 1; c.sleepTime = 0; c.stableTime = 0; }
+      const P = this.P;
+
+      // 归一化方向（容错）
+      const dl = Math.hypot(outX, outZ) || 1;
+      const dx = outX / dl, dz = outZ / dl;
+
+      let jy = liftDv;
+      // 高度软上限：限制的是“线速度增量后的垂直速度”（冲量需除以 invM 换算），防止多波叠加成火箭飞出镜头
+      const maxUpV = Math.sqrt(2 * Math.max(50, P.gravity) * 16);
+      if (jy > 0) {
+        const curVy = Math.max(0, c.vy);
+        const headroomJy = Math.max(0, (maxUpV - curVy) / c.invM);
+        if (jy > headroomJy) jy = headroomJy;
+      }
+
+      // 平动：Δv = 冲量 / m（质量真实影响获得速度）
+      c.vx += dx * outDv * c.invM;
+      c.vy += jy * c.invM;
+      c.vz += dz * outDv * c.invM;
+
+      // 水平速度软上限
+      const hsp2 = c.vx * c.vx + c.vz * c.vz;
+      const MAX_HSP = 130;
+      if (hsp2 > MAX_HSP * MAX_HSP) {
+        const hs = MAX_HSP / Math.sqrt(hsp2);
+        c.vx *= hs; c.vz *= hs;
+      }
+
+      // 翻滚角速度：绕 axis = (dz, 0, -dx) 旋转使近端边缘上翘、向外翻跟头
+      // 质量越轻转得越轻快，质量越重越迟钝
+      const massSpinFactor = Math.pow(c.mass, -0.32);
+      let dOmega = 0;
+      if (edgePointMode === 'top') {
+        // 斜拍：侧向扰动角速度收敛，主推进滚（保持吹推方向性）
+        dOmega = (outDv * 0.16 + jy * 0.20) * massSpinFactor * Math.sqrt(P.airflow);
+      } else if (edgePointMode === 'center') {
+        dOmega = 0;
+      } else {
+        dOmega = (jy * 0.27) * massSpinFactor * Math.sqrt(P.airflow);
+      }
+      // 旋转轴叠加到当前角速度（保留已有自旋，冲击直接叠加角动量）
+      c.wx += dz * dOmega;
+      c.wz += -dx * dOmega;
+      this.clampVel(c);
+    }
+
+    // 玩家/系统主动产生冲击波
+    spawnWave(opt) {
+      const P = this.P;
+      const w = {
+        id: this.nextWaveId++,
+        type: opt.type || 'flat', // flat, edge, slant, sec
+        x: opt.x, z: opt.z,
+        dirX: opt.dirX != null ? opt.dirX : 1,
+        dirZ: opt.dirZ != null ? opt.dirZ : 0,
+        age: 0, r: 0,
+        prevR: 0,
+        maxR: opt.maxR || 10,
+        speed: opt.speed || P.waveSpeed,
+        band: opt.band || 1.4,
+        baseLift: opt.baseLift || 60,     // 参考质量卡获得的向上速度增量
+        outPush: opt.outPush || 15,       // 水平推力速度增量基准
+        gen: opt.gen || 0,
+        powerScale: opt.powerScale != null ? opt.powerScale : 1,
+        coreR: opt.coreR ?? 1.2, hit: new Set(),
+        strengthVisual: opt.strengthVisual != null ? opt.strengthVisual : 1
+      };
+      this.waves.push(w);
+      return w;
+    }
+
+    updateWaves(dt) {
+      const P = this.P;
+      const arr = this.activeList;
+      for (let wi = this.waves.length - 1; wi >= 0; wi--) {
+        const w = this.waves[wi];
+        w.age += dt;
+        w.prevR = w.r;
+        w.r = w.age * w.speed;
+        if (w.prevR >= w.maxR || w.gen >= 12) {
+          this.waves[wi] = this.waves[this.waves.length - 1];
+          this.waves.pop();
+          continue;
+        }
+        w.r = Math.min(w.r, w.maxR);
+        const isEdge = w.type === 'edge';
+        const isSlant = w.type === 'slant';
+        const isSec = w.type === 'sec';
+        const maxREff = w.maxR * (w.type === 'sec' ? 1 : 1);
+
+        for (let i = 0; i < arr.length; i++) {
+          const c = arr[i];
+          if (c.state === 2 || w.hit.has(c.id)) continue;
+          const dx = c.x - w.x, dz = c.z - w.z;
+          if (Math.abs(dx) > maxREff * 1.6 || Math.abs(dz) > maxREff * 1.6) continue;
+          const d2 = dx * dx + dz * dz;
+
+          let reachR = w.r;
+          if (isEdge) {
+            // 竖磕：沿 attackDir 拉长椭圆震动带（方向性地面震动）
+            const s = dx * w.dirX + dz * w.dirZ;
+            const t = -dx * w.dirZ + dz * w.dirX;
+            const dEff = Math.sqrt(s * s * 0.62 + t * t * 2.3);
+            if (dEff > reachR) continue;
+          } else {
+            if (d2 > reachR * reachR) continue;
+          }
+
+          w.hit.add(c.id);
+          // 记录该卡本次是被第几代冲击波掀飞的（连锁代数传递的核心）
+          c.generation = w.gen;
+          const d = Math.sqrt(d2) || 0.0001;
+          const ux = dx / d, uz = dz / d;
+          const u = Math.min(1, d / w.maxR);
+          if (w.gen === 0) this.stats.totalSlamHits++;
+
+          const cs = this.P.cardScale;
+          if (w.type === 'flat' || w.type === 'sec') {
+            // 正下方压住区：被攻击卡本体（footprint 半径 coreR）盖住的卡被压在地面上
+            const coreR = w.coreR || 1.2;
+            if (w.type === 'flat' && d < coreR) {
+              this.applyLiftAtEdge(c, -22 * w.powerScale, ux, uz, 2, 'center');
+              continue;
+            }
+            // 峰值在攻击卡外沿紧挨的一圈，向外平滑衰减到外圈掀不动（留给二次冲击接力）
+            let falloff;
+            if (w.type === 'flat') {
+              const dPeak = coreR + Math.min(3.5, w.maxR * 0.11);
+              const sigma = coreR * 0.55 + w.maxR * 0.2;
+              falloff = Math.exp(-Math.pow((d - dPeak) / sigma, 2)) * Math.pow(Math.max(0, 1 - u), 0.9);
+            } else {
+              falloff = (1 - u * u) * (1 - 0.2 * u);
+            }
+            const liftDv = w.baseLift * falloff * Math.sqrt(P.airflow) * w.powerScale;
+            const pushDv = w.outPush * (0.5 + 0.5 * u) * P.airflow * w.powerScale;
+            this.applyLiftAtEdge(c, liftDv, ux, uz, pushDv, 'edgeIn');
+
+          } else if (w.type === 'edge') {
+            const falloff = Math.pow(1 - u, 0.95);
+            // 竖磕冲击集中 + 对重卡适度补偿：最终线速度增量 ∝ mass^(0.72-1)，重卡也能明显磕飞但不如轻卡飞得高
+            const massComp = Math.pow(c.mass, 0.72);
+            const liftDv = w.baseLift * falloff * massComp * w.powerScale;
+            // 震动沿方向传递，把卡沿震动方向推 + 向上磕
+            const outDirX = ux * 0.4 + w.dirX * 0.6;
+            const outDirZ = uz * 0.4 + w.dirZ * 0.6;
+            const pushDv = w.outPush * falloff * massComp * w.powerScale;
+            this.applyLiftAtEdge(c, liftDv, outDirX, outDirZ, pushDv, 'edgeIn');
+
+          } else if (w.type === 'slant') {
+            // 扇形定向传播
+            const dot = ux * w.dirX + uz * w.dirZ;
+            const cone = dot > 0 ? Math.pow(dot, 0.7) : 0.06;
+            const falloff = Math.pow(1 - u, 0.9) * cone;
+            // 气流以水平推吹为主：沿指定方向吹飞、推挤聚集
+            const outDirX = w.dirX * 0.78 + ux * 0.22;
+            const outDirZ = w.dirZ * 0.78 + uz * 0.22;
+            const massComp = Math.pow(c.mass, 0.25);
+            const pushDv = w.outPush * falloff * massComp * P.airflow * w.powerScale;
+            const liftDv = w.baseLift * falloff * massComp * Math.sqrt(P.airflow) * w.powerScale;
+            this.applyLiftAtEdge(c, liftDv, outDirX, outDirZ, pushDv, 'top');
+          }
+        }
+      }
+    }
+
+    gridIndex(x, z) {
+      let gx = Math.floor((x + GRID_HALF) / GRID_CELL);
+      let gz = Math.floor((z + GRID_HALF) / GRID_CELL);
+      if (gx < 0) gx = 0; else if (gx >= GRID_DIM) gx = GRID_DIM - 1;
+      if (gz < 0) gz = 0; else if (gz >= GRID_DIM) gz = GRID_DIM - 1;
+      return gz * GRID_DIM + gx;
+    }
+
+    nearby(x,z,r,visit) {
+      const lo=this.gridIndex(x-r,z-r), hi=this.gridIndex(x+r,z+r);
+      for(let row=lo-lo%GRID_DIM;row<=hi-hi%GRID_DIM;row+=GRID_DIM) {
+        for(let col=lo%GRID_DIM;col<=hi%GRID_DIM;col++) {
+          for(let j=this.cellHead[row+col];j!==-1;j=this.cardNext[j]) visit(this.activeList[j]);
+        }
+      }
+    }
+
+    buildGrid() {
+      this.cellHead.fill(-1);
+      const arr = this.activeList;
+      for (let i = 0; i < arr.length; i++) {
+        const gi = this.gridIndex(arr[i].x, arr[i].z);
+        this.cardNext[i] = this.cellHead[gi];
+        this.cellHead[gi] = i;
+      }
+    }
+
+    // 初始生成后快速静默沉降（不产生翻面统计与二次冲击波），让开场场地安静稳定
+    settleInitial(seconds) {
+      const savedStats = Object.assign({}, this.stats);
+      const savedOnFlip = this.onFlip;
+      this.onFlip = null;
+      const steps = Math.round(seconds / (1 / 60));
+      for (let i = 0; i < steps; i++) this.step(1 / 60);
+      this.waves.length = 0;
+      for (const c of this.cards) {
+        c.success = false;
+        c.generation = 0;
+        c.wasAirborne = false;
+      }
+      Object.assign(this.stats, savedStats);
+      this.onFlip = savedOnFlip;
+    }
+
+    step(rawDt) {
+      const P = this.P;
+      // 事件统计归零
+      this.stats.frameFlips = 0;
+      this.stats.frameCollisions = 0;
+      this.stats.frameImpulseSum = 0;
+      this.stats.frameSecondary = 0;
+      this.groundEventCount = 0;
+      if (rawDt <= 0) return this.stats;
+
+      const dt = Math.min(rawDt, 0.05);
+      this.time += dt;
+
+      // 1. 冲击波传播与扫掠施力
+      this.updateWaves(dt);
+
+      const cs = P.cardScale;
+      const g = P.gravity;
+      const substeps = Math.max(1, Math.min(10, Math.ceil(dt / (1 / 240))));
+      const subFrameTag = (this._subFrameTag = (this._subFrameTag || 0) + 1);
+      const h = dt / substeps;
+      const arr = this.activeList;
+
+      for (let i = 0; i < arr.length; i++) {
+        arr[i].groundedFrame = (arr[i].state === 0);
+        arr[i].supportedFrame = false;
+      }
+
+      // 2. 子步积分 + 精确圆盘地面接触冲量（真正的 substeps 子步推进）
+      for (let sub = 0; sub < substeps; sub++) {
+      for (let i = 0; i < arr.length; i++) {
+
+        const c = arr[i];
+          if (c.state !== 1) continue;
+        const rEff = c.r * cs;
+        const hhEff = c.hh * cs;
+        c.vy -= g * c.gScale * h;
+        // 空气阻力
+        const dragF = Math.exp(-c.drag * h);
+        c.vx *= dragF; c.vz *= dragF;
+        const wDrag = Math.exp(-0.35 * h);
+        c.wx *= wDrag; c.wy *= wDrag; c.wz *= wDrag;
+
+        c.x += c.vx * h;
+        c.y += c.vy * h;
+        c.z += c.vz * h;
+
+        // 四元数积分 q̇ = 0.5 * ω ⊗ q
+        const qx = c.qx, qy = c.qy, qz = c.qz, qw = c.qw;
+        const wx = c.wx, wy = c.wy, wz = c.wz;
+        let nqx = qx + 0.5 * h * (wx * qw + wy * qz - wz * qy);
+        let nqy = qy + 0.5 * h * (wy * qw + wz * qx - wx * qz);
+        let nqz = qz + 0.5 * h * (wz * qw + wx * qy - wy * qx);
+        let nqw = qw + 0.5 * h * (-wx * qx - wy * qy - wz * qz);
+        const qn = 1 / (Math.hypot(nqx, nqy, nqz, nqw) || 1);
+        c.qx = nqx * qn; c.qy = nqy * qn; c.qz = nqz * qn; c.qw = nqw * qn;
+
+        this.clampVel(c);
+
+        // 场地软边界（圆形场地，把飞太远的卡挡回来）
+        if (this.boundEnabled) {
+          const bx = c.x, bz = c.z;
+          const bd2 = bx * bx + bz * bz;
+          const bLim = this.boundR - rEff;
+          if (bd2 > bLim * bLim) {
+            const bd = Math.sqrt(bd2) || 1;
+            const nx = bx / bd, nz = bz / bd;
+            c.x = nx * bLim; c.z = nz * bLim;
+            const vn = c.vx * nx + c.vz * nz;
+            if (vn > 0) { c.vx -= vn * 1.5 * nx; c.vz -= vn * 1.5 * nz; }
+          }
+        }
+
+        const preVy = c.vy;
+        let touched = false;
+        const hadBeenAirborne = c.wasAirborne;
+
+        // 精确圆盘-平面接触（单支点 + 局部惯量张量，能量守恒，不穿地）
+        const rEffC = c.r * cs;
+        for (let pass = 0; pass < 2; pass++) {
+          rotQ(c.qx, c.qy, c.qz, c.qw, 0, 0, 1, tmpV);
+          const nx = tmpV.x, ny = tmpV.y, nz = tmpV.z;
+          const ay = Math.abs(ny);
+          const sinT = Math.sqrt(Math.max(0, 1 - ny * ny));
+          const dropY = hhEff * ay + rEffC * sinT;
+          const minY = c.y - dropY;
+
+          if (minY < 0.004) {
+            c.y -= (minY < 0 ? minY : 0); // 位置修正抬到地面
+            touched = true;
+
+            // 最低接触点相对质心的偏移向量 r_c
+            let rcx, rcy, rcz;
+            if (sinT > 0.015) {
+              const hx = nx * ny / sinT, hz = nz * ny / sinT;
+              rcx = hx * rEffC; rcy = -dropY; rcz = hz * rEffC;
+            } else {
+              // 完全水平时接触面为整片圆盘，力作用点取质心正下方（纯支撑，不产生虚假翻转）
+              rcx = 0; rcy = -dropY; rcz = 0;
+            }
+
+            // 接触点速度 v_p = v + ω × r_c
+            const vpy = c.vy + (c.wz * rcx - c.wx * rcz);
+            if (vpy < 0) {
+              // 法向有效质量 k = invM + (r×n)^T I^-1 (r×n)
+              // r×(0,1,0) = (-rz, 0, rx)，转到局部乘惯量
+              const ux0 = -rcz, uz0 = rcx;
+              rotQInv(c.qx, c.qy, c.qz, c.qw, ux0, 0, uz0, tmpV);
+              const invId = 1 / (3.0 * 0.25 * c.mass * rEffC * rEffC);
+              const invIn = 1 / (3.0 * 0.5 * c.mass * rEffC * rEffC);
+              const kEff = c.invM + (tmpV.x * tmpV.x + tmpV.y * tmpV.y) * invId + tmpV.z * tmpV.z * invIn;
+
+              const eLoc = (vpy < -26) ? Math.min(0.8, c.rest * P.restitutionMul) : 0;
+              let jn = -(1 + eLoc) * vpy / kEff;
+              if (jn < 0) jn = 0;
+              if (jn > c.mass * 95) jn = c.mass * 95;
+              this.applyImpulseExact(c, 0, jn, 0, rcx, rcy, rcz);
+
+              // 切向摩擦冲量（作用在接触点，自然产生滚动与停滚力矩）
+              const vpx = c.vx + (c.wy * rcz - c.wz * rcy);
+              const vpz = c.vz + (c.wx * rcy - c.wy * rcx);
+              const vpl = Math.hypot(vpx, vpz);
+              if (vpl > 0.001) {
+                const maxJt = jn * (0.28 * c.friction * 0.35);
+                const jt = Math.min(maxJt, vpl * c.mass * 0.16);
+                this.applyImpulseExact(c, -vpx / vpl * jt, 0, -vpz / vpl * jt, rcx, rcy, rcz);
+              }
+
+              if (pass === 0) {
+                if (hadBeenAirborne && preVy < -18 && c._lastGEFrame !== subFrameTag && this.groundEventCount < this.groundEvents.length) {
+                  c._lastGEFrame = subFrameTag;
+                  const ev = this.groundEvents[this.groundEventCount++];
+                  ev.card = c; ev.vy = preVy;
+                }
+                this.stats.frameCollisions++;
+                this.stats.frameImpulseSum += Math.min(400, -vpy * c.mass * 0.04);
+              }
+            }
+          }
+        }
+
+        if (touched) {
+          c.groundedFrame = true;
+          if (preVy < -20) c.wasAirborne = false;
+          // 纸板贴地"空气垫压平"：低速时向水平收敛并吸收摆动（保留正反面朝向）
+          const sp2t = c.vx * c.vx + c.vy * c.vy + c.vz * c.vz;
+          const w2t = c.wx * c.wx + c.wy * c.wy + c.wz * c.wz;
+          rotQ(c.qx, c.qy, c.qz, c.qw, 0, 0, 1, tmpV);
+          const nY = tmpV.y;
+          if (c.y - dropYOf(c, cs) < 0.25 && sp2t < 160 && w2t < 160 && Math.abs(nY) > 0.45) {
+            const targetSign = nY >= 0 ? 1 : -1;
+            rotQ(c.qx, c.qy, c.qz, c.qw, 1, 0, 0, tmpV);
+            let ax = tmpV.x, az = tmpV.z;
+            const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
+            
+            const yx = targetSign * az, yy = 0, yz = -targetSign * ax;
+            const q = quatFromBasis(ax, 0, az, yx, yy, yz, 0, targetSign, 0);
+            const slerpT = Math.min(1, 18 * h);
+            const dot = c.qx * q.x + c.qy * q.y + c.qz * q.z + c.qw * q.w;
+            const s = dot < 0 ? -1 : 1;
+            const qx = c.qx + (q.x * s - c.qx) * slerpT;
+            const qy = c.qy + (q.y * s - c.qy) * slerpT;
+            const qz = c.qz + (q.z * s - c.qz) * slerpT;
+            const qw = c.qw + (q.w * s - c.qw) * slerpT;
+            const qn = 1 / (Math.hypot(qx, qy, qz, qw) || 1);
+            c.qx = qx * qn; c.qy = qy * qn; c.qz = qz * qn; c.qw = qw * qn;
+            const damp = Math.exp(-14 * h);
+            c.wx *= damp; c.wz *= damp;
+            c.wy *= Math.exp(-5 * h);
+            c.vy = Math.max(c.vy, 0);
+            c.vx *= Math.exp(-5 * h); c.vz *= Math.exp(-5 * h);
+          }
+          const slideDamp = Math.exp(-c.friction * 0.5 * h);
+          c.vx *= slideDamp; c.vz *= slideDamp;
+        } else {
+          if (c.y - hhEff > 1.1) c.wasAirborne = true;
+        }
+      }
+      }
+
+      // 3. 空间网格邻居碰撞（每帧一次：叠放支撑 + 侧向动量传递）
+      this.buildGrid();
+      this.solveNeighborCollisions();
+
+      // 4. 处理落地二次冲击（连锁）
+      this.processGroundImpacts();
+
+      // 5. 翻面判定、收集倒计时、休眠判定
+      this.updateCardStates(dt);
+
+      // 6. 推进收集飞行（state === 2）
+      this.updateCollecting(dt);
+
+      return this.stats;
+    }
+
+    solveNeighborCollisions() {
+      const P = this.P;
+      const arr = this.activeList;
+      const cs = P.cardScale;
+      const n = arr.length;
+      for (let i = 0; i < n; i++) {
+        const a = arr[i];
+        if (a.state !== 1) continue; // 只有 active 卡发起碰撞（避免睡着的互相抖）
+        if (i >= 3900) break;
+        const ra = a.r * cs;
+        const hha = a.hh * cs;
+        // 查周围 3x3 格
+        let gx = Math.floor((a.x + GRID_HALF) / GRID_CELL);
+        let gz = Math.floor((a.z + GRID_HALF) / GRID_CELL);
+        if (gx < 1) gx = 1; if (gx > GRID_DIM - 2) gx = GRID_DIM - 2;
+        if (gz < 1) gz = 1; if (gz > GRID_DIM - 2) gz = GRID_DIM - 2;
+        for (let dzg = -1; dzg <= 1; dzg++) {
+          const row = (gz + dzg) * GRID_DIM + gx - 1;
+          for (let dxg = 0; dxg < 3; dxg++) {
+            let j = this.cellHead[row + dxg];
+            while (j !== -1) {
+              const b = arr[j];
+              j = this.cardNext[j];
+              if (b === a || b.state === 2) continue;
+              if (b.state === 1 && b.id < a.id) continue; // 双 active 对只处理一次
+               // no-op
+              const dx = b.x - a.x, dz = b.z - a.z;
+              const rb = b.r * cs;
+              const rSum = (ra + rb) * 0.94;
+              const d2 = dx * dx + dz * dz;
+              if (d2 > rSum * rSum) continue;
+              const dy = b.y - a.y;
+              if (this.spinContact && Math.abs(dy) < 0.82) this.spinContact(a,b,dx,dz);
+              const hSum = (hha + b.hh * cs) * 2.4 + 0.06;
+              if (dy < -hSum || dy > hSum) continue;
+
+              // 叠放分支：上下高度差较大且重叠居中、且上方卡近似水平（法线 y 分量足够大）
+              const hThick = (hha + b.hh * cs) * 1.15;
+              if (Math.abs(dy) > hThick * 0.52 && d2 < rSum * rSum * 0.62) {
+                const top = dy > 0 ? b : a;
+                const bot = dy > 0 ? a : b;
+                const topNy = 2 * (top.qy * top.qz - top.qw * top.qx);
+                if (Math.abs(topNy) > 0.62) {
+                  const botSurf = bot.y + bot.hh * cs;
+                  const topBot = top.y - top.hh * cs;
+                  if (topBot < botSurf) {
+                    top.supportedFrame = true;
+                    const pen = botSurf - topBot;
+                    if (bot.state === 0) {
+                      top.y += pen;
+                    } else {
+                      top.y += pen * 0.75;
+                      bot.y -= pen * 0.25;
+                    }
+                    if (top.vy < bot.vy) {
+                      const rel = bot.vy - top.vy;
+                      const invT = top.invM;
+                      const invB = bot.state === 0 ? bot.invM * 0.35 : bot.invM;
+                      const jn = (rel / (invT + invB)) * 0.85;
+                      top.vy += jn * invT;
+                      if (top.vy < bot.vy) top.vy = bot.vy;
+                      if (rel > 50) top.vy += rel * top.rest * P.restitutionMul * 0.45;
+                      if (bot.state === 0 && rel * top.mass > 55) {
+                        bot.state = 1; bot.sleepTime = 0;
+                        bot.vy += Math.min(38, rel * 0.28 * top.mass / bot.mass);
+                        bot.wx += dz * 1.4; bot.wz -= dx * 1.4;
+                        bot.wasAirborne = true;
+                      } else if (bot.state === 1) {
+                        bot.vy -= jn * bot.invM * 0.5;
+                      }
+                      this.stats.frameCollisions++;
+                      this.stats.frameImpulseSum += Math.min(200, rel * 0.3);
+                    }
+                  }
+                }
+                continue;
+              }
+
+              // 侧向碰撞 / 水平推挤
+              const d = Math.sqrt(d2);
+              let nx, nz;
+              if (d < 0.001) {
+                const ang = ((a.id * 37 + b.id * 17) % 628) / 100;
+                nx = Math.cos(ang); nz = Math.sin(ang);
+              } else { nx = dx / d; nz = dz / d; }
+              const overlap = rSum - d;
+              const invA = a.invM, invB = b.state === 0 ? 0 : b.invM;
+              const invSum = invA + invB;
+              if (invSum > 0) {
+                a.x -= nx * overlap * (invA / invSum) * 0.5;
+                a.z -= nz * overlap * (invA / invSum) * 0.5;
+                if (b.state === 1) {
+                  b.x += nx * overlap * (invB / invSum) * 0.5;
+                  b.z += nz * overlap * (invB / invSum) * 0.5;
+                }
+              }
+
+              const rvx = b.vx - a.vx, rvz = b.vz - a.vz;
+              const vn = rvx * nx + rvz * nz;
+              if (vn < 0) {
+                const eRel = Math.max(a.rest, b.rest) * P.restitutionMul * 0.85;
+                let jn = -(1 + eRel) * vn / invSum;
+                const maxJ = 450 / Math.max(0.4, a.mass);
+                if (jn > maxJ) jn = maxJ;
+                a.vx -= nx * jn * invA; a.vz -= nz * jn * invA;
+                if (b.state === 1) { b.vx += nx * jn * invB; b.vz += nz * jn * invB; }
+
+                this.stats.frameCollisions++;
+                this.stats.frameImpulseSum += Math.min(250, jn * 0.35);
+
+                // 碰撞传递动量与角动量：高速撞击会把被撞的卡顶得跳起翻滚（斜拍推撞连锁的关键）
+                if (jn > 2.5) {
+                  const spinA = jn * a.invM * 0.22;
+                  const spinB = jn * b.invM * 0.22;
+                  a.wz -= nx * spinA * 1.6; a.wx += nz * spinA * 1.6;
+                  b.wz -= nx * spinB * 1.6; b.wx += nz * spinB * 1.6;
+                  b.wy += (a.id % 2 === 0 ? 1 : -1) * spinB * 0.5;
+                  if (b.state === 0 && jn > 10) {
+                    b.state = 1; b.sleepTime = 0;
+                  }
+                  if (jn > 16) {
+                    const hop = Math.min(28, jn * b.invM * 0.26);
+                    b.vy += hop;
+                    if (hop > 8) b.wasAirborne = true;
+                    if (a.state === 1 && jn * a.invM > 24) {
+                      a.vy += Math.min(18, jn * a.invM * 0.14);
+                    }
+                  }
+                  this.clampVel(a); this.clampVel(b);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    processGroundImpacts() {
+      const P = this.P;
+      const decayBase = P.decay;
+      const metalBonus = this.ground === 'metal' ? 1.25 : 1.0;
+      for (let i = 0; i < this.groundEventCount; i++) {
+        const ev = this.groundEvents[i];
+        const c = ev.card;
+        if (!c || c.state === 2) { if (c) c.wasAirborne = false; continue; }
+        const impactSpeed = -ev.vy;
+        const now = this.time;
+        const gen = c.generation || 0;
+
+        // 二次冲击强度：与落地冲击速度、圆卡重量/类型、二次冲击参数正相关，随连锁代数按 chainDecay 衰减
+        const sBase = ((impactSpeed - 28) / 62) * c.secMul * Math.pow(c.mass, 0.3) * P.secondary;
+        const decayFactor = Math.pow(decayBase, gen);
+        const s = Math.max(0, sBase) * decayFactor * (gen > 0 && this.ground === 'metal' ? metalBonus : 1);
+
+        if (s > 0.24 && now - c.lastSecTime > 0.17 && gen < 10) {
+          c.lastSecTime = now;
+          const nextGen = gen + 1;
+          if (nextGen > this.stats.maxGen) this.stats.maxGen = nextGen;
+          const maxR = P.range * (3.4 + 2.8 * Math.min(1.8, s)) * (c.type === 3 ? 1.3 : 1);
+          this.spawnWave({
+            type: 'sec',
+            x: c.x, z: c.z,
+            maxR,
+            speed: P.waveSpeed * 1.35,
+            baseLift: Math.min(112, 36 + 36 * s),
+            outPush: Math.min(40, 8 + 9 * s),
+            gen: nextGen,
+            powerScale: 1,
+            strengthVisual: Math.min(2, s)
+          });
+          this.stats.secondarySpawned++;
+          this.stats.frameSecondary++;
+          if (c.success) c.didSecondaryAfterSuccess = true;
+          // 二次冲击的波落地时伴随一点点自溅起（不掀翻自己，只是弹一下）
+          if (c.rest > 0.6) c.vy += Math.min(35, impactSpeed * 0.2);
+        }
+        // 已由子步消费腾空标记，此处无需重复置位
+      }
+    }
+
+    updateCardStates(dt) {
+      const P = this.P;
+      const cs = P.cardScale;
+      const modeB = P.flipMode === 'B';
+      const arr = this.activeList;
+
+      for (let i = 0; i < arr.length; i++) {
+        const c = arr[i];
+        if (c.state === 2) continue;
+        const hhEff = c.hh * cs;
+        const nWorldY = 2 * (c.qy * c.qz - c.qw * c.qx);
+        const grounded = !!(c.groundedFrame || c.supportedFrame || (c.y - hhEff < 0.12));
+        const sp2 = c.vx * c.vx + c.vy * c.vy + c.vz * c.vz;
+        const w2 = c.wx * c.wx + c.wy * c.wy + c.wz * c.wz;
+
+        // 1) 成功后的收集倒计时对所有非收集卡生效（休眠卡也不能卡住不收！）
+        if (c.success) {
+          const since = this.time - c.successTime;
+          const delay = this.collectDelay ? this.collectDelay(c) : (c.successByAir ? 1.7 : 1.1);
+          if ((since > delay && (this.collectDelay || c.didSecondaryAfterSuccess || since > 2.5)) || since > 3.6) {
+            this.startCollect(c);
+            continue;
+          }
+        }
+
+        // 2) 翻面判定（只针对未成功且清醒模拟的卡）
+        if (!c.success && c.state === 1) {
+          if (!modeB) {
+            if (((c.y - hhEff > 0.65) && nWorldY < -0.28 && c.wasAirborne) || (grounded && nWorldY < -0.86 && sp2 < 45)) {
+              this.markSuccess(c, true);
+            }
+          } else {
+            if (grounded && sp2 < 18 && w2 < 14 && nWorldY < -0.88) {
+              c.stableTime += dt;
+              if (c.stableTime > 0.06) this.markSuccess(c, false);
+            } else {
+              c.stableTime = 0;
+            }
+          }
+        }
+
+        // 3) 休眠与唤醒
+        if (c.state === 1) {
+          if (grounded && sp2 < 18 && w2 < 14) {
+            c.sleepTime += dt;
+            if (c.sleepTime > 0.32) {
+              c.state = 0;
+              c.vx = 0; c.vy = 0; c.vz = 0;
+              c.wx = 0; c.wy = 0; c.wz = 0;
+              c.wasAirborne = false;
+            }
+          } else {
+            c.sleepTime = 0;
+          }
+        } else if (c.state === 0) {
+          // 垫在下方的卡飞走了（不再贴地/叠放支撑）则唤醒下落
+          if (!grounded) { c.state = 1; c.sleepTime = 0; }
+        }
+      }
+    }
+
+    markSuccess(c, byAir) {
+      c.success = true;
+      c.successTime = this.time;
+      c.successByAir = byAir;
+      c.didSecondaryAfterSuccess = false;
+      this.stats.totalFlips++;
+      this.stats.frameFlips++;
+      if (this.onFlip) this.onFlip(c);
+    }
+
+    startCollect(c) {
+      c.state = 2;
+      c.collectT = 0;
+      c.sx0 = c.x; c.sy0 = c.y; c.sz0 = c.z;
+      c.sqx = c.qx; c.sqy = c.qy; c.sqz = c.qz; c.sqw = c.qw;
+      // 从 activeList 移除移到 collecting（在循环外处理，这里打标记，统一 compact）
+      this._pendingCollect = this._pendingCollect || [];
+      this._pendingCollect.push(c);
+    }
+
+    updateCollecting(dt) {
+      // 把标记为收集的卡移出 activeList
+      if (this._pendingCollect && this._pendingCollect.length) {
+        const set = new Set(this._pendingCollect);
+        for (let i = this.activeList.length - 1; i >= 0; i--) {
+          if (set.has(this.activeList[i])) {
+            const c = this.activeList[i];
+            this.collecting.push(c);
+          }
+        }
+        this._pendingCollect.length = 0;
+        // 原地压缩，避免替换数组引用造成外部持有旧引用
+        let w = 0;
+        for (let r = 0; r < this.activeList.length; r++) {
+          if (!set.has(this.activeList[r])) this.activeList[w++] = this.activeList[r];
+        }
+        this.activeList.length = w;
+      }
+
+      const target = this.collectTarget || { x: 0, y: 1, z: 20 };
+      for (let i = this.collecting.length - 1; i >= 0; i--) {
+        const c = this.collecting[i];
+        c.collectT += dt / 0.40;
+        const t = Math.min(1, c.collectT);
+        const e = t * t * (3 - 2 * t);
+        const arc = Math.sin(Math.PI * t) * Math.min(9,this.boundR * 0.32);
+        c.x = c.sx0 + (target.x - c.sx0) * e;
+        c.z = c.sz0 + (target.z - c.sz0) * e;
+        c.y = c.sy0 + (target.y - c.sy0) * e + arc;
+        // 旋向平放（正面朝上，局部 +Z 法线转到世界 +Y：q_flat = (-√2/2, 0, 0, √2/2)）
+        const S = 0.70710678;
+        const q0 = c;
+        let dot = q0.sqx * -S + q0.sqw * S;
+        const s = dot < 0 ? -1 : 1;
+        let qx = q0.sqx + (-S * s - q0.sqx) * e;
+        let qy = q0.sqy + (0 - q0.sqy) * e;
+        let qz = q0.sqz + (0 - q0.sqz) * e;
+        let qw = q0.sqw + (S * s - q0.sqw) * e;
+        const n = 1 / (Math.hypot(qx, qy, qz, qw) || 1);
+        c.qx = qx * n; c.qy = qy * n; c.qz = qz * n; c.qw = qw * n;
+
+        if (c.collectT >= 1) {
+          this.stats.totalCollected++;
+          this.stats.totalMoney += c.value;
+          
+          this.collecting[i] = this.collecting[this.collecting.length - 1];
+          this.collecting.pop();
+          if (this.onCollectDone) this.onCollectDone(c);
+          const ci = this.cards.indexOf(c);
+          if (ci >= 0) { this.cards[ci] = this.cards[this.cards.length - 1]; this.cards.pop(); }
+        }
+      }
+    }
+  }
+
+  function wyOr(c, unused) { return c.wy; }
+
+  function dropYOf(c, cs) {
+    const nY = 2 * (c.qy * c.qz - c.qw * c.qx);
+    return (c.hh * cs) * Math.abs(nY) + (c.r * cs) * Math.sqrt(Math.max(0, 1 - nY * nY));
+  }
+
+  // 正交基（列向量 X, Y, Z）转四元数
+  const _qb = { x: 0, y: 0, z: 0, w: 1 };
+  function quatFromBasis(xx, xy, xz, yx, yy, yz, zx, zy, zz) {
+    const trace = xx + yy + zz;
+    if (trace > 0) {
+      const s = 0.5 / Math.sqrt(trace + 1);
+      _qb.w = 0.25 / s; _qb.x = (yz - zy) * s; _qb.y = (zx - xz) * s; _qb.z = (xy - yx) * s;
+    } else if (xx > yy && xx > zz) {
+      const s = 2 * Math.sqrt(1 + xx - yy - zz);
+      _qb.w = (yz - zy) / s; _qb.x = 0.25 * s; _qb.y = (yx + xy) / s; _qb.z = (zx + xz) / s;
+    } else if (yy > zz) {
+      const s = 2 * Math.sqrt(1 + yy - xx - zz);
+      _qb.w = (zx - xz) / s; _qb.x = (yx + xy) / s; _qb.y = 0.25 * s; _qb.z = (zy + yz) / s;
+    } else {
+      const s = 2 * Math.sqrt(1 + zz - xx - yy);
+      _qb.w = (xy - yx) / s; _qb.x = (zx + xz) / s; _qb.y = (zy + yz) / s; _qb.z = 0.25 * s;
+    }
+    return _qb;
+  }
+
+  PS.PhysicsWorld = PhysicsWorld;
+})();
+// 成长场复用原圆盘积分、接触解算、回收与网格。只替换出牌及冲击传播规则。
+(function () {
+  const clamp = x => Math.min(1, Math.max(0,x));
+  const TAU = 2*Math.PI;
+  class Yard extends PS.PhysicsWorld {
+    constructor(p, count, free) {
+      super(p);
+      this.free = free;
+      this.size = count;
+      this.round = 0;
+      this.events = [];
+      this.energy = 0;
+      this.chain = {landing:0, gust:0, spin:0, pile:0};
+      this.layout();
+      // 向日葵排布略加扰动，间或两张贴叠。
+      let k = 0;
+      for (let i=0; i<count; i++) {
+        const a = k*2.39996323;
+        const r = Math.sqrt(k)*1.08;
+        const pile = count>=16 && i%9===8;
+        const base = pile && this.cards[i-1];
+        this.place(base ? base.x+.19 : Math.cos(a)*r,base ? base.z+.12 : Math.sin(a)*r,base);
+        if (!base) k++;
+      }
+    }
+    profile(type,ch,dirX,dirZ,radius,layers,fold,patch,superHit,metal) {
+      const g=this.growth, edge=type==='edge', sweep=type==='slant';
+      const P=this.P;
+      const bonus=1+Math.min(1.32,Math.log2(1+layers)*.105);
+      let maxR=(Math.max(1.95,radius+.92)+ch*(2.05+.61*Math.sqrt(this.size)))*P.range*
+        (fold?.66:1)*(edge?(metal?.89:.66):sweep?1.28:1)*(superHit?1.58:1);
+      // 成长局的一拍只负责把近处的牌打起来，接牌后才能把风带到远处。
+      if(this.skill && this.size>=8)maxR*=.69+.31*Math.pow(8/this.size,.7);
+      const baseLift=(6+ch*18)*P.power*bonus*(fold?1.48:1)*(edge?1.44:sweep?1.15:1)*(superHit?1.52:1);
+      const patches=[];
+      if(!fold && patch && layers>=3) {
+        for(const sign of (patch===1?[1,-1]:[0])) {
+          const d=radius*1.18;
+          patches.push({x:d*(sign?dirZ*sign:dirX),z:d*(sign?-dirX*sign:dirZ),sign});
+        }
+      }
+      return {type,dirX,dirZ,maxR,baseLift:patches.length?baseLift*(this.school && patch===1 ? .89 : .76):baseLift,patches,super:superHit,
+        coreR:radius*.96,speed:P.waveSpeed*(.36+g*.28)*(edge?1.4:1),
+        outPush:(sweep?16:edge?8:4.5)*(.45+ch*.55)*(1+g),centerX:0,centerZ:0};
+    }
+    layout() {
+      this.boundR = 3.45 + 1.08*Math.sqrt(this.size);
+      this.growth = Math.log2(this.size)/10;
+      this.limit = this.size < 8 ? 0 : this.size < 16 ? 1 : this.size < 32 ? 2 :
+        this.size < 100 ? 3 : this.size < 300 ? 5 : this.size < 800 ? 7 : 9;
+      this.need = 6 + Math.floor(Math.sqrt(this.size)*1.45);
+    }
+    place(x,z,base) {
+      const n=this.size, rnd=Math.random();
+      const type=n===1 ? 0 : n<8 ? +(rnd<.55) : rnd<.21?0:rnd<.46?1:rnd<.65?2:
+        rnd<.76 && n>=16?3:rnd<.93 || n<32?4:5;
+      const t=PS.CARD_TYPES[type], cs=this.P.cardScale;
+      const c=this.createCard(type,x,z,(base ? base.y+base.hh*cs : 0)+t.hh*cs,{rotJitter:0});
+      const a=(n===1 ? -.08 : (Math.random()-.5)*1.65);
+      c.qx=-Math.cos(a/2)*Math.SQRT1_2; c.qw=-c.qx;
+      c.qy=c.qz=Math.sin(a/2)*Math.SQRT1_2;
+      c.state=0; c.born=this.round; c.bornAt=this.time;
+      c.pile=base||null;
+      if (base) base.pile=c;
+      return c;
+    }
+    replace(c) {
+      const grow=!this.free && this.size<1000;
+      if(grow) { const full=this.energy>=this.need; this.size++; this.layout(); if(full)this.energy=this.need; }
+      const x=c.sx0,z=c.sz0;
+      const start=Math.random()*TAU;
+      for(let i=0;i<(grow?2:1);i++) {
+        let bx=0,bz=0,score=-1,under=null;
+        for(let j=0;j<16;j++) {
+          const a=start+i*Math.PI+2.39996*j;
+          const r=1.05+j*.46*(1+this.growth);
+          let px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;
+          const d=Math.hypot(px,pz), max=this.boundR-1.3;
+          if(d>max){px*=max/d;pz*=max/d;}
+          let closest=3, near;
+          for(const b of this.activeList) {
+            if(b.success || Math.abs(b.x-px)>1.8) continue;
+            const ds=(px-b.x)**2+(pz-b.z)**2;
+            if(ds<closest){closest=ds;near=b;}
+          }
+          if(closest>score){bx=px;bz=pz;score=closest;under=near;}
+          if(score>2.8) break;
+        }
+        const pair=under && under.state===0 && !under.pile && this.size>=16 && score<1.85;
+        this.place(pair?under.x+.23:bx,pair?under.z+.13:bz,pair?under:null);
+      }
+    }
+    // 同一拍共享代数、预算和出生批次。回收后补出的卡直到下一拍才参与。
+    strike(opt) {
+      this.round++;
+      this.depth=0;
+      this.maxDepth=this.skill?Math.min(2,this.limit):this.limit;
+      this.budget=Math.ceil(this.size*(this.skill?.048:.85));
+      this.assisted=false;
+      // 只用出手前已经攒好的能量。本拍途中攒满则留给下一回合。
+      this.chargedStart=this.skill&&this.energy>=this.need;
+      this.super=opt.super;
+      this.lastHit=this.time;
+      this.lastCause=opt.super?'雷霆一拍':'拍击';
+      // 纸翼气浪和落点在同一帧抵达时，先处理手牌本体压住的区域。
+      if(this.school && opt.type==='flat' && opt.patches.length){
+        for(const c of this.activeList) if(Math.hypot(c.x-opt.x,c.z-opt.z)<opt.coreR) c.pinUntil=this.time+.24;
+      }
+      this.emit(opt,0,'direct');
+      for(const p of opt.patches) this.emit({...opt,x:opt.x+p.x,z:opt.z+p.z,
+        maxR:opt.maxR*(p.sign?.95:1.15),coreR:opt.coreR*.46,baseLift:opt.baseLift*.98},0,'wing');
+    }
+    // 借空中那一张出手。沿用同一回合，已经赢下的牌和刚回补的牌都不重复计分。
+    followProfile(card,x,z,angle){
+      const hero=!!this.chargedStart;
+      const edge=card.type===3,sweep=card.type===2;
+      const type=edge?'edge':sweep?'slant':'flat';
+      const g=this.growth, dirX=Math.cos(angle),dirZ=Math.sin(angle);
+      const reach=(this.school?2.4:3.6+Math.sqrt(this.size)*.44)*(hero?1.48:1)*(card.type===5?1.32:sweep?1.2:edge?.93:1);
+      let offset=sweep?Math.min(reach*.40,2.55):0;
+      // 二拍的受力来自空中，中心可以直接砸到目标。
+      return {type,x:x-dirX*offset,z:z-dirZ*offset,dirX,dirZ,coreR:0,maxR:reach,
+        baseLift:(this.school?47:35+g*27)*(hero?1.36:1)*(edge?1.24:1),
+        outPush:5+g*7,speed:39+25*g,super:hero,second:true};
+    }
+    follow(card,x,z,angle){
+      if(this.assisted || !card.success || card.hitRound!==this.round || card.protected)return null;
+      const opt=this.followProfile(card,x,z,angle);
+      this.assisted=true;this.super=opt.super;
+      if(opt.super)this.energy=0;
+      this.budget+=Math.ceil(this.size*(opt.super?.87:.30));
+      this.maxDepth=opt.super?this.limit:Math.min(5,this.limit);
+      this.lastHit=this.time;this.lastCause=opt.super?'雷霆接拍':'空中接拍';
+      this.emit(opt,0,'return',card);
+      if(card.type===4){
+        const dist=opt.maxR*.44;
+        this.emit({...opt,x:x+opt.dirX*dist,z:z+opt.dirZ*dist,maxR:opt.maxR*.91},0,'return',card);
+      }
+      return opt;
+    }
+    emit(o,gen,cause,source) {
+      const w=super.spawnWave({...o,gen});
+      w.second=!!o.second;w.superHit=this.super;
+      w.cause=cause;
+      w.round=this.round;
+      w.contacts=[];
+      const test=c=>{
+        if(!c || c===source || c.success || c.born>=this.round || c.state===2) return;
+        const dx=c.x-w.x,dz=c.z-w.z;
+        if(w.type!=='edge'&&(Math.abs(dx)>w.maxR||Math.abs(dz)>w.maxR))return;
+        const d=Math.hypot(dx,dz);
+        const dot=(dx*w.dirX+dz*w.dirZ)/(d||1);
+        const dist=w.type==='edge'?d*Math.sqrt(2.3-1.68*dot*dot):d;
+        if(dist>w.maxR || (w.type==='slant'&&dot<.43)) return;
+        w.contacts.push({c,d,dx,dz,dist,dot});
+      };
+      // 二次波只访问发射点周围的网格。触发在网格构建之后、回收之前。
+      if(gen) this.nearby(w.x,w.z,w.maxR,test);
+      else for(const c of this.activeList) test(c);
+      w.contacts.sort((a,b)=>b.dist-a.dist);
+      return w;
+    }
+    updateWaves(dt) {
+      for(let i=this.waves.length-1;i>=0;i--) {
+        const w=this.waves[i];
+        if(!w.contacts) { // 金属井盖回声
+          this.waves.splice(i,1);
+          this.emit(w,0,'echo');
+          continue;
+        }
+        w.age+=dt;
+        w.r=Math.min(w.maxR,w.age*w.speed);
+        while(w.contacts.length && w.contacts[w.contacts.length-1].dist<=w.r) {
+          const {c,d,dx,dz,dist,dot}=w.contacts.pop();
+          if(c.success || c.state===2 || c.hitRound>w.round || c.pinUntil>this.time) continue;
+          const u=dist/w.maxR, edge=w.type==='edge', flat=w.type==='flat';
+          if(!w.gen && !w.second && d<w.coreR*(edge?.34:flat?1:.66)) {
+            if(w.cause==='direct') c.pinUntil=this.time+.24;
+            continue;
+          }
+          if(!w.second && c.hitRound===w.round && (c.y>1 || c.launch>this.time-.24 || c.retries>=2)) continue;
+          const gap=d-w.coreR;
+          const air=w.second&&flat ? 1-.64*u*u : flat?clamp((gap+.08)/(.58*c.r))*Math.exp(-Math.pow(Math.max(0,gap-.73)/(.37*w.maxR),2))
+            :edge?1-u*.85:w.type==='slant'?Math.pow(dot,.85)*(1-u*.72):1-u*u*.63;
+          const force=w.baseLift*air*Math.sqrt(this.P.airflow)/Math.pow(c.mass,edge?.09:.49);
+          if(force<4) continue;
+          const bias=w.type==='slant'?.8:edge?.4:0;
+          const ux=(dx/(d||1))*(1-bias)+bias*w.dirX,uz=(dz/(d||1))*(1-bias)+bias*w.dirZ;
+          this.launch(c,w,force,d<.01?w.dirX:ux,d<.01?w.dirZ:uz);
+          if(!w.gen) this.stats.totalSlamHits++;
+        }
+        if(w.r>=w.maxR) this.waves.splice(i,1);
+      }
+    }
+    launch(c,w,force,x,z) {
+      const P=this.P;
+      const norm=Math.hypot(x,z)||1;
+      x/=norm; z/=norm;
+      c.retries=c.hitRound===w.round ? c.retries+1 : 1;
+      c.superHit=w.superHit??this.super;
+      c.hitRound=w.round; c.launch=this.time; c.generation=w.gen;
+      c.state=1; c.sleepTime=c.stableTime=0;
+      const lift=Math.min(force, Math.sqrt(2*P.gravity*c.gScale*(2.45+this.growth*9)));
+      const push=Math.min(w.outPush,force*.31)*(.75+.25*this.growth);
+      c.vx=x*push; c.vz=z*push; c.vy=lift;
+      // 受力点在靠近冲击源的边缘，转轴与气流垂直。
+      const omega=Math.min(32,force*(.36+.043*this.growth)/Math.sqrt(c.r*P.cardScale));
+      c.wx=z*omega; c.wz=-x*omega; c.wy=(c.id%5-2)*omega*.09;
+      if(c.pile) {
+        const mate=c.pile;
+        c.pile=mate.pile=null;
+        if(this.size>=16 && !mate.success && mate.born<w.round) {
+          this.chain.pile++;
+          this.launch(mate,w,force*.96,x+.35*z,z-.35*x);
+        } else if(mate.state===0) mate.state=1;
+      }
+    }
+    ripple(c,cause) {
+      const gen=c.generation+1, P=this.P;
+      if(c.hitRound!==this.round || gen>this.maxDepth || this.budget<=0 || !P.secondary) return;
+      if(c.pulsed===this.round || this.time-this.lastHit>4.4) return;
+      const gust=cause==='gust';
+      const mul=(this.super?1.24:.84+.16*this.growth)*(c.type===5?1.32:1)*(this.ground==='metal'?1.16:1);
+      const strength=Math.pow(P.decay,(gen-1)*.38)*Math.sqrt(P.secondary/1.2)*mul;
+      const rad=(gust?3.1:3.65)*(c.type===3?1.3:1)*mul*P.range;
+      const w=this.emit({type:'sec',x:c.x,z:c.z,maxR:rad,speed:11+4*this.growth,
+        baseLift:(24+this.growth*21)*strength,outPush:7*strength},gen,cause,c);
+      if(!w.contacts.length) { this.waves.pop(); return; }
+      c.pulsed=this.round;
+      this.budget--;
+      this.chain[cause]++;
+      this.lastCause=gust?'翻面送风':'落地震波';
+      this.depth=Math.max(this.depth,gen);this.stats.maxGen=Math.max(this.stats.maxGen,gen);
+      this.stats.secondarySpawned++; this.stats.frameSecondary++;
+    }
+    processGroundImpacts() {
+      for(let i=0;i<this.groundEventCount;i++){
+        const {card:c,vy}=this.groundEvents[i];
+        if(-vy*c.secMul>19) this.ripple(c,'landing');
+      }
+    }
+    spinContact(a,b,x,z) {
+      if(this.size<24 || b.state!==0 || b.born>=this.round || b.hitRound===this.round ||
+        a.hitRound!==this.round || a.generation>=this.maxDepth || a.spun===this.round ||
+        this.budget<=0 || Math.hypot(a.wx,a.wz)<11 || b.pinUntil>this.time) return;
+      this.launch(b,{gen:a.generation+1,round:this.round,outPush:10},32/Math.pow(b.mass,.32),x,z);
+      this.chain.spin++; this.budget--; a.spun=this.round;
+      this.lastCause='旋卡撞击';
+      this.depth=Math.max(this.depth,b.generation);this.stats.maxGen=Math.max(this.stats.maxGen,b.generation);
+      this.events.push({x:b.x,z:b.z});
+    }
+    markSuccess(c,air) {
+      if(!c.hitRound || c.hitRound<=c.born) return;
+      if(this.size>=32 && (c.type===5 || c.type===2 || c.id%5===0)) this.ripple(c,'gust');
+      const streak=this.time-(this.lastFlip??-10)<1.25;
+      this.lastFlip=this.time;
+      // 强击产生的整条连锁不能为自己续能。
+      if(!c.superHit && !(this.assisted && this.super)) this.energy=Math.min(this.need,this.energy+(c.type===5?3:streak?1.5:1));
+      super.markSuccess(c,air);
+    }
+    collectDelay(c) {
+      return c.successByAir ? .37+.18*this.growth+(c.id%11)*.012 : .21;
+    }
+  }
+  PS.Yard=Yard;
+})();
+// 双套色纸画片。绘制坐标以圆心为原点，半径 100。
+(function(){
+
+  const ink='#202d38', red='#ce3020', gold='#ffb12c', ivory='#ffebbc', blue='#116c80';
+  PS.printFace=function(c,i){
+    c.save(); c.translate(256,256); c.scale(2.5,2.5);
+    const disk=(x,y,r,color)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();};
+    function path(d,fill,line,w=2) {
+      const p=new Path2D(d);
+      if(fill){c.fillStyle=fill;c.fill(p);}
+      if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke(p);}
+    }
+    c.lineJoin=c.lineCap='round';
+    disk(0,0,100,ivory); c.clip();
+    disk(0,0,95,i?red:ink);disk(0,0,89,ivory);disk(0,0,85,i?red:blue);
+    c.save();disk(0,0,84,i?red:blue);c.clip();
+    for(let j=0;j<24;j++){
+      c.rotate(Math.PI/12);
+      path('M0 0 L-4 -90 L6 -90Z',i?'#e44a23':'#258993');
+    }
+    if(i===1){
+      for(const side of [-1,1]){
+        c.save(); c.scale(side,1);
+        disk(48,-38,25,ink);disk(48,-38,21,gold);disk(48,-38,15,ink);disk(48,-38,9,red);
+        c.restore();
+      }
+      path('M-62 -5 Q-66 -59 0 -65 Q66 -59 62 -5 L72 24 L59 22 L65 37 Q49 60 0 65 Q-49 60 -65 37 L-59 22 L-72 24Z',gold,ink,4);
+      path('M-31 31 Q-11 12 0 23 Q12 12 31 31 Q32 64 0 65 Q-32 64 -31 31',ink);
+      path('M-22 47 Q0 35 22 47 Q17 60 0 60 Q-17 60 -22 47',red);
+      for(const side of [-1,1]){
+        c.save(); c.scale(side,1);
+        path('M10 -21 Q29 -51 54 -29 Q22 -34 10 -21 M60 -18 L42 -8 L62 -9 M64 -1 L40 7 L64 10 M66 17 L46 18 L70 24',ink);
+        path('M0 10 Q8 -20 35 -21 Q53 -9 44 6 Q65 18 47 40 Q33 55 0 35',ivory);
+        path('M7 -11 Q35 -36 47 -12 Q31 -21 12 -5Z',ink);
+        disk(26,-3,14,ink);disk(26,-2,10,ivory);disk(23,-2,8,ink);disk(20,-5,3,ivory);
+        disk(37,17,8,red);
+        path('M14 26 L55 20 M18 30 L53 34 M16 34 L42 46',null,ink,1.8);
+        path('M12 36 L16 50 L24 37',ivory);
+        c.restore();
+      }
+      path('M-17 -52 L17 -52 M0 -53 L0 -26 M-13 -40 L13 -40 M-17 -28 L17 -28',null,ink,6);
+      path('M-16 11 Q0 6 16 11 Q13 21 0 24 Q-13 21 -16 11',ink);
+      path('M-9 13 Q0 10 9 13',null,red,3);
+      path('M0 22 L0 31 M-17 30 Q-9 39 0 31 Q9 39 17 30',null,ink,3);
+    }else{
+      disk(28,-42,38,gold);disk(28,-42,33,'#f36132');
+      for(let j=0;j<4;j++)for(let k=-3;k<=3;k++){
+        c.save();c.translate(k*36+(j%2)*18,42+j*12);
+        path('M-18 0 Q0 -27 18 0 M-11 0 Q0 -17 11 0',blue,ivory,2);c.restore();
+      }
+      c.rotate(-.38);
+      path('M-26 -12 Q-14 -57 22 -45 Q9 -34 26 -8 M29 6 Q50 -12 74 -5 Q57 3 55 21 Q76 30 68 55 Q42 40 31 19',red,ink,3);
+      path('M-59 -7 Q-41 -48 -4 -25 Q12 -16 38 17 Q2 8 -20 21 Q-43 32 -61 -3 L-68 -9Z',ivory,ink,3);
+      path('M-55 -9 Q-38 -42 -8 -25 Q7 -16 33 13 Q-2 -4 -19 8 Q-23 -22 -55 -9',red);
+      path('M-18 -18 Q-5 4 -27 19 M-20 6 Q2 2 16 27 Q-10 28 -20 6',gold,ink,2);
+      disk(-40,-4,11,ink);disk(-40,-4,8,ivory);disk(-43,-4,6,ink);disk(-45,-6,2,ivory);
+      path('M-61 -3 Q-87 -17 -72 -24 M-60 -1 Q-85 15 -67 24',null,ivory,2.3);
+      for(let j=0;j<3;j++) for(let k=0;k<3-j;k++){
+        c.save(); c.translate(-11+k*10+j*6,-16+j*7);path('M0 -4 Q10 0 0 4',null,ivory,1.4);c.restore();
+      }
+    }
+    c.restore();
+    for(let j=0;j<48;j++){c.rotate(Math.PI/24);disk(92,0,j%3===0?1.7:.82,ivory);}
+    c.restore();
+  };
+})();
+// PAPER SLAM - 程序化原创贴图（无需外部图片）
+(function () {
+
+
+  function makeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+
+  function circlePath(ctx, cx, cy, r) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  }
+
+  function drawStar(ctx, cx, cy, rOuter, rInner, points, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < points * 2; i++) {
+      const r = i % 2 === 0 ? rOuter : rInner;
+      const a = (rot || 0) + (i * Math.PI) / points;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  // 统一背面：深靛蓝 + 米白八瓣花窗 + 朱红印章小圆，任何距离都能一眼看出翻面
+  function drawCardBack(ctx, cx, cy, R) {
+    ctx.save();
+    circlePath(ctx, cx, cy, R);
+    ctx.fillStyle = '#1e3157';
+    ctx.fill();
+    ctx.clip();
+
+    // 细斜纹织物质感
+    ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+    ctx.lineWidth = 2;
+    for (let i = -R * 2; i < R * 2; i += 12) {
+      ctx.beginPath();
+      ctx.moveTo(cx + i, cy - R);
+      ctx.lineTo(cx + i + R * 2, cy + R);
+      ctx.stroke();
+    }
+
+    // 外环
+    ctx.strokeStyle = '#f3e7cd';
+    ctx.lineWidth = R * 0.045;
+    circlePath(ctx, cx, cy, R * 0.88);
+    ctx.stroke();
+    ctx.lineWidth = R * 0.018;
+    circlePath(ctx, cx, cy, R * 0.80);
+    ctx.stroke();
+
+    // 外圈点阵
+    ctx.fillStyle = '#f3e7cd';
+    for (let i = 0; i < 36; i++) {
+      const a = (i / 36) * Math.PI * 2;
+      circlePath(ctx, cx + Math.cos(a) * R * 0.84, cy + Math.sin(a) * R * 0.84, R * 0.013);
+      ctx.fill();
+    }
+
+    // 八角几何花窗
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = '#f3e7cd';
+    drawStar(ctx, 0, 0, R * 0.64, R * 0.31, 8, 0);
+    ctx.fill();
+    ctx.rotate(Math.PI / 8);
+    ctx.fillStyle = '#2d4a80';
+    drawStar(ctx, 0, 0, R * 0.53, R * 0.27, 8, 0);
+    ctx.fill();
+    ctx.fillStyle = '#d8432c';
+    drawStar(ctx, 0, 0, R * 0.40, R * 0.20, 8, 0);
+    ctx.fill();
+    ctx.fillStyle = '#f3e7cd';
+    circlePath(ctx, 0, 0, R * 0.17);
+    ctx.fill();
+    ctx.fillStyle = '#d8432c';
+    circlePath(ctx, 0, 0, R * 0.10);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function drawRingDots(ctx, cx, cy, r, count, dotR, color) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2;
+      circlePath(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, dotR);
+      ctx.fill();
+    }
+  }
+
+  const STYLE_PAINTERS = [
+    // 0 普通A：赤阳海浪（奶油 + 朱红 + 靛蓝）
+    function (ctx, cx, cy, R) {
+      circlePath(ctx, cx, cy, R);
+      ctx.fillStyle = '#f6ecda';
+      ctx.fill();
+      ctx.strokeStyle = '#d8432c';
+      ctx.lineWidth = R * 0.06;
+      circlePath(ctx, cx, cy, R * 0.90);
+      ctx.stroke();
+      ctx.strokeStyle = '#22344f';
+      ctx.lineWidth = R * 0.025;
+      circlePath(ctx, cx, cy, R * 0.82);
+      ctx.stroke();
+
+      // 赤阳
+      ctx.fillStyle = '#d8432c';
+      circlePath(ctx, cx, cy - R * 0.14, R * 0.42);
+      ctx.fill();
+
+      // 底部青海波弧
+      ctx.save();
+      circlePath(ctx, cx, cy, R * 0.78);
+      ctx.clip();
+      ctx.fillStyle = '#22344f';
+      ctx.fillRect(cx - R, cy + R * 0.16, R * 2, R);
+      ctx.strokeStyle = '#f6ecda';
+      ctx.lineWidth = R * 0.045;
+      for (let row = 0; row < 3; row++) {
+        for (let col = -3; col <= 3; col++) {
+          const wx = cx + col * R * 0.42 + (row % 2) * R * 0.21;
+          const wy = cy + R * (0.24 + row * 0.2);
+          ctx.beginPath();
+          ctx.arc(wx, wy, R * 0.24, Math.PI, 0);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(wx, wy, R * 0.15, Math.PI, 0);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // 云纹与星
+      ctx.fillStyle = '#f3b52d';
+      drawStar(ctx, cx - R * 0.46, cy - R * 0.38, R * 0.09, R * 0.03, 4, 0);
+      ctx.fill();
+      drawStar(ctx, cx + R * 0.47, cy - R * 0.32, R * 0.07, R * 0.025, 4, 0);
+      ctx.fill();
+      drawRingDots(ctx, cx, cy, R * 0.86, 40, R * 0.009, '#22344f');
+    },
+
+    // 1 普通B：四叶风车（芥末黄 + 靛蓝朱红）
+    function (ctx, cx, cy, R) {
+      circlePath(ctx, cx, cy, R);
+      ctx.fillStyle = '#f4d477';
+      ctx.fill();
+      ctx.fillStyle = '#22344f';
+      circlePath(ctx, cx, cy, R * 0.92);
+      ctx.lineWidth = R * 0.045;
+      ctx.strokeStyle = '#22344f';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < 4; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 2 + 0.25);
+        ctx.fillStyle = i % 2 === 0 ? '#d8432c' : '#22344f';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(R * 0.62, -R * 0.18, R * 0.66, -R * 0.62);
+        ctx.quadraticCurveTo(R * 0.22, -R * 0.56, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      ctx.fillStyle = '#f6ecda';
+      circlePath(ctx, cx, cy, R * 0.19);
+      ctx.fill();
+      ctx.fillStyle = '#d8432c';
+      circlePath(ctx, cx, cy, R * 0.10);
+      ctx.fill();
+      drawRingDots(ctx, cx, cy, R * 0.82, 24, R * 0.022, '#22344f');
+    },
+
+    // 2 轻型：纸飞机与风（薄荷浅青）
+    function (ctx, cx, cy, R) {
+      circlePath(ctx, cx, cy, R);
+      ctx.fillStyle = '#d5efe8';
+      ctx.fill();
+      ctx.strokeStyle = '#2b8a8c';
+      ctx.lineWidth = R * 0.05;
+      circlePath(ctx, cx, cy, R * 0.89);
+      ctx.stroke();
+
+      // 风的流线
+      ctx.strokeStyle = 'rgba(43,138,140,0.35)';
+      ctx.lineWidth = R * 0.035;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        const y0 = cy - R * 0.35 + i * R * 0.24;
+        ctx.moveTo(cx - R * 0.72, y0 + R * 0.12);
+        ctx.bezierCurveTo(cx - R * 0.2, y0 - R * 0.25, cx + R * 0.15, y0 + R * 0.25, cx + R * 0.72, y0 - R * 0.1);
+        ctx.stroke();
+      }
+
+      // 纸飞机
+      ctx.save();
+      ctx.translate(cx + R * 0.05, cy - R * 0.05);
+      ctx.rotate(-0.35);
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#1e5563';
+      ctx.lineWidth = R * 0.022;
+      ctx.beginPath();
+      ctx.moveTo(R * 0.58, -R * 0.12);
+      ctx.lineTo(-R * 0.52, -R * 0.34);
+      ctx.lineTo(-R * 0.24, R * 0.06);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e5e0d2';
+      ctx.beginPath();
+      ctx.moveTo(R * 0.58, -R * 0.12);
+      ctx.lineTo(-R * 0.10, R * 0.40);
+      ctx.lineTo(-R * 0.24, R * 0.06);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      drawRingDots(ctx, cx, cy, R * 0.80, 30, R * 0.012, '#2b8a8c');
+    },
+
+    // 3 厚重：铁砧齿轮（深铁蓝 + 黄铜金）
+    function (ctx, cx, cy, R) {
+      circlePath(ctx, cx, cy, R);
+      ctx.fillStyle = '#353d4b';
+      ctx.fill();
+      ctx.strokeStyle = '#e8b64c';
+      ctx.lineWidth = R * 0.055;
+      circlePath(ctx, cx, cy, R * 0.89);
+      ctx.stroke();
+      drawRingDots(ctx, cx, cy, R * 0.77, 16, R * 0.03, '#e8b64c');
+
+      // 齿轮
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = '#e8b64c';
+      const teeth = 10;
+      ctx.beginPath();
+      for (let i = 0; i < teeth * 4; i++) {
+        const phase = i % 4;
+        const a = (i / (teeth * 4)) * Math.PI * 2;
+        const r = phase === 1 || phase === 2 ? R * 0.62 : R * 0.49;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#353d4b';
+      circlePath(ctx, 0, 0, R * 0.34);
+      ctx.fill();
+      ctx.fillStyle = '#e8b64c';
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const x = Math.cos(a) * R * 0.27, y = Math.sin(a) * R * 0.27;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#1e2530';
+      circlePath(ctx, 0, 0, R * 0.11);
+      ctx.fill();
+      ctx.restore();
+    },
+
+    // 4 弹性：弹力波纹（珊瑚橙 + 奶油白）
+    function (ctx, cx, cy, R) {
+      circlePath(ctx, cx, cy, R);
+      ctx.fillStyle = '#f2704f';
+      ctx.fill();
+      ctx.strokeStyle = '#fff2dc';
+      ctx.lineWidth = R * 0.055;
+      circlePath(ctx, cx, cy, R * 0.89);
+      ctx.stroke();
+
+      // 弹簧折线
+      ctx.strokeStyle = '#fff2dc';
+      ctx.lineWidth = R * 0.085;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      const x0 = cx - R * 0.52;
+      for (let i = 0; i <= 10; i++) {
+        const x = x0 + (i / 10) * R * 1.04;
+        const y = cy + (i % 2 === 0 ? -1 : 1) * R * 0.26;
+        if (i === 0) ctx.moveTo(x, cy + (i % 2 === 0 ? -0.4 : 0.4) * R * 0.5);
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = '#22344f';
+      ctx.lineWidth = R * 0.03;
+      circlePath(ctx, cx, cy, R * 0.52);
+      ctx.stroke();
+      ctx.fillStyle = '#22344f';
+      drawStar(ctx, cx, cy, R * 0.20, R * 0.08, 8, 0.2);
+      ctx.fill();
+    },
+
+    // 5 镭射稀有：棱镜星芒（全息彩虹 + 银白星）
+    function (ctx, cx, cy, R) {
+      circlePath(ctx, cx, cy, R);
+      ctx.save();
+      ctx.clip();
+      const hues = [320, 275, 210, 165, 110, 50, 15, 320];
+      for (let i = 0; i < 48; i++) {
+        const a0 = (i / 48) * Math.PI * 2;
+        const a1 = ((i + 1) / 48) * Math.PI * 2 + 0.01;
+        const hue = (i / 48) * 360;
+        ctx.fillStyle = 'hsl(' + hue.toFixed(0) + ', 95%, ' + (i % 2 === 0 ? 57 : 47) + '%)';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R, a0, a1);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // 棱镜斜切高光带
+      ctx.fillStyle = 'rgba(255,255,255,0.26)';
+      for (let i = -3; i <= 3; i++) {
+        ctx.save();
+        ctx.translate(cx + i * R * 0.28, cy);
+        ctx.rotate(0.55);
+        ctx.fillRect(-R * 0.035, -R * 1.5, R * 0.07, R * 3);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#231a4a';
+      ctx.lineWidth = R * 0.075;
+      circlePath(ctx, cx, cy, R * 0.9);
+      ctx.stroke();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = R * 0.032;
+      circlePath(ctx, cx, cy, R * 0.85);
+      ctx.stroke();
+
+      drawStar(ctx, cx, cy, R * 0.68, R * 0.22, 8, 0);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = R * 0.055;
+      ctx.strokeStyle = '#231a4a';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      ctx.fillStyle = '#2a2250';
+      circlePath(ctx, cx, cy, R * 0.24);
+      ctx.fill();
+      // 棱镜三角
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - R * 0.17);
+      ctx.lineTo(cx - R * 0.16, cy + R * 0.12);
+      ctx.lineTo(cx + R * 0.16, cy + R * 0.12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#e0482e';
+      circlePath(ctx, cx, cy + R * 0.02, R * 0.05);
+      ctx.fill();
+    }
+  ];
+
+  // 每款卡生成一张 1024² 图集：左上=正面，右上=统一背面，下半=纸质侧缘
+
+  PS.front=STYLE_PAINTERS;PS.drawBack=drawCardBack;
+})();
+function style(){
+  const st=getComputedStyle(root);
+  const probe=document.createElement('span');root.appendChild(probe);
+  for(const s of ['sky','ink','haze','red','blood','sheet','dark','spark','mon','cold','teal','deep','hill','bright','dusk','gold']){
+    probe.style.color=st.getPropertyValue('--psl-'+s);t[s]=getComputedStyle(probe).color;
+  }
+  probe.remove();t.brush=t.ink;drawFloor();
+}
+function sleeve(a,b,w1,w2,base,shade,edge,wrap=false){
+  const d=dist(a,b);
+  g.save();g.translate(a.x,a.y);g.rotate(polar(a,b));
+  poly([-5,-w1*.68,d*.21,-w1,d*.35,-w1*.94,d*.29,-w1*1.08,d*.7,-w2*1.19,d,-w2,d+6,0,d*.95,w2,d*.7,w2*1.1,d*.44,w1*.89,d*.26,w1*1.14,-4,w1*.76],base,base,3);
+  taper(d*.03,-w1*.76,d*.81,w2*.4,w1*.48,shade);
+  taper(d*.6,w2*.76,d*.98,-w2*.4,w2*.3,shade);
+  taper(d*.05,-w1*.8,d*.8,-w2*.94,2.2,edge);
+  taper(d*.28,-w1*.9,d*.51,w2*.17,2.5,edge);
+  taper(d*.45,w1*.86,d*.9,w2*.27,2.3,edge);
+  if(wrap){
+    for(let k=0;k<5;k++){
+      const x=d*(.11+k*.166),u=lerp(w1,w2,x/d);
+      taper(x,-u*.9,x-7,u*.87,k%2?2.9:1.6,edge);
+      stroke(x-4,-u*.8,x-10,u*.74,shade,1.6);
+    }
+  }
+  g.restore();
+}
+function boot(p,scale,ink,shade,edge){
+  g.save();g.translate(p.x,p.y);g.scale(scale,scale);
+  path('M-13 -27 L11 -24 L16 -12 L32 -7 Q39 -5 38 -1 L-15 0 L-17 -8Z',ink,ink,2);
+  path('M-10 -18 L15 -20 L23 -11 L4 -9Z',shade);taper(11,-18,31,-7,1.6,edge);
+  taper(-14,-3,39,-3,2,edge);g.restore();
+}
+function grip(p,a,ink,shade,edge){
+  g.save();g.translate(p.x,p.y);g.rotate(a);
+  path('M-16 -7 L-5 -12 L4 -9 L13 -5 L10 9 L-5 13 L-16 7Z',ink,edge,1.7);
+  for(let i=0;i<4;i++)taper(-9+i*5,-8,-12+i*5,6,1.45,shade);
+  taper(-13,-9,7,-7,1.8,edge);g.restore();
+}
+function streamer(s,now,length,width,col,phase,force){
+  const pts=[];
+  for(let j=0;j<32;j++){
+    const u=j/31,v=Math.sin(now*.004+phase-u*9)*u*(20+8*force)+Math.sin(u*4+phase)*u*12;
+    pts.push({x:s.x-length*u,y:s.y+v+u*(force*3-14),w:(1-u*.76)*width*(.75+Math.sin(u*7+phase)*.24)});
+  }
+  g.beginPath();g.moveTo(s.x,s.y-width*.5);
+  for(const v of pts)g.lineTo(v.x,v.y-v.w);
+  for(let k=31;k>=0;k--)g.lineTo(pts[k].x,pts[k].y+pts[k].w);
+  g.closePath();g.fillStyle=col;g.fill();
+}
+function pike(from,end,flame,mono,tick,drive,scale=1){
+  const a=polar(from,end),L=dist(from,end);
+  const base=mono?t.bright:t.ink,bright=mono?t.spark:t.sheet;
+  g.save();g.translate(end.x,end.y);g.rotate(a);g.scale(1,scale);
+  const shaft=L+94;
+  poly([-shaft,-4.8,-60,-3,-28,0,-60,3.2,-shaft,5.2],base);
+  taper(-shaft,-3,-38,-2,1.1,mono?t.dark:t.dusk);
+  taper(-shaft+160,2,-35,1.2,1,mono?t.dark:t.mon);
+  for(let i=0;i<8;i++)stroke(-94+3*i,-4,-93+3*i,4,bright,1.4);
+  const v=Math.cos(tick*.012)*3;
+  for(let k=0;k<13;k++){
+    const f=k/12,y=(f-.5)*26+v;
+    g.beginPath();g.moveTo(-74,0);g.quadraticCurveTo(-96,y*2,-121,y*.95);
+    g.quadraticCurveTo(-149,y*.72-v,-157-k%4*7-drive*48,y*1.8+(k%2?9:-10));
+    g.lineWidth=k%3===1?3:1.3;g.strokeStyle=k%4===0?base:flame;g.stroke();
+  }
+  path('M-74 -3 Q-105 -24 -128 -12 L-155 -16 Q-139 -5 -113 -3 L-131 6 L-116 5 Q-122 10 -134 15 Q-101 15 -74 4Z',flame);
+  path('M0 0 L-53 -10 L-66 -6 L-74 -2 L-74 3 L-53 11Z',bright,base,2);
+  path('M0 0 L-67 1 L-53 9Z',mono?t.dark:t.hill);taper(-60,-7,2,0,1.6,t.spark);
+  path('M-77 -6 L-65 -5 L-65 6 L-78 7Z',base);stroke(-69,-5,-69,5,bright,2);g.restore();
+}
+function figure(now,drive,extension,aim,mono,offset=0,ghost=false){
+  const d=drive,ink=mono?t.bright:t.ink,shade=mono?t.hill:t.deep,edge=mono?t.dark:t.haze;
+  const light=mono?t.spark:t.sky,flame=mono?t.blood:t.red;
+  const bob=less.checked?0:Math.sin(now*.003)*2.2*(1-d);
+  const hip={x:165+120*d,y:354+20*d+bob},s={x:204+181*d,y:241+53*d+bob};
+  const head={x:s.x+21+11*d,y:s.y-47+6*d};
+  const a0={x:124+d*122,y:321+39*d+bob},theta=clamp(polar(a0,aim),-.76,.32);
+  const hand=step(a0,theta,191+108*d);
+  const spearEnd=step(a0,theta,lerp(337,Math.max(574,dist(a0,aim)+156),extension));
+  const rear={x:41+41*d,y:477},front={x:302+135*d,y:472};
+  const rk={x:111+80*d,y:428+2*d},fk={x:281+132*d,y:349+23*d};
+  g.save();g.translate(offset,0);
+  if(!ghost){
+    g.save();g.globalAlpha=.45;oval(hip.x+40,474,212+75*d,8,-.018,t.ink);
+    for(let n=0;n<14;n++)taper(134+17*n+d*116,470+n%5*3,6+7*n,482+n%4*4,1+n%3,ink);
+    g.restore();
+  }
+  sleeve(hip,rk,49,32,ink,shade,light);sleeve(rk,{x:rear.x,y:rear.y-17},28,14,ink,shade,light,true);
+  boot(rear,1,ink,shade,light);
+  sleeve(hip,fk,49,36,ink,shade,light);
+  sleeve(fk,{x:front.x+2,y:front.y-15},32,15,ink,shade,edge,true);boot(front,1.04,ink,shade,light);
+  g.save();g.translate(s.x,s.y);g.scale(1+.54*d,1-.12*d);
+  path('M-4 -21 Q-63 -19 -98 13 L-120 16 L-109 20 Q-170 41 -224 10 Q-213 29 -195 40 L-253 39 L-208 54 Q-181 73 -134 63 L-157 84 L-125 74 Q-150 115 -212 111 Q-159 137 -102 97 Q-139 128 -180 142 L-144 141 L-178 160 Q-105 151 -64 109 L-99 153 Q-36 138 -15 86 L16 20 Z',ink);
+  path('M-17 -8 Q-85 -5 -141 42 Q-88 21 -63 22 Q-88 51 -164 69 Q-95 68 -56 43 L-112 107 L-69 83 L-105 125 L-9 71Z',shade);
+  path('M-29 -10 L-116 21 L-96 12 L-171 37 M-68 22 Q-124 64 -191 52 M-123 76 L-178 115 M-151 38 Q-185 42 -221 22',null,light,2);
+  for(let j=0;j<17;j++){
+    const u=j/17;taper(-14-u*61,11+u*75,-108-u*120,19+u*121+(j%3)*8,(j%4)+.5,j%5===0?light:ink);
+  }
+  g.restore();
+  g.save();g.translate(hip.x,hip.y);g.rotate(-.045+d*.12);
+  path('M-46 -15 L39 -16 Q58 16 114 30 L97 34 L110 42 L82 40 L77 49 L36 28 L29 52 L19 43 L3 58 L-34 47 L-92 70 L-75 59 L-118 65 L-86 50 L-137 51 L-86 24Z',ink);
+  for(let n=0;n<9;n++){const x=-47+n*11;taper(x,2,x*1.8-11,28+Math.cos(n)*7,3.2,n%3?shade:light);}
+  g.restore();
+  const torsoAngle=polar(hip,s)+PI/2;
+  g.save();g.translate(hip.x,hip.y);g.rotate(torsoAngle);
+  const len=dist(hip,s);g.scale(1,len/116);
+  path('M-44 3 L-49 -42 L-58 -74 L-55 -113 L-37 -130 L1 -144 L44 -114 L54 -71 L35 -20 L39 4Z',ink);
+  path('M-18 -125 L11 -135 L42 -108 L37 -72 L6 -38 L-15 -54 L11 -76 L-28 -88Z',shade);
+  for(let j=0;j<5;j++){
+    const y=-99+j*13;taper(40-j*2,y,3,y+11,2.7,light);
+    taper(-31,y+3,-5,y+13,1.5,light);
+  }
+  path('M-48 -20 L39 -13 L41 -1 L-46 -5Z',flame);
+  path('M-49 -9 L40 -4 L40 5 L-48 1Z',ink,light,1);
+  path('M7 -11 L24 -10 L25 5 L7 5Z',shade,light,2);
+  g.restore();
+  const backEl={x:s.x-97-d*24,y:s.y+11+d*23};
+  sleeve({x:s.x-22,y:s.y+4},backEl,34,21,ink,shade,light);
+  sleeve(backEl,a0,21,14,ink,shade,light,true);
+  const elbow={x:lerp(s.x,hand.x,.52)-6,y:lerp(s.y,hand.y,.52)+37*(1-d)+8};
+  sleeve({x:s.x+5,y:s.y-3},elbow,35,24,ink,shade,edge);
+  sleeve(elbow,hand,24,13,ink,shade,light,true);
+  g.save();g.translate(s.x+7,s.y);g.rotate(-.3+.6*d);
+  path('M-42 -19 Q-23 -37 13 -27 L28 -8 Q6 1 -28 14Z',shade,ink,3.5);
+  for(let j=0;j<4;j++){
+    path('M-37 -15 Q-13 -7 20 -18 L24 -10 Q-3 1 -34 -5Z',ink,light,1);
+    for(let k=0;k<6;k++)stroke(-29+k*8,-10+2*Math.sin(k),-26+k*8,-6,light,1.35);
+    g.translate(-1,8);
+  }
+  g.restore();
+  const neck={x:s.x+4,y:s.y-27};
+  streamer(neck,now,178+126*d,10,flame,1.5,d);streamer(neck,now,125+91*d,5,flame,.86,d);
+  g.save();g.translate(head.x,head.y);g.rotate(.045+.17*d);
+  path('M-30 -16 L20 -19 L19 -5 L28 7 L22 9 L25 17 L20 18 L16 30 L3 31 L-10 22 L-16 43 L-40 25 L-28 17 L-38 19 L-26 3 L-43 3Z',ink);
+  path('M-4 -4 L15 -11 L17 -2 L25 6 L18 6 L20 12 L13 14 L7 22 L-2 17 L-10 2Z',mono?t.dark:t.sheet);
+  path('M-6 -2 L17 -6 L16 0 L4 1Z M-1 12 L12 10 L20 13 L11 13 L5 17 L16 16 L11 27 L-6 24 L-13 9Z',ink);
+  taper(6,0,16,-1,1.2,t.blood);
+  path('M-44 17 Q-14 32 13 27 L22 31 L1 43 L-29 40 L-54 29Z',flame);
+  path('M-54 21 L-21 34 L14 29 L-4 36 L-38 34Z',mono?t.red:t.dark);
+  path('M-71 -8 Q-53 -20 -32 -32 L-12 -50 L-2 -49 L14 -36 L61 -8 L67 -2 Q35 -7 -7 -4 L-62 -2Z',ink,ink,2.5);
+  path('M-66 -9 L-21 -32 L-10 -49 L-42 -18 L-6 -38 L38 -14 L-18 -19Z',shade);
+  for(let j=0;j<17;j++){
+    const x=-67+j*8;taper(x,-9-Math.sin(j*.23)*3,-7,-45,1.1+(j%3)*.3,j%3===0?edge:light);
+  }
+  path('M-70 -9 Q-15 -16 67 -4 L63 -1 Q-11 -9 -70 -2Z',ink);
+  path('M-69 -9 Q-14 -16 65 -5',null,mono?t.dark:t.haze,2.25);
+  path('M-19 -47 L-1 -46 L2 -42 L-25 -42Z',flame);
+  taper(-9,-49,-68,-65,3,ink);taper(-7,-48,-44,-59,1.8,flame);
+  g.restore();
+  pike(a0,spearEnd,flame,mono,now,d);
+  grip(a0,theta,ink,light,edge);grip(hand,theta,ink,light,edge);
+  g.restore();
+  return {a0,hand,spearEnd,theta};
+}
+let ac=null,master=null,noise=null,limiter=null,pendingSound=null;
+function armSound(gesture=true){
+  if(!sound.checked)return;
+  try{
+    if(!ac){
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio){sound.checked=false;sound.disabled=true;return;}
+      ac=new Audio({latencyHint:'interactive'});
+      noise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.56),ac.sampleRate);
+      const data=noise.getChannelData(0);
+      for(let i=0;i<data.length;i++)data[i]=rand()*2-1;
+      master=ac.createGain();master.gain.value=.52;
+      limiter=ac.createDynamicsCompressor();limiter.threshold.value=-12;limiter.knee.value=8;
+      limiter.ratio.value=7;limiter.attack.value=.003;limiter.release.value=.1;
+      master.connect(limiter);limiter.connect(ac.destination);
+      ac.addEventListener('statechange',()=>{
+        if(ac?.state!=='running'||!pendingSound)return;
+        const cue=pendingSound;pendingSound=null;
+        if(!sound.checked||document.hidden)return;
+        const lag=performance.now()-cue.time;
+        if(lag<185)sfx(cue.hit,cue.follow,cue.count,lag);
+        else if(lag<1020&&cue.hit){
+          const s=ac.currentTime+.002;
+          air(s,1800,260,.36,.28,.015,.68);
+          for(let i=0;i<6;i++)air(s+.023*i,rnd(1700,4700),620,.16,.069,.003,1.1);
+        }
+      });
+    }
+    if(gesture&&ac.state==='suspended')ac.resume().catch(()=>{});
+  }catch(e){sound.checked=false;sound.disabled=true;}
+}
+function thump(at,from,to,vol,life,wave='sine'){
+  const src=ac.createOscillator(),amp=ac.createGain();
+  src.type=wave;src.frequency.setValueAtTime(from,at);src.frequency.exponentialRampToValueAtTime(to,at+life*.62);
+  amp.gain.setValueAtTime(.0001,at);amp.gain.linearRampToValueAtTime(vol,at+.002);amp.gain.exponentialRampToValueAtTime(.0001,at+life);
+  src.connect(amp);amp.connect(master);src.start(at);src.stop(at+life+.008);
+}
+function air(at,from,to,vol,life,up=.002,q=.9,type='bandpass'){
+  const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),amp=ac.createGain();
+  src.buffer=noise;bp.type=type;bp.Q.value=q;bp.frequency.setValueAtTime(from,at);
+  bp.frequency.exponentialRampToValueAtTime(to,at+life*.88);
+  amp.gain.setValueAtTime(.0001,at);amp.gain.linearRampToValueAtTime(vol,at+up);amp.gain.exponentialRampToValueAtTime(.0001,at+life);
+  src.connect(bp);bp.connect(amp);amp.connect(master);src.start(at,rnd(0,.015));src.stop(at+life+.008);
+}
+function sfx(hit,follow,count,lag=0){
+  if(!sound.checked||!ac||!master)return;
+  if(ac.state!=='running'){pendingSound={hit,follow,count,time:performance.now()};return;}
+  pendingSound=null;
+  const s=ac.currentTime+.002,m=s+clamp(.043-lag*.001-(ac.baseLatency||0),.002,.043),force=follow?1.24:1;
+  air(s,530,5500,.84,.095,.022,1.45);
+  air(s,360,98,.78,.18,.024,.68,'lowpass');
+  if(!hit)return;
+  thump(m,185,42,.98*force,.245);
+  thump(m+.002,622,134,.29,.075,'triangle');
+  air(m,9000,1650,.93*force,.074,.001,.8);
+  air(m+.003,1710,339,.8,.135,.001,.67);
+  air(m+.018,460,98,1.13,.23,.012,.9,'lowpass');
+  thump(m+.008,3524+rnd(-60,60),2386,.061,.145);
+  const n=Math.min(9,count);
+  for(let k=0;k<n;k++){
+    const v=m+.07+k*.026+rnd(0,.02);
+    air(v,rnd(1900,5800),580,.105+rnd(0,.072),.054,.001,.92);
+    if(k%3===0)thump(v,rnd(265,372),90,.14,.047,'triangle');
+  }
+  if(follow){
+    thump(m+.044,84,31,.73,.36);
+    air(m+.053,6700,570,.82,.135);
+    air(m+.1,2300,190,.58,.32,.018,.72);
+    thump(m+.101,185,41,.56,.195);
+  }
+}
+function sparks(p,theta,tm,big,hot){
+  const n=less.checked?9:big?58:33;
+  for(let k=0;k<n;k++){
+    const a=theta+(k%3===0?rnd(-2.95,2.95):rnd(-.46,.45)),v=rnd(62,big?480:334),r=rnd(.6,k%5===0?6.4:3.8);
+    dust.push({x:p.x+rnd(-7,7),y:p.y+rnd(-5,5),dx:Math.cos(a)*v,dy:Math.sin(a)*v-63,
+      life:rnd(215,635),at:tm+rnd(8,44),r,a,turn:rnd(-4.5,5.4),hue:k%4===0?1:hot&&k%3?2:0,paper:k%6===0});
+  }
+  if(dust.length>350)dust.splice(0,dust.length-350);
+}
+function smear(o,age,mono){
+  if(age<0||age>394)return;
+  const f=seeded(o.id*91+531),progress=clamp(age/68),v=1-clamp((age-50)/344),a=o.theta;
+  const x=o.target.x,y=o.target.y;
+  g.save();g.translate(x,y);g.rotate(a);
+  const sweep=ease(progress);
+  const col=mono?t.spark:t.ink;
+  for(let i=0;i<(less.checked?9:33);i++){
+    const q=(f()-.5)*116,ys=q*Math.abs(q)/76,xx=-f()*500;
+    const endX=lerp(-x,84+f()*175,sweep)+xx*.26;
+    g.globalAlpha=v*(.14+f()*.39);
+    taper(endX,ys*.4,endX-96-f()*910,ys,f()*2.1+.22,i%5===0?t.blood:col);
+  }
+  if(o.size&&age>=34){
+    const red=mono?t.blood:t.red,dx=ease((age-38)/122);
+    const fwd=o.follow?1.24:1;
+    g.globalAlpha=v*.82;
+    if(!less.checked)for(let i=0;i<28;i++){
+      const off=(f()-.5)*21,u=dx*(99+f()*278)*fwd;
+      taper(-24,off*.42,u,off*dx*4,(.4+f()*5)*v,red);
+    }
+    g.globalAlpha=v;
+    taper(0,0,dx*431*fwd,0,4.9*v,red);
+    taper(-3,0,-Math.min(230,age*1.92),1.7,v*3,red);
+    if(!less.checked)for(let q=0;q<50;q++){
+      const ex=dx*f()*287,ey=dx*(f()-.5)*(74+ex*.5);
+      oval(ex,ey,f()*12*dx+1,f()*2.2+.3,ey/175,q%4?red:col);
+    }
+  }
+  g.restore();
+}
+function shards(tm,mono){
+  for(let j=dust.length-1;j>=0;j--){
+    const q=dust[j],u=(tm-q.at)/q.life;
+    if(u>1){dust.splice(j,1);continue;}
+    if(u<=0)continue;
+    const e=1-(1-u)*(1-u),x=q.x+q.dx*e,y=q.y+q.dy*e+u*u*153;
+    const col=q.hue===2?t.blood:q.hue===1?t.spark:mono?t.bright:t.ink;
+    g.save();g.globalAlpha=(1-u*u)*.94;
+    if(q.paper){
+      g.translate(x,y);g.rotate(q.a+u*q.turn);
+      const r=q.r;g.scale(1,Math.max(.14,Math.abs(Math.cos(u*5))));
+      poly([-r,-r*.48,r*.9,-r*.8,r*1.7,r*.34,-r*.3,r*.78],col);
+    }else{
+      const r=q.r*(1-u*.63);
+      taper(x,y,x-q.dx*(1-u)*.105,y-q.dy*(1-u)*.1,r,col);
+    }
+    g.restore();
+  }
+}
+function stamp(x,y,label,side){
+  g.save();g.translate(x,y);g.rotate(-.07);
+  const w=side;g.fillStyle=t.red;g.fillRect(-w*.5,-w,w,w*2);
+  g.lineWidth=1.5;g.strokeStyle=t.sheet;g.strokeRect(-w*.5+3,-w+3,w-6,2*w-6);
+  g.font='bold '+Math.round(w*.7)+'px KaiTi,STKaiti,SimSun,serif';g.textBaseline='middle';g.textAlign='center';g.fillStyle=t.sheet;
+  g.fillText(label[0],0,-w*.42);g.fillText(label[1],0,w*.45);g.restore();
+}
+let lastRender=-1e5,requested=0;
+function wake(){if(!requested&&!document.hidden)requested=requestAnimationFrame(draw);}
+function redraw(){
+  if(requested)cancelAnimationFrame(requested);
+  lastRender=-1e5;draw(performance.now());
+}
+function resize(){
+  sw=arena.clientWidth;sh=arena.clientHeight;if(!sw||!sh)return;
+  const px=Math.min(window.devicePixelRatio||1,2.25);
+  const w=Math.round(sw*px),h=Math.round(sh*px);
+  view=sw/W;offY=(sh-H*view)*.5;
+  if(cv.width!==w||cv.height!==h||lastRender<0){
+    cv.width=w;cv.height=h;redraw();
+  }else wake();
+}
+function toField(e){
+  const rect=cv.getBoundingClientRect(),r=rect.width/W;
+  return {x:clamp((e.clientX-rect.x)/r,0,W),y:clamp((e.clientY-rect.y-(rect.height-H*r)*.5)/r,-75,615)};
+}
+const bonded=find('bond'),dust=[];
+const CX=540,CY=283,X=42.7,Z=28.1,ANG=Z/X,UP=20.6;
+const A={x:-5.3,z:.28},B={x:5.3,z:-.28},padR=1.13;
+const map=(x,z,y=0)=>({x:CX+x*X,y:CY+z*Z-y*UP});
+const inYard=(x,z)=>{
+  const r=Math.hypot(x/10.65,z/8.7);
+  return {x:x/Math.max(1,r),z:z/Math.max(1,r)};
+};
+const locate=p=>inYard((p.x-CX)/X,(p.y-CY)/Z);
+const sqr=(a,b)=>(a.x-b.x)**2+(a.z-b.z)**2;
+const params={cardScale:1,gravity:245,waveSpeed:88,range:1,power:1.12,airflow:1.25,restitutionMul:1.04,flipMode:'A',decay:.78,secondary:1.25};
+const home=[],layoutRnd=seeded(555);
+function slot(x,z,type){
+  if(home.some(v=>sqr(v,{x,z})<1.64**2))return;
+  home.push({x,z,type,i:home.length});
+}
+for(const [side,at] of [[-1,A],[1,B]]){
+  for(let k=0;k<6;k++){
+    const a=TAU*(k+.48)/6,r=2.15+layoutRnd()*.1;
+    slot(at.x+Math.cos(a)*r,at.z+Math.sin(a)*r,[0,1,2,0,4,1][(k+(side+1))%6]);
+  }
+  for(let k=0;k<12;k++){
+    const a=TAU*k/12+.06,r=3.89+layoutRnd()*.15;
+    const x=at.x+Math.cos(a)*r;
+    if(Math.abs(x)<2.47)continue;
+    slot(x,at.z+Math.sin(a)*r,[4,0,3,1,2,0,1,5,0,3,2,1][(k+(side+1)*3)%12]);
+  }
+}
+for(let j=-3;j<=3;j++){
+  const off=j%2?.89:0;
+  for(let k=-1;k<=(off?0:1);k++){
+    const ind=home.length;
+    slot(1.92*k+off+(layoutRnd()-.5)*.14,j*1.88-.12,[0,2,1,3,4,1,5][ind%7]);
+  }
+}
+for(const x of [-4.65,4.65])for(const z of [-5.39,5.39])slot(x,z,z<0?0:2);
+const world=new PS.Yard(params,1,true);
+world.clearAll();world.size=home.length;world.skill=true;world.layout();
+world.boundR=10.55;world.collectTarget={x:-10.8,y:0,z:6.8};
+const replacements=[],impacts=[],plumes=[],accents=[],flying=[];
+let token=null,latest=null,pointer=map(A.x,A.z),now=0,previous=0,tickTime=0,simDebt=0;
+let flips=0,slaps=0,linkCount=0,topChain=0,pressedAt=-9000,flashAt=-9000,saveTimer=0,notifyAt=0;
+let lastKey=0,windowId=0,displayTime=0;
+function populate(site,first=false){
+  let pos=site;
+  if(!first){
+    let best=-1;
+    for(let i=0;i<14;i++){
+      const r=i===0?0:.44+i*.077;
+      const x=site.x+Math.cos(i*2.4)*r,z=site.z+Math.sin(i*2.4)*r;
+      if(x*x+z*z>94||Math.abs(z)>7.6||sqr(A,{x,z})<2.75||sqr(B,{x,z})<2.75)continue;
+      let gap=4;
+      for(const c of world.activeList)if(!c.success&&c.y<2.3)gap=Math.min(gap,sqr(c,{x,z}));
+      if(gap>best){pos={x,z};best=gap;}
+      if(best>2.96)break;
+    }
+  }
+  const ty=site.type,s=PS.CARD_TYPES[ty],c=world.createCard(ty,pos.x,pos.z,s.hh,{rotJitter:0});
+  const a=(.5-layoutRnd())*1.15;
+  c.qx=-Math.cos(a/2)*Math.SQRT1_2;c.qw=-c.qx;c.qy=c.qz=Math.sin(a/2)*Math.SQRT1_2;
+  c.state=0;c.born=world.round;c.bornAt=first?-5:world.time;c.site=site;
+}
+for(const v of home)populate(v,true);
+world.collectDelay=c=>c.held?1.03:c.successByAir?.29+(c.id%5)*.025:.21;
+world.onFlip=c=>{
+  flips++;
+  const owner=impacts.find(s=>s.round===c.hitRound);
+  if(owner)owner.flips++;
+  if(owner&&c.successByAir&&now-owner.at<540)flying.push({c,id:c.id,at:now,until:now+990,stamp:owner.id});
+  replacements.push({site:c.site,at:world.time+.38+(c.id%7)*.024});
+  const p=map(c.x,c.z,c.y);
+  accents.push({p,at:now,id:c.id});
+  if(ac&&ac.state==='running'&&sound.checked&&(c.id%3===1||owner?.flips===1)){
+    const at=ac.currentTime+.001;
+    air(at,4100,980,.115,.044,.002,.91);
+    thump(at,285+42*c.type,84,.12,.042,'triangle');
+  }
+};
+function catchCard(acting){
+  for(let i=flying.length-1;i>=0;i--){
+    const o=flying[i];
+    if(o.c.borrowed||o.c.state===2||now>=o.until)flying.splice(i,1);
+  }
+  if(token&&(now>token.until||token.c.state===2)){token.c.held=false;token=null;}
+  if(token||!flying.length)return;
+  let best=-1,rank=-Infinity;
+  for(let i=0;i<flying.length;i++){
+    const v=flying[i];
+    if(v.stamp<windowId&&!acting&&now-pressedAt<187)continue;
+    const priority=v.stamp*1000+(v.c.type===2?2:0)-(latest?sqr(v.c,latest.p):0);
+    if(priority>rank){best=i;rank=priority;}
+  }
+  if(best<0)return;
+  token=flying.splice(best,1)[0];token.c.held=true;
+  Object.assign(token,{x:token.c.x,z:token.c.z,y:token.c.y,caught:now});
+}
+function tokenPos(o,tm){
+  const u=clamp((tm-o.caught)/180),s=Math.sin((tm-o.at)*.009);
+  const pos=map(o.x,o.z,o.y);
+  const y=clamp(CY+o.z*Z-97,64,H-86);
+  return {x:pos.x+Math.cos(o.id*2.4)*ease(u)*24,y:lerp(pos.y,y,ease(u))-s*3};
+}
+function onGround(p){
+  let nearest=null,d=padR*padR;
+  for(const c of world.activeList){
+    if(c.success||c.y>1.25)continue;
+    const v=sqr(c,p);if(v<d){nearest=c;d=v;}
+  }return nearest;
+}
+function clap(p){
+  armSound();
+  const tm=performance.now();advance(tm);now=tm;catchCard(true);
+  const land=locate(p),target=map(land.x,land.z);
+  const grab=token&&token.until>tm?token:null;
+  const start=grab?tokenPos(grab,tm):null;
+  if(grab){
+    grab.c.borrowed=true;grab.c.held=false;
+    linkCount++;topChain=Math.max(topChain,linkCount);
+  }else linkCount=0;
+  token=null;
+  const follow=!!grab&&bonded.checked,three=follow&&linkCount>=2;
+  const ink=!!(follow&&!less.checked&&tm-flashAt>425);
+  const entry={id:++slaps,p:land,target,grab,follow,three,cut:ink,at:tm,contact:tm+39,phase:0,start,
+    theta:grab?polar(start,target):-.05,flips:0,size:1,lineHits:0,held:0,ringHits:0};
+  windowId=entry.id;latest=entry;impacts.push(entry);pressedAt=tm;pointer=target;
+  if(ink)flashAt=tm;
+  sfx(true,follow,follow?9:3);
+  if(sound.checked&&ac?.state==='running'){
+    const a=ac.currentTime+.038;air(a,3200,910,.71,.057,.001,.91,'highpass');
+    thump(a,245,64,.47,.107,'triangle');
+  }
+  status(tm,true);queueSave();redraw();
+}
+function landStrike(o){
+  const p=o.p,loan=o.grab?locate(o.start):null;
+  const dx=loan?p.x-loan.x:1,dz=loan?p.z-loan.z:0,len=Math.hypot(dx,dz)||.001;
+  const dirX=dx/len,dirZ=dz/len;
+  o.phase=1;o.round=world.round+1;
+  const profile=world.profile('flat',.83,dirX,dirZ,padR,3,false,0,false,false);
+  profile.x=p.x;profile.z=p.z;profile.coreR=padR;profile.maxR=loan?4.54:4.18;
+  profile.baseLift=loan?40.5:36.4;profile.outPush=loan?7.7:6.1;profile.speed=72;
+  for(const c of world.activeList){
+    if(c.success||c.y>1.35)continue;
+    if(sqr(c,p)<padR*padR){c.pinUntil=world.time+.255;o.held++;}
+    else if(sqr(c,p)<profile.maxR**2)o.ringHits++;
+  }
+  world.strike(profile);world.maxDepth=1;world.budget=loan?2:1;
+  if(o.follow&&len>1.42){
+    const candidates=[];
+    for(const c of world.activeList){
+      if(c.success||c.state===2||c.born>=world.round||c.pinUntil>world.time||c.y>1.25)continue;
+      const u=(c.x-loan.x)*dirX+(c.z-loan.z)*dirZ,side=(c.x-loan.x)*dirZ-(c.z-loan.z)*dirX;
+      if(u<-.16||u>len+.27)continue;
+      const gap=o.three?Math.min(Math.abs(side),Math.abs(side-1.74),Math.abs(side+1.74)):Math.abs(side);
+      if(gap<1.16)candidates.push({c,side,gap});
+    }
+    for(const v of candidates){
+      const bias=v.side<0?-.47:.47;
+      const force=(50-v.gap*10)/Math.pow(v.c.mass,.22);
+      world.launch(v.c,{round:world.round,gen:0,outPush:10,superHit:false},force,dirX+dirZ*bias,dirZ-dirX*bias);
+      o.lineHits++;
+    }
+  }
+  o.size=o.lineHits+o.ringHits;
+  const f=seeded(o.id*47);
+  for(let k=0;k<(less.checked?9:39);k++){
+    const a=f()*TAU;
+    plumes.push({tm:o.contact,p:o.target,a,r:42+f()*152,h:f()*50,w:f()*4+1.5,life:260+f()*180});
+  }
+  if(o.follow)sparks(o.target,o.theta,o.contact,true,true);
+}
+function advance(tm){
+  now=tm;
+  if(!tickTime)tickTime=tm;
+  let gap=clamp(tm-tickTime,0,90);tickTime=tm;
+  if(latest&&latest.follow&&tm>=latest.contact&&tm<latest.contact+48&&!less.checked)gap*=.45;
+  simDebt+=gap/1000;
+  for(const o of impacts)if(!o.phase&&o.contact<=tm)landStrike(o);
+  if(slaps){
+    while(simDebt>=1/120){
+      world.step(1/120);simDebt-=1/120;
+      for(let k=replacements.length-1;k>=0;k--){
+        if(replacements[k].at<=world.time){populate(replacements[k].site);replacements.splice(k,1);}
+      }
+      if(world.events.length)world.events.length=0;
+    }
+  }else simDebt=0;
+  catchCard(false);
+  while(impacts.length&&tm-impacts[0].at>3550)impacts.shift();
+  if(tm>notifyAt)status(tm,false);
+}
+function status(tm,force){
+  const mode=latest?latest.follow?(latest.three?'三岔枪':'林冲接拍'):latest.grab?'借片接拍':'虎头拍地':'虎头片';
+  const value=latest?mode+'　'+(latest.flips||tm-latest.at>285?'本拍翻 '+latest.flips+' 张':'')+(token?'　可接拍':''):'虎头片　·　已赢 0 张';
+  if(out.textContent!==value)out.textContent=value;
+  notifyAt=tm+(force?75:140);
+}
+// FLOOR
+let ground,veil,cardBack,block,printFace;
+function initCards(){
+  const printed=[];
+  function drawPaper(draw,k){
+    const c=makeCanvas(256,256),b=c.getContext('2d');
+    b.scale(.5,.5);b.lineCap='round';b.lineJoin='round';
+    b.beginPath();b.arc(256,256,252,0,TAU);b.clip();b.fillStyle=t.sheet;b.fillRect(0,0,512,512);
+    draw(b);
+    const f=seeded(278+k);
+    for(let i=0;i<2600;i++){
+      b.globalAlpha=f()*.28;b.fillStyle=f()<.52?t.ink:t.spark;
+      b.fillRect(f()*512,f()*512,1+f()*4,.6+f());
+    }
+    b.globalAlpha=.72;b.strokeStyle=t.sheet;b.lineWidth=4;b.beginPath();b.arc(256,256,249,0,TAU);b.stroke();
+    return c;
+  }
+  for(let i=0;i<7;i++)printed.push(drawPaper(k=>i===6||i===0?PS.printFace(k,i===6?1:0):PS.front[i](k,256,256,251),i));
+  cardBack=drawPaper(k=>PS.drawBack(k,256,256,251),8);faces=printed;
+  silver=printed.concat(cardBack).map(canvas=>{
+    const pale=makeCanvas(192,192),b=pale.getContext('2d');
+    b.filter='grayscale(1) contrast(2)';b.drawImage(canvas,0,0,192,192);return pale;
+  });
+}
+function chalkLine(x,y,dx,dy,w,col,opacity,seed){
+  const f=seeded(seed),len=Math.hypot(dx,dy),ax=dx/len,ay=dy/len;
+  g.save();g.lineCap='round';g.globalAlpha=opacity*.44;stroke(x,y,x+dx,y+dy,col,w);
+  for(let j=0;j<len*2;j++){
+    const s=f()*len,d=(f()-.5)*w*1.34;
+    g.globalAlpha=opacity*f();
+    stroke(x+ax*s-ay*d,y+ay*s+ax*d,x+ax*(s+3)-ay*d,y+ay*(s+3)+ax*d,col,.2+f()*1.35);
+  }g.restore();
+}
+function chalkEllipse(p,rx,ry,w,col,alpha,seed){
+  const f=seeded(seed);
+  g.save();g.translate(p.x,p.y);g.scale(1,ry/rx);
+  g.globalAlpha=alpha*.54;ring(0,0,rx,col,w);
+  for(let i=0;i<Math.floor(rx*8);i++){
+    const a=f()*TAU,r=rx+(f()-.5)*w*1.7+Math.sin(a*24)*w*.17;
+    g.globalAlpha=alpha*f();ring(0,0,r,col,.35+f()*1.3,a,a+f()*.039);
+  }g.restore();
+}
+function drawFloor(){
+  const rnd=seeded(3501);
+  const dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+  ground=makeCanvas(1620,1218);g=ground.getContext('2d');g.scale(1.5,1.5);g.translate(0,136);
+  const wash=g.createLinearGradient(0,-136,720,660);
+  wash.addColorStop(0,t.sky);wash.addColorStop(.28,t.haze);wash.addColorStop(.7,t.sheet);wash.addColorStop(1,t.sky);
+  g.fillStyle=wash;g.fillRect(0,-137,W,813);
+  g.fillStyle=t.dusk;g.globalAlpha=dark?.43:.28;g.fillRect(0,-137,W,813);
+  g.globalAlpha=1;
+  for(const y of [92,448]){
+    stroke(-12,y-10,W+15,y+5,t.dusk,1.6);stroke(-12,y-9,W+15,y+7,t.haze,1.4);
+  }
+  for(const x of [113,929]){
+    stroke(x-14,-162,x+18,690,t.dusk,2.1);stroke(x-11,-162,x+21,690,t.haze,1);
+  }
+  for(let i=0;i<23900;i++){
+    const x=rnd()*W,y=rnd()*820-137;
+    g.globalAlpha=rnd()*.25;g.fillStyle=rnd()>.48?t.ink:t.spark;
+    g.fillRect(x,y,.25+rnd()*1.8,.23+rnd()*1.36);
+  }
+  g.globalAlpha=1;
+  g.save();g.translate(108,186);g.rotate(-.21);
+  for(let j=-1;j<4;j++)chalkLine(-117,j*64,140,0,4,t.spark,.83,443+j);
+  chalkLine(22,-64,0,256,4,t.spark,.72,33);chalkLine(-46,0,0,64,4,t.spark,.78,9);
+  chalkLine(-46,128,0,65,4,t.spark,.74,75);
+  g.globalAlpha=.64;g.font='bold 43px KaiTi,serif';g.fillStyle=t.spark;
+  g.fillText('6',-48,-16);g.fillText('3',-47,107);g.fillStyle=t.gold;g.fillText('5',-23,47);g.fillText('2',-22,180);g.restore();
+  g.save();g.translate(989,169);g.rotate(.16);
+  for(const a of [[-64,-35,128,-23],[64,-58,-50,98],[14,40,-78,-75],[64,-58,-88,64],[-24,6,14,42],[-10,48,11,-22]]){
+    chalkLine(...a,4,t.bright,.9,797+a[0]);
+  }
+  for(let k=0;k<13;k++){const a=k*.18;chalkLine(-108+Math.cos(a)*64,103-Math.sin(a)*69,Math.sin(a)*-6,-Math.cos(a)*6,3,t.bright,.84,k);}
+  g.restore();
+  chalkEllipse(map(0,0),X*10.4,Z*8.65,4.6,t.spark,.86,833);
+  chalkEllipse(map(0,0),X*10.55,Z*8.92,1.7,t.gold,.6,828);
+  for(const at of [A,B])chalkEllipse(map(at.x,at.z),padR*X*1.05,padR*Z*1.05,4.5,t.spark,.98,118);
+  const leaves=makeCanvas(1080,812),k=leaves.getContext('2d');k.translate(0,136);
+  k.fillStyle=t.deep;k.strokeStyle=t.deep;
+  for(let i=0;i<480;i++){
+    const a=rnd()*TAU,r=.80+rnd()*.65;
+    const x=CX+473*r*Math.cos(a),y=CY+358*r*Math.sin(a);
+    k.globalAlpha=.19+rnd()*.68;k.beginPath();k.ellipse(x,y,13+rnd()*55,7+rnd()*19,rnd()*2.9,0,TAU);k.fill();
+  }
+  k.globalAlpha=.75;k.lineWidth=19;k.beginPath();k.moveTo(976,-150);k.bezierCurveTo(919,22,755,41,724,100);k.stroke();
+  k.lineWidth=9;k.beginPath();k.moveTo(839,-6);k.lineTo(593,62);k.lineTo(553,90);k.stroke();
+  g.save();g.filter='blur(10px)';g.globalAlpha=dark?.55:.39;g.drawImage(leaves,0,-136);g.restore();
+  for(const a of [[77,463,-.84,1],[946,55,.36,.8],[993,411,.89,.8],[185,73,-.38,.55]]){
+    g.save();g.translate(a[0],a[1]);g.scale(a[3],a[3]);g.rotate(a[2]);
+    g.fillStyle=t.dusk;g.globalAlpha=.47;oval(5,7,30,8,0,t.dusk);g.globalAlpha=1;
+    path('M-32 0 Q-11 -24 29 0 Q-10 22 -32 0',a[1]>200?t.mon:t.teal);
+    taper(-37,0,26,-1,1.3,t.sheet);g.restore();
+  }
+  g.save();g.translate(977,348);g.rotate(-.38);
+  for(let k=0;k<2;k++){
+    g.save();g.translate(k*16,k*28);g.rotate(k*.44);
+    g.save();g.globalAlpha=.36;stroke(-9,10,64,10,t.ink,11);g.restore();
+    stroke(-12,0,60,0,k?t.bright:t.sheet,14);stroke(-12,-4,61,-4,t.spark,2.5);oval(60,0,4.7,7,0,t.haze);g.restore();
+  }g.restore();
+  const shade=g.createRadialGradient(540,289,272,540,289,695);
+  shade.addColorStop(0,'transparent');shade.addColorStop(1,t.ink);g.globalAlpha=dark?.5:.28;g.fillStyle=shade;g.fillRect(0,-136,W,812);
+  veil=makeCanvas(W,812);g=veil.getContext('2d');g.translate(0,136);
+  g.fillStyle=t.dark;g.fillRect(0,-136,W,812);
+  g.save();g.globalAlpha=.18;
+  chalkEllipse(map(0,0),X*10.4,Z*8.65,4.6,t.spark,.47,899);
+  g.restore();
+  for(let j=0;j<640;j++){
+    const x=rnd()*1148,y=rnd()*701-94;
+    g.globalAlpha=rnd()*.5;taper(x,y,x+3+rnd()*10,y-2-rnd()*4,.25+rnd(),t.bright);
+  }
+  grain=makeCanvas(332,269);
+  const b=grain.getContext('2d'),d=b.createImageData(332,269);
+  for(let p=0;p<d.data.length;p+=4){d.data[p]=d.data[p+1]=d.data[p+2]=rnd()<.52?12:245;d.data[p+3]=rnd()*36;}
+  b.putImageData(d,0,0);g=ctx;
+  initCards();
+}
+function shadeCard(c){
+  const p=map(c.x,c.z),h=clamp(c.y,0,9);
+  g.save();g.globalAlpha=.43/(1+h*.82);oval(p.x+1+h*2.47,p.y+4+h*6,c.r*X+2,c.r*Z+2,0,t.ink);g.restore();
+}
+function faceAt(pic,p,r,tilt,angle=0,thick=3,alpha=1,mono=false){
+  g.save();g.globalAlpha*=alpha;g.translate(p.x,p.y);g.scale(1,Math.max(.02,tilt));g.rotate(angle);
+  if(thick){
+    dot(0,thick/tilt,r,mono?t.dark:t.dusk);
+    ring(0,thick*.33/tilt,r-1.1,mono?t.bright:t.sheet,1.5);
+  }
+  g.drawImage(pic,-r,-r,2*r,2*r);g.restore();
+}
+function paper(c,mono){
+  if(c.borrowed||token?.c===c)return;
+  const age=world.time-c.bornAt,grow=.7+.3*ease(age/.14);
+  const p=map(c.x,c.z,c.y);
+  if(p.y<20)p.y=20-(20-p.y)*.37;
+  const collect=c.state===2?clamp(c.collectT/.40):0;
+  const r=X*c.r*grow*(1+c.y*.029)*(1-.6*collect);
+  if(r<.1)return;
+  const {qx:x,qy:y,qz:z,qw:w}=c;
+  const a=1-2*(y*y+z*z),b=ANG*2*(x*z-w*y)-.68*2*(x*y+w*z);
+  const d=2*(z*w-x*y),e=-ANG*2*(y*z+x*w)+.68*(1-2*(x*x+z*z));
+  const det=a*e-b*d,front=det>=0;
+  const texture=mono?silver[front?c.type:7]:front?faces[c.type]:cardBack;
+  g.save();g.globalAlpha=clamp(age/.09)*clamp(1-collect*collect)*(mono?(c.state===0?.34:.80):1);
+  const hh=Math.max(1.45,c.hh*X*.74);
+  if(Math.abs(det)<.023){
+    const na=Math.hypot(a,b)>Math.hypot(d,e)?Math.atan2(b,a):Math.atan2(e,d);
+    oval(p.x,p.y,r,hh,na,mono?t.spark:t.sheet);
+  }else{
+    g.translate(p.x,p.y);g.save();g.translate(0,hh+.8);
+    g.transform(a,b,d,e,0,0);dot(0,0,r,mono?t.bright:t.dusk);g.restore();
+    g.transform(a,b,d,e,0,0);
+    g.drawImage(texture,-r,-r,2*r,2*r);
+    if(c.success&&c.state!==2)ring(0,0,r,mono?t.spark:t.gold,2.2);
+  }
+  g.restore();
+}
+function aimRing(p,r,col,mark,heavy=false){
+  g.save();g.translate(p.x,p.y);g.lineCap='round';
+  g.save();g.scale(1,ANG);ring(0,0,r+1,t.deep,1.35);g.setLineDash([8,6]);ring(0,0,r,col,heavy?4.4:3);g.restore();
+  if(mark){
+    const rad=sw<500?23:19;
+    dot(0,0,rad,t.ink);dot(0,0,rad-1.5,heavy?t.red:t.deep);
+    g.textAlign='center';g.textBaseline='middle';g.font='bold '+Math.round(rad*1.47)+'px KaiTi,STKaiti,SimSun,serif';
+    g.fillStyle=t.spark;g.fillText(mark,0,1);
+  }
+  g.restore();
+}
+function floorHints(tm){
+  const pos=locate(pointer),p=map(pos.x,pos.z),under=onGround(pos),since=tm-pressedAt;
+  g.save();
+  if(token){
+    const from=tokenPos(token,tm),far=sqr(token,A)>sqr(token,B)?A:B,op=map(far.x,far.z);
+    const u=clamp((token.until-tm)/985);
+    if(dist(op,p)>70&&!onGround(far)&&topChain<2){
+      aimRing(op,padR*X+3,t.spark,'接',true);
+    }
+    if(dist(p,from)>78){
+      g.save();g.globalAlpha=.74;g.setLineDash([9,11]);g.lineDashOffset=less.checked?0:-tm*.046;
+      stroke(from.x,from.y,p.x,p.y,t.ink,3.7);
+      stroke(from.x,from.y-1,p.x,p.y-1,t.gold,2.15);g.restore();
+      const a=polar(from,p);
+      for(const s of [-1,1]){const v=step(p,a+PI+s*.5,21);taper(p.x,p.y,v.x,v.y,3,t.spark);}
+    }
+    const k=clamp((tm-token.caught)/134);
+    oval(from.x+7,from.y+26,35,10,0,'rgba(24,34,34,.19)');
+    faceAt(faces[token.c.type],from,37+6*k,.69+.16*k,.19*Math.sin(tm*.007),3);
+    ring(from.x,from.y,51,t.deep,4);ring(from.x,from.y,51,t.gold,4.5,-PI/2,TAU*u-PI/2);
+    for(let k=0;k<5;k++){
+      const a=TAU*k/5+.002*tm,v=step(from,a,56),end=step(from,a,64);
+      taper(v.x,v.y,end.x,end.y,2,t.spark);
+    }
+    if(since>178){
+      const hint=dist(p,op)<=70&&topChain<2&&!under;
+      aimRing(p,padR*X,under?t.red:t.spark,under?'压':hint?'接':'',!!under||hint);
+    }
+  }else if(since>178){
+    const fade=clamp((since-178)/86);g.globalAlpha=fade;
+    if(!slaps&&dist(p,map(A.x,A.z))>95)aimRing(map(A.x,A.z),padR*X,t.spark,'拍');
+    const side=p.x<206?1:-1;
+    const hover={x:p.x+side*74,y:p.y+(p.y<137?98:-84)+(less.checked?0:Math.sin(tm*.004)*3.4)};
+    g.save();g.globalAlpha*=.22;oval(p.x+3,p.y+4,X*padR,Z*padR,0,t.ink);g.restore();
+    aimRing(p,padR*X,under?t.red:t.spark,under?'压':slaps||dist(p,map(A.x,A.z))<=95?'拍':'',!!under);
+    const a=polar(hover,p),v=step(hover,a,54),end=step(p,a+PI,35);
+    g.save();g.globalAlpha*=.75;g.setLineDash([4,6]);stroke(v.x,v.y,end.x,end.y,t.spark,2);g.restore();
+    faceAt(faces[6],hover,58,.83,0,7);
+  }
+  g.restore();
+}
+function drop(o,tm,mono){
+  const age=tm-o.at,impact=age-39;
+  if(age<0||age>345)return;
+  const p=o.target,k=clamp(age/39),p0=o.start||{x:p.x+(p.x<206?74:-74),y:p.y+(p.y<137?98:-84)};
+  g.save();
+  if(impact>=0){
+    const u=clamp(impact/252),r=padR*X+ease(u)*124;
+    g.save();g.translate(p.x,p.y);g.scale(1,ANG);
+    g.globalAlpha=(1-u)**2*.64;ring(0,0,r,mono?t.spark:t.sheet,3+24*(1-u));
+    g.globalAlpha=1-u;ring(0,0,r+3,mono?t.bright:t.spark,3);
+    if(u<.72)ring(0,0,r*.84,mono?t.blood:t.red,2.1,.5,4.66);
+    g.restore();
+  }
+  if(impact<131){
+    const pos=mix(p0,p,k*k),fade=1-clamp((impact-76)/53);
+    pos.y-=Math.sin(PI*k)*20;
+    const r=lerp(o.grab?42:58,padR*X,k)+Math.max(0,1-Math.abs(impact-7)/25)*6;
+    const tex=o.grab?faces[o.grab.c.type]:faces[6];
+    faceAt(tex,pos,r,lerp(.84,ANG,k),.13*(1-k),4,fade,mono);
+  }
+  if(impact>0&&o.held&&age<295&&!mono){
+    const q=1-clamp((age-90)/195);g.globalAlpha=q;
+    stamp(p.x+45,p.y-33-clamp(age/260)*26,'压住',sw<540?39:28);
+  }
+  g.restore();
+}
+function hero(o,tm,mono){
+  const age=tm-o.at,dt=age-39;
+  if(!o.follow||age<0||age>308)return;
+  const p=o.target,s=o.start,dir=p.x>=s.x?1:-1;
+  const range=dist(p,s),a=Math.atan2(p.y-s.y,Math.max(65,Math.abs(p.x-s.x)));
+  const scale=clamp(range/622,.51,.90);
+  const speed=clamp(age/39),power=ease(speed)*(1-smooth(clamp((age-132)/156)));
+  const ext=clamp(.06+age/42)**1.36*(1-smooth(clamp((age-125)/125)));
+  const fade=clamp(age/26)*(1-smooth(clamp((dt-63)/145)));
+  const offset=clamp(range/scale+113,610,996);
+  const dest={x:246+offset,y:360};
+  g.save();g.globalAlpha=mono?1:fade*(less.checked?.53:.9);
+  g.translate(p.x,p.y);g.scale(dir,1);g.rotate(a);g.scale(scale,scale);g.translate(-dest.x,-dest.y);
+  if(o.three){
+    for(const k of [-1,1]){
+      const begin={x:216,y:360+52*k},end={x:180+ext*(offset+180),y:360+101*k};
+      g.save();g.globalAlpha*=.8;pike(begin,end,t.blood,mono,tm,power,.85);g.restore();
+    }
+  }
+  if(!less.checked){
+    g.save();g.globalAlpha*=.17;figure(tm-25,power*.73,ext*.74,dest,mono,-62,true);g.restore();
+  }
+  figure(tm,power,ext,dest,mono);
+  const f=seeded(17+o.id);
+  if(mono){
+    for(let i=0;i<66;i++){
+      const x=165+f()*223,y=245+f()*218;
+      g.globalAlpha=f()*.61;
+      taper(x,y,x-f()*253-35,y+f()*36+8,f()*3+.2,i%4?t.dark:t.spark);
+    }
+  }
+  g.restore();
+  smear(o,age,mono);
+}
+function chalkBurst(tm,mono){
+  for(let j=plumes.length-1;j>=0;j--){
+    const q=plumes[j],k=(tm-q.tm)/q.life;
+    if(k>=1){plumes.splice(j,1);continue;}
+    if(k<0)continue;
+    const r=38+ease(k)*q.r,x=q.p.x+r*Math.cos(q.a),y=q.p.y+ANG*r*Math.sin(q.a)-q.h*4*k*(1-k);
+    g.save();g.globalAlpha=(1-k)*.85;
+    taper(x,y,x-21*Math.cos(q.a)*(1-k),y-14*Math.sin(q.a)*(1-k),q.w*(1-k),mono?t.bright:t.spark);g.restore();
+  }
+  for(let j=accents.length-1;j>=0;j--){
+    const q=accents[j],k=(tm-q.at)/222;if(k>1){accents.splice(j,1);continue;}
+    g.save();g.globalAlpha=1-k;
+    for(let i=0;i<5;i++){const a=i*1.26+q.id,w=step(q.p,a,32+k*13),v=step(q.p,a,40+k*23);
+      taper(w.x,w.y,v.x,v.y,.6+(1-k)*3,mono?t.spark:t.gold);}
+    g.restore();
+  }
+  shards(tm,mono);
+}
+function hud(tm,mono){
+  const small=sw<530,scale=small?1.26:1,top=18-offY/view;
+  g.save();g.translate(19,top);g.scale(scale,scale);
+  g.fillStyle=t.deep;g.save();g.globalAlpha=.86;
+  poly([3,4,167,0,154,11,170,16,164,42,171,55,7,57,0,53],t.ink);
+  g.restore();
+  g.fillStyle=t.sheet;g.font='bold 24px KaiTi, STKaiti, SimSun, serif';g.textAlign='left';g.textBaseline='middle';
+  g.fillText('赢下',15,31);g.font='bold italic 34px Georgia,serif';g.fillStyle=t.gold;g.fillText(String(flips),74,30,75);g.restore();
+  if(latest?.grab&&tm-latest.at<685){
+    const k=clamp((tm-latest.at)/685);
+    g.save();g.globalAlpha=1-smooth(clamp((k-.65)/.35));
+    g.translate(985,top+48);g.scale(scale,scale);g.rotate(-.08);
+    for(let n=0;n<7;n++)taper(57,n*7-22,-91+n%3*11,n*7-24,9,mono?t.blood:t.red);
+    g.font='bold 34px KaiTi,STKaiti,serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=t.spark;
+    g.fillText(latest.three?'三岔枪':latest.follow?'穿云枪':'接拍',-8,0);g.restore();
+  }
+  const place={x:75,y:500+offY/view};
+  if(flips&&!mono){
+    const r=small?34:27,layers=Math.min(6,flips);
+    for(let k=0;k<layers;k++)faceAt(cardBack,{x:place.x+2*k,y:place.y-3*k},r,.68,-.13,3);
+  }
+}
+function tickFrame(tm){
+  advance(tm);
+  const q=latest,age=tm-pressedAt,dt=age-39;
+  if(q?.cut&&dt>=0&&dt<162&&q.inkAt==null)q.inkAt=tm;
+  const mono=!!(q?.cut&&dt>=0&&(dt<84||tm-q.inkAt<45));
+  const kick=less.checked||dt<0?0:Math.exp(-dt/74)*(q?.follow?1:.57);
+  const zoom=1+kick*.058,rotate=kick*.004*Math.sin(.14*dt);
+  const anchor=q?.target||map(0,0);
+  g=ctx;const d=cv.width/W;
+  g.setTransform(1,0,0,1,0,0);g.fillStyle=t.deep;g.fillRect(0,0,cv.width,cv.height);
+  g.setTransform(d,0,0,d,0,(cv.height-H*d)*.5);g.lineJoin='round';g.lineCap='round';
+  g.save();g.translate(anchor.x-kick*11*Math.cos(.146*dt),anchor.y+kick*10*Math.sin(.137*dt+.2));
+  g.scale(zoom,zoom);g.rotate(rotate);g.translate(-anchor.x,-anchor.y);
+  g.drawImage(mono?veil:ground,-15,-143,W+30,826);
+  const cards=world.cards.slice().sort((a,b)=>(a.z+a.y*3)-(b.z+b.y*3));
+  if(!mono)for(const c of cards)if(c.state!==2&&!c.borrowed&&token?.c!==c)shadeCard(c);
+  for(const c of cards)paper(c,mono);
+  for(const o of impacts)drop(o,tm,mono);
+  if(latest?.follow)hero(latest,tm,mono);
+  chalkBurst(tm,mono);
+  if(!mono)floorHints(tm);
+  g.restore();
+  g.save();g.fillStyle=g.createPattern(grain,'repeat');g.fillRect(-10,-180,W+20,H+360);g.restore();
+  hud(tm,mono);
+}
+let forceAim=false;
+function draw(ts){
+  requested=0;if(!sw||!ground||!sh)return;
+  const tm=Math.max(performance.now(),ts);
+  if(!forceAim&&tm-pressedAt>2060&&tm-lastRender<34){wake();return;}
+  lastRender=tm;forceAim=false;tickFrame(tm);
+  if(tm-pressedAt<2400||!less.checked||token||world.collecting.length||replacements.length)wake();
+}
+function queueSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    if(typeof window.openai?.setWidgetState!=='function')return;
+    window.openai.setWidgetState({
+      modelContent:{角色:bonded.checked?'林冲':'普通拍击',拍地次数:slaps,实际翻面:flips,最多连续接拍:topChain},
+      privateContent:{v:'ground2',bond:bonded.checked,audio:sound.checked,soft:less.checked}
+    }).catch(()=>{});
+  },625);
+}
+function restore(v){
+  if(v?.privateContent?.v!=='ground2')return;
+  const k=v.privateContent;
+  if(typeof k.bond==='boolean')bonded.checked=k.bond;
+  if(typeof k.audio==='boolean')sound.checked=k.audio;
+  if(typeof k.soft==='boolean')less.checked=k.soft;
+  forceAim=true;wake();
+}
+arena.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  e.preventDefault();arena.focus({preventScroll:true});clap(toField(e));
+});
+arena.addEventListener('pointermove',e=>{
+  if(e.isPrimary&&e.pointerType!=='touch'){
+    pointer=toField(e);forceAim=true;wake();
+  }
+});
+arena.addEventListener('contextmenu',e=>e.preventDefault());
+arena.addEventListener('keydown',e=>{
+  if(e.code==='Space'||e.code==='Enter'){
+    e.preventDefault();if(!e.repeat){lastKey=performance.now();clap(pointer);}return;
+  }
+  const v={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.code];
+  if(!v)return;e.preventDefault();
+  const p=locate(pointer);pointer=map(clamp(p.x+.55*v[0],-10.6,10.6),clamp(p.z+.55*v[1],-8.7,8.7));
+  forceAim=true;wake();
+});
+arena.addEventListener('click',e=>{if(e.detail===0&&performance.now()-lastKey>130)clap(pointer);});
+sound.addEventListener('change',()=>{
+  if(sound.checked)armSound();else pendingSound=null;
+  if(master&&ac)master.gain.setTargetAtTime(sound.checked?.52:0,ac.currentTime,.007);
+  queueSave();
+});
+for(const c of [less,bonded])c.addEventListener('change',()=>{forceAim=true;wake();queueSave();});
+window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+motion.addEventListener('change',e=>{less.checked=e.matches;redraw();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickTime=0;redraw();}});
+const sizeWatch=new ResizeObserver(resize);sizeWatch.observe(arena);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{style();redraw();});
+style();restore(window.openai?.widgetState);resize();wake();
+setTimeout(()=>{if(!ac&&sound.checked&&!document.hidden)armSound(false);},35);
+window.addEventListener('pagehide',()=>{if(ac){ac.close().catch(()=>{});ac=null;master=null;}});
+})();
+</script>
+
+<p class="hint">点画片旁的空地掀起片边，再换一侧接拍。可切换「林冲附身」。</p>
+</main>
+<script>
+document.getElementById('new-round').addEventListener('click',()=>location.reload());
+const screenButton=document.getElementById('screen-mode');
+if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
+  screenButton.hidden=false;
+  screenButton.addEventListener('click',async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
+    catch{screenButton.hidden=true;}
+  });
+  document.addEventListener('fullscreenchange',()=>{
+    const text=document.fullscreenElement?'退出全屏':'全屏';
+    screenButton.querySelector('span').textContent=text;
+    screenButton.title=text;
+    screenButton.setAttribute('aria-label',text);
+  });
+}
+</script>
+</body>
+</html>

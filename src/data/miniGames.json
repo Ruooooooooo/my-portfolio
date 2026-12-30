@@ -13,5 +13,50 @@
     "year": "2026",
     "accent": "#713b31",
     "paper": "#f1eadd"
+  },
+  {
+    "id": "wind-spear",
+    "no": "002",
+    "title": "林冲 · 风雪枪",
+    "subtitle": "LIN CHONG / WINTER SPEAR",
+    "tagline": "一枪挑起，空中再追三枪。",
+    "desc": "点一张地上的画片，林冲会转身出枪。看准飞起来的那张，在它落地前再点一次，接上三枪追击。",
+    "path": "/games/wind-spear/index.html",
+    "cover": "/images/mini-wind-spear.jpg",
+    "tags": ["Web", "水墨动作", "空中连击"],
+    "status": "PLAYABLE",
+    "year": "2026",
+    "accent": "#863628",
+    "paper": "#cfdbde"
+  },
+  {
+    "id": "palm-and-spear",
+    "no": "003",
+    "title": "林冲 · 手掌和枪",
+    "subtitle": "LIN CHONG / PALM AND SPEAR",
+    "tagline": "手掌落地，枪尖跟上。",
+    "desc": "拍画片旁的空地，让掌风掀起片边。趁它还没落地，换一侧接拍。试试关掉「林冲附身」，只用手掌还能翻几张？",
+    "path": "/games/palm-and-spear/index.html",
+    "cover": "/images/mini-palm-and-spear.jpg",
+    "tags": ["Web", "物理连锁", "拍画片"],
+    "status": "PLAYABLE",
+    "year": "2026",
+    "accent": "#315255",
+    "paper": "#d8dfdb"
+  },
+  {
+    "id": "seven-seconds",
+    "no": "004",
+    "title": "延迟七秒",
+    "subtitle": "SEVEN SECONDS / ON AIR",
+    "tagline": "麦没关。你还有七秒。",
+    "desc": "直播晚七秒到达观众耳边。剪掉串麦，拉长尾音，来不及时插一段掌声。收播后听听观众听到了什么，再听听你剪掉了什么。",
+    "path": "/games/seven-seconds/index.html",
+    "cover": "/images/mini-seven-seconds.jpg",
+    "tags": ["Web", "声音互动", "限时剪辑"],
+    "status": "PLAYABLE",
+    "year": "2026",
+    "accent": "#a33d24",
+    "paper": "#e8e5dc"
   }
 ]

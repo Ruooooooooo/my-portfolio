@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/mini-labs", "destination": "/index.html" },
     { "source": "/project/tea-room", "destination": "/index.html" }
   ]
 }
