@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>风鲤 · 两台引擎的位移</title><style>
+*{box-sizing:border-box}:root{--paper:#faf6e9;--char:#203b3c;--soft:#57675f;--line:#c4bcaa;--red:#b33c23;--title:"STSong","Songti SC","Noto Serif CJK SC",SimSun,serif}body{margin:0;background:var(--paper);color:var(--char);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}main{width:min(92%,1250px);margin:5vh auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(274px,25%);gap:0 clamp(35px,5.2vw,76px);align-items:start}section,aside{min-width:0}header,.where,#modes{display:flex;align-items:baseline;justify-content:space-between}h1,h2{margin:0;font-family:var(--title);font-weight:400}h1{font-size:clamp(34px,4vw,52px);letter-spacing:.05em;line-height:1}header{height:84px}h2{font-size:clamp(22px,2vw,29px);letter-spacing:.01em;line-height:1.58;text-wrap:balance;margin:1em 0 .45em}p{margin:0 0 1.1em}button,a,select,input{color:inherit;font:inherit;cursor:pointer;accent-color:var(--red);border:0;padding:0;background:none}button,a,select{min-height:32px}a{text-underline-offset:5px}button:hover,summary:hover,a:hover{color:var(--red)}:focus-visible{outline:2px solid var(--red);outline-offset:4px}header button,.where span{font-size:14px;color:var(--soft)}.cloth{position:relative}#err{position:absolute;inset:0;background:var(--paper)}#kite{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}#kite:active{cursor:grabbing}.sliders{display:grid;grid-template-columns:max-content max-content 2fr 4.7em max-content 1fr 3.1em;gap:10px;align-items:center;padding:19px 0 23px;font-size:14px;color:var(--soft)}.sliders output{font:14px ui-monospace,Consolas,monospace;text-align:right}#phase,#yaw{min-width:0;width:100%;height:28px;margin:0}#play{min-width:58px;margin-right:9px;color:var(--red);text-align:left}#play:before{content:"▶";font-size:12px;margin-right:9px}#play[aria-pressed=true]:before{content:"Ⅱ"}#tick{margin-right:10px;white-space:nowrap}#deg{text-align:right}aside{margin-top:84px}#modes{align-items:center;color:var(--soft);border-bottom:1px solid var(--line)}#modes button{font:18px var(--title);height:42px;min-width:36px;padding-bottom:10px;position:relative}#modes button:last-child{font:14px system-ui}#modes button[aria-pressed=true]{color:var(--red)}#modes button[aria-pressed=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:currentColor}#hint{color:var(--soft);font-size:15px;min-height:3.4em}.where{margin:1.6em 0 .3em}.where select{font-size:16px;border-bottom:1px solid currentColor;background:var(--paper);padding-right:6px}table{width:100%;font-variant-numeric:tabular-nums;table-layout:fixed;border-collapse:collapse}td,th{text-align:right;font-weight:400;padding:6px 0}th:first-child{text-align:left;width:3em}tr:first-child th:first-child{color:#155978}tr:last-child th:first-child{color:var(--red)}thead{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}td{font:15px/1.8 ui-monospace,Consolas,monospace}#peek{color:var(--red);margin:14px 18px 16px 0;user-select:none;touch-action:none}#reset{color:var(--soft);font-size:14px}details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right;color:var(--soft)}[open] summary:after{content:"−"}details p,code{font-size:14px;color:var(--soft)}code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--red)}.tail{grid-column:1;margin:0}#answer{margin:0 0 20px}.tail p{max-width:46em}
+@media(max-width:1020px){main{gap:0 30px;width:94%;grid-template-columns:minmax(0,1fr) 265px}aside{margin-top:71px}header{height:71px}#hint{min-height:0}.where{margin-top:1em}h2{margin-top:.8em}.sliders{gap:6px;padding:12px 0 17px}#tick,#play{margin-right:4px}}
+@media(max-width:850px){main{max-width:690px;width:91%;margin:27px auto;display:block}header{height:63px}aside{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:0 7%}#answer{grid-column:1/-1;margin:0}.where{margin:0 0 3px}#modes button{height:36px}h2{font-size:21px}p#hint{font-size:14px}}
+@media(max-width:555px){.sliders{grid-template-columns:64px max-content minmax(0,1fr) 60px;padding-bottom:16px;gap:0 9px;line-height:1.35;font-size:13px}.sliders label[for=yaw]{grid-column:2}#play{grid-row:1/3;min-width:0}#tick,#deg{margin:0;font-size:13px}#yaw,#phase{height:31px}aside{display:block;margin-top:0}h2{font-size:22px;margin:12px 0 .25em}#modes button{font-size:16px}#hint{margin-bottom:13px}#peek{margin:11px 25px 11px 0}td,th{padding:4px 0}header{height:58px}#save,.where span,.where select,summary{font-size:14px}}
+@media(max-width:360px){.sliders{gap:0 6px;grid-template-columns:52px max-content minmax(0,1fr) 52px}#play:before{margin-right:5px}.sliders output,#tick,#deg{font-size:12px}h2{font-size:20px}}
+</style></head><body>
+<main>
+<section class="stage">
+ <header><h1>风鲤</h1><button id="save" title="把这一帧存为 PNG">存下画面 ↘</button></header>
+ <div class="cloth">
+  <canvas id="kite" width="1200" height="840" aria-label="竹竿挂着蓝红两尾鲤鱼。左右拖动转视角，下面也有视角滑杆。"></canvas>
+  <span id="err" role="alert" hidden>没读到模型。请解压全部文件，保留旁边的 A11 目录。</span>
+ </div>
+ <div class="sliders">
+  <button id="play" aria-pressed="false" type="button">吹风</button>
+  <label for="phase">相位</label><input id="phase" type="range" min="0" max="64" step="1" value="8"><output id="tick" for="phase">8 / 64</output>
+  <label for="yaw">视角</label><input id="yaw" type="range" min="-46" max="56" step="1" value="23"><output id="deg" for="yaw">23°</output>
+ </div>
+</section>
+<aside>
+ <section class="question">
+ <div id="modes" role="group" aria-label="选择接线练习">
+ <button data-mode="1">一</button><button data-mode="2">二</button><button data-mode="3">三</button><button data-mode="4">四</button><button data-mode="0">对照</button>
+ </div>
+ <h2 id="ask"></h2><p id="hint"></p>
+ </section>
+ <section>
+ <div class="where"><select id="point" aria-label="观察位置"><option value="0">鱼嘴</option><option value="16">前鳍</option><option value="32">鱼身</option><option value="48">尾根</option><option value="64" selected>鱼尾</option></select><span>位移　/　厘米</span></div>
+ <table aria-label="沿世界方向的位移，厘米"><thead><tr><th></th><th>右</th><th>上</th><th>前</th></tr></thead>
+ <tbody><tr><th>蓝鲤</th><td></td><td></td><td></td></tr><tr><th>红鲤</th><td></td><td></td><td></td></tr></tbody></table>
+ <button id="peek">按住看修正</button>
+ <button id="reset">还原</button>
+ </section>
+ <details id="answer"><summary>看接线</summary><p id="why"></p><p id="test"></p><code id="pair"></code></details>
+</aside>
+<section class="tail">
+ <details>
+ <summary>两件材质怎么核对</summary>
+ <p>蓝鲤取 Unity 函数的世界位移，原顺序是右、上、前，单位米。红鲤取 Unreal 材质节点的偏移，原顺序是前、右、上，单位厘米。这里把两者都换成右、上、前和厘米，再给红鲤加一道指定的接线错误。</p>
+ <p>鱼嘴的 U 为 0，鱼尾为 1。每圈 64 步，点「吹风」后两秒走一圈。拖相位会停在整步。相位 0 时鱼尾向上 11 厘米，16 时向前 20 厘米。视角 0° 正对侧面，前后位移藏在深度里。按住修正或选择对照，检查数值与动作。看完一道换下一道。</p>
+ <p>沿鱼身的权重 w = U²(3 − 2U)。角度 θ = 2π(相位格数 / 64 − U)。向上 11w cosθ 厘米，向前 20w sinθ 厘米。网格每一圈取同一个位移。忽略空气力、骨架和碰撞，衣料的明暗是预览时另算的。</p>
+ </details>
+ <details>
+ <summary>实测数据和模型</summary>
+ <p>画面从 65 × 65 组独立 D3D11 WARP 顶点读数取位移。整步直接读，连续播放在相邻两步间做线性插值。画面由浏览器按三维网格重新光栅化。没有在两台引擎里抓帧。</p>
+ <p><a download href="A11/Carp.fbx">几何 FBX</a>　<a download href="A11/Carp.glb">带贴图 GLB</a>　<a download href="A11/Carp.blend">Blender 源文件</a>　<a download href="A11/Red.png">红鲤纹样</a>　<a download href="A11/Blue.png">蓝鲤纹样</a></p>
+ <p><a href="A11/Unity/Wind.hlsl">Unity 函数</a>　<a href="A11/UE/WorldOffset.hlsl">UE 节点</a>　<a href="A11/Probe.py">逐点复核</a>　<a href="A11/Results.json">误差记录</a></p>
+ </details>
+</section>
+</main>
+<script src="A11/Sky.js"></script>
+<script src="A11/Print.js"></script>
+<script src="A11/Shape.js"></script>
+<script src="A11/Grid.js"></script>
+<script src="A11/Cloth.js"></script>
+<script>
+const $=id=>document.getElementById(id),digits=[...document.querySelectorAll('td')],bs=[...document.querySelectorAll('#modes button')]
+const topics=[
+ ['两条鱼摆到一起了吗？','先用 0° 视角看一圈。再转到 40°，试试只看侧面会漏掉什么。','两份读数先统一到同一个世界方向。UE 的前、右、上，换成右、上、前。Unity 的米乘 100 变成厘米。','停在 16 / 64。鱼尾向前 20 厘米，正侧面看起来几乎没动。选鱼身再读一次，方向相反，幅度减半。','UE = 100 × (前, 右, 上)  // 原量以米计'],
+ ['红鲤也在动吗？','点「吹风」，再把相位拖到 16。看两条鱼的尾尖各往前走了多远。','红鲤少乘了 100。尾巴向前摆 0.2 米，传给世界位置偏移时把这个数直接当成了厘米。两条鱼同向，红鲤只走了百分之一。','保留参数的米制含义，只在输出处换算一次。按住修正看红鲤的尾尖。','UE = 100 × (前, 右, 上)'],
+ ['鱼尾怎么变长了？','把视角归零，相位也调到 0。先看「右」这一列，两条鱼分别往右挪了多少？','只换了长度，沿用了旧的分量顺序。向上的位移被当成了向右，向前又被当成向上。','按住修正。相位为 0 时，尾巴应当只向上抬 11 厘米。以单独三个轴的箭头验收，才能发现这种错误。','(右, 上, 前) → (前, 右, 上)'],
+ ['红鲤慢了多少？','选鱼尾。观察蓝鲤最高点，再找红鲤摆到同一高度的时刻。','红鲤读了前 16 格，相同动作因此晚了四分之一圈。速度并没有变。','这里一圈 2 秒，所以差半秒。统一两边的相位起点，再接各自的时间源。','相位 = 时间（秒）÷ 2 取小数部分'],
+ ['鱼嘴怎么跑了？','把读数切到鱼嘴。它本来绑在绳上，开风时应该往哪边走？','红鲤误把 U 当成 1 − U。固定端和自由端对调，摆动的传播方向也变了。','在 U 为 0 的边圈上查全部顶点，任何相位都应为零。纠正计算用的 U，画纹样的 UV 仍按原样采。','权重 = U × U × (3 − 2U)']
+]
+let wind,mode=1,tick=8,angle=23,playing=false,peeking=false,stamp=0,token=0
+try{wind=Streamers($('kite'))}catch(e){$('err').hidden=false;throw e}
+function showDigits(){
+ let k=+$('point').value
+ for(let j=0;j<2;j++){
+    let pos=wind.read(j,peeking?0:mode,tick,k)
+    for(let a=0;a<3;a++){
+      let x=pos[a]*100
+      digits[j*3+a].textContent=(Math.abs(x)<.005?0:x).toFixed(2)
+    }
+ }
+}
+function paint(){
+ wind.render(tick,peeking?0:mode,angle)
+ showDigits();$('phase').value=Math.round(tick);$('yaw').value=angle
+ $('tick').textContent=Math.round(tick)+' / 64';$('deg').textContent=angle+'°'
+ $('phase').setAttribute('aria-valuetext',Math.round(tick)+' / 64')
+}
+function go(ts){
+ if(!playing)return
+ if(ts-stamp>=1000/36){
+   tick=(tick+Math.min(.12,(ts-stamp)/1000)*32)%64;stamp=ts;paint()
+ }
+ token=requestAnimationFrame(go)
+}
+function play(on){
+ cancelAnimationFrame(token);playing=on
+ $('play').textContent=on?'停风':'吹风';$('play').setAttribute('aria-pressed',String(on))
+ if(on){stamp=performance.now();token=requestAnimationFrame(go)}
+ else{tick=Math.round(tick);paint()}
+}
+function choose(i){
+ mode=i;peeking=false
+ for(let b of bs)b.setAttribute('aria-pressed',String(+b.dataset.mode===mode))
+ $('answer').open=false
+ for(let [j,k] of ['ask','hint','why','test','pair'].entries())$(k).textContent=topics[mode][j]
+ $('peek').hidden=!mode
+ $('peek').textContent='按住看修正'
+ $('point').value=mode===4?'0':'64'
+ tick=[16,8,0,8,16][mode];angle=[0,23,0,32,21][mode]
+ play(false)
+}
+for(let b of bs)b.onclick=()=>choose(+b.dataset.mode)
+$('play').onclick=()=>play(!playing)
+$('phase').oninput=()=>{tick=+$('phase').value;play(false)}
+$('yaw').oninput=()=>{angle=+$('yaw').value;paint()}
+$('point').onchange=showDigits
+$('reset').onclick=()=>choose(mode)
+let origin=null
+$('kite').onpointerdown=e=>{$('kite').setPointerCapture(e.pointerId);origin=[e.clientX,angle]}
+$('kite').onpointermove=e=>{
+ if(!origin)return
+ angle=Math.max(-46,Math.min(56,Math.round(origin[1]+(e.clientX-origin[0])*118/$('kite').getBoundingClientRect().width)))
+ paint()
+}
+$('kite').onlostpointercapture=()=>origin=null
+function peek(b){
+ if(peeking===b)return
+ peeking=b;$('peek').textContent=b?'松开看原样':'按住看修正'
+ paint()
+}
+$('peek').onpointerdown=e=>{e.preventDefault();$('peek').setPointerCapture(e.pointerId);peek(true)}
+$('peek').onlostpointercapture=()=>peek(false)
+$('peek').onpointerup=$('peek').onpointercancel=()=>peek(false)
+$('peek').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();peek(true)}}
+$('peek').onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();peek(false)}}
+$('peek').onblur=()=>peek(false)
+window.addEventListener('blur',()=>peek(false))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)})
+$('save').onclick=()=>{
+ play(false)
+ let a=document.createElement('a')
+ a.download='Carp-'+mode+'-'+Math.round(tick)+'-'+angle+'.png'
+ a.href=$('kite').toDataURL();a.click()
+}
+choose(1)
+</script></body></html>
