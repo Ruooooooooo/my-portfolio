@@ -1,0 +1,200 @@
+{
+  "Quay_Base": {
+    "triangles": 3372,
+    "vertices": 2248,
+    "anchor": [
+      0.125,
+      5.0675,
+      -2.19
+    ]
+  },
+  "Alley": {
+    "triangles": 5256,
+    "vertices": 3482,
+    "anchor": [
+      0.0,
+      1.0,
+      -0.003
+    ]
+  },
+  "Gate": {
+    "triangles": 5688,
+    "vertices": 3775,
+    "anchor": [
+      0.4,
+      6.0,
+      0.0
+    ]
+  },
+  "Store_Paper": {
+    "triangles": 3608,
+    "vertices": 2329,
+    "anchor": [
+      -7.972422,
+      10.5,
+      0
+    ]
+  },
+  "Store_Oil": {
+    "triangles": 3256,
+    "vertices": 2133,
+    "anchor": [
+      8.0,
+      10.5,
+      0
+    ]
+  },
+  "Deck_01": {
+    "triangles": 256,
+    "vertices": 164,
+    "anchor": [
+      4,
+      15,
+      0
+    ]
+  },
+  "Deck_02": {
+    "triangles": 256,
+    "vertices": 164,
+    "anchor": [
+      4,
+      17,
+      0
+    ]
+  },
+  "Deck_03": {
+    "triangles": 256,
+    "vertices": 164,
+    "anchor": [
+      4,
+      19,
+      0
+    ]
+  },
+  "Tower_Apron": {
+    "triangles": 856,
+    "vertices": 544,
+    "anchor": [
+      4.0,
+      25.0,
+      -2.7
+    ]
+  },
+  "Pier_Edges": {
+    "triangles": 3672,
+    "vertices": 2068,
+    "anchor": [
+      0.40000000000000036,
+      21.817,
+      -1.6
+    ]
+  },
+  "Beacon_Body": {
+    "triangles": 3768,
+    "vertices": 2417,
+    "anchor": [
+      4.0,
+      25.5,
+      0
+    ]
+  },
+  "TwinLamp_0": {
+    "triangles": 2,
+    "vertices": 4,
+    "anchor": [
+      3.575,
+      24.0,
+      6.5
+    ]
+  },
+  "TwinLamp_1": {
+    "triangles": 2,
+    "vertices": 4,
+    "anchor": [
+      4.425000000000001,
+      24.0,
+      6.5
+    ]
+  },
+  "Storage": {
+    "triangles": 1464,
+    "vertices": 852,
+    "anchor": [
+      0.21125000000000016,
+      10.456330000000001,
+      0
+    ]
+  },
+  "Cargo_Cart": {
+    "triangles": 888,
+    "vertices": 560,
+    "anchor": [
+      -3.84,
+      10.12,
+      0
+    ]
+  },
+  "Last_Load": {
+    "triangles": 1476,
+    "vertices": 984,
+    "anchor": [
+      1.151207,
+      18.382964,
+      0.0035
+    ]
+  },
+  "Ferry": {
+    "triangles": 446,
+    "vertices": 298,
+    "anchor": [
+      -13.149999999999999,
+      31.5,
+      -0.97
+    ]
+  },
+  "Tidal_Land": {
+    "triangles": 6644,
+    "vertices": 4389,
+    "anchor": [
+      -25.25,
+      15.0,
+      -3.33
+    ]
+  },
+  "Marsh_Growth": {
+    "triangles": 460,
+    "vertices": 1380,
+    "anchor": [
+      -10.81571,
+      10.584775,
+      -0.97
+    ]
+  },
+  "Estuary_Water": {
+    "triangles": 1308,
+    "vertices": 733,
+    "anchor": [
+      0.0,
+      31.5,
+      -0.75
+    ]
+  },
+  "Far_Banks": {
+    "triangles": 504,
+    "vertices": 504,
+    "anchor": [
+      0.0,
+      12.0,
+      -1.92
+    ]
+  },
+  "Opposite_Village": {
+    "triangles": 3580,
+    "vertices": 2186,
+    "anchor": [
+      0.0,
+      17.75,
+      -2.41
+    ]
+  }
+}

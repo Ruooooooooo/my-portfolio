@@ -1,0 +1,930 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>汐灯渡　·　旧埠组装与灯光</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+body{max-width:1440px;padding-top:12px}main{grid-template-columns:minmax(0,2.48fr) minmax(308px,1fr)}nav{gap:5px}button,select{padding:5px 9px;font-size:14px}label{font-size:14px;margin:8px 0}aside details{border-top:1px solid #bbc8c1;margin-top:9px;padding-top:7px}summary{font-size:16px;color:#17635e;font-weight:700;cursor:pointer}.pairs{display:grid;grid-template-columns:1fr 1fr;column-gap:11px}.pairs label{margin:2px 0}.walk{display:flex;gap:3px 18px;flex-wrap:wrap}.walk nav{margin:5px 0}#legend span{display:inline-block;padding-left:4px;margin-right:8px;font-size:13px}#view{touch-action:none;cursor:grab;background:#234450;aspect-ratio:16/9}#view:active{cursor:grabbing}#msg{font-size:14px;color:#90532d}#stats{padding:10px;line-height:1.6}#original{width:100%;margin-top:9px}[aria-pressed=true]{background:#255358;color:white}article{min-width:0;align-self:start;position:sticky;top:0} @media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}article{position:static}input[type=range]{height:24px}}#local{font-size:13px;background:#efeee0;padding:6px 12px;margin:9px 0}#local nav{margin:3px 0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">184—185</em><span class="title">汐灯渡</span><span class="note">旧埠组装与灯光</span></h1>
+<main><article>
+<canvas id="view" width="1152" height="648" tabindex="0" aria-label="实时渡口，拖动画面转头，方向键转头，WASD 按步行走"></canvas>
+<nav class="shots" id="shots" aria-label="固定观察点"></nav>
+<label>检视路线，从巷口到塔脚<output id="step"></output><input id="road" type="range" min="0" max="100" value="0"></label>
+<div class="walk"><nav><button data-key="ArrowLeft">左转</button><button data-key="ArrowRight">右转</button><button data-key="ArrowUp">抬头</button><button data-key="ArrowDown">低头</button></nav>
+<nav><button data-key="a">左移</button><button data-key="w">向前</button><button data-key="s">退后</button><button data-key="d">右移</button></nav></div>
+<p id="msg" role="status"></p><p id="stats"></p>
+<nav><button id="photo" class="primary">存当前 PNG</button><button id="pin">留作对照</button><button id="back" disabled>回到对照</button><button id="export">存机位单</button><button id="read">读入</button><input type="file" accept=".json" id="file" hidden></nav>
+<div id="local"><nav><button id="measure">测双窗和周边</button><button id="saveLight">存读数</button></nav><p id="readout" role="status">按完整画面计算。只取清晰可见的双窗内部与离它 3 至 9 像素的方形环带，读数为 0 至 255 的显示值。</p></div><details id="previous"><summary>上一幅对照与参数</summary><img id="original" hidden alt="留存的上一张"><p id="memo">点「留作对照」冻结当前结果。</p></details>
+</article><aside>
+<label>观察层<select id="debug"><option value="0">完整画面</option><option value="1">材质原色</option><option value="2">摆放分组</option><option value="3">主光与遮挡</option><option value="4">只看双窗</option><option value="5">显示灰度</option></select></label>
+<div id="legend" hidden></div>
+<details open><summary>184　组装</summary>
+<label>阶段<select id="stage"><option value="0">空间大块</option><option value="1">结构模块</option><option value="2">设施和货物</option><option value="3" selected>生活痕迹</option></select></label>
+<div class="pairs">
+<label>改后门洞<input id="fix" type="checkbox" checked></label><label>车堵桥头<input id="block" type="checkbox"></label>
+<label>来船靠岸<input id="docked" type="checkbox"></label><label>西堤开槽<input id="open" type="checkbox" checked></label>
+</div>
+<label>对岸屋顶简化<input id="simple" type="checkbox" checked></label>
+</details>
+<details open><summary>185　照明</summary>
+<label>天气预设<select id="sky"></select></label>
+<div id="sliders"></div>
+<div class="pairs"><label>投影<input id="shadow" type="checkbox" checked></label><label>平面反射<input id="reflect" type="checkbox" checked></label></div>
+</details>
+<details><summary>相机</summary><div id="camera"></div><p>拖动转头，WASD 单步 0.32 m。总览、西滩是固定高位。路线用于检查原设计，允许穿过后来故意插入的货车，步行时会被拦下。</p></details>
+</aside></main>
+<footer><small>本页仅在操作时绘制。眼位、参数与模块均可保存。亮部计数为读回画面里加权显示值大于 226 的像素。阴影贴图仅在光向或几何变化后重画，统计为当前一次绘制的程序提交量。浏览器需支持 WebGL 2，着色用于艺术判断，灯光强度为教学相对值。</small></footer>
+<script>
+const GatePlan=(()=>{
+ const lamps=[[3.3,3.85,6.5,7.9],[4.15,4.7,6.5,7.9]]
+ const first={x:0,y:1.6,z:0,mid:0,width:2.4,head:3.2}
+ const edit={...first,mid:.4,head:3.6}
+ const map={axes:'X east, Y up, Z north, metres',gate:[5.8,6.2],entry:[-1.8,-3,1.8,5.8],court:[-6,6.2,6,15],path:[2,15,6,21],platform:[0,21,8,29],tower:[2.5,24,5.5,27],stores:[[-10,7,-6,14],[6,7,10,14]],lamps,plane:24}
+ function scan(q){
+  let {x,y,z,mid,width,head}=q
+  if(![x,y,z,mid,width,head].every(Number.isFinite)||z>=5.8||width<=0||head<=0)throw Error('相机须在门南，门洞为正。')
+  let left=mid-width/2,right=mid+width/2
+  let planes=map.gate.map(Z=>{
+   let t=(Z-z)/(map.plane-z)
+   return {Z,t,center:[x+(4-x)*t,y+(7.2-y)*t],range:[x+(3.3-x)*t,x+(4.7-x)*t,y+(6.5-y)*t,y+(7.9-y)*t],
+    bound:[x+(left-x)/t,x+(right-x)/t,y+(0-y)/t,y+(head-y)/t]}
+  })
+  let shown=lamps.map(([l,r,b,u])=>{
+   let low=(i,V)=>Math.max(V,...planes.map(v=>v.bound[i]))
+   let high=(i,V)=>Math.min(V,...planes.map(v=>v.bound[i]))
+   let rect=[low(0,l),high(1,r),low(2,b),high(3,u)]
+   let amount=Math.max(0,rect[1]-rect[0])*Math.max(0,rect[3]-rect[2])/((r-l)*(u-b))
+   return {rect,amount,center:planes.every(v=>(l+r)/2>=v.bound[0]&&(l+r)/2<=v.bound[1]&&(b+u)/2>=v.bound[2]&&(b+u)/2<=v.bound[3])}
+  })
+  let margin=Math.min(...planes.flatMap(({range:v})=>[v[0]-left,right-v[1],head-v[3],v[2]]))
+  return {left,right,planes,shown,margin}
+ }
+ function span(q,xs=[-.45,0,.45],ys=[1.4,1.6,1.9],zs=[0,2,4]){
+  let checks=[]
+  for(let z of zs)for(let y of ys)for(let x of xs){
+   const r=scan({...q,x,y,z})
+   checks.push({x,y,z,margin:r.margin,amount:r.shown.map(i=>i.amount)})
+  }
+  return {tests:checks.length,full:checks.filter(t=>t.margin>=-1e-8).length,worst:checks.reduce((p,t)=>t.margin<p.margin?t:p),checks}
+ }
+ return {first,edit,map,lamps,scan,span}
+})()
+if(typeof module!=='undefined')module.exports=GatePlan
+const Marsh=(()=>{
+ const X=-39,Z=-5,W=51,H=41,N=W*H
+ const seq=[-180,-170,-140,-105,-75,-50,-40,-50,-75,-105,-140,-170]
+ function cell(x,z){return (z-Z)*W+x-X}
+ function where(i){return [X+i%W,Z+Math.floor(i/W)]}
+ function terrain(open){
+  let h=[],kind=[]
+  for(let i=0;i<N;i++){
+   let [x,z]=where(i),bed=24-8.5*z+16*Math.sin(.6*x+.14*z)+12*Math.cos(.57*z),what='silt'
+   if(x<-32&&z<19){bed+=Math.max(0,(-32-x)*21+(12-z)*5);what='rock'}
+   if(x>=-11){bed=z<=15?0:-200-7*(z-16);what=z<=15?'quay':'channel'}
+   if(x===-12&&z<=15){bed=24;what='wall'}
+   if(x>=-31&&x<=-19&&z>=7&&z<=15){
+    if(x===-31||x===-19||z===7||z===15){bed=20;what='bank'}
+    else{bed=-130+1.5*(x+25)**2+2*(z-11)**2;what='hollow'}
+   }
+   if(x===-25&&z>=15&&z<=23&&(open||z>15)){bed=-80-(z-15)*12;what='cut'}
+   if(x===-25&&z>23)bed=Math.min(-176,bed)
+   h.push(Math.round(bed));kind.push(what)
+  }
+  return {h,kind,open}
+ }
+ function flood(t,level){
+  let {h}=t,isWet=new Uint8Array(N),q=[]
+  const enter=i=>{if(!isWet[i]&&h[i]<=level){isWet[i]=1;q.push(i)}}
+  for(let i=N-W;i<N;i++)enter(i)
+  for(let a=0;a<q.length;a++){
+   let i=q[a]
+   if(i>=W)enter(i-W)
+   if(i<N-W)enter(i+W)
+   if(i%W!==0)enter(i-1)
+   if(i%W<W-1)enter(i+1)
+  }
+  return isWet
+ }
+ function make(open=false,level=-75){
+  const t=terrain(open),wet=Array.from(flood(t,level)),visits=new Array(N).fill(0)
+  for(let j of seq)flood(t,j).forEach((m,i)=>visits[i]+=m)
+  let cells=t.h.map((h,i)=>{
+   let [x,z]=where(i),kind=t.kind[i],hits=visits[i]
+   let band=kind==='quay'||kind==='wall'?'built':kind==='rock'&&h>0?'rock':hits>=10?'bed':hits>=6?'mud':hits>0?'edge':h<=level?'closed':'dry'
+   let site=hits>=2&&hits<=5&&kind==='silt'
+   let lane=x>-15||Math.abs(x+25)<2||z>20
+   return {x,z,h,kind,wet:!!wet[i],below:h<=level,hits,band,site,place:site&&!lane}
+  })
+  return {open,level,tide:seq,cells}
+ }
+ function summary(m){
+  let c=m.cells,n=filter=>c.filter(filter).length
+  return {wet:n(s=>s.wet),wrong:n(s=>s.below&&!s.wet),inside:n(s=>s.kind==='hollow'&&s.wet),site:n(s=>s.site),place:n(s=>s.place)}
+ }
+ return {X,Z,W,H,N,seq,cell,where,terrain,flood,make,summary}
+})()
+if(typeof module!=='undefined')module.exports=Marsh
+const Quay=(()=>{
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k)
+ const dot=(a,b)=>a.reduce((t,v,i)=>t+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+ const norm=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>add(mul(a,1-t),mul(b,t))
+ const up=[0,1,0],tau=Math.PI*2
+ const boards=['#916039','#996842','#805233','#946743','#825737','#a07046']
+ const wood='#703f29',umber='#452a20',indigo='#284051',tile='#374653',brick='#956041',cream='#e6d5a9',linen='#ead4a7',lacquer='#be4526',stone='#978876',rope='#c89a5e',moss='#6b7949'
+ const tint=['#607a82','#b68648','#cc6443','#279080','#434952','#953b26','#8da69d','#bbd582']
+ const defaults={stage:3,fix:true,block:false,docked:false,open:true,simple:true}
+ function make(opts={}){
+  const state={...defaults,...opts},gate=state.fix?GatePlan.edit:GatePlan.first
+  let seed=973
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  let items=[],bounds=[],item
+  function group(name,layer){item={name,layer,faces:[]};items.push(item)}
+  function tri(a,b,c,color,flag=0,dir){
+   let n=cross(sub(b,a),sub(c,a))
+   if(Math.hypot(...n)<1e-7)return
+   if(dir&&dot(n,dir)<0){let tmp=b;b=c;c=tmp}
+   item.faces.push([...a,...b,...c,color,flag])
+  }
+  function quad(a,b,c,d,color,flag=0,dir){tri(a,b,c,color,flag,dir);tri(a,c,d,color,flag,dir)}
+  function prism(p,U,V,W,col,flag=0){
+   let v=[]
+   for(let i=0;i<8;i++)v.push(add(p,add(mul(U,i&1?1:-1),add(mul(V,i&2?1:-1),mul(W,i&4?1:-1)))))
+   for(let [a,b,c,d] of [[0,4,6,2],[1,3,7,5],[2,6,7,3],[0,1,5,4],[0,2,3,1],[4,5,7,6]]){
+    quad(v[a],v[b],v[c],v[d],col,flag,sub(v[a],p))
+   }
+  }
+  function box(x,y,z,w,h,d,col,flag=0,ang=0){
+   let c=Math.cos(ang),s=Math.sin(ang)
+   prism([x,y,z],[c*w*.5,0,s*w*.5],[0,h*.5,0],[-s*d*.5,0,c*d*.5],col,flag)
+  }
+  function beam(a,b,w,h,col,flag=0){
+   let axis=norm(sub(b,a)),v=norm(cross(Math.abs(axis[1])<.95?up:[1,0,0],axis)),y=cross(axis,v)
+   prism(mix(a,b,.5),mul(v,w/2),mul(y,h/2),mul(sub(b,a),.5),col,flag)
+  }
+  function cyl(a,b,r,col,N=8,flag=0,rt=r){
+   let k=norm(sub(b,a)),i=norm(cross(Math.abs(k[1])<.9?up:[1,0,0],k)),j=cross(k,i)
+   function point(t){return add(mul(i,Math.cos(t)),mul(j,Math.sin(t)))}
+   for(let l=0;l<N;l++){
+    let u=point(l*tau/N),v=point((l+1)*tau/N),A=add(a,mul(u,r)),B=add(a,mul(v,r)),C=add(b,mul(v,rt)),D=add(b,mul(u,rt))
+    quad(A,B,C,D,col,flag,u);tri(A,B,a,col,flag,mul(k,-1));tri(C,D,b,col,flag,k)
+   }
+  }
+  function post(x,z,lo,hi,r,col=wood,n=8){cyl([x,lo,z],[x,hi,z],r,col,n)}
+  function ring(x,y,z,r,w,col,n=16,axis=0){
+   let fn=t=>{let a=Math.cos(t)*r,b=Math.sin(t)*r;return axis===0?[x,y+a,z+b]:axis===1?[x+a,y,z+b]:[x+a,y+b,z]}
+   for(let i=0;i<n;i++)beam(fn(i*tau/n),fn((i+1)*tau/n),w,w,col)
+  }
+  function roof(x,y,z,hw,hd,rise,peak,axis=0,col=tile,ends=true){
+   const P=(a,b,c)=>axis?[x+c,y+b,z+a]:[x+a,y+b,z+c]
+   if(state.simple&&item.name==='Opposite_Village'){
+    for(let k of [-1,1]){
+     let a=P(-hw,.07,k*hd),b=P(hw,.07,k*hd),c=P(peak,rise,0),d=P(-peak,rise,0)
+     quad(a,b,c,d,col,0,up)
+     tri(P(k*hw,.07,-hd),P(k*hw,.07,hd),P(k*peak,rise,0),tile,0,up)
+    }
+    return
+   }
+   const cold=state.stage===0?'#879695':col
+   for(let sign of [-1,1]){
+    let at=(u,t)=>P(u*(peak+(hw-peak)*t),rise*((1-t)**1.45)+Math.pow(Math.abs(u),4)*t*t*.36,t*hd*sign)
+    for(let i=0;i<8;i++)for(let j=0;j<3;j++){
+     let a=i*.25-1,b=a+.25,l=j/3,h=l+1/3
+     quad(at(a,l),at(b,l),at(b,h),at(a,h),cold,0,up)
+     if(j===2)beam(at(a,h),at(b,h),.115,.14,umber)
+     if(state.stage>=2){
+      for(let q of [a,(a+b)/2])beam(at(q,l),at(q,h),.043,.05,indigo)
+     }
+    }
+    for(let k of [-1,1])for(let j=0;j<3;j++)beam(at(k,j/3),at(k,(j+1)/3),.11,.11,indigo)
+   }
+   if(ends)for(let side of [-1,1]){
+    let pt=(t,u)=>P(side*(peak+(hw-peak)*t),rise*((1-t)**1.45)+Math.pow(Math.abs(u),4)*t*t*.36,t*hd*u)
+    for(let m=0;m<3;m++)for(let k=-3;k<3;k++){
+     let A=pt(m/3,k/3),B=pt((m+1)/3,k/3),C=pt((m+1)/3,(k+1)/3),D=pt(m/3,(k+1)/3)
+     quad(A,B,C,D,cold,0,up)
+     if(m===2)beam(B,C,.11,.13,umber)
+     if(k&&state.stage>=2)beam(A,B,.042,.046,indigo)
+    }
+   }
+   beam(P(-peak-.12,rise+.03,0),P(peak+.12,rise+.03,0),.18,.17,indigo)
+   if(state.stage>0)for(let k of [-1,1])beam(P(k*peak,rise+.04,0),P(k*(peak+.29),rise+.21,0),.105,.14,indigo)
+  }
+  function rail(a,b){
+   let n=Math.ceil(Math.hypot(...sub(b,a))/1.55)
+   for(let i=0;i<=n;i++){
+    let p=mix(a,b,i/n);post(p[0],p[2],p[1]-.1,p[1]+.94,.067,wood)
+    if(state.stage>=2)post(p[0],p[2],p[1]+.85,p[1]+.91,.077,rope)
+   }
+   for(let h of [.42,.78])beam(add(a,[0,h,0]),add(b,[0,h,0]),.08,.075,wood)
+  }
+  function lantern(x,y,z,w=.42){
+   post(x,z,y+.22*w/.42,y+.57*w/.42,.017,umber,6)
+   for(let k of [-1,1])post(x,z,y+k*w*.61-.05,y+k*w*.61+.05,w*.43,umber,10)
+   cyl([x,y-w*.55,z],[x,y+w*.55,z],w*.52,'#ff9339',10,4)
+   post(x,z,y-w*1.15,y-w*.61,.025,lacquer)
+  }
+  function crate(x,y,z,w,h,d,col,rot=0){
+   box(x,y+h/2,z,w,h,d,col,0,rot)
+   for(let m of [-1,1]){
+    box(x,y+h*(.5+.4*m),z,w+.035,.08,d+.035,umber,0,rot)
+    let c=Math.cos(rot),s=Math.sin(rot)
+    for(let a of [-1,1])box(x+m*w*.3*c-a*d*.505*s,y+h/2,z+a*d*.505*c+m*w*.3*s,.045,h,.03,rope,0,rot)
+   }
+  }
+  function bollard(x,z,r=.12){
+   post(x,z,-1.6,.53,r,umber,10)
+   for(let j of [.18,.23,.28])post(x,z,j,j+.043,r+.013,rope,10)
+   post(x,z,.50,.56,r+.012,wood,10)
+  }
+  function block(x1,z1,x2,z2,label){bounds.push({x1,z1,x2,z2,label})}
+
+  const left=gate.mid-gate.width/2,right=gate.mid+gate.width/2
+  group('Quay_Base',0)
+  box(0,-1.1,5,22,2.18,20,stone)
+  if(state.stage){
+   for(let k=0;k<14;k++){
+    let v=-10.75
+    for(let j=0;j<12;j++){
+     let w=1.79
+     box(v+w/2,-.053,14.18-k*1.36,w-.017,.106,1.346,['#a9977f','#b1a087','#ab9b86','#a59881'][Math.floor(rand()*4)])
+     v+=w
+    }
+   }
+   for(let i=0;i<22;i++)box(i-10.5,-.15,14.86,.99,.305,.30,'#908472')
+   if(state.stage>=2)for(let i=0;i<45;i++)for(let y of [-.48,-.83])box(i*.5-11+(y===-.48?.25:0),y,15,.487,.337,.27,y===-.48?'#786f61':'#50574b')
+  }
+  group('Alley',1)
+  for(let k of [-1,1]){
+   box(k*2,1.88,1,.4,3.76,10,cream)
+   box(k*1.95,.347,1,.41,.7,10,stone)
+   if(state.stage){
+    roof(k*2,3.79,1,5.2,.56,.37,4.9,1)
+    for(let z of [-3,0,3,5.6])box(k*1.83,1.95,z,.18,3.9,.18,wood)
+    box(k*1.85,3.59,1,.2,.18,10,wood)
+   }
+  }
+  if(state.stage>=2){
+   for(let k of [-1,1])for(let i=0;i<2;i++){
+    let z=1.2+2.76*i
+    for(let h of [1.42,2.66])box(k*1.76,h,z,.13,.09,1.31,wood)
+    box(k*1.788,2.04,z,.044,1.22,1.26,'#493a2c')
+    for(let j=-4;j<=4;j++)box(k*1.728,2.04,z+j*.141,.074,1.19,.038,boards[0])
+    for(let j of [-1,1])box(k*1.727,2.04,z+j*.599,.096,1.34,.071,wood)
+    box(k*1.709,2.04,z,.05,.049,1.26,wood)
+   }
+  }
+  group('Gate',1)
+  for(let [a,b] of [[-11,left],[right,11]]){
+   box((a+b)/2,2.14,6,b-a,4.28,.4,cream)
+   box((a+b)/2,.285,6,b-a,.57,.46,stone)
+   block(a,5.8,b,6.2,'Gate')
+  }
+  box(gate.mid,(4.28+gate.head)/2,6,gate.width,4.28-gate.head,.4,wood)
+  if(state.stage){
+   for(let x of [left-.108,right+.108]){
+    box(x,2.09,6,.21,4.18,.505,wood)
+    for(let y of [.12,.36,3.25])box(x,y,6,.21,.065,.545,'#463929')
+   }
+   for(let k of [-1,1])roof(k*6,4.34,6,5.16,.77,.44,4.86,0,tile,false)
+   for(let side of [-1,1]){
+    for(let j=0;j<3;j++){
+     let X=gate.mid+side*(1.76+j*2.66)
+     box(X,2.12,6,.103,4.24,.445,wood)
+    }
+   }
+   roof(gate.mid,4.42,6,2.22,1.08,.86,1.63,0,indigo)
+   box(gate.mid,4.341,6,3.27,.179,1.06,wood)
+   for(let z of [5.741,6.259])box(gate.mid,4.068,z,3.3,.26,.1,lacquer)
+  }
+  group('Store_Paper',1)
+  for(let k of [-1,1]){
+   if(k===1)group('Store_Oil',1)
+   let x=8*k,tint=k===-1?'#e2c995':'#b08965'
+   box(x,1.79,10.5,4,3.58,7,tint)
+   block(x-2,7,x+2,14,'Store')
+   if(!state.stage)continue
+   roof(x,3.6,10.5,4.04,2.84,1.74,3.1,1)
+   box(x,3.64,10.5,4,.65,6.7,wood)
+   for(let z of [7,9,12,14]){
+    post(5.54*k,z,.06,3.63,.112,wood)
+    post(5.54*k,z,.02,.28,.18,stone)
+    box(5.94*k,3.37,z,1.19,.13,.13,wood)
+    block(5.54*k-.13,z-.13,5.54*k+.13,z+.13,'Column')
+   }
+   for(let y of [.22,3.08,3.48])box(5.95*k,y,10.5,.23,.16,7.03,wood)
+   box(5.955*k,1.55,10.5,.14,2.89,2.84,umber)
+   for(let j=0;j<7;j++)box(5.85*k,1.49,9.3+j*.4,.074,2.72,.382,boards[(j+(k===1?0:2))%6])
+   if(state.stage>=2){
+    for(let y of [.53,2.49])box(5.8*k,y,10.5,.082,.092,2.86,umber)
+    for(let z of [8,13]){
+     box(5.94*k,1.91,z,.13,1.34,1.37,k===1?'#45342e':'#c38448')
+     for(let m=0;m<7;m++)box(5.86*k,1.94,z-.61+m*.201,.072,1.36,.035,wood)
+     for(let h of [1.28,1.92,2.58])box(5.865*k,h,z,.08,.045,1.37,wood)
+    }
+    box(5.38*k,3.44,10.5,.087,.15,7,umber)
+    for(let m=0;m<4;m++){
+     let z=9.49+m*.68
+     box(5.34*k,2.91,z,.046,.86-(m%2)*.14,.657,k===1?indigo:'#bf4e2f')
+     box(5.308*k,2.65,z,.032,.021,.616,linen)
+     for(let j of [-1,1]){
+      beam([5.3*k,2.79,z],[5.3*k,2.94,z+j*.151],.015,.039,linen)
+      beam([5.3*k,3.09,z],[5.3*k,2.94,z+j*.151],.015,.039,linen)
+     }
+    }
+    for(let z of [7.35,13.65])beam([5.56*k,2.73,z],[6.12*k,3.47,z],.115,.105,wood)
+    if(k===-1){lantern(-5.26,2.55,8,.43);lantern(-5.27,2.5,12.81,.38)}
+   }
+  }
+  for(let [label,X,Z,w,d] of [['Deck_01',4,16,4,2],['Deck_02',4,18,4,2],['Deck_03',4,20,4,2],['Tower_Apron',4,25,8,8]]){
+   group(label,2)
+   if(!state.stage){box(X,-.176,Z,w,.35,d,wood);continue}
+   for(let x of [-1,1]){
+    let A=X+x*(w/2-.32)
+    box(A,-.23,Z,.27,.25,d,umber)
+    for(let j=0;j<d;j+=2)post(A,Z-d*.5+j+.24,-2.7,-.21,.196,umber)
+   }
+   for(let j=0;j<d*4;j++)box(X,-.059,Z-d*.5+j*.25+.125,w,.118,.242,boards[(j*7+Math.round(Z)*3)%6])
+   if(state.stage>=2){
+    for(let k of [-1,1])for(let j=0;j<d;j++)box(X+k*(w/2-.32),.002,Z-d*.5+j+.22,.078,.012,.078,umber)
+    if(label!=='Tower_Apron'){
+     for(let k of [-1,1])beam([X+k*1.68,-1.5,Z-.76],[X+k*1.68,-.29,Z+.63],.16,.136,wood)
+    }
+   }
+  }
+  if(state.stage){
+   group('Pier_Edges',2)
+   for(let a of [2.1,5.9])rail([a,0,15.03],[a,0,20.95])
+   for(let a of [.1,7.9])rail([a,0,21.1],[a,0,28.9])
+   rail([.13,0,28.92],[7.87,0,28.92]);rail([.13,0,21.1],[1.83,0,21.1]);rail([6.17,0,21.1],[7.87,0,21.1])
+   for(let x of [-8,-5,-1,1.45,6.45,8.8])bollard(x,14.77)
+  }
+  group('Beacon_Body',3)
+  box(4,3.025,25.5,3,6.05,3,cream)
+  box(4,7.082,25.51,2.77,2.29,2.88,indigo)
+  block(2.5,24,5.5,27,'Tower')
+  if(state.stage){
+   for(let i=0;i<8;i++)box(4,1.175+i*.5,23.965,2.99,.042,.105,i%3?stone:wood)
+   for(let x of [2.5,5.5])for(let z of [24,27])box(x,3,z,.18,6,.18,wood)
+   for(let k of [-1,1]){
+    box(4+k*.114,1.18,23.639,.053,.267,.058,'#d3a14b')
+    ring(4+k*.141,1.09,23.597,.078,.025,'#d3a14b',8,2)
+   }
+   box(4,.29,25.5,3.29,.58,3.29,stone)
+   box(4,1.18,23.83,1.29,2.36,.12,umber)
+   for(let i=0;i<6;i++)box(3.52+i*.192,1.08,23.75,.18,2.16,.083,boards[i])
+   for(let y of [.32,1.88])box(4,y,23.69,1.06,.075,.063,umber)
+   box(4,2.49,23.77,1.63,.18,.55,wood)
+   box(4,5.6,25.5,3.83,.25,3.83,umber)
+   for(let x of [2.38,3.38,4.62,5.62])beam([x,5.56,23.69],[x,4.92,24.36],.12,.142,wood)
+   if(state.stage>=2){
+    for(let k of [-1,1])rail([4+1.86*k,5.64,23.66],[4+1.86*k,5.64,27.36])
+    for(let x of [3.175,4,4.825])box(x,7.196,24.006,.091,1.62,.117,wood)
+    for(let x of [2.63,5.37])for(let z of [24.09,26.92])post(x,z,5.77,8.29,.095,lacquer)
+    for(let y of [6.422,7.974])box(4,y,24,1.87,.132,.07,lacquer)
+    for(let x of [2.595,5.405])for(let z of [25,26])box(x,7.18,z,.09,1.32,.56,'#ca6c2a',2)
+   }
+   box(4,8.226,25.5,3.37,.23,3.37,umber)
+   for(let k of [-1,1]){
+    box(4+1.639*k,8.074,25.5,.17,.16,3.41,lacquer)
+    beam([4+k*1.39,8.3,23.87],[4+k*1.817,8.444,23.55],.12,.12,wood)
+   }
+   roof(4,8.35,25.5,2.27,2.27,1.39,.315)
+   post(4,25.5,9.67,10.61,.075,umber)
+   for(let h of [9.91,10.18,10.37])post(4,25.5,h,h+.09,.14,rope,10)
+  }
+  for(let [j,[l,r,lo,hi]] of GatePlan.lamps.entries()){
+   group('TwinLamp_'+j,3);quad([l,lo,24],[l,hi,24],[r,hi,24],[r,lo,24],'#ffb456',1,[0,0,-1])
+  }
+  if(state.stage>=2){
+   group('Storage',4)
+   for(let i=0;i<4;i++){
+    let x=4.62+(i%2)*.76,z=12.86+(i>>1)*.88
+    cyl([x,0,z],[x,.86,z],.346,wood,12,0,.329)
+    for(let y of [.14,.59,.73])post(x,z,y,y+.054,.355,umber,12)
+    post(x,z,.86,.91,.315,boards[3],12)
+   }
+   block(4.25,12.5,5.77,14.16,'Casks')
+   crate(-4.63,0,13.23,1.33,.83,1.18,boards[0])
+   crate(-4.69,.85,13.24,.98,.58,.83,boards[2],.15)
+   block(-5.34,12.53,-3.84,13.86,'Paper')
+   for(let j=0;j<4;j++)crate(-4.84+j*.76,0,7.3,.73,.56,.81,boards[j],(j-1)*.087)
+   block(-5.3,6.82,-2.04,7.84,'Boxes')
+   group('Cargo_Cart',4)
+   let px=state.block?3.32:-3.84,pz=state.block?13.38:10.12
+   block(px-.91,pz-1.5,px+.91,pz+1.5,'Cart')
+   for(let k of [-1,1]){
+    beam([px+k*.5,.615,pz+1.28],[px+k*.5,.71,pz-1.46],.095,.113,wood)
+    ring(px+k*.837,.49,pz+.35,.456,.064,umber)
+    for(let a=0;a<8;a++)beam([px+k*.837,.49,pz+.35],[px+k*.837,.49+.456*Math.sin(a*tau/8),pz+.35+.456*Math.cos(a*tau/8)],.036,.045,wood)
+    box(px+k*.648,.89,pz+.38,.081,.24,1.88,wood)
+    for(let z of [pz-.5,pz+1.25])box(px+k*.627,.94,z,.052,.72,.075,wood)
+   }
+   box(px,.72,pz+.35,1.45,.136,1.94,wood)
+   beam([px-.9,.49,pz+.35],[px+.9,.49,pz+.35],.132,.132,wood)
+   for(let k of [-1,1])beam([px+k*.5,.62,pz-.73],[px+k*.5,.01,pz-.93],.08,.08,wood)
+   if(!state.docked){
+    crate(px,.8,pz+.58,1.14,.82,1.08,'#d9bf8a',.04)
+    crate(px+.195,1.63,pz+.51,.69,.42,.64,'#c5945d')
+   }
+   if(state.stage>=3){
+    group('Last_Load',5)
+    if(!state.docked){
+     for(let i=0;i<6;i++)ring(-1.67,.042+.035*i,14.19,.39-i*.032,.05,rope,16,1)
+     beam([-1.3,.075,14.25],[-1,.21,14.68],.048,.048,rope)
+     for(let k of [-1,1]){
+      let pt=[4+1.114*k,.069,23.16],top=[4+1.114*k,1.51,23.9]
+      beam(pt,top,.55,.084,boards[k+2])
+      for(let t of [.16,.84]){let p=mix(pt,top,t);box(p[0],p[1],p[2]-.047,.576,.104,.068,umber)}
+     }
+     for(let i=0;i<20;i++)box(-3+rand()*1.85,.008,14-rand()*.99,.044,.009,rand()*.63,boards[5],0,.43)
+    }
+    else{
+     for(let x of [-2.98,-1.65])crate(x,0,14,1,.7,.89,'#ac8850',.1)
+     block(-3.69,13.35,-.98,14.54,'Unload')
+     beam([-1,.27,14.77],[.09,-.17,16.5],.056,.056,rope)
+     beam([-5,.27,14.77],[-5.32,-.17,16.5],.056,.056,rope)
+    }
+   }
+  }
+  if(state.stage>=2){
+   group('Ferry',5)
+   const bx=state.docked?-2.5:-13.15,bz=state.docked?16.96:31.5
+   for(let k of [-1,1]){
+    for(let x=-4;x<4;x++){
+     let Q=(x,t)=>[bx+x,-.97+t*(.83+(.012*x*x)),bz+k*(.46+.56*t)*(1-.036*x*x)]
+     quad(Q(x,0),Q(x+1,0),Q(x+1,1),Q(x,1),wood,0,[0,0,k])
+     beam(Q(x,1),Q(x+1,1),.092,.12,lacquer)
+    }
+    box(bx+3.97*k,-.47,bz,.087,.924,1,wood)
+   }
+   box(bx,-.29,bz,7.86,.18,1.46,wood)
+   for(let x of [-1.76,.92]){
+    for(let k of [-1,1])post(bx+x,bz+k*.75,-.25,1.22,.054,umber)
+   }
+   for(let k of [-1,1])beam([bx-.42,1.19,bz+k*.98],[bx-.42,1.62,bz],3.44,.081,boards[0])
+   post(bx+1.61,bz,-.21,4.34,.055,wood)
+   quad([bx+1.52,1.73,bz],[bx+1.52,4.02,bz],[bx-.46,2.92,bz],[bx-.9,1.92,bz],linen,0,[0,0,-1])
+   if(state.docked)lantern(bx+2.7,.74,bz,.43)
+  }
+  group('Tidal_Land',6)
+  let land=Marsh.make(state.open,-75)
+  for(let s of land.cells){
+   if(s.x>=-11)continue
+   let x=s.x-.5,z=s.z-.5,y=s.h/100
+   let col=s.kind==='rock'?'#786d5b':s.kind==='bank'?'#a48c5e':s.hits>6?'#8a7858':s.kind==='silt'?'#687746':'#ac9968'
+   quad([x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1],col,0,up)
+   if(s.x===-12&&s.z<=15)quad([-11.5,y,z],[-11,y,z],[-11,y,z+1],[-11.5,y,z+1],stone,0,up)
+   for(let [dx,dz] of [[1,0],[0,1]]){
+    if(s.z+dz>35)continue
+    let h=land.cells[Marsh.cell(s.x+dx,s.z+dz)].h/100
+    if(Math.abs(h-y)<.001)continue
+    quad([x+dx,y,z+dz],[x+1,y,z+1],[x+1,h,z+1],[x+dx,h,z+dz],stone,0,mul([dx,0,dz],y>h?1:-1))
+   }
+  }
+  if(state.stage>=2){
+   group('Marsh_Growth',7)
+   for(let s of land.cells)if(s.place)for(let i=0;i<10;i++){
+    let x=s.x+(rand()-.5)*.95,z=s.z+(rand()-.5)*.95,y=s.h/100,r=rand()*.3+.18
+    tri([x-.04,y,z],[x+.05,y,z],[x+.05+rand()*.14,y+r,z+.09],rand()>.4?moss:'#baac63',0,[0,.5,-1])
+   }
+   for(let side of [-1,1])for(let i=0;i<85;i++){
+    let x=side*(6.54+rand()*4.3),z=14+rand()*.65,y=rand()*.83
+    tri([x-.035,0,z],[x+.035,0,z],[x-.2,y+.17,z+.2],rand()>.48?moss:'#c69843',0,[0,.35,-1])
+   }
+  }
+  group('Estuary_Water',6)
+  const water=(a,b,c,d)=>quad([a,-.75,b],[a,-.75,d],[c,-.75,d],[c,-.75,b],'#347c83',3,up)
+  water(-165,-92,-39.5,155);water(-11.5,-92,165,155);water(-39.5,-92,-11.5,-5.5);water(-39.5,35.5,-11.5,155)
+  for(let s of land.cells)if(s.x<-11&&s.wet)water(s.x-.5,s.z-.5,s.x+.5,s.z+.5)
+  group('Far_Banks',6)
+  for(let j=0;j<3;j++)for(let i=0;i<84;i++){
+   let point=(u,k)=>{
+    let t=u*tau/84,r=49+21*j+4*Math.sin(6*t-j),h=(j+1)*5.86
+    return [Math.cos(t)*(r+k*11),k?Math.pow(.6+.32*Math.cos(9*t+j)+.28*Math.sin(19*t+j),2)*h+3.2*j:0-1.92,12+Math.sin(t)*(r+k*11)]
+   }
+   let a=point(i,0),b=point(i+1,0),c=point(i+1,1),d=point(i,1)
+   quad(a,b,c,d,['#43636b','#567779','#698a88'][j],0,up)
+  }
+  if(state.stage>0){
+   group('Opposite_Village',6)
+   box(0,-.83,-11,66,1.65,12,'#6b7350')
+   for(let i=0;i<12;i++){
+    let x=i*3.33-21,z=-10-Math.sin(i)*1.7;box(x,1.66,z,3.4,3.42,4,'#baa277');roof(x,3.41,z,1.93,2.25,1.12,1.18,i%2)
+   }
+   box(0,-1.08,47,91,2.66,11,'#646654')
+   for(let i=0;i<16;i++){
+    let x=i*4.73-35,z=46+1.8*Math.sin(i*3),y=1.61+rand()*1.92
+    box(x,y*.5-.35,z,4.25,y+1,4.35,i%2?'#a5a08c':'#8a9588')
+    roof(x,y+.12,z,2.38,2.52,1.18,1.55,i%2)
+    for(let k of [-.9,.61])box(x+k,y*.54,z-2.181,.78,.694,.069,indigo)
+    if(i%3===1)for(let k of [-1,1])post(x+k*1.92,z-2.18,.16,y+.15,.084,wood)
+   }
+   for(let i=0;i<5;i++){
+    let x=-5-i*1.8,y=7.4+Math.sin(i*1.26)+i*.49,z=37+i*1.81
+    for(let k of [-1,1]){
+     let a=[x,y,z],b=[x+k*.35,y+.15,z-.03],c=[x+k*.61,y+.065,z-.07]
+     tri(a,b,[x,y-.085,z+.093],indigo,0,[0,0,-1]);tri(b,c,[x+k*.28,y+.059,z+.08],indigo,0,[0,0,-1])
+    }
+   }
+   for(let [x,z] of [[-10.31,15.62],[9.95,15.39],[-15.1,9.8],[-7.45,3.1],[6.4,2.68],[-8.67,14.61]]){
+    let h=x===-8.67?3.35:5.59+rand()*1.53
+    if(z>15&&x>=-11)z=14.55
+    let sprout=(o,p,r)=>cyl(o,p,r,umber,6,0,r*.54)
+    sprout([x,-.1,z],[x+.3,h*.51,z],.16)
+    for(let i=0;i<7;i++){
+     let t=tau*i/7,l=1+rand()*1.42,y=h*(.69+rand()*.38)
+     let X=x+l*Math.cos(t),Z=z+l*Math.sin(t)
+     sprout([x+.3,h*.51,z],[X,y,Z],.091)
+     let r=1+rand()*.65
+     cyl([X,y-.56,Z],[X-.25,y+.4,Z],r,['#5a7752','#617d50','#9a7432','#a78036','#96552c'][Math.floor(rand()*5)],7,0,r*.76)
+    }
+   }
+  }
+  const count=items.reduce((s,p)=>s+p.faces.length,0)
+  return {state,items,bounds,count}
+ }
+ function valid(scene,x,z,r=.22){
+  let fields=[[-1.8,-2.48,1.8,7.3],[-10.8,6.2,10.8,15],[2.1,14.2,5.9,21.78],[.18,21,7.82,28.82]]
+  if(!fields.some(([a,b,c,d])=>x>=a+r&&x<=c-r&&z>=b+r&&z<=d-r))return false
+  return !scene.bounds.some(b=>x>b.x1-r&&z>b.z1-r&&x<b.x2+r&&z<b.z2+r)
+ }
+ const shots=[
+ ['巷口',0,1.6,0,5,7],['门前',.4,1.6,4,8,8],['院心',.24,1.74,8.53,3,6],['纸库',-.14,1.54,8.67,-64,1],['桥头',3.78,1.62,12.16,1,13],['看泊位',3.04,1.55,17.37,-98,-5],['塔脚',4.1,1.55,21.51,0,3],['回头',3.24,1.6,20.43,-168,1],['总览',-11.6,18,-9,28,-32],['西滩',-15.68,19.5,23,-143,-46]
+ ]
+ function path(t){
+  const p=[shots[0],shots[1],shots[2],['',2.43,1.6,11,7,11],['',3.83,1.6,14.71,2,15],['',3.98,1.6,18.67,0,9],shots[6]]
+  let i=Math.max(0,Math.min(p.length-2,Math.floor(t*(p.length-1))))
+  return mix(p[i].slice(1),p[i+1].slice(1),Math.min(1,Math.max(0,t*(p.length-1)-i)))
+ }
+ return {make,valid,shots,path,tint,defaults,add,sub,mul,dot,cross,norm,mix}
+})()
+if(typeof module!=='undefined')module.exports=Quay
+function Renderer(canvas,glsl){
+ const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false})
+ if(!gl)throw Error('浏览器未打开 WebGL 2。可用附带的静帧、图纸与 Blender 场景练习。')
+ const {norm,dot,cross,add,sub,mul}=Quay
+ let look=null,vao=null,buff=null,scene=null,ranges=[]
+ let D=1536
+ const compile=(vs,fs)=>{
+  let p=gl.createProgram()
+  for(let [source,type] of [[vs,gl.VERTEX_SHADER],[fs,gl.FRAGMENT_SHADER]]){
+   let sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh)
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+   gl.attachShader(p,sh);gl.deleteShader(sh)
+  }
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
+  let names={}
+  for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+   let info=gl.getActiveUniform(p,i)
+   names[info.name]=[gl.getUniformLocation(p,info.name),info.type]
+  }
+  return opt=>{
+   gl.useProgram(p)
+   for(let [key,[loc,type]] of Object.entries(names)){
+    let v=opt[key]
+    if(v===undefined)throw Error('missing '+key)
+    if(type===gl.FLOAT_VEC3)gl.uniform3fv(loc,v)
+    else if(type===gl.FLOAT_VEC2)gl.uniform2fv(loc,v)
+    else if(type===gl.FLOAT_MAT3)gl.uniformMatrix3fv(loc,false,v)
+    else if(type===gl.FLOAT)gl.uniform1f(loc,v)
+    else gl.uniform1i(loc,v)
+   }
+  }
+ }
+ const surface=compile(glsl.vertex,glsl.pixel),prepass=compile(glsl.vertex,'#version 300 es\nprecision highp float;void main(){}')
+ const sky=compile('#version 300 es\nvoid main(){gl_Position=vec4((gl_VertexID==1)?3.:-1.,(gl_VertexID==2)?3.:-1.,1.,1.);}',glsl.sky)
+ function target(w,h,shadow){
+  let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t)
+  gl.texImage2D(gl.TEXTURE_2D,0,shadow?gl.DEPTH_COMPONENT24:gl.RGBA8,w,h,0,shadow?gl.DEPTH_COMPONENT:gl.RGBA,shadow?gl.UNSIGNED_INT:gl.UNSIGNED_BYTE,null)
+  for(let attr of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,attr,gl.LINEAR)
+  for(let attr of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,attr,gl.CLAMP_TO_EDGE)
+  if(shadow)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE)
+  const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f)
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,shadow?gl.DEPTH_ATTACHMENT:gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0)
+  if(!shadow){
+   let r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r)
+   gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h)
+   gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,r)
+  }else{gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)}
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer')
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,null)
+  return {w,h,t,f}
+ }
+ const depth=target(D,D,true),mirror=target(512,288,false),empty=target(1,1,false)
+ function set(s){
+  if(s===scene)return
+  scene=s;look=null
+  let data=new Float32Array(s.count*3*13),i=0,colors={}
+  const rgb=(c,linear)=>{let k=c+linear;if(!colors[k])colors[k]=c.substring(1).match(/../g).map(a=>(parseInt(a,16)/255)**(linear?2.2:1));return colors[k]}
+  ranges=[]
+  for(let item of s.items){
+   const start=i/13,cls=rgb(Quay.tint[item.layer],false)
+   for(let f of item.faces){
+    let [a,b,c]=[f.slice(0,3),f.slice(3,6),f.slice(6,9)]
+    let n=norm(cross(sub(b,a),sub(c,a))),base=rgb(f[9],true)
+    for(let v of [a,b,c]){
+     data.set(v,i);data.set(n,i+3);data.set(base,i+6);data[i+9]=f[10];data.set(cls,i+10);i+=13
+    }
+   }
+   ranges.push([start,i/13-start,item.name==='Estuary_Water'])
+  }
+  if(vao)gl.deleteVertexArray(vao)
+  if(buff)gl.deleteBuffer(buff)
+  vao=gl.createVertexArray();gl.bindVertexArray(vao)
+  buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff)
+  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+  let off=0
+  ;[3,3,3,1,3].forEach((n,k)=>{gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,n,gl.FLOAT,false,13*4,off);off+=4*n})
+  gl.bindVertexArray(null)
+ }
+ function basis(y,p){
+  let a=y*Math.PI/180,b=p*Math.PI/180,right=[Math.cos(a),0,-Math.sin(a)]
+  let fw=[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)]
+  return {uRight:right,uF:fw,uUp:cross(fw,right)}
+ }
+ function render(s,view,v){
+  set(s)
+  let [x,y,z,yaw,pitch]=view,ar=canvas.width/canvas.height,fy=1/Math.tan(v.fov*Math.PI/360)
+  let sun=norm(v.sun),f=mul(sun,-1),a=norm(cross([0,1,0],f)),b=norm(cross(f,a))
+  let common={uSun:sun,uScale:[fy/ar,fy],uLight:v.light,uTop:v.top,uHorizon:v.sky,uEV:v.ev,uAir:v.air,uAmbient:v.amb,uDensity:v.density,uLamp:v.lamp,uShop:v.shop,uDepth:0,uMirror:1,uDebug:v.debug,uShadows:+v.shadow,uReflect:+v.reflect,uSunView:[0,1,2].flatMap(i=>[a[i],b[i],f[i]])}
+  function bind(unit,t){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)}
+  let passes=0,calls=0,triangles=0
+  function draw(dst,pass,opt){
+   passes++
+   gl.bindFramebuffer(gl.FRAMEBUFFER,dst.f);gl.viewport(0,0,dst.w,dst.h)
+   gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT)
+   let uniforms={...common,...opt,uPass:pass,uSize:[dst.w,dst.h]}
+   if(pass!==0){
+    gl.bindVertexArray(null);gl.disable(gl.DEPTH_TEST)
+    sky(uniforms);gl.drawArrays(gl.TRIANGLES,0,3);calls++;triangles++
+    surface(uniforms)
+   }else prepass(uniforms)
+   gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(vao)
+   for(let [start,n,water] of ranges)if(pass===2||!water){
+    gl.drawArrays(gl.TRIANGLES,start,n);calls++;triangles+=n/3
+   }
+   gl.bindVertexArray(null)
+  }
+  bind(0,null);bind(1,null)
+  let normal={uEye:[x,y,z],...basis(yaw,pitch)}
+  let token=JSON.stringify(v.sun)
+  if(v.shadow&&token!==look){
+   draw(depth,0,normal);look=token
+  }
+  bind(0,depth.t);bind(1,empty.t)
+  if(v.reflect&&[0,5].includes(v.debug))draw(mirror,1,{uEye:[x,-1.5-y,z],...basis(yaw,-pitch)})
+  bind(1,mirror.t)
+  draw({f:null,w:canvas.width,h:canvas.height},2,normal)
+  let err=gl.getError()
+  if(err)throw Error('WebGL '+err)
+  return {passes,calls,triangles}
+ }
+ function sample(){
+  let w=canvas.width,h=canvas.height,data=new Uint8Array(w*h*4)
+  gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,data)
+  let total=0,bright=0,peak=0
+  for(let i=0;i<data.length;i+=4){
+   let l=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2]
+   total+=l;if(l>226)bright++;peak=Math.max(peak,l)
+  }
+  return {bright,peak,mean:total/(w*h)}
+ }
+ return {render,sample}
+}
+const QuayAtmos=[
+ {name:'午后斜阳',sun:[-.78,.77,-.48],light:[1.26,.93,.62],amb:[.49,.6,.73],top:[.064,.24,.53],sky:[1.35,1.14,.72],air:[.72,.75,.67],density:.009,ev:0,lamp:.84,shop:.12},
+ {name:'蓝暮候归',sun:[-.78,.31,.66],light:[.66,.304,.148],amb:[.164,.322,.51],top:[.015,.068,.179],sky:[.83,.59,.28],air:[.212,.325,.345],density:.014,ev:-.08,lamp:2.75,shop:.11},
+ {name:'夜里值守',sun:[.32,.83,.61],light:[.085,.176,.312],amb:[.077,.133,.214],top:[.005,.013,.057],sky:[.071,.17,.265],air:[.028,.074,.119],density:.019,ev:-.18,lamp:3.6,shop:.16},
+ {name:'雨后白雾',sun:[.69,.68,-.3],light:[.29,.32,.41],amb:[.46,.58,.61],top:[.16,.28,.31],sky:[.758,.854,.83],air:[.46,.58,.64],density:.062,ev:-.2,lamp:1.9,shop:.09}
+]
+const glsl={"vertex":"#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 aP;\nlayout(location=1) in vec3 aN;\nlayout(location=2) in vec3 aAlbedo;\nlayout(location=3) in float aType;\nlayout(location=4) in vec3 aClass;\nuniform vec3 uEye,uRight,uUp,uF;\nuniform vec2 uScale;\nuniform int uPass;\nuniform mat3 uSunView;\nout vec3 wPos,wN,albedo,shadePos,cls;\nflat out int tag;\nvoid main(){\n wPos=aP;wN=aN;albedo=aAlbedo;cls=aClass;tag=int(aType+.5);\n vec3 shadow=uSunView*(aP-vec3(0.,1.,13.))/vec3(25.,25.,55.);\n shadePos=.5+.5*shadow;\n if(uPass==0){gl_Position=vec4(shadow,1.);return;}\n vec3 ray=aP-uEye;\n float z=dot(uF,ray);\n float near=.06,far=174.;\n gl_Position=vec4(dot(uRight,ray)*uScale.x,dot(uUp,ray)*uScale.y,((far+near)*z-2.*far*near)/(far-near),z);\n}","pixel":"#version 300 es\nprecision highp float;\nprecision highp int;\nin vec3 wPos,wN,albedo,shadePos,cls;\nflat in int tag;\nout vec4 outC;\nuniform highp sampler2DShadow uDepth;\nuniform sampler2D uMirror;\nuniform vec3 uEye,uRight,uUp,uF;\nuniform vec2 uScale,uSize;\nuniform int uPass,uDebug;\nuniform vec3 uSun,uLight,uHorizon,uTop,uAir,uAmbient;\nuniform float uDensity,uEV,uLamp,uShop;\nuniform int uReflect,uShadows;\nvec3 display(vec3 c){\n c=max(c*exp2(uEV),vec3(0));\n return pow((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),vec3(1./2.2));\n}\nvec3 sky(vec3 dir){\n float t=pow(clamp(dir.y*1.14,0.,1.),.55);\n float sun=max(0.,dot(dir,uSun));\n vec3 c=mix(uHorizon,uTop,t);\n c+=uLight*(.26*pow(sun,10.)+.46*pow(sun,80.)+.7*smoothstep(.997,.999,sun));\n return c;\n}\nfloat shadowPCF(vec3 coords,float n){\n if(uShadows==0||any(lessThan(coords,vec3(0.)))||any(greaterThan(coords,vec3(1.))))return 1.;\n float z=coords.z-.00051-.00156*(1.-n);\n float p=0.;\n for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)p+=texture(uDepth,vec3(coords.xy+vec2(x,y)*.00052,z));\n return p/9.;\n}\nfloat sq(float x){return x*x;}\nfloat randomVal(vec2 p){return fract(sin(dot(p,vec2(248.2,178.7)))*42187.57);}\nfloat noise2(vec2 u){\n vec2 a=floor(u),f=fract(u);f=f*f*(3.-2.*f);\n return mix(mix(randomVal(a),randomVal(a+vec2(1,0)),f.x),mix(randomVal(a+vec2(0,1)),randomVal(a+vec2(1)),f.x),f.y);\n}\nvec3 glow(vec3 at,float w,vec3 n,vec3 base){\n vec3 r=at-wPos;\n float d=dot(r,r);\n return vec3(1.,.4,.113)*w*max(0.,dot(normalize(r+.0001),n))*base*(1.-smoothstep(1.,23.,d))/(.38+d);\n}\nvoid main(){\n if(uPass==1&&wPos.y<-.74)discard;\n vec3 view=normalize(uEye-wPos),n=normalize(wN);\n if(tag==3)n=vec3(0.,1.,0.);\n if(dot(n,view)<-.001)n=-n;\n vec3 base=albedo;\n if(uDebug==1){outC=vec4(pow(base,vec3(1./2.2)),1);return;}\n if(uDebug==2){outC=vec4(cls*(.88+.12*n.y),1.);return;}\n if(uDebug==4){outC=tag==1?vec4(1,1,1,1):vec4(0,0,0,1);return;}\n float ndl=max(0.,dot(n,uSun)),vis=shadowPCF(shadePos,ndl);\n if(uDebug==3){outC=vec4(vec3(.12+.88*vis*ndl),1.);return;}\n float dist=length(uEye-wPos);\n float grain=noise2((wPos.xz+vec2(wPos.y*.13,wPos.y*.69))*vec2(1.3,5.));\n float mottle=noise2(wPos.xz*.68+vec2(wPos.y*.24,wPos.y*.51));\n base*=.92+.13*grain+.086*mottle;\n float ao=.76+.24*smoothstep(-.1,1.,wPos.y);\n if(n.y>.8&&wPos.y>=-.03&&wPos.y<.12){\n  float wall;\n  if(wPos.z<6.)wall=min(abs(abs(wPos.x)-1.79),abs(wPos.z-6.));\n  else wall=min(abs(abs(wPos.x)-5.92),abs(wPos.z-6.));\n  ao*=.55+.45*smoothstep(.05,1.55,wall);\n }\n vec3 amb=uAmbient*mix(vec3(.44,.29,.22),vec3(1.06,1.16,1.24),.5+.5*n.y);\n float diffuse=mix(ndl,smoothstep(.01,.24,ndl)*(.5+.5*ndl),.32);\n vec3 lit=base*(amb*ao+uLight*diffuse*vis);\n float spec=pow(max(0.,dot(n,normalize(view+uSun))),26.);\n lit+=.017*spec*uLight*vis;\n lit+=glow(vec3(4.,7.01,23.37),uLamp*4.,n,base);\n lit+=glow(vec3(-5.26,2.51,8.),uShop*2.1,n,base);\n lit+=glow(vec3(-5.26,2.49,12.8),uShop*2.1,n,base);\n if(tag==1)lit+=vec3(1.,.415,.066)*uLamp*2.72;\n if(tag==2)lit+=vec3(1.,.323,.071)*uLamp*.91;\n if(tag==4)lit+=vec3(1.,.253,.024)*uShop*2.12;\n float fog=1.-exp(-uDensity*dist);\n vec3 finalColor=display(mix(lit,uAir,fog));\n if(tag==3){\n  vec2 st=wPos.xz;float r0=noise2(st*vec2(1.8,9.)),r1=noise2(st*vec2(3.,18.));\n  vec3 worldRay=reflect(-view,normalize(vec3((r0-.5)*.1,1.,(r1-.5)*.11)));\n  vec2 uv=gl_FragCoord.xy/uSize;uv.y=1.-uv.y;uv+=vec2(r1-.5,r0-.5)*vec2(.014,.044);\n  vec3 reflectColor=display(sky(worldRay));\n  if(uReflect==1)reflectColor=texture(uMirror,uv).rgb;\n  float rim=.126+.74*pow(1.-max(0.,view.y),3.);\n  vec3 pool=display(mix(base*(uAmbient+uLight*.29*vis),uAir,fog));\n  finalColor=mix(pool,reflectColor,rim)+.07*smoothstep(.73,.9,r0)*r1;\n }\n if(uDebug==5)finalColor=vec3(dot(finalColor,vec3(.2126,.7152,.0722)));\n outC=vec4(finalColor,1.);\n}","sky":"#version 300 es\nprecision highp float;\nout vec4 outC;\nuniform vec3 uEye,uRight,uUp,uF;\nuniform vec2 uScale,uSize;\nuniform int uPass,uDebug;\nuniform vec3 uSun,uLight,uHorizon,uTop,uAir,uAmbient;\nuniform float uDensity,uEV,uLamp,uShop;\nuniform int uReflect,uShadows;\nvec3 display(vec3 c){\n c=max(c*exp2(uEV),vec3(0));\n return pow((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),vec3(1./2.2));\n}\nvec3 sky(vec3 dir){\n float t=pow(clamp(dir.y*1.14,0.,1.),.55);\n float sun=max(0.,dot(dir,uSun));\n vec3 c=mix(uHorizon,uTop,t);\n c+=uLight*(.26*pow(sun,10.)+.46*pow(sun,80.)+.7*smoothstep(.997,.999,sun));\n return c;\n}\nvoid main(){\n vec2 uv=(gl_FragCoord.xy/uSize*2.-1.)/uScale;\n vec3 dir=normalize(uRight*uv.x+uUp*uv.y+uF);\n vec3 c=display(sky(dir));\n if(uDebug==4)c=vec3(0.);\n else if(uDebug>0&&uDebug<4)c=vec3(.84,.88,.87);\n else if(uDebug==5)c=vec3(dot(c,vec3(.2126,.7152,.0722)));\n outC=vec4(c,1.);\n}"}
+const el=id=>document.getElementById(id)
+const cv=el('view'),message=s=>el('msg').textContent=s
+const names=['地基','屋墙','栈桥','灯塔','货物','故事','地景','植物']
+const keys=Object.keys(Quay.defaults).filter(k=>k!=='stage')
+const values=[['density','雾系数',0,.15,.001],['ev','曝光补偿',-3,3,.01],['lamp','塔灯',0,6,.01],['shop','店灯',0,4,.01],['fov','垂直视场',35,95,1],['eye','步行眼高',.9,2.2,.01]]
+let scene=null,camera=Quay.shots[0].slice(1),at=0,onRoute=true,token=null,driver=null,frame=null,counter=0,pin=null
+const rates=['午后','黄昏','夜间','雾天']
+function snapshot(){
+ let d={book:184,camera:camera.slice(),at,onRoute,route:+el('road').value}
+ for(let k of [...keys,'shadow','reflect'])d[k]=el(k).checked
+ for(let k of ['stage','debug','sky',...values.map(v=>v[0])])d[k]=+el(k).value
+ return d
+}
+function valid(d){
+ if(!d||d.book!==184||!Array.isArray(d.camera)||d.camera.length!==5||!d.camera.every(Number.isFinite))return false
+ let [x,y,z,a,b]=d.camera
+ if(Math.abs(x)>45||Math.abs(z)>50||y<.5||y>30||Math.abs(a)>360||Math.abs(b)>85||!Number.isInteger(d.at)||d.at< -1||d.at>=Quay.shots.length||!Number.isInteger(d.route)||d.route<0||d.route>100)return false
+ for(let k of [...keys,'shadow','reflect','onRoute'])if(typeof d[k]!=='boolean')return false
+ for(let [k,m] of [['stage',3],['debug',5],['sky',3]])if(!Number.isInteger(d[k])||d[k]<0||d[k]>m)return false
+ for(let [k,l,a,b,t] of values)if(!Number.isFinite(d[k])||d[k]<a||d[k]>b||Math.abs((d[k]-a)/t-Math.round((d[k]-a)/t))>1e-5)return false
+ return true
+}
+function schedule(){
+ if(frame===null)frame=requestAnimationFrame(()=>{frame=null;draw()})
+}
+function apply(d){
+ if(!valid(d))throw Error('请输入完整的旧埠机位单。')
+ for(let k of [...keys,'shadow','reflect'])el(k).checked=d[k]
+ for(let k of ['stage','debug','sky',...values.map(v=>v[0])])el(k).value=d[k]
+ camera=d.camera.slice();at=d.at;onRoute=d.onRoute;el('road').value=d.route
+ schedule()
+}
+function draw(){
+ if(frame!==null){cancelAnimationFrame(frame);frame=null}
+ el('readout').textContent='按当前完整画面计算。读数为显示值，周边取距离窗内像素 3 至 9 像素的方形环带。'
+ let v=snapshot(),preset={...QuayAtmos[v.sky],...v,sky:QuayAtmos[v.sky].sky}
+ let geometry=Object.fromEntries([...keys,'stage'].map(k=>[k,v[k]])),hash=JSON.stringify(geometry)
+ if(token!==hash){scene=Quay.make(geometry);token=hash}
+ let calls=driver.render(scene,camera,preset),numbers=driver.sample()
+ let free=camera[1]>4||Quay.valid(scene,camera[0],camera[2])
+ el('legend').hidden=v.debug!==2;el('step').textContent=onRoute?el('road').value+'%':'自由机位'
+ for(let [k] of values)el(k+'N').textContent=el(k).value
+ el('eye').disabled=camera[1]>4
+ for(let [i,btn] of [...el('shots').children].entries())btn.setAttribute('aria-pressed',at===i)
+ let q=camera.map(x=>x.toFixed(2))
+ message((free?'':'机位进入占用区，切回院心后用步行验证。　')+'眼 ('+q.slice(0,3).join('，')+') m　转向 '+q[3]+'°　俯仰 '+q[4]+'°'+(v.stage<2?'　货物和来船在后两阶段显示。':''))
+ el('stats').textContent='场景 '+scene.count.toLocaleString()+' 个三角形　·　'+calls.passes+' 遍，提交 '+calls.calls+' 次，共 '+calls.triangles.toLocaleString()+' 个三角形　·　显示均值 '+numbers.mean.toFixed(1)+'　·　亮部 '+numbers.bright+' 像素　·　1152 × 648'
+ counter++
+ return numbers
+}
+function choose(i){
+ at=i;camera=Quay.shots[i].slice(1)
+ if(i<8)el('eye').value=camera[1]
+ onRoute=i===0;if(onRoute)el('road').value=0
+ schedule()
+}
+function route(){
+ camera=Quay.path(+el('road').value*.01)
+ el('eye').value=+camera[1].toFixed(2);camera[1]=+el('eye').value
+ at=-1;onRoute=true;schedule()
+}
+function turn(a,b){
+ camera[3]=((camera[3]+a+5400+180)%360)-180
+ camera[4]=Math.min(83,Math.max(-83,camera[4]+b));at=-1;onRoute=false;schedule()
+}
+function move(key){
+ let r={ArrowLeft:[-7,0],ArrowRight:[7,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[key]
+ if(r){turn(...r);return}
+ let [x,y,z,a]=camera
+ if(y>4){message('高位只能转动。选地面机位后再走。');return}
+ let u=a*Math.PI/180
+ let dir={a:-Math.PI*.5,d:Math.PI*.5,s:Math.PI,w:0}[key]
+ if(!Number.isFinite(dir))return
+ let m=0
+ for(let j=0;j<8;j++){
+  let X=x+.04*Math.sin(u+dir),Z=z+.04*Math.cos(u+dir)
+  if(!Quay.valid(scene,X,Z))break
+  m++;x=X;z=Z
+ }
+ if(!m){message('前面是障碍或可走区边缘。请转头或侧移。');return}
+ camera[0]=x;camera[2]=z;at=-1;onRoute=false;schedule()
+}
+function useSky(i){
+ el('sky').value=i
+ for(let k of ['ev','density','shop','lamp'])el(k).value=QuayAtmos[i][k]
+ schedule()
+}
+function send(url,suffix){let a=document.createElement('a');a.download='OldQuay-View.'+suffix;a.href=url;a.click()}
+function init(){
+ Quay.shots.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.id='s'+i;b.onclick=()=>choose(i);el('shots').append(b)})
+ names.forEach((name,i)=>{let n=document.createElement('span');n.textContent=name;n.style.borderLeft='15px solid '+Quay.tint[i];el('legend').append(n)})
+ QuayAtmos.forEach((v,i)=>el('sky').add(new Option(v.name,i)))
+ for(let [k,title,min,max,step] of values){
+  let l=document.createElement('label'),input=document.createElement('input'),v=document.createElement('output')
+  l.textContent=title;input.type='range';Object.assign(input,{min,max,step,id:k})
+  v.id=k+'N';l.append(v,input);el(['fov','eye'].includes(k)?'camera':'sliders').append(l)
+  input.oninput=()=>{if(k==='eye'){camera[1]=+input.value;onRoute=false;at=-1}schedule()}
+ }
+ el('sky').oninput=()=>useSky(+el('sky').value)
+ el('fov').value=58;el('eye').value=1.6
+ for(let k of [...keys,'shadow','reflect','stage','debug'])el(k).oninput=schedule
+ el('road').oninput=route
+ cv.onkeydown=e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(['w','a','s','d','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();move(k)}}
+ document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>move(b.dataset.key))
+ let drag=null
+ cv.onpointerdown=e=>{cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+ cv.onpointermove=e=>{if(!drag)return;turn((e.clientX-drag[0])*.24,(drag[1]-e.clientY)*.2);drag=[e.clientX,e.clientY]}
+ cv.onlostpointercapture=()=>drag=null
+ el('photo').onclick=()=>{draw();send(cv.toDataURL(),'png')}
+ el('pin').onclick=()=>{
+  draw();pin=snapshot();el('back').disabled=false;el('original').src=cv.toDataURL();el('original').hidden=false
+  el('memo').textContent=rates[pin.sky]+'　雾 '+pin.density+'　EV '+pin.ev+'　塔灯 '+pin.lamp+'　店灯 '+pin.shop+'　'+el('stats').textContent
+  el('previous').open=true
+ }
+ el('back').onclick=()=>{if(pin)apply(pin)}
+ el('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));send(u,'json');setTimeout(()=>URL.revokeObjectURL(u),5000)}
+ el('read').onclick=()=>el('file').click()
+ el('file').onchange=async e=>{
+  let f=e.target.files[0];if(!f)return
+  try{if(f.size>32000)throw Error();apply(JSON.parse(await f.text()))}catch{message('机位单无效，当前画面未改。')}
+  e.target.value=''
+ }
+ useSky(1);driver=Renderer(cv,glsl);draw()
+}
+try{init()}catch(err){message(err.message);console.error(err)}
+function compareBeacon(pixels,binary,w,h){
+ const n=w*h
+ if(pixels.length!==4*n||binary.length!==4*n)throw Error('同尺寸 RGBA')
+ let label=new Uint8Array(n),front=[]
+ let total=0,high=0,center=0,dark=0
+ const luma=i=>.2126*pixels[4*i]+.7152*pixels[4*i+1]+.0722*pixels[4*i+2]
+ for(let i=0;i<n;i++){
+  let y=luma(i);total+=y;if(y<38)dark++
+  if(binary[4*i]>226){
+   label[i]=1;front.push(i);center+=y
+   if(pixels[4*i]>=254||pixels[4*i+1]>=254||pixels[4*i+2]>=254)high++
+  }
+ }
+ let size=front.length
+ if(size===0)return {area:0,mean:total/n,dark:dark/n}
+ let ring=0,count=0
+ for(let step=1;step<=9;step++){
+  let next=[]
+  const add=k=>{
+   if(label[k])return
+   label[k]=2;next.push(k)
+   if(step>=3){ring+=luma(k);count++}
+  }
+  for(let i of front){
+   let lo=Math.max(-1,-Math.floor(i/w)),hi=Math.min(1,h-1-Math.floor(i/w)),x=i%w
+   for(let dy=lo;dy<=hi;dy++){
+    if(x>0)add(i+dy*w-1)
+    add(i+dy*w)
+    if(x<w-1)add(i+dy*w+1)
+   }
+  }
+  front=next
+ }
+ return {area:size,mean:total/n,dark:dark/n,nearClip:high/size,lamp:center/size,ringPixels:count,ring:count?ring/count:null,diff:count?center/size-ring/count:null}
+}
+if(typeof module!=='undefined')module.exports=compareBeacon
+function meter(){
+ draw()
+ const params=snapshot(),w=cv.width,h=cv.height,gl=cv.getContext('webgl2')
+ const get=()=>{const a=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);return a}
+ const show=debug=>driver.render(scene,camera,{...QuayAtmos[params.sky],...params,sky:QuayAtmos[params.sky].sky,debug})
+ let result
+ try{
+  show(0);let pixels=get()
+  show(4);let mask=get()
+  result=compareBeacon(pixels,mask,w,h)
+ }finally{draw()}
+ let s='完整画面均值 '+result.mean.toFixed(1)+'　低于 38 的像素 '+(result.dark*100).toFixed(1)+'%。'
+ if(result.area&&result.ringPixels){
+  s+='双窗 '+result.area+' 像素，均值 '+result.lamp.toFixed(1)+'，周边 '+result.ring.toFixed(1)+'，差 '+result.diff.toFixed(1)+'。双窗内任一通道至少 254 的比例 '+(100*result.nearClip).toFixed(1)+'%。'
+ }else s+='双窗或周边样点不足，不能求差。'
+ el('readout').textContent=s
+ return {params,result}
+}
+el('measure').onclick=()=>meter()
+el('saveLight').onclick=()=>{let s=meter();let u=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));send(u,'light.json');setTimeout(()=>URL.revokeObjectURL(u),5000)}
+</script></html>

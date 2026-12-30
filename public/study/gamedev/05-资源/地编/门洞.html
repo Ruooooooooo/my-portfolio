@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>南门　·　平面、剖面与双窗</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+svg{display:block;width:100%;height:auto}#data{white-space:pre-wrap;font-size:14px}main{grid-template-columns:minmax(0,2.44fr) minmax(295px,1fr)}@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="" data-study="chart"><h1><em class="no">182</em><span class="title">南门</span><span class="note">平面、剖面与双窗</span></h1>
+<main><article><div id="drawing"></div><nav><button id="first">原门</button><button id="edit" class="primary">改后</button><button id="svg">存可编辑 SVG</button><button id="json">存坐标和 27 次检验</button></nav><p>眼睛向北，红线为最外侧光线。灯面都在 Z 24 平面，显示仅考虑门厚的几何可见面积，暂不检查视场、家具或光雾。格网每格 2 m。</p><small>固定样点采用 X 为 −0.45、0、0.45，Y 为 1.4、1.6、1.9，Z 为 0、2、4 的全部组合。只调整机位时，整组检验不会随动。</small></article><aside><p id="stats"></p><label>左右位置 X<output id="xV"></output><input id="x" type="range" min="-0.65" max="0.65" step="0.05"></label><label>眼点高度 Y<output id="yV"></output><input id="y" type="range" min="0.9" max="2.2" step="0.05"></label><label>向北走 Z<output id="zV"></output><input id="z" type="range" min="-1" max="5.5" step="0.1"></label><label>门中心 X<output id="midV"></output><input id="mid" type="range" min="-0.7" max="0.7" step="0.05"></label><label>门洞净宽<output id="widthV"></output><input id="width" type="range" min="1.2" max="3.6" step="0.1"></label><label>门洞净高<output id="headV"></output><input id="head" type="range" min="2" max="4.5" step="0.05"></label><p id="data"></p><small id="score"></small></aside></main>
+<script>
+const GatePlan=(()=>{
+ const lamps=[[3.3,3.85,6.5,7.9],[4.15,4.7,6.5,7.9]]
+ const first={x:0,y:1.6,z:0,mid:0,width:2.4,head:3.2}
+ const edit={...first,mid:.4,head:3.6}
+ const map={axes:'X east, Y up, Z north, metres',gate:[5.8,6.2],entry:[-1.8,-3,1.8,5.8],court:[-6,6.2,6,15],path:[2,15,6,21],platform:[0,21,8,29],tower:[2.5,24,5.5,27],stores:[[-10,7,-6,14],[6,7,10,14]],lamps,plane:24}
+ function scan(q){
+  let {x,y,z,mid,width,head}=q
+  if(![x,y,z,mid,width,head].every(Number.isFinite)||z>=5.8||width<=0||head<=0)throw Error('相机须在门南，门洞为正。')
+  let left=mid-width/2,right=mid+width/2
+  let planes=map.gate.map(Z=>{
+   let t=(Z-z)/(map.plane-z)
+   return {Z,t,center:[x+(4-x)*t,y+(7.2-y)*t],range:[x+(3.3-x)*t,x+(4.7-x)*t,y+(6.5-y)*t,y+(7.9-y)*t],
+    bound:[x+(left-x)/t,x+(right-x)/t,y+(0-y)/t,y+(head-y)/t]}
+  })
+  let shown=lamps.map(([l,r,b,u])=>{
+   let low=(i,V)=>Math.max(V,...planes.map(v=>v.bound[i]))
+   let high=(i,V)=>Math.min(V,...planes.map(v=>v.bound[i]))
+   let rect=[low(0,l),high(1,r),low(2,b),high(3,u)]
+   let amount=Math.max(0,rect[1]-rect[0])*Math.max(0,rect[3]-rect[2])/((r-l)*(u-b))
+   return {rect,amount,center:planes.every(v=>(l+r)/2>=v.bound[0]&&(l+r)/2<=v.bound[1]&&(b+u)/2>=v.bound[2]&&(b+u)/2<=v.bound[3])}
+  })
+  let margin=Math.min(...planes.flatMap(({range:v})=>[v[0]-left,right-v[1],head-v[3],v[2]]))
+  return {left,right,planes,shown,margin}
+ }
+ function span(q,xs=[-.45,0,.45],ys=[1.4,1.6,1.9],zs=[0,2,4]){
+  let checks=[]
+  for(let z of zs)for(let y of ys)for(let x of xs){
+   const r=scan({...q,x,y,z})
+   checks.push({x,y,z,margin:r.margin,amount:r.shown.map(i=>i.amount)})
+  }
+  return {tests:checks.length,full:checks.filter(t=>t.margin>=-1e-8).length,worst:checks.reduce((p,t)=>t.margin<p.margin?t:p),checks}
+ }
+ return {first,edit,map,lamps,scan,span}
+})()
+if(typeof module!=='undefined')module.exports=GatePlan
+const $=k=>document.getElementById(k), f=(v,n=2)=>v.toFixed(n), pct=v=>f(v*100,1)+'%'
+let file=''
+const keys=Object.keys(GatePlan.first)
+const get=()=>Object.fromEntries(keys.map(k=>[k,+$(k).value]))
+function apply(q){keys.forEach(k=>$(k).value=q[k]);paint()}
+function paint(){
+ let q=get(),{x,y,z,mid,width,head}=q,r=GatePlan.scan(q),{left,right,planes,shown,margin}=r,a=GatePlan.span(q)
+ for(let k of keys)$(k+'V').textContent=f(q[k])+' m'
+ const ink='#153c42',rule='#b2c7c1',wood='#d3b37a',deep='#305560',red='#cc512d',ok='#0a7765',paper='#fffbee',warm='#ffae28'
+ const els=[]
+ function rect(x,y,w,h,c,edge='none',sw=1){els.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+sw+'"/>')}
+ function line(x,y,X,Y,c=ink,w=2,dashed=false){els.push('<line x1="'+x+'" x2="'+X+'" y1="'+y+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" '+(dashed?'stroke-dasharray="6 4"':'')+'/>')}
+ function note(s,x,y,n=19,c=ink,anchor='start',bold=400){els.push('<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+anchor+'" fill="'+c+'" font-weight="'+bold+'">'+s+'</text>')}
+ function dot(x,y,c=red,r=5){els.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>')}
+ rect(0,0,1240,878,paper)
+ note('汐 灯 渡　/　旧 埠 南 门',32,51,28,deep,'start',700);note('总图、剖面与观察窗　　 01／01　　 单位 m',1196,48,21,ink,'end')
+ line(30,74,1210,74,ink)
+ let s=21,U=x=>278+x*s,V=z=>760-z*s
+ note('A　平面　　北 ↑',32,110,23,ink,'start',700)
+ let ground=(bb,c,edge='none')=>rect(U(bb[0]),V(bb[3]),(bb[2]-bb[0])*s,(bb[3]-bb[1])*s,c,edge)
+ let {map}=GatePlan
+ ground([-11,15,11,29.5],'#c9deda');ground([-11,-3,11,15],'#efe6ce')
+ for(let i=-10;i<=10;i+=2)line(U(i),V(-3),U(i),V(29.5),'#15494b2b',1)
+ for(let j=-2;j<=29;j+=2)line(U(-11),V(j),U(11),V(j),'#15494b2b',1)
+ for(let k of ['entry','court','path','platform'])ground(map[k],paper,ink)
+ for(let box of map.stores)ground(box,wood,ink)
+ ground(map.tower,deep);note('塔',U(4),V(25.3),20,paper,'middle')
+ note('泊位',U(-3.5),V(21),21,ink,'middle')
+ for(let pos of [-8,8])note(pos<0?'纸库':'油棚',U(pos),V(10),21,ink,'middle')
+ for(let [a,b] of [[-11,left],[right,11]])ground([a,5.8,b,6.2],deep)
+ for(let a of [-1.8,1.8])line(U(a),V(-3),U(a),V(5.8),deep,6)
+ for(let [u,v] of GatePlan.lamps)line(U(u),V(24),U(v),V(24),warm,6)
+ for(let a of [3.3,4.7])line(U(x),V(z),U(a),V(24),red,2)
+ line(U(x),V(z),U(4),V(24),red,1,true);dot(U(x),V(z))
+ for(let j of [0,6,15,24]){note('Z '+j,58,V(j)-8,18);line(52,V(j),U(-6.2),V(j),ink,1,true)}
+ note('X=0',U(0),V(-2.15),16,ink,'middle')
+ line(62,790,62+84,790,ink,4);for(let i=0;i<=4;i++)line(62+i*s,784,62+i*s,796,ink,2)
+ note('0　　　 4 m',54,817,16)
+ line(536,94,536,830,rule,1)
+ note('B　沿 Z 看高度，X 压平',567,110,23,ink,'start',700)
+ let F=t=>593+t*23,Q=y=>376-y*23
+ rect(F(0),Q(0),F(26.7)-F(0),9,wood);rect(F(15),Q(-.45),23*6,25,'#b0d3ce')
+ rect(F(24),Q(8.6),2.5*23,8.6*23,deep)
+ rect(F(23.9),Q(7.9),7,1.4*23,warm)
+ rect(F(5.8),Q(6.2),.4*23,Q(head)-Q(6.2),deep)
+ line(F(z),Q(y),F(24),Q(6.5),red,2);line(F(z),Q(y),F(24),Q(7.9),red,2)
+ line(F(z),Q(0),F(z),Q(y),deep,4);dot(F(z),Q(y));note('眼 '+f(y),F(z),Q(y)-18,17,ink,'middle')
+ note('门高 '+f(head),F(6),Q(6.2)-14,18,ink,'middle')
+ note('灯面 Z=24',F(24.5),Q(8.6)-14,18,ink,'middle')
+ for(let j of [0,6,15,24])note(j,F(j),412,17,ink,'middle')
+ line(557,437,1209,437,rule,1)
+ note('C　从眼点投到灯窗所在平面',567,478,23,ink,'start',700)
+ let A=t=>734+(t-4)*159,H=v=>664-(v-7.2)*159
+ rect(A(3.08),H(8.1),1.84*159,1.8*159,deep)
+ for(let [i,[l,h,b,t]] of GatePlan.lamps.entries()){
+  rect(A(l),H(t),(h-l)*159,(t-b)*159,red)
+  let [a,d,u,v]=shown[i].rect
+  if(d>a&&v>u)rect(A(a),H(v),(d-a)*159,(v-u)*159,warm)
+  line(A(l),H(t),A(h),H(b),paper,1,true)
+  note(pct(shown[i].amount),A((l+h)/2),840,20,ink,'middle',700)
+ }
+ rect(922,530,17,17,warm);note('可见发光面',950,546,21)
+ rect(922,573,17,17,red);note('被遮挡部分',950,589,21)
+ note('当前最小余量',922,650,20)
+ note(f(margin*100,1)+' cm',922,691,32,margin<0?red:ok,'start',700)
+ note('固定 27 处眼点完整可见',922,751,20)
+ note(a.full+' / '+a.tests,922,795,32,ink,'start',700)
+ file='<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="878" viewBox="0 0 1240 878" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" role="img" aria-label="旧埠南门平面、侧面和遮挡面积">'+els.join('')+'</svg>'
+ $('drawing').innerHTML=file
+ $('stats').textContent='当前两窗可见 '+shown.map(i=>pct(i.amount)).join('、')+'。'+(margin<-1e-7?'至少有一角被切掉。':'完整通过门洞。')
+ $('data').textContent=planes.map(v=>'Z '+v.Z+'　窗边 X '+f(v.range[0],3)+' 至 '+f(v.range[1],3)+'　顶 '+f(v.range[3],3)).join('\n')
+ $('score').textContent='最不利样点 ('+[a.worst.x,a.worst.y,a.worst.z].join(', ')+')，最小余量 '+f(a.worst.margin*100,1)+' cm。'
+}
+for(let k of keys)$(k).oninput=paint
+$('first').onclick=()=>apply(GatePlan.first);$('edit').onclick=()=>apply(GatePlan.edit)
+function save(s,n,t){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type:t}));a.href=u;a.download='OldQuay.'+n;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+$('svg').onclick=()=>save(file,'svg','image/svg+xml')
+$('json').onclick=()=>save(JSON.stringify({plan:GatePlan.map,view:get(),gate:GatePlan.scan(get()),batch:GatePlan.span(get())},null,2),'json','application/json')
+apply(GatePlan.first)
+</script></html>

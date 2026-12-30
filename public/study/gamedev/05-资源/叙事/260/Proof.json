@@ -1,0 +1,5920 @@
+[
+ {
+  "count": 2,
+  "edges": 77,
+  "states": 73,
+  "longest": 12,
+  "examples": {
+   "duo": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "slip",
+    "turn",
+    "back",
+    "bell",
+    "duo"
+   ],
+   "pack": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "slip",
+    "turn",
+    "back",
+    "bell",
+    "pack"
+   ],
+   "home": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "east",
+    "back",
+    "bell",
+    "home"
+   ],
+   "mitts": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "hands",
+    "back",
+    "bell",
+    "hands"
+   ]
+  },
+  "routes": 38,
+  "ends": {
+   "duo": 13,
+   "home": 6,
+   "mitts": 6,
+   "pack": 13
+  },
+  "clocks": 171,
+  "terminals": [
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 3,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 3,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 37,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 37,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "东门没多一张脸。新屋的相册里，三个人第一次挨着站。妈妈在自己那本写下了拍照人的名字。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 37,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 9,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 9,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 9,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 3,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 3,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 6,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 6,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 6,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 10,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 10,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 10,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 18,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 18,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 5,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "home"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 5,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 5,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 6,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "home"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 6,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 6,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "home"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 9,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "mitts"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 9,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 9,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 10,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "mitts"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 10,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 10,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "mitts"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 2,
+     "left": 0,
+     "mask": 12,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   }
+  ]
+ },
+ {
+  "count": 3,
+  "edges": 132,
+  "states": 117,
+  "longest": 14,
+  "examples": {
+   "duo": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "slip",
+    "turn",
+    "back",
+    "east",
+    "back",
+    "bell",
+    "duo"
+   ],
+   "home": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "slip",
+    "turn",
+    "back",
+    "east",
+    "back",
+    "bell",
+    "home"
+   ],
+   "pack": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "slip",
+    "turn",
+    "back",
+    "east",
+    "back",
+    "bell",
+    "pack"
+   ],
+   "mitts": [
+    "in",
+    "roll",
+    "rules",
+    "help",
+    "ad",
+    "from",
+    "back",
+    "slip",
+    "turn",
+    "back",
+    "hands",
+    "back",
+    "bell",
+    "hands"
+   ]
+  },
+  "routes": 108,
+  "ends": {
+   "duo": 33,
+   "home": 21,
+   "mitts": 21,
+   "pack": 33
+  },
+  "clocks": 309,
+  "terminals": [
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "东门没多一张脸。新屋的相册里，三个人第一次挨着站。妈妈在自己那本写下了拍照人的名字。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "sign",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 19,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "slip",
+     "sign",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 19,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "slip",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "东门没多一张脸。新屋的相册里，三个人第一次挨着站。妈妈在自己那本写下了拍照人的名字。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "hands",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "东门没多一张脸。新屋的相册里，三个人第一次挨着站。妈妈在自己那本写下了拍照人的名字。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "invite",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "slip",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "东门没多一张脸。新屋的相册里，三个人第一次挨着站。妈妈在自己那本写下了拍照人的名字。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "invite",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "ad",
+     "hands",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "东门没多一张脸。新屋的相册里，三个人第一次挨着站。妈妈在自己那本写下了拍照人的名字。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 39,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "sign",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 19,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "ad",
+     "sign",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 19,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "ad",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "hands",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "sign",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "sign",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "invite",
+     "sign",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "ad",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "invite",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "sign",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "sign",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "hands",
+     "sign",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 19,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 19,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "slip",
+     "sign",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "slip",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "hands",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "ad",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "ad",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 7,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "hands",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "hands",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "hands",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "hands",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "hands",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "sign",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "sign",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "slip",
+     "sign",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 22,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "ad",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "ad",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "slip",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "slip",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "ask",
+     "back",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "invite",
+     "hands",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "slip",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "东门没多一张脸。新屋的相册里，三个人第一次挨着站。妈妈在自己那本写下了拍照人的名字。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "invite",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "east",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "ad",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 45,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "ad",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 11,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "invite",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "invite",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "invite",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "ask",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "invite",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "sign",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "G",
+     "copies": 4
+    },
+    "words": "展柜下多了一行小字。摄影，何桂枝。小燕把剩下三张分给了三个人。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "sign",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "sign",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "slip",
+     "sign",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 26,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把背带卷了两圈。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "ad",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "ad",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "ad",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "ad",
+     "from",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "ad",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 13,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "duo"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "slip",
+     "duo"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "duo"
+    },
+    "item": {
+     "end": "duo",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 5,
+     "faces": "DY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "一张挂进展柜，另外三张分完。有人指着照片问，小燕，试灯班就你俩？"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "home"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "slip",
+     "home"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "home"
+    },
+    "item": {
+     "end": "home",
+     "printed": true,
+     "public": false,
+     "film": 0,
+     "slot": 4,
+     "faces": "DGY",
+     "credit": "",
+     "copies": 4
+    },
+    "words": "老戴和小燕各带走一张。剩下两张，一张进新相册，一张留给妈妈。展柜里只有班牌。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "hands"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "slip",
+     "mitts"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "mitts"
+    },
+    "item": {
+     "end": "mitts",
+     "printed": true,
+     "public": true,
+     "film": 0,
+     "slot": 6,
+     "faces": "",
+     "credit": "",
+     "copies": 1
+    },
+    "words": "玻璃柜里三副手套，红边那副拇指短了一截。有人站了半天，指着磨薄的地方说，这是干试灯的。"
+   },
+   {
+    "path": [
+     "in",
+     "roll",
+     "rules",
+     "help",
+     "hands",
+     "back",
+     "ask",
+     "back",
+     "slip",
+     "turn",
+     "back",
+     "bell",
+     "pack"
+    ],
+    "actions": [
+     "hands",
+     "invite",
+     "slip",
+     "pack"
+    ],
+    "s": {
+     "count": 3,
+     "left": 0,
+     "mask": 14,
+     "end": "pack"
+    },
+    "item": {
+     "end": "pack",
+     "printed": false,
+     "public": false,
+     "film": 1,
+     "slot": 7,
+     "faces": "",
+     "credit": "",
+     "copies": 0
+    },
+    "words": "十点。灯泡挨个暗下去。小满把两本相册分开放好。相机交回去的时候，计数器还停在原处。"
+   }
+  ]
+ }
+]

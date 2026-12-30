@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>护袖　·　两种蒙皮的等权截面</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+nav{margin:1px 0 10px}label{margin:12px 0}#stats{white-space:pre-wrap;margin-bottom:10px}#info{font-weight:bold;color:#95411e}#sleeve{max-width:645px;margin:auto}button:disabled{opacity:.35}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#e9eaed;--paper:#dfe2e7;--line:#c2c6cb;--hot:#aa4125;--sub:#535865;--text:#202329;--fill:#303944}body{padding:0 clamp(16px,2vw,32px) 36px;max-width:1660px}
+body>h1{margin:0 clamp(-32px,-2vw,-16px);padding:11px clamp(16px,2vw,32px);font:600 17px/1.4 var(--ui);background:#1f2228;color:#fff;align-items:center;border:0}
+body>h1 .note{font-size:13px;color:#c1c6d1}body>h1 .no{color:#faaf61}
+main{gap:0}
+main>article{padding:18px 20px 14px 0}
+main>aside{background:#f4f5f6;padding:18px}
+main>article>canvas:first-child,main>article>.stage:first-child{background:#191a1d}
+nav button,nav select,button,select{background:#fff;padding:4px 8px;font-size:13px}
+label{font-size:14px;margin:9px 0}
+input[type=range]{accent-color:#c14d2f}
+textarea,aside input:not([type=range]):not([type=checkbox]){background:white;border-color:var(--line);color:var(--text)}
+#stats{background:none;border-bottom:1px solid #b5bdc3;margin-bottom:10px;padding:6px 4px 11px;font-size:13px;line-height:1.72}
+@media(max-width:940px){main>article{padding-right:0}main>aside{padding:14px}}
+@media(min-width:1200px){main{grid-template-columns:minmax(0,1fr) clamp(336px,28vw,426px)}}
+</style>
+<body class="" data-study="cinema"><h1><em class="no">153</em><span class="title">护袖</span><span class="note">两种蒙皮的等权截面</span></h1>
+<main><article>
+<nav><button id="twisted" class="primary">扭袖</button><button id="elbow">弯肘</button><button id="wrong">符号反例</button><button id="save">导出双份 OBJ</button></nav>
+<canvas id="sleeve" width=990 height=840 aria-label="线性混合与双四元数蒙皮的同一组顶点"></canvas>
+<p id="info"></p><small>两份网格共用权重和镜头角度。中间金线经过等权截面。按两个相对顶点的距离量两组直径，面积取中间一圈的三角扇总面积。</small>
+</article><aside><em>01</em>　网格与骨骼
+<label>扭转<output id="twistV"></output><input type=range min=0 max=180 value=160 id="twist"></label>
+<label>弯肘<output id="bendV"></output><input type=range min=0 max=135 value=0 id="bend"></label>
+<label>权重过渡半宽<output id="widthV"></output><input type=range min=.03 max=.24 step=.01 value=.14 id="width"></label>
+<label>观察旋角<output id="yawV"></output><input type=range min=-90 max=90 value=-16 id="yaw"></label>
+<label>显示权重色<input id="paint" type=checkbox></label>
+<em>02</em>　诊断
+<label>翻转第二对四元数的符号<input type=checkbox id="flip"></label>
+<label>混合前对齐符号<input type=checkbox id="fix" checked></label>
+<label>弯曲外侧修形<output id="correctV"></output><input type=range min=0 max=.6 step=.01 value=0 id="correct"></label>
+<div id="stats"></div>
+<small>两骨刚性变换。修形先改绑定空间的顶点，只随弯曲生效。法线由变形后的三角形重算。模型没有封口。</small>
+</aside></main>
+<script>
+const Sleeve=(()=>{
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),scale=(a,t)=>a.map(v=>v*t),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0),mix=(a,b,t)=>add(scale(a,1-t),scale(b,t))
+const mul=(a,b)=>[
+ a[3]*b[0]+b[3]*a[0]+a[1]*b[2]-a[2]*b[1],
+ a[3]*b[1]+b[3]*a[1]+a[2]*b[0]-a[0]*b[2],
+ a[3]*b[2]+b[3]*a[2]+a[0]*b[1]-a[1]*b[0],
+ a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]]
+const conj=q=>[-q[0],-q[1],-q[2],q[3]]
+function rot(q,p){return mul(mul(q,[...p,0]),conj(q)).slice(0,3)}
+function rigid(q,t){return {q,d:scale(mul([...t,0],q),.5)}}
+function apply(a,p){return add(rot(a.q,p),scale(mul(a.d,conj(a.q)).slice(0,3),2))}
+function blend(A,B,t,fix=true){
+ let sign=fix&&dot(A.q,B.q)<0?-1:1
+ let real=mix(A.q,scale(B.q,sign),t),dual=mix(A.d,scale(B.d,sign),t),m=Math.hypot(...real)
+ if(m<1e-7)throw Error('混合实部接近零。检查四元数符号。')
+ let q=scale(real,1/m),s=scale(dual,1/m)
+ return {q,d:sub(s,scale(q,dot(q,s)))}
+}
+const count=24,rows=41,pivot=[.40,0,0],offset=[.02,.013,-.011],R=.075
+function sample({bend=0,twist=160,width=.14,flip=false,fix=true,correct=0}={}){
+ let h=bend*Math.PI/360,g=twist*Math.PI/360
+ let z=[0,0,Math.sin(h),Math.cos(h)],x=[Math.sin(g),0,0,Math.cos(g)],q=mul(z,x)
+ let A=rigid([0,0,0,1],offset)
+ let B=rigid(scale(q,flip?-1:1),add(offset,sub(pivot,rot(q,pivot))))
+ let rest=[],raw=[],linear=[],dual=[],wts=[],faces=[]
+ for(let i=0;i<rows;i++){
+   let s=(i-20)*.015,u=Math.min(1,Math.max(0,.5+.5*s/width)),w=u*u*(3-2*u),M=blend(A,B,w,fix)
+   for(let j=0;j<count;j++){
+     let a=j*2*Math.PI/count,y=Math.cos(a),z=Math.sin(a),p=[.4+s,R*y,R*z]
+     let strength=correct*Math.sin(h)**2*4*w*(1-w)*Math.max(0,-y)
+     let input=[p[0],p[1]*(1+strength),p[2]*(1+strength)]
+     raw.push(p);rest.push(input);wts.push(w)
+     linear.push(mix(apply(A,input),apply(B,input),w))
+     dual.push(apply(M,input))
+     if(i===rows-1)continue
+     let l=i*count+j,r=i*count+(j+1)%count
+     faces.push([l,r,l+count],[l+count,r,r+count])
+   }
+ }
+ function metrics(pts){
+   let at=j=>pts[count*20+j],span=j=>Math.hypot(...sub(at(j),at(j+12)))
+   let area=0,axis=at(0)
+   for(let j=1;j<count-1;j++){
+     let u=sub(at(j),axis),v=sub(at(j+1),axis)
+     area+=.5*Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+   }
+   return {dy:span(0),dz:span(6),area}
+ }
+ return {raw,rest,wts,linear,dual,faces,A,B,rawStats:metrics(raw),l:metrics(linear),d:metrics(dual)}
+}
+function obj(v){
+ const points=v.dual,base=points.length
+ let s=['# Two methods. Y up. Shift Z by 0.30 for comparison.']
+ for(let i=0;i<2;i++){
+  s.push('o '+['LBS','DQS'][i])
+  for(let [x,y,z]of (i?points:v.linear))s.push('v '+[x,y,z+.30*i].map(n=>n.toFixed(8)).join(' '))
+  for(let f of v.faces)s.push('f '+f.map(n=>n+i*base+1).join(' '))
+ }
+ return s.join('\n')
+}
+return {add,sub,scale,dot,mul,conj,rot,rigid,apply,blend,sample,count,rows,R,obj}
+})()
+if(typeof module==='object')module.exports=Sleeve
+// Projected orthographic coordinates (screen x,y in pixels, depth toward the eye).
+function triangleFill(ctx,pts,faces,color){
+ const W=ctx.canvas.width,H=ctx.canvas.height,rgba=ctx.getImageData(0,0,W,H),data=rgba.data,zbuf=new Float32Array(W*H).fill(-1e20)
+ for(let k=0;k<faces.length;k++){
+   let [i,j,l]=faces[k],a=pts[i],b=pts[j],c=pts[l],x=a[0],y=a[1],z=a[2]
+   let ux=b[0]-x,uy=b[1]-y,uz=b[2]-z,vx=c[0]-x,vy=c[1]-y,vz=c[2]-z,det=ux*vy-uy*vx
+   if(Math.abs(det)<1e-8)continue
+   let n=[uz*vy-uy*vz,ux*vz-uz*vx,-det],size=Math.hypot(...n)
+   let col=color(k,i,j,l,n.map(t=>t/size))
+   if(!col)continue
+   let x1=Math.max(0,Math.floor(x+Math.min(0,ux,vx))),y1=Math.max(0,Math.floor(y+Math.min(0,uy,vy)))
+   let x2=Math.min(W-1,Math.ceil(x+Math.max(0,ux,vx))),y2=Math.min(H-1,Math.ceil(y+Math.max(0,uy,vy)))
+   for(let py=y1;py<=y2;py++)for(let px=x1;px<=x2;px++){
+    let u=((px+.5-x)*vy-(py+.5-y)*vx)/det,v=((py+.5-y)*ux-(px+.5-x)*uy)/det
+    if(u< -1e-7||v< -1e-7||u+v>1.0000001)continue
+    let d=z+u*uz+v*vz,t=py*W+px
+    if(d>zbuf[t]){
+      zbuf[t]=d;data[4*t]=col[0];data[4*t+1]=col[1];data[4*t+2]=col[2];data[4*t+3]=255
+    }
+   }
+ }
+ ctx.putImageData(rgba,0,0)
+}
+const $=id=>document.getElementById(id),canvas=$('sleeve'),ctx=canvas.getContext('2d')
+let view=null
+function tx(t,x,y,col='#183e47',size=24){
+ ctx.font='600 '+size+'px "Microsoft YaHei"';ctx.fillStyle=col;ctx.textBaseline='middle';ctx.fillText(t,x,y)
+}
+function fill(t,x,y,w,h){ctx.fillStyle=t;ctx.fillRect(x,y,w,h)}
+function update(){
+ const opt={}
+ for(let k of ['bend','twist','width','yaw','correct']){opt[k]=+$(k).value;$(k+'V').value=opt[k]+(k==='width'?' m':k==='correct'?'':'°')}
+ for(let k of ['flip','fix','paint'])opt[k]=$(k).checked
+ fill('#eee9d9',0,0,990,840)
+ try{view=Sleeve.sample(opt)}
+ catch(e){
+   view=null;$('save').disabled=true;tx('0.5 q + 0.5 (−q) = 0',100,321,'#a21212',47)
+   tx('当前旋转完全相同，却混合出一个长度为零的实部。',100,413)
+   tx('重新勾选「混合前对齐符号」。',100,497)
+   $('info').textContent=e.message;$('stats').textContent='退化数据已拦截，不导出';return
+ }
+ $('save').disabled=false
+ let c=Math.cos(opt.yaw*Math.PI/180),s=Math.sin(opt.yaw*Math.PI/180)
+ function viewPt([x,y,z]){return [x,-y*c-z*s,z*c-y*s]}
+ const both=[view.linear.map(viewPt),view.dual.map(viewPt)],all=both.flat()
+ let xn=Math.min(...all.map(v=>v[0])),xx=Math.max(...all.map(v=>v[0])),yn=Math.min(...all.map(v=>v[1])),yx=Math.max(...all.map(v=>v[1]))
+ let scale=Math.min(869/(xx-xn),287/(yx-yn)),cols=['#94422d','#15595c']
+ for(let k=0;k<2;k++){
+   let off=15+k*412
+   fill('#faf7ee',15,off,960,397)
+   tx(k?'DQS   /   双四元数':'LBS   /   线性混合',43,off+42,cols[k],27)
+   let mm=v=>(v*1000).toFixed(2)
+   let metrics=k?view.d:view.l
+   tx('中圈直径   '+mm(metrics.dy)+'  ×  '+mm(metrics.dz)+' mm',501,off+42,cols[k],23)
+   let pts=both[k].map(([x,y,z])=>[495+scale*(x-(xx+xn)/2),off+223+scale*(y-(yx+yn)/2),z*scale])
+   triangleFill(ctx,pts,view.faces,(i,ia,ib,ic,[a,b,n])=>{
+    let u=Math.floor(i/48),j=(i>>1)%24,w=(view.wts[ia]+view.wts[ib]+view.wts[ic])/3
+    let primary=k?[41,125,121]:[188,87,49],exterior=u===19||u===20?[248,186,52]:j%6===0?[247,224,155]:u<3||u>=37?[47,62,67]:primary
+    let color=opt.paint?Sleeve.mix([45,99,192],[230,70,36],w):(n<0?[97,83,65]:exterior)
+    let light=opt.paint?.95:(.6+.49*Math.max(0,-.32*a-.59*b+.74*n))
+    return color.map(m=>m*light)
+   })
+ }
+ let pct=m=>(100*m.area/view.rawStats.area).toFixed(3)+'%'
+ $('stats').textContent='顶点 '+view.raw.length+'　面 '+view.faces.length+'\n等权截面积 / 初始面积\nLBS　'+pct(view.l)+'\nDQS　'+pct(view.d)
+ $('info').textContent=opt.paint?'蓝端属上臂，红端属前臂。两张网格的权重完全相同。':opt.flip&&!opt.fix?'故意跳过同半球对齐。观察中间一圈和条纹走向。':'先看中圈收缩，再看弯曲内侧的面是否互相挤压。'
+}
+for(let n of document.querySelectorAll('input'))n.oninput=update
+for(let [id,t,b,flip]of [['twisted',160,0,false],['elbow',0,100,false],['wrong',0,0,true]])$(id).onclick=()=>{
+ $('twist').value=t;$('bend').value=b;$('width').value=.14;$('correct').value=0;$('yaw').value=-16
+ $('flip').checked=flip;$('fix').checked=!flip;$('paint').checked=false;update()
+}
+$('save').onclick=()=>{if(!view)return
+ let a=document.createElement('a'),u=URL.createObjectURL(new Blob([Sleeve.obj(view)],{type:'text/plain'}))
+ a.href=u;a.download='Sleeves.obj';a.click();setTimeout(()=>URL.revokeObjectURL(u),600)}
+update()
+</script></html>

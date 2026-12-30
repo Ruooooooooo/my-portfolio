@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旧埠西滩　·　低处究竟能否进水</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#legend{display:grid;grid-template-columns:repeat(2,1fr);font-size:13px;gap:6px}#legend span{padding-left:7px}#times{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#times button{padding:4px}#times [aria-pressed=true]{color:white;background:#175960}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="" data-study="chart"><h1><em class="no">183</em><span class="title">旧埠西滩</span><span class="note">低处究竟能否进水</span></h1>
+<main><article><canvas id="coast" width="1296" height="1008" tabindex="0" aria-label="潮滩俯视图与断面，可点击取样或用四向键移格"></canvas><nav><button id="sample">回到洼心</button><button id="cut">查看缺口</button><button id="png">导出分层 PNG</button><button id="json">导出地面数据</button></nav>
+<p>格宽 1 m，北在上。点地图任一格或把焦点放在图上用方向键。右侧剖面沿白线从南向北看，高度放大。河水从北边界进入。右下浅色为第 182 章的硬质岸台，桥在水面上另画。</p>
+<small>分层图以每格一个像素保存，无标题与栈桥。R 表示当前可达，G 表示十二次覆盖比例，B 为排除活动带后可植的候选。PNG 当数据读，关闭颜色解码。JSON 高度为厘米，坐标为米。</small></article>
+<aside><div id="stats" role="status"></div>
+<label>查看<select id="view"><option value="0">只按高低</option><option value="1" selected>潮水可达</option><option value="2">十二次观察</option><option value="3">植物候选</option></select></label>
+<label>堤上开槽<input type="checkbox" id="gap"></label>
+<label>水位<output id="now"></output><input type="range" id="level" min="-180" max="-40" value="-75"></label>
+<div id="legend"></div><p id="totals"></p>
+<div style="border-top:1px solid #b7c2be;padding-top:9px"><strong>十二个等间隔的假想水位</strong><nav id="times"></nav><small>点击看相应水位。每一次都从空地独立计算，积水排出、潮流速度和降雨另算。</small></div></aside></main>
+<script>
+const Marsh=(()=>{
+ const X=-39,Z=-5,W=51,H=41,N=W*H
+ const seq=[-180,-170,-140,-105,-75,-50,-40,-50,-75,-105,-140,-170]
+ function cell(x,z){return (z-Z)*W+x-X}
+ function where(i){return [X+i%W,Z+Math.floor(i/W)]}
+ function terrain(open){
+  let h=[],kind=[]
+  for(let i=0;i<N;i++){
+   let [x,z]=where(i),bed=24-8.5*z+16*Math.sin(.6*x+.14*z)+12*Math.cos(.57*z),what='silt'
+   if(x<-32&&z<19){bed+=Math.max(0,(-32-x)*21+(12-z)*5);what='rock'}
+   if(x>=-11){bed=z<=15?0:-200-7*(z-16);what=z<=15?'quay':'channel'}
+   if(x===-12&&z<=15){bed=24;what='wall'}
+   if(x>=-31&&x<=-19&&z>=7&&z<=15){
+    if(x===-31||x===-19||z===7||z===15){bed=20;what='bank'}
+    else{bed=-130+1.5*(x+25)**2+2*(z-11)**2;what='hollow'}
+   }
+   if(x===-25&&z>=15&&z<=23&&(open||z>15)){bed=-80-(z-15)*12;what='cut'}
+   if(x===-25&&z>23)bed=Math.min(-176,bed)
+   h.push(Math.round(bed));kind.push(what)
+  }
+  return {h,kind,open}
+ }
+ function flood(t,level){
+  let {h}=t,isWet=new Uint8Array(N),q=[]
+  const enter=i=>{if(!isWet[i]&&h[i]<=level){isWet[i]=1;q.push(i)}}
+  for(let i=N-W;i<N;i++)enter(i)
+  for(let a=0;a<q.length;a++){
+   let i=q[a]
+   if(i>=W)enter(i-W)
+   if(i<N-W)enter(i+W)
+   if(i%W!==0)enter(i-1)
+   if(i%W<W-1)enter(i+1)
+  }
+  return isWet
+ }
+ function make(open=false,level=-75){
+  const t=terrain(open),wet=Array.from(flood(t,level)),visits=new Array(N).fill(0)
+  for(let j of seq)flood(t,j).forEach((m,i)=>visits[i]+=m)
+  let cells=t.h.map((h,i)=>{
+   let [x,z]=where(i),kind=t.kind[i],hits=visits[i]
+   let band=kind==='quay'||kind==='wall'?'built':kind==='rock'&&h>0?'rock':hits>=10?'bed':hits>=6?'mud':hits>0?'edge':h<=level?'closed':'dry'
+   let site=hits>=2&&hits<=5&&kind==='silt'
+   let lane=x>-15||Math.abs(x+25)<2||z>20
+   return {x,z,h,kind,wet:!!wet[i],below:h<=level,hits,band,site,place:site&&!lane}
+  })
+  return {open,level,tide:seq,cells}
+ }
+ function summary(m){
+  let c=m.cells,n=filter=>c.filter(filter).length
+  return {wet:n(s=>s.wet),wrong:n(s=>s.below&&!s.wet),inside:n(s=>s.kind==='hollow'&&s.wet),site:n(s=>s.site),place:n(s=>s.place)}
+ }
+ return {X,Z,W,H,N,seq,cell,where,terrain,flood,make,summary}
+})()
+if(typeof module!=='undefined')module.exports=Marsh
+const $=k=>document.getElementById(k),cv=$('coast'),g=cv.getContext('2d'),{X,Z,W,H,cell}=Marsh
+const mat={silt:'细滩',rock:'岩坡',bank:'土堤',hollow:'洼地',cut:'潮沟',wall:'堤脚',channel:'航槽',quay:'岸台'}
+let sel=[-25,11],data
+const plain=s=>['bank','quay','wall'].includes(s.kind)?'#d9c7a5':s.kind==='rock'?'#8b8679':s.h< -70?'#a58e6b':s.h<-15?'#bca77f':'#858859'
+const water='#28647b',fresh='#65b5b5',ink='#183542',sample='#fd7339',dry='#b39c73',paper='#fff4d6'
+function color(s,k){
+ if(k<2)return (k?s.wet:s.below)?s.h<-155?water:fresh:plain(s)
+ if(k===2)return s.hits>=10?water:s.hits>=6?fresh:s.hits>0?'#5b8d5b':plain(s)
+ return s.place?'#075438':s.site?'#c35527':s.hits>=6?'#90bbc1':'#ede0bf'
+}
+function paint(){
+ let gap=$('gap').checked,t=+$('level').value,k=+$('view').value
+ data=Marsh.make(gap,t)
+ let stat=Marsh.summary(data),s=data.cells[cell(...sel)]
+ $('now').textContent=t+' cm'
+ $('stats').textContent='X '+sel[0]+'　Z '+sel[1]+'　'+mat[s.kind]+'　高 '+s.h+' cm　／　'+(s.wet?'可达':s.below?'低于或齐平，受阻':'高于水面')+'　／　覆盖 '+s.hits+' 次'
+ $('totals').textContent='可达 '+stat.wet+' 格　·　只看高度多算 '+stat.wrong+' 格　·　堤内接通 '+stat.inside+' 格。'+stat.site+' 个候选中留下 '+stat.place+' 个试摆点。'
+ $('legend').replaceChildren(...(k<2?[[water,'深床被水覆盖'],[fresh,'其他被水覆盖'],[dry,'土色随底质调整']]:k===2?[[water,'10 至 12 次'],[fresh,'6 至 9 次'],['#5b8d5b','1 至 5 次'],[dry,'0 次，显示底质']]:[['#075438','试摆点'],['#c35527','留空的候选'],['#90bbc1','至少 6 次'],['#ede0bf','其余区域']]).map(([c,v])=>{let a=document.createElement('span');a.textContent=v;a.style.borderLeft='14px solid '+c;return a}))
+ for(let el of $('times').children)el.setAttribute('aria-pressed',+el.dataset.t===t)
+ g.save();g.scale(1.5,1.5)
+ const b=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,Math.round(y*1.5)/1.5,w,h)}
+ const text=(a,x,y,n=15,c=ink)=>{g.font='500 '+n+'px "Microsoft YaHei",sans-serif';g.fillStyle=c;g.fillText(a,x,y)}
+ const line=(x,y,u,v,c,w=1)=>{g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ b(0,0,864,672,'#f7f1df');text('A　旧埠西滩　　↑ 北',21,34,19);text('B　X = '+sel[0],646,34,19)
+ let U=x=>18+(x-X)*12,V=z=>61+(Z+H-1-z)*12
+ for(let s of data.cells)b(U(s.x),V(s.z),12,12,color(s,k))
+ for(let p of [[2,15,6,21],[0,21,8,29],[2.5,24,5.5,27],[-10,7,-6,14],[6,7,10,14]]){
+  let [a,b,c,d]=p;g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(U(a)+6,V(d)+6,(c-a)*12,(d-b)*12)
+ }
+ for(let z of [0,7,15,24]){b(20,V(z)-3,42,17,ink);text('Z '+z,23,V(z)+10,13,'#faf7dd')}
+ g.setLineDash([6,3]);line(U(sel[0])+6,61,U(sel[0])+6,V(Z)+12,'white',2);g.setLineDash([])
+ g.strokeStyle=sample;g.lineWidth=3;g.strokeRect(U(sel[0])-1,V(sel[1])-1,14,14)
+ text('← 西',19,584);text('东 →',575,584)
+ text('白线是取样列。橘框是当前格。黑线为栈桥、塔台、塔和两侧库房的轮廓。',21,622,16)
+ text('地面以岸台为零。每次水位从北边重新灌入。',21,651,15)
+ let F=h=>761+h*.226
+ b(646,61,199,492,'#e0e6db')
+ for(let z=Z;z<Z+H;z++){
+  let a=data.cells[cell(sel[0],z)]
+  b(646,V(z),Math.max(0,F(a.h)-646),12,plain(a))
+  if((k===0?a.below:a.wet))b(F(a.h),V(z),F(t)-F(a.h),12,water)
+ }
+ line(F(0),61,F(0),553,ink)
+ g.setLineDash([3,4]);line(F(t),61,F(t),553,'#cff7ff',2);g.setLineDash([])
+ line(646,V(sel[1])+6,845,V(sel[1])+6,sample,2)
+ text('负高程　 0　 正',663,584)
+ text('虚线为当前水位',658,616,15)
+ text('高度向右 →',658,650,15)
+ g.restore()
+}
+function pick(a,b){sel=[Math.max(X,Math.min(X+W-1,a)),Math.max(Z,Math.min(Z+H-1,b))];paint()}
+cv.onclick=e=>{let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*864,z=(e.clientY-r.top)/r.height*672;if(x>=18&&x<630&&z>=61&&z<553)pick(X+Math.floor((x-18)/12),Z+H-1-Math.floor((z-61)/12))}
+cv.onkeydown=e=>{let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();pick(sel[0]+d[0],sel[1]+d[1])}}
+for(let k of ['gap','level','view'])$(k).oninput=paint
+$('sample').onclick=()=>pick(-25,11);$('cut').onclick=()=>pick(-25,15)
+Marsh.seq.forEach((t,i)=>{let el=document.createElement('button');el.textContent=t;el.dataset.t=t;el.title='第 '+(i+1)+' 格';el.onclick=()=>{$('level').value=t;paint()};$('times').append(el)})
+function save(s,ext){let a=document.createElement('a');a.download='OldMarsh.'+ext;a.href=s;a.click()}
+$('json').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));save(u,'json');setTimeout(()=>URL.revokeObjectURL(u),5000)}
+$('png').onclick=()=>{
+ let c=document.createElement('canvas');c.width=W;c.height=H;let m=c.getContext('2d'),out=m.createImageData(W,H)
+ for(let s of data.cells){let i=4*((Z+H-1-s.z)*W+s.x-X);out.data.set([s.wet?255:0,Math.round(255*s.hits/12),s.place?255:0,255],i)}
+ m.putImageData(out,0,0);save(c.toDataURL(),'png')
+}
+paint()
+</script></html>

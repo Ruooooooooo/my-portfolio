@@ -1,0 +1,230 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>抓手　·　同一目标的五种读法</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+canvas{touch-action:none}table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td{border-top:1px solid #bec6bb;padding:3px}td button{font-size:13px;padding:3px 6px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#e9eaed;--paper:#dfe2e7;--line:#c2c6cb;--hot:#aa4125;--sub:#535865;--text:#202329;--fill:#303944}body{padding:0 clamp(16px,2vw,32px) 36px;max-width:1660px}
+body>h1{margin:0 clamp(-32px,-2vw,-16px);padding:11px clamp(16px,2vw,32px);font:600 17px/1.4 var(--ui);background:#1f2228;color:#fff;align-items:center;border:0}
+body>h1 .note{font-size:13px;color:#c1c6d1}body>h1 .no{color:#faaf61}
+main{gap:0}
+main>article{padding:18px 20px 14px 0}
+main>aside{background:#f4f5f6;padding:18px}
+main>article>canvas:first-child,main>article>.stage:first-child{background:#191a1d}
+nav button,nav select,button,select{background:#fff;padding:4px 8px;font-size:13px}
+label{font-size:14px;margin:9px 0}
+input[type=range]{accent-color:#c14d2f}
+textarea,aside input:not([type=range]):not([type=checkbox]){background:white;border-color:var(--line);color:var(--text)}
+#stats{background:none;border-bottom:1px solid #b5bdc3;margin-bottom:10px;padding:6px 4px 11px;font-size:13px;line-height:1.72}
+@media(max-width:940px){main>article{padding-right:0}main>aside{padding:14px}}
+@media(min-width:1200px){main{grid-template-columns:minmax(0,1fr) clamp(336px,28vw,426px)}}
+</style>
+<body class="" data-study="cinema"><h1><em class="no">154</em><span class="title">抓手</span><span class="note">同一目标的五种读法</span></h1>
+<main><article><nav><button class="primary" data-mode="hand">抓把手</button><button data-mode="far">够不到</button><button data-mode="straight">直臂死点</button><button data-mode="foot">踏上台阶</button><button data-mode="crane">三节吊臂</button></nav>
+<canvas id="arm" width=1000 height=852 aria-label="在方格中拖动红十字修改目标，下方显示各次迭代误差曲线"></canvas>
+<p>拖动画面里的十字，或用右侧滑杆。浅色为初始姿势，金色关节为活动铰链。网格边长 0.10 米。</p>
+<div id="table"></div><small>表格列出固定次数后的距离，不启用提前退出。点击某行的方法名切换。几何解只用两节。</small>
+</article><aside><em>01</em>　动作与目标
+<label>当前算法<select id="method"><option>解几何</option><option>FK</option><option>CCD</option><option>FABRIK</option><option selected>DLS</option></select></label>
+<label>目标 X（米）<output id="xV"></output><input id="x" type=range min="-.9" max=".9" step=".000001"></label>
+<label>目标 Y（米）<output id="yV"></output><input id="y" type=range min="-.90" max="1.00" step=".000001"></label>
+<em>02</em>　初始姿势与限制
+<label>根部角度<output id="shoulderV"></output><input id="shoulder" type=range min=-180 max=180></label>
+<label>第二关节相对角（幅度）<output id="elbowV"></output><input id="elbow" type=range min=0 max=180></label>
+<label>后续关节弯曲上限<output id="limitV"></output><input id="limit" type=range min=0 max=180></label>
+<label>弯曲方向反转<input id="side" type=checkbox></label>
+<label>迭代次数<output id="roundsV"></output><input id="rounds" type=range min=0 max=48></label>
+<label>DLS 阻尼<output id="lambdaV"></output><input id="lambda" type=range min=.001 max=.5 step=.001></label>
+<div id="stats"></div>
+<nav><button id="save">下载迭代记录</button></nav><small>角度以向右为零，逆时针为正。台阶模式目标为脚踝。记录采用米、弧度，距离 mm 另列。</small></aside></main>
+<script>
+const Reach=(()=>{
+ const rad=Math.PI/180,deg=1/rad
+ const add=(p,q)=>p.map((v,i)=>v+q[i]),sub=(p,q)=>p.map((v,i)=>v-q[i]),mul=(p,t)=>p.map(x=>x*t),len=p=>Math.hypot(...p)
+ const angle=p=>Math.atan2(p[1],p[0]),dir=t=>[Math.cos(t),Math.sin(t)],unit=(p,q)=>len(p)<1e-10?q:mul(p,1/len(p))
+ const wrap=t=>Math.atan2(Math.sin(t),Math.cos(t)),clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
+ function fk(L,q,origin=[0,0]){
+   let a=0,p=[origin]
+   L.forEach((r,i)=>{a+=q[i];p.push(add(p[i],mul(dir(a),r)))})
+   return p
+ }
+ function base(preset='hand'){
+  let S={origin:[0,0],target:[.460513,-.446487],L:[.4,.39],q:[-96*rad,95*rad],side:1,limit:155*rad,lambda:.06,n:12,preset}
+  if(preset==='far')S.target=[.86,0]
+  if(preset==='straight')Object.assign(S,{target:[.60,0],q:[0,0]})
+  if(preset==='foot')Object.assign(S,{origin:[-.162,.893],target:[0,.112+.12],L:[.41,.415],q:[-47*rad,-62*rad],side:-1})
+  if(preset==='crane')Object.assign(S,{L:[.30,.28,.21],q:[-92*rad,76*rad,42*rad],target:[.43,-.09]})
+  return S
+ }
+ function restrict(v,i,s){
+   let a=wrap(v)
+   if(!i||s.limit==null)return a
+   return s.side*clamp(s.side*a,0,s.limit)
+ }
+ function direct(s){
+  let [a,b]=s.L,d=sub(s.target,s.origin),r=len(d)
+  if(s.L.length!==2)throw Error('two bones only')
+  let g=s.side*Math.acos(clamp((r*r-a*a-b*b)/(2*a*b),-1,1))
+  g=restrict(g,1,s)
+  let beta=r<1e-10?s.q[0]:angle(d)
+  if(Math.abs(a-b)<1e-10&&Math.abs(Math.abs(g)-Math.PI)<1e-8)return [s.q[0],g]
+  return [wrap(beta-Math.atan2(b*Math.sin(g),a+b*Math.cos(g))),g]
+ }
+ function jacobian(p){
+  let end=p[p.length-1]
+  return p.slice(0,-1).map(u=>[u[1]-end[1],end[0]-u[0]])
+ }
+ function step(s,q,method){
+  let {L,origin,target}=s,n=L.length,p=fk(L,q,origin),e=sub(target,p[n]),u=q.slice()
+  if(method==='CCD'){
+    for(let i=n-1;i>=0;i--){
+      let v=sub(p[n],p[i]),w=sub(target,p[i])
+      if(len(v)*len(w)<1e-13)continue
+      u[i]=restrict(u[i]+wrap(angle(w)-angle(v)),i,s)
+      p=fk(L,u,origin)
+    }
+  }else if(method==='FABRIK'){
+    let old=p.map(v=>v.slice())
+    p[n]=target.slice()
+    for(let i=n-1;i>=0;i--)p[i]=add(p[i+1],mul(unit(sub(p[i],p[i+1]),unit(sub(old[i],old[i+1]),[-1,0])),L[i]))
+    p[0]=origin.slice()
+    let a=0
+    for(let i=0;i<n;i++){
+      let d=unit(sub(p[i+1],p[i]),unit(sub(old[i+1],old[i]),[1,0]))
+      u[i]=restrict(angle(d)-a,i,s);a+=u[i]
+      p[i+1]=add(p[i],mul(dir(a),L[i]))
+    }
+  }else if(method==='DLS'){
+    let J=jacobian(p),xx=s.lambda*s.lambda,yy=xx,xy=0
+    J.forEach(([x,y])=>{xx+=x*x;yy+=y*y;xy+=x*y})
+    let det=xx*yy-xy*xy
+    if(det<1e-16)throw Error('singular')
+    let v=[(yy*e[0]-xy*e[1])/det,(xx*e[1]-xy*e[0])/det]
+    let dq=J.map(([x,y])=>x*v[0]+y*v[1]),scale=.25/Math.max(.25,...dq.map(Math.abs))
+    u=u.map((x,i)=>restrict(x+dq[i]*scale,i,s))
+  }else throw Error('method')
+  return u
+ }
+ function solve(s,method){
+  if(!s.L.every(x=>Number.isFinite(x)&&x>0)||s.q.length!==s.L.length||![...s.origin,...s.target,...s.q,s.lambda].every(Number.isFinite)||s.lambda<=0||!Number.isInteger(s.n)||s.n<0||s.n>1024)throw Error('input')
+  let q=s.q.map((a,i)=>restrict(a,i,s))
+  let log=[]
+  function record(){let p=fk(s.L,q,s.origin);log.push({p,q:q.slice(),mm:len(sub(s.target,p[p.length-1]))*1000})}
+  record()
+  if(method==='解几何'){q=direct(s);record()}
+  else if(method!=='FK')for(let i=0;i<s.n;i++){q=step(s,q,method);record()}
+  return {...log[log.length-1],log}
+ }
+ return {base,add,sub,rad,deg,len,angle,fk,jacobian,direct,step,solve}
+})()
+if(typeof module==='object')module.exports=Reach
+const $=id=>document.getElementById(id),c=$('arm'),g=c.getContext('2d'),{base,solve,rad,deg}=Reach
+let kind='hand',last,org,sc=358
+const point=p=>[org[0]+p[0]*sc,org[1]-p[1]*sc]
+function line(p,q,col,w=2,dash=[]){g.beginPath();g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.moveTo(...p);g.lineTo(...q);g.stroke();g.setLineDash([])}
+function ring(p,r,col){g.beginPath();g.fillStyle=col;g.arc(...p,r,0,7);g.fill()}
+function label(s,x,y,size=23,col='#ede9d5'){g.fillStyle=col;g.font=size+'px system-ui';g.fillText(s,x,y)}
+function start(k){
+ kind=k;let s=base(k)
+ document.querySelectorAll('button[data-mode]').forEach(b=>b.classList.toggle('primary',b.dataset.mode===k))
+ $('method').options[0].disabled=k==='crane'
+ $('method').value=k==='crane'?'FABRIK':'DLS'
+ for(let [id,v]of Object.entries({x:s.target[0],y:s.target[1],shoulder:s.q[0]*deg,elbow:Math.abs(s.q[1])*deg,limit:s.limit*deg,rounds:s.n,lambda:s.lambda}))$(id).value=v
+ $('side').checked=false;draw()
+}
+function draw(){
+ let s=base(kind),m=$('method').value
+ if($('side').checked)s.side*=-1
+ function val(id,suffix=''){let n=+$(id).value;$(id+'V').textContent=n+suffix;return n}
+ s.target=[val('x'),val('y')];s.limit=val('limit','°')*rad;s.n=val('rounds');s.lambda=val('lambda')
+ s.q[0]=val('shoulder','°')*rad;s.q[1]=val('elbow','°')*rad*s.side;if(s.q.length===3)s.q[2]=s.side*Math.abs(s.q[2])
+ let v=solve(s,m);last={input:s,method:m,...v}
+ org=[500,358];sc=335
+ g.fillStyle='#122f36';g.fillRect(0,0,1000,852);g.lineCap='round'
+ for(let i=-15;i<=15;i++){
+  let x=500+sc*i*.1,y=358+sc*i*.1
+  if(y>4&&y<673)line([0,y],[1000,y],i?'#29464b':'#506060')
+  line([x,0],[x,674],i?'#29464b':'#506060')
+ }
+ let o=point(s.origin),t=point(s.target)
+ g.save();g.beginPath();g.rect(0,0,1000,679);g.clip()
+ g.beginPath();g.strokeStyle='#a6b8ab';g.setLineDash([12,8]);g.arc(...o,sc*s.L.reduce((a,b)=>a+b),0,7);g.stroke();g.setLineDash([])
+ if(kind==='foot'){let y=t[1]+.112*sc;g.fillStyle='#925236';g.fillRect(t[0]-94,y,730,61);line([t[0]-94,y],[t[0]+640,y],'#ffc362',4)}
+ function arm(p,fade){
+  for(let i=1;i<p.length;i++){
+   let a=point(p[i-1]),b=point(p[i])
+   line(a,b,fade?'#658184':'#0b2329',fade?14:42);if(!fade)line(a,b,['','#1aa18d','#a4d2be','#58baa6'][i],30)
+  }
+  if(!fade)p.forEach((a,i)=>{let u=point(a);ring(u,19,'#133039');ring(u,13,i?'#f4bb48':'#ecebd8');ring(u,4,'#132930')})
+ }
+ arm(v.log[0].p,true);arm(v.p,false)
+ let end=point(v.p.at(-1))
+ if(kind==='foot'){let y=end[1]+.112*sc-9;line([end[0]-34,y],[end[0]+70,y],'#c7d4bf',18);line(end,[end[0],y],'#c7d4bf',12)}
+ v.log.forEach(z=>ring(point(z.p.at(-1)),3,'#f6ece3'))
+ line(t,end,'#ff7664',3,[7,8])
+ for(let d of [[22,0],[0,22]])line([t[0]-d[0],t[1]-d[1]],[t[0]+d[0],t[1]+d[1]],'#ff6950',5)
+ g.restore()
+ label(m,22,50,28);label('差 '+v.mm.toFixed(3)+' mm',22,88,22,'#ffb281')
+ g.fillStyle='#071d27';g.fillRect(0,677,1000,175)
+ let peak=Math.max(1,...v.log.map(z=>z.mm)),x0=184
+ label('末端距离',22,730);label(peak.toFixed(1)+' mm',22,772,20);label('0',22,823,20)
+ line([x0,814],[968,814],'#647b78')
+ let prev
+ v.log.forEach((z,i)=>{let p=[x0+768*i/Math.max(1,v.log.length-1),814-110*z.mm/peak];if(i)line(prev,p,'#53b497',4);ring(p,5,'#eeb951');prev=p})
+ $('stats').innerHTML='根部　('+s.origin.join(', ')+') m<br>各段长　'+s.L.join(' / ')+' m<br>局部角　'+v.q.map(t=>(t*deg).toFixed(2)+'°').join('，')+'<br>末端　('+v.p.at(-1).map(z=>z.toFixed(5)).join(', ')+') m'
+ let out='<table><tr><th>方法</th><th>距目标 mm</th><th>局部角 °</th></tr>'
+ for(let op of ['FK','解几何','CCD','FABRIK','DLS']){
+   if(op==='解几何'&&s.L.length!==2)continue
+   let a=solve(s,op)
+   out+='<tr><td><button class="'+(op===m?'primary':'')+'">'+op+'</button></td><td>'+a.mm.toFixed(4)+'</td><td>'+a.q.map(r=>(r*deg).toFixed(2)).join(' / ')+'</td></tr>'
+ }
+ $('table').innerHTML=out+'</table>'
+ $('table').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('method').value=b.textContent;draw()})
+}
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>start(b.dataset.mode)
+for(let d of document.querySelectorAll('input,select'))d.oninput=draw
+function drag(e){let r=c.getBoundingClientRect(),x=1000*(e.clientX-r.left)/r.width,y=852*(e.clientY-r.top)/r.height;if(y>677)return;$('x').value=((x-org[0])/sc).toFixed(3);$('y').value=((org[1]-y)/sc).toFixed(3);draw()}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag(e)};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='Reach-'+kind+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+start(kind)
+</script></html>

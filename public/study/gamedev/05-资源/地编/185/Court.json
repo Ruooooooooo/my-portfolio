@@ -1,0 +1,29 @@
+{
+  "book": 184,
+  "camera": [
+    0.24,
+    1.74,
+    8.53,
+    3,
+    6
+  ],
+  "at": 2,
+  "onRoute": false,
+  "route": 0,
+  "fix": true,
+  "block": false,
+  "docked": false,
+  "open": true,
+  "simple": true,
+  "shadow": true,
+  "reflect": true,
+  "stage": 3,
+  "debug": 0,
+  "sky": 1,
+  "density": 0.014,
+  "ev": -0.08,
+  "lamp": 2.75,
+  "shop": 0.11,
+  "fov": 58,
+  "eye": 1.74
+}

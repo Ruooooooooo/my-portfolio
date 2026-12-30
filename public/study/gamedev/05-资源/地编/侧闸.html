@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>引水侧闸　·　留给玩家一格退路</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+main{grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr)}h2{font-size:20px;margin:0}summary{cursor:pointer;font-weight:650;color:#17605b}details{border-top:1px solid #b2b8ad;padding-top:7px;margin-top:11px}#toggles{display:flex;gap:7px;flex-wrap:wrap}#toggles label{display:inline-flex;margin:2px}ol{padding-left:20px;margin:8px 0}label{margin:6px 0}#msg{color:#9b3a18;min-height:26px}#proof{overflow-wrap:anywhere;font:16px/1.6 monospace}#board{cursor:crosshair;background:#173647}nav{margin:8px 0}@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="" data-study="chart"><h1><em class="no">189</em><span class="title">引水侧闸</span><span class="note">留给玩家一格退路</span></h1>
+<main><article>
+<canvas width=1080 height=960 id="board" tabindex="0" aria-label="引水侧闸。方向键、空格与 E，点击北边四垛及挡板位置可改布局"></canvas>
+<nav id="action"><button data-k="U">北 ↑</button><button data-k="L">西 ←</button><button data-k="D">南 ↓</button><button data-k="R">东 →</button><button data-k="T">等一拍</button><button data-k="E" class="primary">动手 E</button></nav>
+<small>方向键或 WASD 移动，空格等，E 敲甲或摇闸。墙和无效动手不耗拍。棋盘左上 (1,1)，右下 (5,5)，铜钟在岸外。圆点为可改成墙垛的空位。</small>
+</article><aside><h2>让水重新流进西滩</h2>
+<p>先停机，再到东边的“闸”上动手。任选引水撞钟、敲掉两块甲。水束打到你会中断本次尝试。</p>
+<div id="stats"></div><p role="status" id="msg"></p>
+<nav><button id="undo">撤一步</button><button id="restart">从入口重来</button></nav>
+<ol><li>第一拍结束时，你若站在机芯的十字线上，它会锁定那一侧。</li><li>第二拍先移动，再沿锁定方向射水。躲去侧面。向北射且没有挡板，就能打响钟。</li><li>射完后第三拍靠近，第四拍站在机芯上下左右紧邻格按 E 可敲一块甲。空转轮不能敲。</li></ol>
+<details open><summary>改空间　·　改动会重开</summary>
+<label>预设<select id="preset"></select></label><label>入口<select id="gate"><option value="0">南</option><option value="1">西</option><option value="2">东</option></select></label><div id="toggles"></div>
+</details>
+<details id="answers"><summary>查原入口两种解法</summary><div id="proof"></div><nav><button id="bell">装入撞钟解</button><button id="hit">装入拆甲解</button><button id="next">逐拍看</button></nav></details>
+</aside></main>
+<script>
+const TideLatch=(()=>{
+ const doors={U:[0,-1],D:[0,1],R:[1,0],L:[-1,0]},corners=[[2,1],[4,1],[2,2],[4,2]]
+ const actions=['U','R','D','L','T','E']
+ const words={U:'北',D:'南',R:'东',L:'西',T:'等',E:'动手','-':'空'}
+ const layouts=['留一条侧缝','只留上排左缝','封四角','北向装挡潮板','拆除四垛']
+ const presets=[7,14,15,16,0]
+ function start(mask=7,entry=0){
+  if(!Number.isInteger(mask)||mask<0||mask>=32||![0,1,2].includes(entry))throw Error('布置参数错误')
+  let [x,y]=[[3,5],[1,3],[5,3]][entry]
+  return {mask,entry,x,y,t:0,aim:'-',hp:2,by:'',end:''}
+ }
+ function wall(s,x,y){return x<1||y<1||x>5||y>5||x===3&&y===3||x===3&&y===1&&(s.mask&16)!==0||corners.some(([xx,yy],i)=>x===xx&&y===yy&&((s.mask>>i)&1))}
+ function lane(x,y){return x===3?(y<3?'U':'D'):y===3?(x<3?'L':'R'):'-'}
+ function move(s,key){
+  if(s.end||!actions.includes(key))throw Error('未知或结束')
+  let n={...s,t:s.t+1},msg=words[key],evt=''
+  const at=(x,y)=>n.x===x&&n.y===y
+  if(key in doors){
+   n.x+=doors[key][0];n.y+=doors[key][1]
+   if(wall(s,n.x,n.y))return {s,ok:false,msg:'过不去，未耗拍。'}
+  }else if(key==='E'){
+   if(s.by&&at(5,3)){n.end='done';msg='已转开侧闸，湿地来水。';evt='turn'}
+   else if(!s.by&&s.t%4===3&&s.aim!=='-'&&Math.abs(n.x-3)+Math.abs(n.y-3)===1){
+    n.hp--;evt='hit';msg='敲掉一块甲'
+    if(!n.hp){n.by='hit';msg+='，机芯停转。'}
+   }else return {s,ok:false,msg:s.by?'到东边闸轮上再动手。':'第 4 拍贴边敲甲，前提是本轮射过。未耗拍。'}
+  }
+  if(!n.by)switch(s.t%4){
+   case 0:n.aim=lane(n.x,n.y);msg+=n.aim!=='-'?'，锁定向'+words[n.aim]:'，本轮没有锁定';break
+   case 1:
+    if(n.aim==='-')msg+='，空转'
+    else if(lane(n.x,n.y)===n.aim){n.end='lost';evt='wash';msg+='，被水束冲走。'}
+    else if(n.aim==='U'&&!(s.mask&16)){n.by='bell';evt='bell';msg+='，水束打响铜钟，机芯停转！'}
+    else {evt='spray';msg+='，避开水束'+(n.aim==='U'?'，挡板挡住铜钟':'')}
+    break
+   case 2:msg+=n.aim!=='-'?'，靠近后下一拍能敲甲':'，空转';break
+   case 3:n.aim='-';break
+  }
+  if(n.by)n.aim='-'
+  return {s:n,ok:true,msg,evt}
+ }
+ function id(s){return [s.x,s.y,s.by?0:s.t%4,s.aim,s.hp,s.by,s.end].join(',')}
+ function solve(initial,by=''){
+  let q=[{s:initial,path:''}],seen=new Set([id(initial)])
+  for(let i=0;i<q.length;i++){
+   let {s,path}=q[i]
+   if(s.end==='done')return {path,s}
+   if(s.end)continue
+   for(let k of actions){
+    let w=move(s,k),u=w.s
+    if(!w.ok||by&&u.by&&u.by!==by||seen.has(id(u)))continue
+    seen.add(id(u));q.push({s:u,path:path+k})
+   }
+  }
+  return null
+ }
+ function run(s,str){
+  let a=[s]
+  for(let k of str){let w=move(s,k);if(!w.ok)throw Error('非有效路径');a.push(s=w.s)}
+  return a
+ }
+ return {start,move,wall,id,run,words,actions,solve,corners,presets,layouts,lane}
+})()
+if(typeof module!=='undefined')module.exports=TideLatch
+const $=id=>document.getElementById(id),Q=TideLatch,board=$('board'),g=board.getContext('2d')
+let traj=[],keys='',mask=7,entry=0,tape='',msg='',proof={}
+const paper='#fff1c1',dark='#14343e',red='#a13c2c',ink='#2e2927'
+function draw(s){
+ g.setTransform(1.5,0,0,1.5,0,0)
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function seq(a,c,w=1,f=''){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);if(f){g.fillStyle=f;g.fill()}g.stroke()}
+ function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+ function word(s,x,y,n=20,c=paper){g.textAlign='center';g.textBaseline='middle';g.font='600 '+n+'px Microsoft YaHei, sans-serif';g.fillStyle=c;g.fillText(s,x,y)}
+ const X=x=>360+95*(x-3),Y=y=>327+95*(y-3)
+ rect(0,0,720,640,dark)
+ for(let j=0;j<310;j++){let x=(13+79*j)%722,y=(j*2937)%640;rect(x,y,6+j%33,1.8,j%3?'#1c4152':'#295260')}
+ for(let i=1;i<=5;i++){word(i,X(i),586,15);word(i,105,Y(i),15)}
+ for(let x=1;x<=5;x++)for(let y=1;y<=5;y++){
+  let u=X(x),v=Y(y),sh=(x+y)%2
+  rect(u-46,v-46,92,92,sh?'#cbac7d':'#d3b88e')
+  for(let j=-33;j<42;j+=26){rect(u-46,v+j,92,1,'#b89669');dot(u-36,v+j+9,2,'#8c6949')}
+  if(x===3&&y===3)continue
+  if(Q.wall(s,x,y)){
+   let pl=x===3
+   rect(u-44,v-42,88,86,pl?'#762b24':'#393e42')
+   if(pl){for(let k=-2;k<=2;k++)rect(u+k*16-7,v-41,14,60,'#a94c35');word('挡板',u,v)}
+   else {for(let j=-2;j<=2;j++){rect(u-43,v-39+(j+2)*12,86,10,j%2?'#6c7374':'#757e7f')}word('垛',u,v+31,15)}
+  }else if(y===1&&x===3||Q.corners.some(([a,b])=>a===x&&b===y))dot(u,v,6,'#816e50')
+  if(x===5&&y===3){
+   dot(u,v,37,ink);dot(u,v,32,s.by?'#0f7161':'#735133');word('闸',u,v,23)
+  }
+ }
+ if(s.aim!=='-'&&!s.end){
+  let [dx,dy]=QMove(s.aim),active=s.t%4===1
+  if(active)for(let i=1;i<3;i++){
+   if(Q.wall(s,3+i*dx,3+i*dy))break
+   let x=360+i*95*dx,y=327+i*95*dy
+   rect(x-43,y-43,86,86,'#ac302f8f')
+   for(let j=-1;j<=1;j++)seq([x-38*dx+dy*j*16,y-38*dy+dx*j*16,x+32*dx+dy*j*16,y+32*dy+dx*j*16],'#fdb689',3)
+  }
+ }
+ function QMove(d){return {U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]}[d]}
+ seq([303,84,318,70,325,28,337,22,381,22,395,28,402,70,417,84,303,84],ink,2,s.by==='bell'?'#ffe788':'#ae7337');rect(319,63,83,5,paper);word('钟',360,45)
+ if(s.by==='bell'){word('响',285,53,22);word('响',436,53,22)}
+ let release=!s.by&&s.t%4===3&&s.aim!=='-'
+ dot(360,327,46,ink);dot(360,327,39,s.by?'#316d63':release?'#c14e28':'#6c3933')
+ for(let i=0;i<8;i++){let a=i*Math.PI/4;dot(360+37*Math.cos(a),327+37*Math.sin(a),4,'#edbb61')}
+ word(s.by?'停':release?'敲':'甲 '+s.hp,360,327,21)
+ for(let i=Math.max(0,traj.length-7);i<traj.length-1;i++)dot(X(traj[i].x),Y(traj[i].y),5,'#164844')
+ let u=X(s.x),v=Y(s.y)
+ dot(u+3,v+7,28,'#59382e');dot(u,v,29,s.end==='lost'?red:'#145359');dot(u,v-3,24,paper);dot(u,v-4,20,'#b3793c')
+ seq([u-22,v-2,u,v-25,u+23,v-2,u-22,v-2],ink,2,'#eaaa51');rect(u-17,v,34,5,'#293539');dot(u-5,v+4,2,paper);dot(u+6,v+4,2,paper)
+ if(s.x===5&&s.y===3)word('闸',615,v)
+ word('入口 '+['南','西','东'][entry],91,47,18)
+ word('布置 '+mask,620,47,18)
+ if(!s.by)for(let k=0;k<4;k++){let x=148+k*141;rect(x-65,605,130,29,k===s.t%4?red:'#2e5056');word(['一　锁定','二　射水','三　靠近','四　敲甲'][k],x,620,16)}
+ else word(s.end==='done'?'侧闸已开　·　西滩进水':'机芯停转　·　向东到闸轮动手',360,616)
+}
+function paint(){
+ let s=traj.at(-1)
+ draw(s)
+ $('msg').textContent=msg
+ $('stats').innerText='第 '+s.t+' 拍后　·　('+s.x+','+s.y+')　'+(s.end==='lost'?'被冲走':s.end?'已开闸':s.by?'已停机':s.aim==='-'?'未锁定':s.t%4===1?'已锁向'+Q.words[s.aim]:'本轮已射')+'\n'+(keys.slice(-24)||'从入口出发')+(tape?'　待演示 '+tape.length+' 拍':'')
+ $('undo').disabled=!keys.length;$('next').disabled=!tape
+ document.querySelectorAll('[data-k]').forEach(b=>b.disabled=!!s.end)
+}
+function reset(m=mask,e=entry){
+ mask=m;entry=e;tape='';keys='';traj=[Q.start(mask,entry)];msg='观察十字线，再走第一步。'
+ $('preset').value=Q.presets.includes(mask)?mask:'-1'
+ document.querySelectorAll('#toggles input').forEach((b,i)=>b.checked=!!(mask&1<<i))
+ let rows=[]
+ for(let type of ['bell','hit']){
+  let r=Q.solve(traj[0],type)
+  proof[type]=r?.path||'';$(type).disabled=!r
+  rows.push((type==='bell'?'撞钟':'拆甲')+'　'+(r?r.path.length+' 拍　'+r.path:'此入口无解'))
+ }
+ $('proof').innerText=rows.join('\n')
+ paint()
+}
+function go(key,auto=false){
+ let s=traj.at(-1)
+ if(s.end)return
+ if(!auto)tape=''
+ let w=Q.move(s,key)
+ if(w.ok){keys+=key;traj.push(w.s)}
+ msg=w.msg;paint()
+}
+Q.presets.forEach((m,i)=>$('preset').add(new Option(m+'　'+Q.layouts[i],m)))
+let other=new Option('自定义','-1');other.disabled=true;$('preset').add(other)
+$('preset').onchange=e=>reset(+e.target.value)
+$('gate').onchange=e=>reset(mask,+e.target.value)
+;['左上','右上','左下','右下','挡潮板'].forEach((s,i)=>{
+ let l=document.createElement('label'),q=document.createElement('input');q.type='checkbox';q.onchange=()=>reset(mask^1<<i);l.append(q,s);$('toggles').append(l)
+})
+board.onclick=e=>{
+ let b=board.getBoundingClientRect(),x=3+Math.round(((e.clientX-b.left)*720/b.width-360)/95),y=3+Math.round(((e.clientY-b.top)*640/b.height-327)/95)
+ let i=[...Q.corners,[3,1]].findIndex(([u,v])=>x===u&&y===v)
+ if(i>=0)reset(mask^1<<i)
+ board.focus()
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(b.dataset.k))
+$('undo').onclick=()=>{if(keys.length){traj.pop();keys=keys.slice(0,-1);tape='';msg='撤回一拍。';paint()}}
+$('restart').onclick=()=>reset()
+;['hit','bell'].forEach(type=>$(type).onclick=()=>{reset();tape=proof[type];msg='点“逐拍看”演示。其余动作会中断演示。';paint()})
+$('next').onclick=()=>{if(tape){let key=tape[0];tape=tape.slice(1);go(key,true)}}
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return
+ if(e.key===' '&&!['BODY','CANVAS'].includes(e.target.tagName))return
+ let k={w:'U',d:'R',s:'D',a:'L',e:'E',arrowup:'U',arrowdown:'D',arrowleft:'L',arrowright:'R',' ':'T'}[e.key.toLowerCase()]
+ if(k){e.preventDefault();go(k)}
+})
+reset()
+</script></html>

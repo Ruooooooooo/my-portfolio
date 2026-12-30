@@ -1,0 +1,470 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复检　·　披风接触检查</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+input[type=file]{max-width:100%}#list{font-size:14px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">P21</em><span class="title">复检</span><span class="note">披风接触检查</span></h1>
+<main><article>
+<nav><button id="base" class="primary">转身</button><button id="tug">有风拖拽</button><button id="worst">最深面心</button><button id="edge">残留边点</button><button id="between">半帧重查</button></nav>
+<canvas id="view" width=980 height=800 aria-label="披风与身体的接触复查，橙色是面心，金色是横纵边中点"></canvas>
+<label>采样帧<output id="fV"></output><input type=range id="f" min=1 max=60 step=.5 value=18></label>
+<label>水平视角<output id="yawV"></output><input type=range min=-180 max=180 id="yaw" value=0></label>
+<p>穿入测点采用透视标记，被布或身体挡住时也显示。点表按径向修正距离排前六位，编号从 0 开始。模型沿 +Y 向上。</p>
+</article><aside><em>01</em>　显示哪一次输出
+<label>复查<select id="fix"><option value="0">原始解</option><option value="1">再查面心</option><option value="2">面心与三角形边</option></select></label>
+<label>插值之后再复查及修形<input type=checkbox id="after"></label><label>画出穿入的测点<input id="dots" type=checkbox checked></label>
+<label>仅看网格轮廓<input type=checkbox id="wire"></label>
+<div id="stats"></div>
+<p id="list"></p>
+<small>缓存数值为 32 位浮点。深度小于等于 0.001 mm 视作容差。只报告自由顶点、面心和横竖边中点，不计对角边中点。每个样本单独修形，结果不反馈模拟。</small>
+<p><em>02</em>　导入同尺寸 TC21 缓存</p>
+<input type=file id="file" accept=".bytes">
+<p id="note">当前是页面重算的转身。</p>
+<button id="save">输出这一帧的检测表</button>
+</aside></main>
+<script>
+// A self-contained distance-constraint lab. +Y is up, +Z faces the viewer.
+const CapeLab=(()=>{
+ const W=29,H=35, COUNT=W*H, PI=Math.PI;
+ const rings=[
+   [.80,.294,.181],[.87,.366,.214],[.99,.38,.226],[1.15,.342,.21],
+   [1.33,.275,.182],[1.48,.292,.198],[1.66,.359,.227],
+   [1.82,.415,.233],[1.96,.47,.208],[2.02,.494,.19],
+   [2.095,.404,.17],[2.154,.228,.137],[2.22,.135,.122],
+   [2.355,.126,.115]
+ ];
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ function radii(y){
+   for(let n=1;n<rings.length;n++){
+     const p=rings[n-1],q=rings[n];
+     if(y<=q[0]){const u=clamp((y-p[0])/(q[0]-p[0]),0,1);
+       return [p[1]+(q[1]-p[1])*u,p[2]+(q[2]-p[2])*u];}
+   }
+   return [.126,.115];
+ }
+ // A reproducible turn with continuous angular velocity at the joins.
+ const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ function turn(t){return -1.28*ease(t/.36)+1.72*ease((t-.46)/.53)-.44*ease((t-1.03)/.43)}
+ const rest=new Float64Array(COUNT*3);
+ const massInv=new Float64Array(COUNT);
+ const edges=[],links=[];
+ function join(a,b,c,list=links){
+    let i=a*3,j=b*3;
+    list.push([i,j,Math.hypot(rest[i]-rest[j],rest[i+1]-rest[j+1],rest[i+2]-rest[j+2]),c]);
+ }
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+   const u=c/(W-1)*2-1,t=r/(H-1),idx=r*W+c,k=3*idx;
+   rest[k]=u*(.483+.31*t);
+   rest[k+1]=2.115-.104*u*u-1.675*t+.19*t*u*u;
+   rest[k+2]=.065+.215*Math.sqrt(1-.89*u*u)+.38*t+(.028+.026*t)*Math.cos((3.5*u+.07)*PI)+.017*t*Math.sin(u*15+t*2);
+   massInv[idx]=r===0?0:500;
+   if(c)join(idx,idx-1,.0004,edges);
+   if(r)join(idx,idx-W,.0004,edges);
+ }
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+   const id=r*W+c;
+   if(c&&r) {join(id,id-W-1,.003);join(id-1,id-W,.003)}
+   if(c>=2)join(id,id-2,.14);
+   if(r>=2)join(id,id-2*W,.14);
+ }
+ const leash=new Float64Array(COUNT);
+ for(let id=W;id<COUNT;id++){
+   const i=id*3,j=i-W*3;
+   leash[id]=leash[id-W]+1.025*Math.hypot(rest[i]-rest[j],rest[i+1]-rest[j+1],rest[i+2]-rest[j+2]);
+ }
+ const total=edges.concat(links),nc=total.length,ne=edges.length;
+ const first=Int32Array.from(total,a=>a[0]),second=Int32Array.from(total,a=>a[1]);
+ const len=Float64Array.from(total,a=>a[2]),compliance=Float64Array.from(total,a=>a[3]);
+ const rx=new Float64Array(2500),rz=rx.slice();
+ for(let i=0;i<2500;i++){
+   const a=radii(i*.001);
+   const mix=ease((i-730)/90);
+   rx[i]=.067+mix*(a[0]-.067)+.023;
+   rz[i]=.067+mix*(a[1]-.067)+.023;
+ }
+ class Cloth {
+   constructor(){
+     this.p=rest.slice();this.v=new Float64Array(COUNT*3);this.old=this.p.slice();
+     this.lag=new Float64Array(nc);this.strains=new Float32Array(COUNT);
+     this.tether=true;this.yaw=0;this.time=0;this.grab=null;this.collision=true;this.iterations=5;
+   }
+   reset(){this.p.set(rest);this.old.set(rest);this.v.fill(0);this.lag.fill(0);this.strains.fill(0);this.yaw=0;this.time=0;this.grab=null}
+   step(h,angle,wind=0){
+     const {p,v,old,lag,grab}=this, s=Math.sin(angle), c=Math.cos(angle);
+     const invH=1/h,invH2=invH*invH,drag=Math.exp(-1.65*h);
+     this.yaw=angle;this.time+=h;const t=this.time;
+     old.set(p);lag.fill(0);
+     for(let i=0;i<W*3;i+=3){
+        p[i]=c*rest[i]+s*rest[i+2];p[i+1]=rest[i+1];p[i+2]=c*rest[i+2]-s*rest[i];
+     }
+     for(let k=W*3;k<p.length;k+=3){
+       const y=p[k+1],x=p[k],q=wind*(1-.27*y);
+       const wx=q*(7.4+2.45*Math.sin(3.7*t+4*y-3*x)+1.48*Math.sin(6.2*t+8*x+4*y));
+       const wz=q*(4.4+3.6*Math.sin(4.15*t+5.1*y+3*x)+1.75*Math.cos(7.2*t+6*y-9*x));
+       p[k]+=(v[k]*drag+wx*h)*h;
+       p[k+1]+=(v[k+1]*drag+(-9.81+q*(.95+.38*Math.cos(6*t+6*x)))*h)*h;
+       p[k+2]+=(v[k+2]*drag+wz*h)*h;
+     }
+     for(let iter=0;iter<this.iterations;iter++){
+       const rev=iter%2;
+       for(let m=0;m<nc;m++){
+         const k=rev?nc-1-m:m,i=first[k],j=second[k];
+         const wi=massInv[(i/3)|0],wj=massInv[(j/3)|0];if(wi+wj===0)continue;
+         const dx=p[i]-p[j],dy=p[i+1]-p[j+1],dz=p[i+2]-p[j+2];
+         const d=Math.sqrt(dx*dx+dy*dy+dz*dz);
+         if(d<1e-9)continue;
+         const alpha=compliance[k]*invH2;
+         const dl=(-(d-len[k])-alpha*lag[k])/(wi+wj+alpha);
+         lag[k]+=dl;
+         const a=wi*dl/d,b=wj*dl/d;
+         p[i]+=dx*a;p[i+1]+=dy*a;p[i+2]+=dz*a;
+         p[j]-=dx*b;p[j+1]-=dy*b;p[j+2]-=dz*b;
+       }
+       if(this.tether){
+         for(let j=W;j<COUNT;j++){
+           const k=3*j,top=(j%W)*3,dx=p[k]-p[top],dy=p[k+1]-p[top+1],dz=p[k+2]-p[top+2];
+           const d2=dx*dx+dy*dy+dz*dz,lim=leash[j];
+           if(d2>lim*lim){
+             const f=lim/Math.sqrt(d2);
+             p[k]=p[top]+dx*f;p[k+1]=p[top+1]+dy*f;p[k+2]=p[top+2]+dz*f;
+           }
+         }
+       }
+       if(grab){
+         // A finite speed and radius prevent an extreme pointer jump from launching the sheet.
+         for(const item of grab.affected){
+            const k=item.k,targetX=grab.x+item.dx,targetY=grab.y+item.dy,targetZ=grab.z+item.dz;
+            const dx=targetX-p[k],dy=targetY-p[k+1],dz=targetZ-p[k+2];
+            const f=Math.min(item.weight, .028/(Math.sqrt(dx*dx+dy*dy+dz*dz)+1e-6));
+            p[k]+=dx*f;p[k+1]+=dy*f;p[k+2]+=dz*f;
+         }
+       }
+       for(let k=W*3;k<p.length;k+=3){
+         if(p[k+1]<.086)p[k+1]=.086;
+         const iy=(p[k+1]*1000)|0;
+         if(!this.collision||iy>2380)continue;
+         const x=p[k]*c-p[k+2]*s,z=p[k]*s+p[k+2]*c;
+         const ux=x/rx[iy],uz=z/rz[iy],q=ux*ux+uz*uz;
+         if(q<1){
+           const inv=1/Math.sqrt(Math.max(1e-12,q));
+           const a=q<1e-12?0:x*inv,b=q<1e-12?rz[iy]:z*inv;
+           p[k]=a*c+b*s;p[k+2]=b*c-a*s;
+         }
+       }
+     }
+     for(let k=W*3;k<p.length;k+=3){
+        const vx=(p[k]-old[k])*invH,vy=(p[k+1]-old[k+1])*invH,vz=(p[k+2]-old[k+2])*invH;
+        const q=vx*vx+vy*vy+vz*vz, f=q>121?11/Math.sqrt(q):1;
+        v[k]=vx*f;v[k+1]=vy*f;v[k+2]=vz*f;
+     }
+   }
+   stats(){
+     const {p,strains}=this;strains.fill(0);let peak=0,sum=0;
+     for(let k=0;k<ne;k++){
+       const i=first[k],j=second[k],dx=p[i]-p[j],dy=p[i+1]-p[j+1],dz=p[i+2]-p[j+2];
+       const strain=Math.max(0,Math.sqrt(dx*dx+dy*dy+dz*dz)/len[k]-1);
+       peak=Math.max(peak,strain);sum+=strain;
+       strains[i/3]=Math.max(strain,strains[i/3]);strains[j/3]=Math.max(strain,strains[j/3]);
+     }
+     return {peak,mean:sum/ne}
+   }
+   begin(node){
+     node=clamp(node,W,COUNT-1);const k=node*3,p=this.p;
+     const cx=node%W,cy=Math.floor(node/W);
+     const affected=[];
+     for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){
+       if(cx+a<0||cx+a>=W||cy+b<1||cy+b>=H||a*a+b*b>5)continue;
+       const n=k+(b*W+a)*3;
+       affected.push({k:n,dx:p[n]-p[k],dy:p[n+1]-p[k+1],dz:p[n+2]-p[k+2],weight:.54*Math.exp(-.72*(a*a+b*b))});
+     }
+     return this.grab={node,x:p[k],y:p[k+1],z:p[k+2],affected}
+   }
+   release(){this.grab=null}
+ }
+ function benchmark(fps,locked){
+   const c=new Cloth(),rate=locked?120:fps,h=1/rate;
+   let peak=0,mean=0,samples=0,tip=0;
+   for(let i=0;i<rate*2;i++){
+     c.step(h,turn((i+1)/rate),0);
+     if((i+1)%(rate/30)===0){
+       const st=c.stats();peak=Math.max(peak,st.peak);mean+=st.mean;samples++;
+       tip=Math.max(tip,Math.abs(c.p[(COUNT-1-(W-1)/2)*3]));
+     }
+   }
+   return {fps,locked,rate,steps:rate*2,samples,peak,mean:mean/samples,tip}
+ }
+ return {Cloth,W,H,COUNT,rings,rest,turn,ease,clamp,benchmark,ne,nc,rx,rz}
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=CapeLab;
+const C=CapeLab,A={ok(v){if(!v)throw Error("bad sample")}};
+const {Cloth,W,H,COUNT,rest,turn,rx,rz}=C
+const length=(p,i,j)=>Math.hypot(p[3*i]-p[3*j],p[3*i+1]-p[3*j+1],p[3*i+2]-p[3*j+2])
+const edges=[],faces=[]
+for(let i=0;i<COUNT;i++){
+ if(i>=W)edges.push([i,i-W,length(rest,i,i-W)])
+ if(i%W)edges.push([i,i-1,length(rest,i,i-1)])
+ if(i%W&&i>=W)faces.push([i-W-1,i-1,i-W],[i-W,i-1,i])
+}
+function run({rate=120,rounds=5,wind=0,tether=true,collision=true,grab=false}={},save=false){
+ let h=1/rate,c=new Cloth();c.iterations=rounds;c.tether=tether;c.collision=collision
+ let snapshots=[],numbers=[],worst={strain:-1},peakAtSample=0,sum=0,anchor=0,inner=0,maxPen=0,triangleIn=0,maxCenter=0
+ let yawHistory=[],gripped=null
+ let T=COUNT-W+14
+ function snap(){if(save){snapshots.push(Float32Array.from(c.p));yawHistory.push(c.yaw)}}
+ snap()
+ for(let step=1;step<=rate*2;step++){
+   let t=step*h,yaw=turn(t)
+   if(grab&&t>=.5&&t<1){
+     if(!c.grab){let target=c.begin(T);gripped=[target.x,target.y,target.z]}
+     let u=(t-.50)/.5
+     c.grab.x=gripped[0]+.32*Math.sin(u*Math.PI);c.grab.y=gripped[1]+.33*u;c.grab.z=gripped[2]+.19*u
+   }
+   if(t>=1)c.release()
+   c.step(h,yaw,wind)
+   let p=c.p,co=Math.cos(yaw),si=Math.sin(yaw)
+   let stat=c.stats();A.ok(Number.isFinite(stat.mean))
+   if(stat.peak>worst.strain){
+     for(let [i,j,L]of edges){
+       let strain=length(p,i,j)/L-1
+       if(strain>worst.strain)worst={step,t,i,j,strain}
+     }
+   }
+   for(let k=0;k<W*3;k+=3)anchor=Math.max(anchor,Math.abs(p[k]-co*rest[k]-si*rest[k+2]),Math.abs(p[k+1]-rest[k+1]),Math.abs(p[k+2]-co*rest[k+2]+si*rest[k]))
+   if(step%(rate/30)!==0)continue
+   function inside(X,y,Z){
+     let n=Math.floor(y*1000)
+     if(n<0||n>2380)return 0
+     let x=X*co-Z*si,z=X*si+Z*co,q=Math.hypot(x/rx[n],z/rz[n])
+     if(q>=1-1e-7)return 0
+     return q<1e-10?rz[n]:Math.hypot(x,z)*(1/q-1)
+   }
+   let count=0,center=0
+   for(let i=W*3;i<COUNT*3;i+=3){
+      let r=inside(p[i],p[i+1],p[i+2]);if(r>0){count++;maxPen=Math.max(maxPen,r)}
+   }
+   for(let [a,b,d]of faces){
+      function centroid(j){return (p[3*a+j]+p[3*b+j]+p[3*d+j])/3}
+      let r=inside(centroid(0),centroid(1),centroid(2));if(r>0){center++;maxCenter=Math.max(maxCenter,r)}
+   }
+   inner+=count;triangleIn+=center
+   peakAtSample=Math.max(peakAtSample,stat.peak);sum+=stat.mean
+   numbers.push({t,yaw,peak:stat.peak,mean:stat.mean,count,center,tip:p[3*T]})
+   snap()
+ }
+ let summary={rate,rounds,wind,tether,collision,grab,visits:rate*rounds*2*C.nc,mean:sum/60,peakAtSample,worst,anchor,inner,maxPen,triangleIn,maxCenter}
+ return {summary,numbers,snapshots,yawHistory,faces}
+}
+
+function fixFrame(p,yaw,passes=2,includeEdge=false,signals=null){
+ const cs=Math.cos(yaw),sn=Math.sin(yaw)
+ let largest=0
+ function probe(ids,apply){
+   let X=0,Y=0,Z=0,free=0
+   for(let i of ids){
+     X+=p[i*3];Y+=p[i*3+1];Z+=p[i*3+2]
+     if(i>=W)free++
+   }
+   let n=ids.length,q=Math.floor(1000*Y/n)
+   if(q<0||q>2380)return 0
+   let x=(X*cs-Z*sn)/n,z=(X*sn+Z*cs)/n,r=Math.hypot(x/rx[q],z/rz[q])
+   if(r>=1-1e-7)return 0
+   let dx=r<=1e-7?-x:x*(1/r-1),dz=r<=1e-7?rz[q]-z:z*(1/r-1)
+   if(free&&apply)for(let i of ids)if(i>=W){
+      let u=n/free*1.001
+      p[i*3]+=u*(cs*dx+sn*dz);p[i*3+2]+=u*(-sn*dx+cs*dz)
+   }
+   let depth=Math.hypot(dx,dz)
+   if(signals&&!apply&&depth>1e-6)signals.push({p:[X/n,Y/n,Z/n],kind:n,indices:ids,depth})
+   return depth
+ }
+ let max=0,center=0,pt=0,mid=0,midMax=0,peak=0
+ function edge(a,b){
+   let val=probe([a,b],false)
+   if(val>1e-6){mid++;midMax=Math.max(midMax,val)}
+   function len(p){return Math.hypot(p[3*a]-p[3*b],p[3*a+1]-p[3*b+1],p[3*a+2]-p[3*b+2])}
+   peak=Math.max(peak,len(p)/len(rest)-1)
+ }
+ for(let j=0;j<=passes;j++){
+   let work=j<passes
+   for(let i=W+1;i<COUNT;i++)if(i%W){
+     for(let nodes of [[i-W-1,i-1,i-W],[i-W,i-1,i]]){
+       let x=probe(nodes,work)
+       if(!work&&x>1e-6){center++;max=Math.max(max,x)}
+     }
+   }
+   if(includeEdge&&work)for(let i=0;i<COUNT;i++){
+      if(i>=W)probe([i,i-W],true)
+      if(i%W)probe([i,i-1],true)
+      if(i>=W&&i%W)probe([i-1,i-W],true)
+   }
+   for(let i=W;i<COUNT;i++){
+     let x=probe([i],work)
+     if(!work&&x>1e-6)pt++
+   }
+ }
+ for(let i=0;i<COUNT;i++){if(i>=W)edge(i,i-W);if(i%W)edge(i,i-1)}
+ return {pt,center,max,mid,midMax,peak}
+}
+
+// Projected orthographic coordinates (screen x,y in pixels, depth toward the eye).
+function triangleFill(ctx,pts,faces,color){
+ const W=ctx.canvas.width,H=ctx.canvas.height,rgba=ctx.getImageData(0,0,W,H),data=rgba.data,zbuf=new Float32Array(W*H).fill(-1e20)
+ for(let k=0;k<faces.length;k++){
+   let [i,j,l]=faces[k],a=pts[i],b=pts[j],c=pts[l],x=a[0],y=a[1],z=a[2]
+   let ux=b[0]-x,uy=b[1]-y,uz=b[2]-z,vx=c[0]-x,vy=c[1]-y,vz=c[2]-z,det=ux*vy-uy*vx
+   if(Math.abs(det)<1e-8)continue
+   let n=[uz*vy-uy*vz,ux*vz-uz*vx,-det],size=Math.hypot(...n)
+   let col=color(k,i,j,l,n.map(t=>t/size))
+   if(!col)continue
+   let x1=Math.max(0,Math.floor(x+Math.min(0,ux,vx))),y1=Math.max(0,Math.floor(y+Math.min(0,uy,vy)))
+   let x2=Math.min(W-1,Math.ceil(x+Math.max(0,ux,vx))),y2=Math.min(H-1,Math.ceil(y+Math.max(0,uy,vy)))
+   for(let py=y1;py<=y2;py++)for(let px=x1;px<=x2;px++){
+    let u=((px+.5-x)*vy-(py+.5-y)*vx)/det,v=((py+.5-y)*ux-(px+.5-x)*uy)/det
+    if(u< -1e-7||v< -1e-7||u+v>1.0000001)continue
+    let d=z+u*uz+v*vz,t=py*W+px
+    if(d>zbuf[t]){
+      zbuf[t]=d;data[4*t]=col[0];data[4*t+1]=col[1];data[4*t+2]=col[2];data[4*t+3]=255
+    }
+   }
+ }
+ ctx.putImageData(rgba,0,0)
+}
+const $=id=>document.getElementById(id),g=$('view').getContext('2d',{willReadFrequently:true})
+let shots,headings,last,source
+function reset(tug){
+ $('base').classList.toggle('primary',!tug);$('tug').classList.toggle('primary',tug)
+ let data=run({wind:tug?.8:0,grab:tug},true)
+ shots=data.snapshots;headings=data.yawHistory.map(Math.fround);source=tug?'有风拖拽':'转身'
+ $('note').textContent='当前是页面重算的'+source+'。';$('f').value=18;$('fix').value=0;find(false)
+}
+function inspect(f,mode){
+ if(f%1){
+   let a=Math.floor(f),b=a+1,late=$('after').checked
+   let left=inspect(a,late?0:mode).p,right=inspect(b,late?0:mode).p
+   let p=left.map((x,i)=>(x+right[i])*.5),points=[]
+   let report=fixFrame(p,(headings[a]+headings[b])*.5,(late&&mode)?3:0,mode===2,points)
+   points.sort((a,b)=>b.depth-a.depth);return {p,points,report}
+ }
+ let p=shots[f].slice(),points=[],report=fixFrame(p,headings[f],mode?3:0,mode===2,points)
+ points.sort((a,b)=>b.depth-a.depth)
+ return {p,points,report}
+}
+function find(edge){
+ let mode=edge?1:0,largest=-1,best=1
+ for(let f=1;f<=60;f++){
+   let r=inspect(f,mode),d=edge?r.report.midMax:r.report.max
+   if(d>largest){largest=d;best=f}
+ }
+ $('f').value=best;$('fix').value=mode;draw()
+}
+function draw(){
+ const f=+$('f').value,mode=+$('fix').value,yaw=(headings[Math.floor(f)]+headings[Math.ceil(f)])*.5,a=+$('yaw').value*Math.PI/180
+ $('fV').textContent='F '+f+' · '+(f/30).toFixed(3)+' s';$('yawV').textContent=$('yaw').value+'°'
+ let {p,points,report:r}=inspect(f,mode)
+ last={source,f,mode,after:$("after").checked,report:r,points}
+ let pt=([x,y,z])=>[490+292*(x*Math.cos(a)+z*Math.sin(a)),745-292*(.99*y-.14*(z*Math.cos(a)-x*Math.sin(a))),292*(.14*y+.99*(z*Math.cos(a)-x*Math.sin(a)))]
+ let v=Array.from({length:COUNT},(_,i)=>pt([p[i*3],p[i*3+1],p[i*3+2]])),surf=faces.slice()
+ for(let j=0;j<=67;j++){
+   let h=150+Math.floor(2230*j/67)
+   for(let i=0;i<36;i++){
+     let t=i*Math.PI/18,x=rx[h]*Math.cos(t),z=rz[h]*Math.sin(t)
+     v.push(pt([x*Math.cos(yaw)+z*Math.sin(yaw),h/1000,z*Math.cos(yaw)-x*Math.sin(yaw)]))
+     if(j){let q=COUNT+(j-1)*36+i,w=COUNT+(j-1)*36+(i+1)%36;surf.push([q,q+36,w],[w,q+36,w+36])}
+   }
+ }
+ let wire=$('wire').checked
+ g.fillStyle='#102d37';g.fillRect(0,0,980,800)
+ triangleFill(g,v,surf,(k,i,j,l,n)=>{
+    if(wire&&k<faces.length)return null
+    let shade=.49+.61*Math.abs(n[0]*-.4+n[1]*.56+n[2]*.71)
+    let col=k>=faces.length?[104,137,138]:i%W===0||i%W>=27||i<2*W||i>(H-3)*W?[243,169,76]:[180,54,39]
+    return col.map(x=>x*shade)
+ })
+ if(wire){
+  g.strokeStyle='#f4e4ba94';g.lineWidth=1
+  g.beginPath();for(let [i,j]of edges){g.moveTo(v[i][0],v[i][1]);g.lineTo(v[j][0],v[j][1])}g.stroke()
+ }
+ if($('dots').checked)for(let q of points){
+    let [x,y]=pt(q.p);g.beginPath();g.arc(x,y,Math.min(10,3+q.depth*800),0,7);g.fillStyle=['','#bde4ff','#ffd662','#ff6f41'][q.kind];g.fill();g.lineWidth=1.25;g.strokeStyle='#102636';g.stroke()
+ }
+ g.font='22px system-ui';g.fillStyle='#ffe9b4';g.fillText('F '+f+'　'+$('fix').selectedOptions[0].textContent,23,40)
+ g.fillStyle='#ff835a';g.fillText('● 面心 '+r.center,760,39)
+ g.fillStyle='#ffda6f';g.fillText('● 边中点 '+r.mid,760,72)
+ $('stats').innerHTML='顶点 '+r.pt+'　面心 '+r.center+'　边中点 '+r.mid+'<br>面心最深 '+(1000*r.max).toFixed(4)+' mm<br>横竖边最深 '+(r.midMax*1000).toFixed(4)+' mm<br>最大正拉伸 '+(r.peak*100).toFixed(3)+'%'
+ $('list').innerHTML=points.length?points.slice(0,6).map(q=>q.indices.join(' – ')+'　'+(q.depth*1000).toFixed(3)+' mm').join('<br>'):'当前测点都在容差内。'
+}
+for(let k of ['f','yaw','fix','dots','wire','after'])$(k).oninput=draw
+$('base').onclick=()=>reset(false);$('tug').onclick=()=>reset(true);$('worst').onclick=()=>find(false);$('edge').onclick=()=>find(true)
+$('between').onclick=()=>{
+ $('after').checked=false;$('fix').value=2
+ let best=1.5,d=-1
+ for(let f=1.5;f<60;f++){let v=inspect(f,2),z=v.points[0]?.depth||0;if(z>d){d=z;best=f}}
+ $('f').value=best;draw()
+}
+$('file').onchange=async ev=>{
+ try{
+   let file=ev.target.files[0];if(!file)return
+   if(file.size!==20+61*(COUNT*3+1)*4)throw Error('尺寸不符')
+   let d=new DataView(await file.arrayBuffer())
+   if(d.getUint32(0)!==0x54433231||[W,H,61,30].some((q,i)=>d.getUint32(i*4+4,true)!==q))throw Error('表头错误')
+   let list=[],yaw=[],i=20
+   function read(){let x=d.getFloat32(i,true);i+=4;if(!Number.isFinite(x)||Math.abs(x)>25)throw Error('越界数字');return x}
+   for(let f=0;f<=60;f++){yaw.push(read());list.push(Float32Array.from({length:COUNT*3},read))}
+   headings=yaw;shots=list;source=file.name
+   $('note').textContent='读取 '+file.name
+   $('base').classList.remove('primary');$('tug').classList.remove('primary');find(false)
+ }catch(e){$('note').textContent=e.message}
+}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='Probe.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+reset(false)
+</script></html>

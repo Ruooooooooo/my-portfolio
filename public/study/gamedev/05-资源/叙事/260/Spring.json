@@ -1,0 +1,519 @@
+{
+  "v": "spring-show/1",
+  "name": "多洗一张",
+  "edition": 1,
+  "count": 2,
+  "entry": "door",
+  "clips": [
+    {
+      "v": "line-read/1",
+      "scene": 0,
+      "beats": [
+        {
+          "who": "D",
+          "line": "小燕，一张进展柜，咱俩各一张。",
+          "wait": 500,
+          "dur": 2650,
+          "eye": 2,
+          "hand": 0,
+          "feel": 0
+        },
+        {
+          "who": "Y",
+          "line": "三张。桂姨，相机搁这儿了。",
+          "wait": 250,
+          "dur": 2550,
+          "eye": 1,
+          "hand": 1,
+          "feel": 1
+        },
+        {
+          "who": "G",
+          "line": "给我也洗一张。",
+          "wait": 750,
+          "dur": 1800,
+          "eye": 2,
+          "hand": 1,
+          "feel": 0
+        },
+        {
+          "who": "Y",
+          "line": "那就四张。",
+          "wait": 150,
+          "dur": 1550,
+          "eye": 3,
+          "hand": 1,
+          "feel": 1
+        },
+        {
+          "who": "G",
+          "line": "我那张，我自个儿出钱。",
+          "wait": 350,
+          "dur": 2150,
+          "eye": 3,
+          "hand": 1,
+          "feel": 3
+        }
+      ]
+    },
+    {
+      "v": "line-read/1",
+      "scene": 1,
+      "beats": [
+        {
+          "who": "P",
+          "line": "这回我拍。你们仨站一块儿。",
+          "wait": 500,
+          "dur": 2600,
+          "eye": 1,
+          "hand": 1,
+          "feel": 1
+        },
+        {
+          "who": "G",
+          "line": "往哪儿挂？",
+          "wait": 300,
+          "dur": 1650,
+          "eye": 2,
+          "hand": 1,
+          "feel": 2
+        },
+        {
+          "who": "P",
+          "line": "不挂。我想带一张去新屋。",
+          "wait": 150,
+          "dur": 2600,
+          "eye": 1,
+          "hand": 1,
+          "feel": 0
+        },
+        {
+          "who": "G",
+          "line": "给我也洗一张。",
+          "wait": 1200,
+          "dur": 1850,
+          "eye": 3,
+          "hand": 2,
+          "feel": 1
+        },
+        {
+          "who": "P",
+          "line": "咱俩一人一张？",
+          "wait": 250,
+          "dur": 1700,
+          "eye": 1,
+          "hand": 2,
+          "feel": 1
+        },
+        {
+          "who": "G",
+          "line": "新相册你拿走。旧的，给我留着。",
+          "wait": 550,
+          "dur": 2950,
+          "eye": 2,
+          "hand": 2,
+          "feel": 1
+        }
+      ]
+    },
+    {
+      "v": "line-read/1",
+      "scene": 2,
+      "beats": [
+        {
+          "who": "P",
+          "line": "妈，最后一回了，你就站过去吧。",
+          "wait": 250,
+          "dur": 2700,
+          "eye": 1,
+          "hand": 2,
+          "feel": 1
+        },
+        {
+          "who": "G",
+          "line": "东门那张……",
+          "wait": 450,
+          "dur": 1450,
+          "eye": 2,
+          "hand": 2,
+          "feel": 2
+        },
+        {
+          "who": "P",
+          "line": "那时候的照片，多漂亮。",
+          "wait": 0,
+          "dur": 2100,
+          "eye": 1,
+          "hand": 2,
+          "feel": 1
+        },
+        {
+          "who": "G",
+          "line": "你也在东门见过？",
+          "wait": 400,
+          "dur": 2000,
+          "eye": 2,
+          "hand": 1,
+          "feel": 3
+        },
+        {
+          "who": "P",
+          "line": "嗯。",
+          "wait": 700,
+          "dur": 1050,
+          "eye": 3,
+          "hand": 1,
+          "feel": 0
+        },
+        {
+          "who": "G",
+          "line": "我也是。",
+          "wait": 1400,
+          "dur": 1500,
+          "eye": 3,
+          "hand": 1,
+          "feel": 3
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "door",
+      "title": "夜班",
+      "art": 21,
+      "who": "林小满",
+      "line": "那年搬家前，我去妈上班的地方取相机。十点一到，试灯架就要拆了。",
+      "edges": [
+        {
+          "id": "in",
+          "label": "推开车间的门",
+          "to": "gather",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "gather",
+      "title": "要几张",
+      "art": 18,
+      "who": "戴师傅",
+      "line": "小满，你在照相馆学徒，帮叔看一眼，胶卷够不够？",
+      "edges": [
+        {
+          "id": "roll",
+          "label": "把相机翻过来",
+          "to": "roll",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": 0
+    },
+    {
+      "id": "roll",
+      "title": "最后一格",
+      "art": 3,
+      "who": "林小满",
+      "line": "接备用胶卷的车开走了。还能拍一张。底片有了，加洗多少都成。",
+      "edges": [
+        {
+          "id": "rules",
+          "label": "翻到单子背面",
+          "to": "rules",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "rules",
+      "title": "给谁看",
+      "art": 16,
+      "who": "小燕",
+      "line": "展柜里我跟老戴都能露面。照片得整张交。桂姨那份，你替我问一句？",
+      "edges": [
+        {
+          "id": "help",
+          "label": "帮着收拾桌子",
+          "to": "desk",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "desk",
+      "title": "收拾",
+      "art": 9,
+      "who": "",
+      "line": "铁皮柜只剩下最后一层。门外，工人把扳手搁在了窗台上。",
+      "edges": [
+        {
+          "id": "ad",
+          "label": "抚平一角红纸",
+          "to": "poster",
+          "act": "ad",
+          "when": "always"
+        },
+        {
+          "id": "slip",
+          "label": "看看小燕手里的相纸",
+          "to": "backside",
+          "act": "slip",
+          "when": "always"
+        },
+        {
+          "id": "ask",
+          "label": "问妈想不想一起拍",
+          "to": "family",
+          "act": "invite",
+          "when": "!ad"
+        },
+        {
+          "id": "east",
+          "label": "问妈东门那张的事",
+          "to": "east",
+          "act": "invite",
+          "when": "ad"
+        },
+        {
+          "id": "hands",
+          "label": "把手套配成双",
+          "to": "mitt",
+          "act": "hands",
+          "when": "always"
+        },
+        {
+          "id": "sign",
+          "label": "问妈愿不愿意署名",
+          "to": "credit",
+          "act": "sign",
+          "when": "always"
+        },
+        {
+          "id": "bell",
+          "label": "窗台上响了两声",
+          "to": "last",
+          "act": "go",
+          "when": "spent"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "poster",
+      "title": "东门",
+      "art": 1,
+      "who": "林小满",
+      "line": "围巾上，三针白线。我认得。这张招工牌在东门挂过一整个春天。",
+      "edges": [
+        {
+          "id": "from",
+          "label": "纸堆底下还有一张旧照",
+          "to": "before",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "before",
+      "title": "裁掉的人",
+      "art": 0,
+      "who": "戴师傅",
+      "line": "九一年请人照的。后来拿去招工，左边这个，嫌我岁数大吧。",
+      "edges": [
+        {
+          "id": "back",
+          "label": "收起工作照",
+          "to": "desk",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "backside",
+      "title": "四年前",
+      "art": 11,
+      "who": "小燕",
+      "line": "刚进班那年，我怯得很。桂姨在后面学鸟叫，逗我笑。",
+      "edges": [
+        {
+          "id": "turn",
+          "label": "翻过来看落款",
+          "to": "receipt",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "receipt",
+      "title": "取件联",
+      "art": 17,
+      "who": "林小满",
+      "line": "两个人，洗了三张。拍照的人也有名字。",
+      "edges": [
+        {
+          "id": "back",
+          "label": "把相纸递回去",
+          "to": "desk",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "family",
+      "title": "新屋",
+      "art": 19,
+      "who": "桂枝",
+      "line": "自个儿留，我就站中间。说好了啊，别把我的脸挂到展柜里。",
+      "edges": [
+        {
+          "id": "back",
+          "label": "好，咱自己留",
+          "to": "desk",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": 1
+    },
+    {
+      "id": "east",
+      "title": "路过才知道",
+      "art": 13,
+      "who": "桂枝",
+      "line": "厂里拿去招工，没跟我说过。我也得走到东门才知道。……你要带去新屋，那我站中间。别往外挂。",
+      "edges": [
+        {
+          "id": "back",
+          "label": "我记下了，拍了只自己留",
+          "to": "desk",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": 2
+    },
+    {
+      "id": "mitt",
+      "title": "三副",
+      "art": 12,
+      "who": "戴师傅",
+      "line": "红边那副是你妈的。三双往这一摆，也够交一张了。",
+      "edges": [
+        {
+          "id": "back",
+          "label": "把这主意记下",
+          "to": "desk",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "credit",
+      "title": "掌镜",
+      "art": 20,
+      "who": "桂枝",
+      "line": "写我拍的？行，挂柜子里吧。桂花的桂，树枝的枝。别把我的脸也挂上去。",
+      "edges": [
+        {
+          "id": "back",
+          "label": "把名字写在信封上",
+          "to": "desk",
+          "act": "go",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "last",
+      "title": "灯还亮着",
+      "art": 14,
+      "who": "戴师傅",
+      "line": "小满，人齐了。最后这一张，你说怎么照？",
+      "edges": [
+        {
+          "id": "duo",
+          "label": "妈掌镜，老戴和小燕的合影送展柜",
+          "to": "public",
+          "act": "duo",
+          "when": "always"
+        },
+        {
+          "id": "home",
+          "label": "我拍三人，只给各家留念",
+          "to": "home",
+          "act": "home",
+          "when": "always"
+        },
+        {
+          "id": "hands",
+          "label": "拍三双手套，交给展柜",
+          "to": "works",
+          "act": "mitts",
+          "when": "always"
+        },
+        {
+          "id": "pack",
+          "label": "扣好镜头盖，把相机带回去",
+          "to": "shut",
+          "act": "pack",
+          "when": "always"
+        }
+      ],
+      "clip": -1
+    },
+    {
+      "id": "public",
+      "title": "两人一架灯",
+      "art": 5,
+      "who": "",
+      "line": "下个礼拜，展柜的玻璃擦干净了。",
+      "edges": [],
+      "clip": -1
+    },
+    {
+      "id": "home",
+      "title": "各家一本",
+      "art": 4,
+      "who": "",
+      "line": "我把新屋第一张照片贴得有点儿歪。",
+      "edges": [],
+      "clip": -1
+    },
+    {
+      "id": "works",
+      "title": "三双手",
+      "art": 6,
+      "who": "",
+      "line": "拆掉的灯架原先有这么宽。",
+      "edges": [],
+      "clip": -1
+    },
+    {
+      "id": "shut",
+      "title": "最后一格",
+      "art": 7,
+      "who": "",
+      "line": "妈捏起那截线头，朝我比了个剪刀。",
+      "edges": [],
+      "clip": -1
+    }
+  ]
+}

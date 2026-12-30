@@ -1,0 +1,266 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜泊　·　铜炉中的一缕烟</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+h3{font-size:15px;color:#105a62;margin:12px 0 3px}label{margin:8px 0}#warn{color:#942500;white-space:pre-wrap;overflow-wrap:anywhere}#stats{font-variant-numeric:tabular-nums}a{color:#11616c}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">P22</em><span class="title">夜泊</span><span class="note">铜炉中的一缕烟</span></h1>
+<main><article><canvas id="art" width="592" height="592" aria-label="沉香刚点燃的汐灯渡，主视图、浓度与速度场"></canvas>
+<div id="warn" role="alert"></div>
+<nav><button id="go" class="primary">播放</button><button id="next">单步</button><button id="clear">还原</button><button id="png">保存 PNG</button><button id="save">导出实验 JSON</button></nav>
+<label>模拟帧　30 步 / 秒<output id="frV"></output><input type="range" min="0" max="120" value="45" id="fr"></label>
+<small>播放每次至多前进一步，设备慢时放慢。拖动帧会沿着当前设置重新计算。默认对照在第 45 步。</small></article>
+<aside><nav><select id="mode" aria-label="显示"><option value="0">原画面</option><option value="1">烟量</option><option value="2">速度和压力</option></select><button id="pulse">明灭</button><button id="thin">薄霭</button></nav>
+<div id="stats" role="status"></div>
+<h3>模拟参数</h3><div id="phys"></div><small>每一秒先连续供烟若干步，剩余步关闭。停供后烟仍会受浮力影响。关闭时保持速度传递和消散。</small>
+<h3>画面参数</h3><div id="show"></div><small>拖动模拟参数后，松开等待约一秒。修改画面参数只重画，不推进时间。</small></aside></main>
+<footer>图中方格模拟单位为 1 × 1。速度和压力模式以红、绿、蓝分别显示格右面速度、上面速度和中心缩放压力，经偏移、缩放、截断和显示转换。<a href="流场.html" target="_blank">另开网格检查台</a>　·　<a href="160/Stage045-0.png">第 45 步 DX11 对照图</a></footer>
+<script>
+const PortFlow=(()=>{
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(x,y,u)=>x+(y-x)*u
+const metrics=a=>{
+ let max=0,s=0,mean=0
+ for(let v of a){max=Math.max(max,Math.abs(v));s+=v*v;mean+=v}
+ return {max,rms:Math.sqrt(s/a.length),mean:mean/a.length}
+}
+function make(nx=48,ny=48,h=1/48){
+ if(!Number.isInteger(nx)||nx<3||nx>512||!Number.isInteger(ny)||ny<3||ny>512||!(h>0))throw Error('size')
+ let n=nx*ny,N=()=>new Float64Array(n),u=N(),v=N(),smoke=N(),pressure=N(),scratch=N(),d=N(),curl=N(),frame=0,clock=0,last=null
+ function sample(a,x,y,k=2){
+    const loX=k===0?-1:0,loY=k===1?-1:0
+    x=clamp(x,loX,nx-1);y=clamp(y,loY,ny-1)
+    let i=Math.floor(x),j=Math.floor(y),l=Math.min(i+1,nx-1),r=Math.min(j+1,ny-1)
+    function at(x,y){return x<0||y<0?0:a[y*nx+x]}
+    return mix(mix(at(i,j),at(l,j),x-i),mix(at(i,r),at(l,r),x-i),y-j)
+ }
+ function trace(arr,k,dt){
+   let out=N(),ox=k===0?.5:0,oy=k===1?.5:0
+   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+     if((k===0&&i===nx-1)||(k===1&&j===ny-1))continue
+     let x=i+ox,y=j+oy,X=sample(u,x-.5,y,0),Y=sample(v,x,y-.5,1)
+     out[i+j*nx]=sample(arr,i-dt*X/h,j-dt*Y/h,k)
+   }
+   return out
+ }
+ function calc(){
+    let f=N(),c=N()
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+       let z=i+nx*j
+       f[z]=(u[z]-(i?u[z-1]:0)+v[z]-(j?v[z-nx]:0))/h
+       const right=x=>(v[x+nx*j]+(j?v[x+nx*(j-1)]:0))*.5,top=y=>(u[i+nx*y]+(i?u[i-1+nx*y]:0))*.5
+       c[z]=(right(Math.min(nx-1,i+1))-right(Math.max(0,i-1))-top(Math.min(ny-1,j+1))+top(Math.max(0,j-1)))/(2*h)
+    }
+    return {div:f,curl:c}
+ }
+ function project(rounds=40){
+   if(!Number.isInteger(rounds)||rounds<0||rounds>4096)throw Error('rounds')
+   const measured=calc();d=measured.div
+   pressure.fill(0);scratch.fill(0)
+   for(let z=0;z<rounds;z++){
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+     let k=i+j*nx,s=0,m=0
+     if(i>0){s+=pressure[k-1];m++}
+     if(i+1<nx){s+=pressure[k+1];m++}
+     if(j>0){s+=pressure[k-nx];m++}
+     if(j+1<ny){s+=pressure[k+nx];m++}
+     scratch[k]=mix(pressure[k],(s-d[k]*h)/m,2/3)
+    }
+    let a=pressure;pressure=scratch;scratch=a
+   }
+   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+     let k=i+j*nx
+     u[k]=i===nx-1?0:u[k]-(pressure[k+1]-pressure[k])
+     v[k]=j===ny-1?0:v[k]-(pressure[k+nx]-pressure[k])
+   }
+   let q=calc();curl=q.curl
+   last={before:metrics(d),after:metrics(q.div),post:q.div,pre:d,curl,pressure,rounds}
+   return last
+ }
+ function init(kind='jet'){
+   frame=0;clock=0;u=N();v=N();smoke=N();pressure=N();last=null
+   if(kind==='jet')return
+   if(kind==='split'){
+    let j=Math.floor(ny/2),i=Math.floor(nx/2)-1;u[i+j*nx]=.5;smoke[i+j*nx]=1
+   }else if(kind==='spot'){
+     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)smoke[i+nx*j]=Math.exp(-180*((i/nx-.68)**2+(j/ny-.54)**2))
+   }else if(kind==='eddy'||kind==='still'){
+      let psi=(i,j)=>i===0||i===nx||j===0||j===ny?0:(.07/h)*Math.sin(2*Math.PI*i/nx)*Math.sin(Math.PI*j/ny)
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+       let k=i+j*nx
+       u[k]=psi(i+1,j+1)-psi(i+1,j)
+       v[k]=psi(i,j+1)-psi(i+1,j+1)
+       smoke[k]=Math.exp(-190*((i/nx-.68)**2+(j/ny-.54)**2))
+      }
+   }
+ }
+ function addSource(dt,power,xpos=.5,ypos=.095){
+   let xo=xpos+.068*Math.sin(clock*5.3)
+   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+     let k=i+nx*j,x=(i+.5)/nx-xo,y=(j+.5)/ny-ypos,r=Math.exp(-295*(x*x+y*y))
+     smoke[k]=Math.min(1,smoke[k]+r*dt*13*power)
+     if(j<ny-1)v[k]+=dt*power*6.7*r
+     if(i<nx-1)u[k]+=dt*power*(1.35*Math.cos(clock*6.3)-y*22)*r
+   }
+   // Both adjacent centre values must be at the same time level.
+   for(let k=0;k<n-nx;k++)v[k]+=dt*.415*(smoke[k]+smoke[k+nx])
+ }
+ function step({dt=1/30,rounds=40,power=1,inject=true,advect=true,dissipation=.18,xpos=.5,ypos=.095}={}){
+   if(!(Number.isFinite(dt)&&dt>0&&dt<=.2))throw Error('dt')
+   if(advect){let a=trace(u,0,dt),b=trace(v,1,dt);u=a;v=b}
+   if(inject)addSource(dt,power,xpos,ypos)
+   let measure=project(rounds),mass0=metrics(smoke).mean
+   smoke=trace(smoke,2,dt)
+   for(let k=0;k<n;k++)smoke[k]*=Math.exp(-dt*dissipation)
+   frame++;clock+=dt
+   return {...measure,mass0,mass:metrics(smoke).mean}
+ }
+ return {nx,ny,h,n,init,calc,step,project,sample,trace,addSource,get u(){return u},get v(){return v},get smoke(){return smoke},get p(){return pressure},get frame(){return frame},get t(){return clock},get last(){return last}}
+}
+return {make,metrics}
+})()
+if(typeof module==='object')module.exports=PortFlow
+const vs="#version 300 es\nvoid main(){\n vec2 pts=vec2((gl_VertexID << 1) & 2,gl_VertexID & 2);\n gl_Position=vec4(pts*2.0-1.0,0.0,1.0);\n}",fs="#version 300 es\nprecision highp float;\nprecision highp int;\nuniform highp sampler2D channels;\nuniform float _Side,_Look,_Seconds,_Thickness,_Scale,_Drift;\nout vec4 litCanvas;\nfloat saturate(float x){return clamp(x,0.0,1.0);}\nvec2 saturate(vec2 x){return clamp(x,0.0,1.0);}\nfloat rnd(vec2 p)\n{\n    vec3 t=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));\n    t+=dot(t,t.yzx+19.19);\n    return fract((t.x+t.y)*t.z);\n}\nfloat valueNoise(vec2 x)\n{\n    vec2 p=floor(x),s=fract(x);\n    s=s*s*(3.0-2.0*s);\n    return mix(mix(rnd(p),rnd(p+vec2(1.0,0.0)),s.x),\n                mix(rnd(p+vec2(0.0,1.0)),rnd(p+1.0),s.x),s.y);\n}\nfloat detail(vec2 p)\n{\n    float v=0.0;\n    for(float k=0.0;k<4.0;k+=1.0){\n        v+=valueNoise(p)*exp2(-k-1.0);\n        p=mat2(1.6,1.31,-1.31,1.6)*p+2.13;\n    }\n    return v;\n}\nvec4 fetch(int x,int y){int n=int(_Side);return texelFetch(channels,clamp(ivec2(x,y),ivec2(0),ivec2(n-1)),0);}\nvec4 fieldAt(vec2 uv)\n{\n    vec2 q=uv*_Side-.5;\n    ivec2 a=ivec2(floor(q));\n    vec2 d=fract(q);\n    return mix(mix(fetch(a.x,a.y),fetch(a.x+1,a.y),d.x),\n                mix(fetch(a.x,a.y+1),fetch(a.x+1,a.y+1),d.x),d.y);\n}\nfloat fillShape(float dist)\n{\n    return 1.0-smoothstep(-.00115,.00115,dist);\n}\nfloat rectS(vec2 p,vec2 r)\n{\n    return fillShape(max(abs(p.x)-r.x,abs(p.y)-r.y));\n}\nfloat roof(vec2 q,float size)\n{\n    q/=size;\n    float x=abs(q.x);\n    float curve=.19-.48*x+.44*x*x+.116*smoothstep(.65,1.0,x);\n    return fillShape(size*max(max(q.y-curve,curve-q.y-.13),x-1.0));\n}\nvec3 pier(vec2 uv)\n{\n    float x=uv.x,y=uv.y;\n    vec2 moon=vec2(.744,.727);\n    float dl=length(uv-moon);\n    vec3 col=mix(vec3(.174,.312,.316),vec3(.014,.045,.087),smoothstep(.25,1.0,y));\n    col+=vec3(.32,.218,.11)*exp(-dl*7.0);\n    col=mix(col,vec3(1.3,.917,.50),fillShape(dl-.103));\n    float fog=detail(vec2(x*4.5,y*19.0)+.45);\n    col=mix(col,vec3(.68,.54,.31),.33*smoothstep(.47,.73,fog));\n    for(float i=0.0;i<3.0;i+=1.0){\n        float h=.565-.079*i+.207*(detail(vec2(x*3.5+11.0*i,3.2))-.45)\n               +.055*cos(x*12.0+i*4.5);\n        vec3 base=mix(vec3(.066,.161,.163),vec3(.009,.041,.052),.5*i);\n        col=mix(col,base+.052*smoothstep(0.0,.125,h-y),smoothstep(-.002,.003,h-y));\n    }\n    for(float j=0.0;j<7.0;j+=1.0){\n        vec2 p=uv-vec2(.046+j*.158,.331+.024*sin(j*13.8));\n        float e=.071+.05*rnd(vec2(j,3.0));\n        float wall=fillShape(max(abs(p.x)-.748*e,max(.242-y,p.y-.04*e)));\n        col=mix(col,vec3(.012,.036,.044),wall);\n        col=mix(col,vec3(.007,.018,.026),roof(p,e));\n        vec2 w=p/e;float z=rnd(vec2(j,floor(4.0*w.x)));\n        float win=step(.49,z)*step(.36,fract(4.0*w.x))*step(.17,fract(15.0*w.x))*step(.16,fract(w.y*7.0))*rectS(w+vec2(0.0,.37),vec2(.60,.14));\n        col+=vec3(.84,.282,.054)*win*.78;\n    }\n    vec2 q=uv-vec2(.159,.330);\n    float body=rectS(q-vec2(0.0,.101),vec2(.052,.162));\n    col=mix(col,vec3(.007,.023,.031),body);\n    col+=vec3(.70,.237,.061)*body*step(.53,fract(q.x*96.0))*step(.28,fract((q.y+.005)/.057))*step(.35,fract(q.y*72.0))*step(.017,q.y)*step(q.y,.262);\n    for(float t=0.0;t<4.0;t+=1.0)\n        col=mix(col,vec3(.008,.022,.029),roof(q-vec2(0.0,.098+t*.057),.124-.019*t));\n    col=mix(col,vec3(.008,.022,.029),rectS(q-vec2(0.0,.297),vec2(.003,.061)));\n    // A quay below the eaves. Grille, pilings and reflected light.\n    col=mix(col,vec3(.006,.019,.027),fillShape(y-.267));\n    float post=rectS(vec2(fract(x*31.0)-.5,y-.282),vec2(.060,.023));\n    col=mix(col,vec3(.007,.017,.021),max(post,rectS(vec2(0.0,y-.292),vec2(1.0,.0023))));\n    col+=vec3(.28,.093,.019)*rectS(vec2(fract(x*31.0)-.5,y-.304),vec2(.072,.0028));\n    if(y<.252){\n        float wave=detail(vec2(x*10.0,y*150.0)+.42);\n        col=vec3(.008,.036,.048)+vec3(.044,.061,.062)*wave;\n        col+=vec3(.82,.413,.123)*smoothstep(.52,.68,wave)*exp(-abs(x-.73)*17.0);\n        col+=vec3(.47,.135,.023)*smoothstep(.5,.7,wave)*exp(-abs(x-.158)*17.0);\n    }\n    vec2 boat=uv-vec2(.812,.234);\n    float keel=fillShape(max(abs(boat.x)-.087,max(boat.y+.009-1.47*boat.x*boat.x,-.024+2.65*boat.x*boat.x-boat.y)));\n    float hull=max(keel,rectS(boat-vec2(-.007,.011),vec2(.036,.024)));\n    hull=max(hull,roof(boat-vec2(-.007,.034),.050));\n    col=mix(col,vec3(.004,.011,.018),hull);\n    float light=rectS(boat-vec2(-.007,.013),vec2(.023,.011))*step(.24,fract(boat.x*91.0));\n    col+=vec3(.89,.28,.054)*light;\n    col+=vec3(.24,.065,.011)*exp(-length(boat-vec2(-.007,.012))*44.0);\n    for(float z=0.0;z<5.0;z+=1.0){\n        float jx=.205+z*.037;\n        vec2 b=uv-vec2(jx,.708+.05*sin(z*1.4)+.014*z);\n        float wing=abs(abs(b.x)*.46-b.y-10.0*b.x*b.x);\n        col=mix(col,vec3(.012,.022,.034),.84*fillShape(max(wing-.0013,abs(b.x)-.009-.003*sin(z))));\n    }\n    return col;\n}\nvec3 lantern(vec2 p,vec3 col)\n{\n    float nx=abs(p.x),y=p.y;\n    float dark=.45+.55*saturate(1.0-3.0*nx);\n    vec3 bronze=vec3(.22,.082,.022),edge=vec3(.79,.355,.064);\n    vec3 iron=vec3(.011,.022,.025);\n    float ring=abs(length(vec2(nx-.215,y-.108))-.045)-.007;\n    col=mix(col,bronze,fillShape(ring));\n    float legs=rectS(vec2(nx-.122+.18*y,y-.019),vec2(.017,.022));\n    col=mix(col,iron,legs);\n    legs=max(legs,rectS(vec2(nx-.125,y-.017),vec2(.025,.006)));\n    col=mix(col,bronze,legs*fillShape(y-.016));\n    float rim=.084+.129*smoothstep(.029,.119,y);\n    float basin=fillShape(max(nx-rim,max(y-.122,.026-y)));\n    vec3 vessel=iron+vec3(.044,.094,.083)*smoothstep(.064,.11,y)*dark;\n    vessel+=edge*step(.88,cos(125.0*p.x))*smoothstep(.052,.1,y)*.11;\n    col=mix(col,vessel,basin);\n    float lip=length((p-vec2(0.0,.122))/vec2(.219,.029));\n    col=mix(col,edge*dark,fillShape(.04*(lip-1.0)));\n    col=mix(col,iron,fillShape(.04*(lip-.92)));\n    vec2 co=(p-vec2(0.0,.127))/vec2(.18,.021);\n    col+=vec3(1.0,.22,.012)*exp(-dot(co,co)*1.56)*(.48+.65*valueNoise(p*170.0));\n    float med=length(p-vec2(0.0,.063));\n    col=mix(col,edge,fillShape(abs(med-.019)-.0021));\n    col+=edge*fillShape(abs(p.x)+abs(y-.063)-.009);\n    return col;\n}\nvec4 paint(vec2 uv){\n    vec2 pos=(uv-vec2(.5,.122))/vec2(.72,.79)+vec2(.5,.083);\n    vec4 f=fieldAt(saturate(pos));\n    if(_Look>=1.5)\n        return vec4(.1+f.x*.24,.15+f.y*.29,.34+f.w*1.6,1.0);\n    if(_Look>=.5)\n        return vec4(mix(vec3(.006,.023,.042),vec3(.77,.83,.62),sqrt(saturate(f.z))),1.0);\n    vec3 col=pier(uv);\n    vec2 pattern=pos*4.4-f.xy*.16-vec2(.07,.28)*_Seconds;\n    vec2 warp=vec2(detail(pattern+2.0),detail(pattern.yx-5.0))-.46;\n    vec2 puv=pos+_Drift*warp;\n    float s=fieldAt(saturate(puv)).z;\n    s*=smoothstep(.095,.15,uv.y)*(1.0-smoothstep(.83,1.0,pos.y));\n    s*=1.0-smoothstep(.38,.51,abs(pos.x-.5));\n    s*=pow(max(.01,.06+1.81*detail(pattern*3.0+warp*1.82)),1.72);\n    float alpha=1.0-exp(-s*_Thickness);\n    float lit=saturate(.5+(fieldAt(saturate(puv-vec2(.027,.003))).z-\n               fieldAt(saturate(puv+vec2(.027,.003))).z)*2.3);\n    vec3 smoke=mix(vec3(.16,.219,.211),vec3(.859,.824,.612),lit);\n    smoke=mix(smoke,vec3(.95,.375,.08),.8*exp(-abs(uv.y-.126)*11.0));\n    col=mix(col,smoke,alpha);\n    float board=fillShape(uv.y-.049);\n    float grain=valueNoise(vec2(uv.x*7.0,uv.y*133.0));\n    col=mix(col,vec3(.107,.039,.019)*(.33+.55*grain),board);\n    col*=1.0-.64*board*exp(-89.0*abs(uv.y-.017))*(1.0-smoothstep(.04,.26,abs(uv.x-.5)));\n    col=lantern(uv-vec2(.5,.015),col);\n    col*=1.0-.56*dot(uv-.5,uv-.5);\n    col+=(rnd(floor(uv*780.0))-.5)*.009;\n    return vec4(max(vec3(0.0),col),1.0);\n}\nvoid main(){\n vec3 rgb=clamp(paint(gl_FragCoord.xy/_Scale).rgb,0.0,1.0);\n litCanvas=vec4(mix(12.92*rgb,1.055*pow(rgb,vec3(1.0/2.4))-.055,step(vec3(.0031308),rgb)),1.0);\n}"
+const $=id=>document.getElementById(id),art=$('art'),gl=art.getContext("webgl2",{antialias:false,preserveDrawingBuffer:true,alpha:false})
+const defaults={power:1,on:30,dissipation:.18,rounds:40,thickness:2.85,drift:.13},snap={...defaults};
+let state,run=false,handle,delay,reportOut,prog,tex,cells=new Float32Array(48*48*4),pending=false
+function setup(){
+ if(!gl)throw Error('当前浏览器无法建立 WebGL2 上下文')
+ const get=(type,src)=>{
+  let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s)
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+  return s
+ }
+ prog=gl.createProgram()
+ gl.attachShader(prog,get(gl.VERTEX_SHADER,vs));gl.attachShader(prog,get(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog)
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
+ gl.useProgram(prog);gl.disable(gl.DITHER)
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(let k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST)
+ gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,48,48)
+ gl.uniform1i(gl.getUniformLocation(prog,'channels'),0)
+}
+function step(){
+ state.step({dt:1/30,rounds:snap.rounds,dissipation:snap.dissipation,power:state.frame%30<snap.on?snap.power:0})
+}
+function draw(){
+ let {u,v,smoke,p,frame,t,last}=state
+ let red=0,weight=0,ysum=0,maxSpeed=0
+ for(let k=0;k<u.length;k++){
+  cells[4*k]=u[k];cells[4*k+1]=v[k];cells[4*k+2]=smoke[k];cells[4*k+3]=p[k]
+  weight+=smoke[k];ysum+=smoke[k]*(Math.floor(k/48)+.5)/48
+  if(smoke[k]>.15)red++
+  maxSpeed=Math.max(maxSpeed,Math.abs(u[k]),Math.abs(v[k]))
+ }
+ gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,48,48,gl.RGBA,gl.FLOAT,cells)
+ let uniforms={_Side:48,_Scale:art.width,_Look:+$('mode').value,_Seconds:t,_Thickness:snap.thickness,_Drift:snap.drift}
+ for(let [k,val] of Object.entries(uniforms))gl.uniform1f(gl.getUniformLocation(prog,k),val)
+ gl.drawArrays(gl.TRIANGLES,0,3)
+ let before=last?.before.rms??0,after=last?.after.rms??0
+ let cY=weight?ysum/weight:null
+ reportOut={...snap,frame,t,mode:uniforms._Look,before,after,meanSmoke:weight/2304,occupied:red,centroidY:cY,peakFace:maxSpeed}
+ $('fr').value=frame;$('frV').value=frame+' 步 / '+t.toFixed(3)+' s'
+ $('stats').innerHTML='散度 RMS　'+before.toFixed(5)+' → '+after.toFixed(5)+'<br>浓度均值　'+(weight/2304).toFixed(6)+'　　浓度 > .15　'+red+' 格<br>重心 Y　'+(weight?cY.toFixed(4):'无')+'　　最大面速率　'+maxSpeed.toFixed(3)
+}
+function stop(){run=false;clearTimeout(handle);$('go').textContent='播放'}
+function rebuild(){
+ clearTimeout(delay);pending=false;state=PortFlow.make()
+ for(let i=0;i<+$('fr').value;i++)step()
+ draw()
+}
+function flush(){if(pending)rebuild()}
+function next(){
+ flush()
+ if(state.frame===120){$('fr').value=0;rebuild()}
+ else{step();draw()}
+}
+function cycle(){
+ if(!run)return
+ next();if(state.frame>=120){stop();return}
+ handle=setTimeout(cycle,1000/30)
+}
+function preset(values){
+ stop();Object.assign(snap,values)
+ for(let [k,v] of Object.entries(snap)){$(k).value=v;$(k+'V').value=v}
+ rebuild()
+}
+function save(url,file){
+ let a=document.createElement('a');a.download=file;a.href=url;a.click()
+}
+function init(){
+ setup()
+ for(let [k,title,min,max,inc,d] of [
+ ['power','供烟强度',0,1.8,.05,0],['on','每 30 步供烟',0,30,1,0],['dissipation','消散率　/ s',0,2,.02,0],['rounds','压力迭代次数',0,100,1,0],
+ ['thickness','光学厚度乘数',0,6,.05,1],['drift','纹理扰动幅度',0,.35,.01,1]]){
+  let label=document.createElement('label')
+  label.innerHTML=title+'<output id="'+k+'V"></output><input type="range" id="'+k+'" min="'+min+'" max="'+max+'" step="'+inc+'">'
+  $(d?'show':'phys').append(label)
+  $(k).oninput=()=>{
+    stop();snap[k]=+$(k).value;$(k+'V').value=snap[k];
+    if(d&&!pending){draw();return}
+    pending=true;clearTimeout(delay);delay=setTimeout(rebuild,150)
+  }
+ }
+ $('fr').oninput=()=>{stop();pending=true;clearTimeout(delay);delay=setTimeout(rebuild,90)}
+ $('clear').onclick=()=>{$('fr').value=45;$('mode').value=0;preset(defaults)}
+ $('go').onclick=()=>{if(run)stop();else{run=true;$('go').textContent='暂停';cycle()}}
+ $('next').onclick=()=>{stop();next()}
+ $('mode').onchange=()=>{flush();draw()}
+ $('pulse').onclick=()=>preset({...defaults,on:12,power:1.25})
+ $('thin').onclick=()=>preset({...defaults,power:.65,dissipation:1.16,rounds:18,thickness:1.35,drift:.08})
+ $('png').onclick=()=>{stop();flush();save(art.toDataURL(),'Censer-'+state.frame+'-'+$('mode').value+'.png')}
+ $('save').onclick=()=>{stop();flush();let u=URL.createObjectURL(new Blob([JSON.stringify(reportOut,null,2)],{type:'application/json'}));save(u,'Censer-'+state.frame+'.json');setTimeout(()=>URL.revokeObjectURL(u),3000)}
+ art.addEventListener('webglcontextlost',()=>{stop();$('warn').textContent='WebGL 上下文丢失，请重开页面或改用网格检查台。'})
+ preset(defaults)
+}
+try{init()}catch(e){$('warn').textContent=e.message+'。请打开页底的网格检查台或 DX11 对照图。';document.querySelectorAll('input,button,select').forEach(b=>b.disabled=true)}
+
+</script></html>

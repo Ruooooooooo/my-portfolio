@@ -1,0 +1,126 @@
+[
+  {
+    "mode": "open",
+    "ban": [],
+    "states": 1034,
+    "edges": 3558,
+    "invalid": 2610,
+    "goals": 6,
+    "dead": 0,
+    "answer": 31,
+    "solution": "URUEUUEURRRRERRDDLDEDDDLLLDLLLE"
+  },
+  {
+    "mode": "open",
+    "ban": [
+      "bridge"
+    ],
+    "states": 478,
+    "edges": 1640,
+    "invalid": 1210,
+    "goals": 2,
+    "dead": 204,
+    "answer": 32,
+    "solution": "DLLLLLUURRUEULLUURRRRRRDEDDEDDLE"
+  },
+  {
+    "mode": "open",
+    "ban": [
+      "ride"
+    ],
+    "states": 482,
+    "edges": 1657,
+    "invalid": 1209,
+    "goals": 2,
+    "dead": 0,
+    "answer": 49,
+    "solution": "DLLLLLUURRUEULLUURRRRRRDEURRRRERRDDLDEDDDLLLDLLLE"
+  },
+  {
+    "mode": "open",
+    "ban": [
+      "rack"
+    ],
+    "states": 517,
+    "edges": 1774,
+    "invalid": 1302,
+    "goals": 3,
+    "dead": 0,
+    "answer": 32,
+    "solution": "DLLLLLUURRUEULLUURRRRRRDEDDEDDLE"
+  },
+  {
+    "mode": "open",
+    "ban": [
+      "put"
+    ],
+    "states": 1034,
+    "edges": 3550,
+    "invalid": 2610,
+    "goals": 6,
+    "dead": 0,
+    "answer": 31,
+    "solution": "URUEUUEURRRRERRDDLDEDDDLLLDLLLE"
+  },
+  {
+    "mode": "open",
+    "ban": [
+      "rack",
+      "put"
+    ],
+    "states": 517,
+    "edges": 1770,
+    "invalid": 1302,
+    "goals": 3,
+    "dead": 34,
+    "answer": 32,
+    "solution": "DLLLLLUURRUEULLUURRRRRRDEDDEDDLE"
+  },
+  {
+    "mode": "open",
+    "ban": [
+      "ride",
+      "jump"
+    ],
+    "states": 34,
+    "edges": 114,
+    "invalid": 88,
+    "goals": 0,
+    "dead": 34,
+    "answer": null,
+    "solution": ""
+  },
+  {
+    "mode": "light",
+    "ban": [],
+    "states": 6204,
+    "edges": 20676,
+    "invalid": 15372,
+    "goals": 36,
+    "dead": 0,
+    "answer": 32,
+    "solution": "URUETUUEURRRRERRDDLDEDDDLLLDLLLE"
+  },
+  {
+    "mode": "rush",
+    "ban": [],
+    "states": 5999,
+    "edges": 19354,
+    "invalid": 13568,
+    "goals": 7,
+    "dead": 5181,
+    "answer": 31,
+    "solution": "URUEUUEURRRRERRDDLDEDDDLLLDLLLE"
+  },
+  {
+    "mode": "trap",
+    "ban": [],
+    "states": 6184,
+    "edges": 20540,
+    "invalid": 15196,
+    "goals": 36,
+    "dead": 16,
+    "answer": 33,
+    "solution": "URUDUEUUEURRRRERRDDLDEDDDLLLDLLLE"
+  }
+]

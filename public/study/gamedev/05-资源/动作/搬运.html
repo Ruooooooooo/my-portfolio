@@ -1,0 +1,273 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>搬运　·　谁动了根节点</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#events button{font-size:13px;margin-bottom:4px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#e9eaed;--paper:#dfe2e7;--line:#c2c6cb;--hot:#aa4125;--sub:#535865;--text:#202329;--fill:#303944}body{padding:0 clamp(16px,2vw,32px) 36px;max-width:1660px}
+body>h1{margin:0 clamp(-32px,-2vw,-16px);padding:11px clamp(16px,2vw,32px);font:600 17px/1.4 var(--ui);background:#1f2228;color:#fff;align-items:center;border:0}
+body>h1 .note{font-size:13px;color:#c1c6d1}body>h1 .no{color:#faaf61}
+main{gap:0}
+main>article{padding:18px 20px 14px 0}
+main>aside{background:#f4f5f6;padding:18px}
+main>article>canvas:first-child,main>article>.stage:first-child{background:#191a1d}
+nav button,nav select,button,select{background:#fff;padding:4px 8px;font-size:13px}
+label{font-size:14px;margin:9px 0}
+input[type=range]{accent-color:#c14d2f}
+textarea,aside input:not([type=range]):not([type=checkbox]){background:white;border-color:var(--line);color:var(--text)}
+#stats{background:none;border-bottom:1px solid #b5bdc3;margin-bottom:10px;padding:6px 4px 11px;font-size:13px;line-height:1.72}
+@media(max-width:940px){main>article{padding-right:0}main>aside{padding:14px}}
+@media(min-width:1200px){main{grid-template-columns:minmax(0,1fr) clamp(336px,28vw,426px)}}
+</style>
+<body class="" data-study="cinema"><h1><em class="no">155</em><span class="title">搬运</span><span class="note">谁动了根节点</span></h1>
+<main><article>
+<nav><button data-case="normal" class="primary">正常搬运</button><button data-case="twice">推了两次</button><button data-case="swing">忘记手臂层</button><button data-case="small">换短腿</button><button data-case="cancel">同帧争抢</button></nav>
+<canvas id="stage" width=1080 height=820 aria-label="搬运偶动作与累计根位移曲线"></canvas>
+<nav><button id="run" class="primary">播放</button><button id="prev">前一帧</button><button id="next">后一帧</button><button id="jump">跳到抓住</button><button id="export">存全部帧 JSON</button></nav>
+<label>时间　24 帧 / 秒<output id="fV"></output><input id="f" type=range min=0 max=144 value=78></label>
+<div id="events"></div>
+</article><aside><em>01</em>　移动权
+<label>写入位置<select id="owner"><option value="clip">动画根位移</option><option value="input">输入积分</option><option value="twice">两者相加</option></select></label>
+<label>搬运速度（米/秒）<output id="speedV"></output><input type=range id="speed" min=.60 max=1.80 step=.05 value=1.5></label>
+<label>等比缩放角色及道具<output id="scaleV"></output><input id="scale" type=range min=.70 max=1.30 step=.05 value=1></label>
+<label>起停混合帧数<output id="fadeV"></output><input id="fade" type=range min=0 max=24 value=12></label>
+<div id="stats"></div>
+<p><em>02</em>　姿势与事件</p>
+<label>持箱层控制双臂<input id="mask" type=checkbox checked></label>
+<label>回头看灯<input id="look" type=checkbox checked></label>
+<label>取消抬箱<select id="cancel"><option value="-1">无请求</option><option value="6">第 6 帧</option><option value="8">第 8 帧</option><option value="16">第 16 帧</option></select></label>
+<p id="report"></p>
+<small>蓝绿色曲线为动作累计，黄色为输入积分，红色为实际。每段支撑取同一只脚连续两帧，且两帧步态权重均为 1 才记滑移。角色用等比代理，未做碰撞。</small>
+</aside></main>
+<script>
+const Lift=(()=>{
+const fps=24,last=48,reach=8,foot=[-.21,.238]
+const ankle=[0,.112],L={thigh:.41,shin:.415,torso:.46,upper:.40,lower:.39}
+const keys={
+ heavy:[
+ // f    hip x/y   tilt   box x/y   hand x/y (until contact)
+ [0,-.025,.881,8,.59,.53,.33,.77],
+ [8,-.117,.678,37,.59,.53,.59,.53],
+ [16,-.16,.619,39,.59,.53],
+ [34,-.162,.893,3,.411,1.16],
+ [42,-.129,.858,5,.423,1.12],
+ [48,-.129,.858,5,.423,1.12]],
+ light:[
+ [0,-.025,.881,8,.59,.53,.33,.77],
+ [8,-.10,.67,38,.59,.53,.59,.53],
+ [10,-.108,.659,37,.59,.53],
+ [24,-.074,.9,3,.40,1.145],
+ [31,-.048,.866,5,.423,1.12],
+ [48,-.048,.866,5,.423,1.12]],
+ even:[
+ [0,-.025,.881,8,.59,.53,.33,.77],
+ [8,-.117,.678,37,.59,.53,.59,.53],
+ [34,-.129,.858,5,.423,1.12],
+ [48,-.129,.858,5,.423,1.12]]
+}
+const clamp=t=>Math.min(1,Math.max(0,t)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t)
+function limb(a,b,U,V,sign){
+ let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)
+ if(d<Math.abs(U-V)||d>U+V||d<1e-8)throw Error('reach '+d)
+ let t=(U*U-V*V+d*d)/(2*d),h=Math.sqrt(Math.max(0,U*U-t*t))*sign
+ return [a[0]+(dx*t-dy*h)/d,a[1]+(dy*t+dx*h)/d]
+}
+function pose(frame,mode='heavy',cargo=mode==='light'?2:16){
+ let A=keys[mode]
+ if(!A||!Number.isFinite(frame)||frame<0||frame>last||!Number.isFinite(cargo)||cargo<0)throw Error('range')
+ let j=A.findIndex(a=>a[0]>=frame);if(!j)j=1
+ let a=A[j-1],b=A[j],raw=(frame-a[0])/(b[0]-a[0]),t=mode==='even'?raw:smooth(raw)
+ function lerp(i){return mix(a[i],b[i],t)}
+ let hip=[lerp(1),lerp(2)],theta=lerp(3)*Math.PI/180,box=[lerp(4),lerp(5)]
+ let hand=frame<reach?[lerp(6),lerp(7)]:box.slice()
+ let shoulder=[hip[0]+L.torso*Math.sin(theta),hip[1]+L.torso*Math.cos(theta)]
+ let knee=limb(hip,ankle,L.thigh,L.shin,1),elbow=limb(shoulder,hand,L.upper,L.lower,-1)
+ let head=[shoulder[0]+.177*Math.sin(.5*theta)+.018,shoulder[1]+.177*Math.cos(.5*theta)]
+ let mid=(a,b)=>a.map((v,i)=>(v+b[i])*.5)
+ let mass=[[14,mid(hip,shoulder)],[4,head],[5,hip],[6,mid(hip,knee)],[4,mid(knee,ankle)],[4,[.012,.058]],[3,mid(shoulder,elbow)],[2,mid(elbow,hand)],[1,hand]]
+ let sum=mass.reduce((t,m)=>t+m[0],0),balance=items=>[0,1].map(i=>items.reduce((t,[m,p])=>t+m*p[i],0)/items.reduce((t,m)=>t+m[0],0))
+ let actor=balance(mass),combined=balance(mass.concat([[cargo,box]])),leaves=mode==='heavy'?16:mode==='light'?10:8
+ let airborne=frame>leaves,margin=Math.min(combined[0]-foot[0],foot[1]-combined[0])
+ return {frame,mode,cargo,hip,knee,ankle,theta,shoulder,head,elbow,hand,box,actor,combined,sum,leaves,airborne,margin}
+}
+function series(mode,cargo){
+ let poses=Array.from({length:49},(_,i)=>pose(i,mode,cargo))
+ return poses.map((p,i)=>({...p,vy:i?(p.box[1]-poses[i-1].box[1])*fps:null}))
+}
+return {pose,series,foot,fps,keys,last,limb,L}
+})()
+if(typeof module==='object')module.exports=Lift
+const Courier=(()=>{
+const fps=24,clamp=t=>Math.max(0,Math.min(t,1)),smooth=t=>clamp(t)**2*(3-2*clamp(t))
+function weights(s){
+ s=Math.max(0,Math.min(1.8,s))
+ let u=clamp((s-.60)/.6),v=clamp((s-1.20)/.60)
+ return [1-u,u-v,v]
+}
+function track({speed=1.5,scale=1,owner='clip',cancel=-1,mask=true,look=true,fade=12}={}){
+ if(speed<.6||speed>1.8||scale<.7||scale>1.3||!Number.isFinite(speed+scale)||!['clip','input','twice'].includes(owner)||!Number.isInteger(fade)||fade<0||fade>24)throw Error('settings')
+ let rows=[],events=[],hold=false,retract=-1,anim=0,control=0,stride=0,w=weights(speed)
+ let avg=w[0]*.6+w[1]*1.2+w[2]*1.8
+ let fire=(f,name)=>events.push({f,name})
+ for(let f=0;f<=144;f++){
+   if(f===0)fire(f,'进入抬箱')
+   if(f===cancel){
+     if(f<8){retract=f;fire(f,'提前撤回')}
+     else if(f===8){fire(f,'交给接触裁决')}
+     else fire(f,'持有中，拒绝取消')
+   }
+   if(f===8&&retract<0){hold=true;fire(f,'抓住');if(f===cancel)fire(f,'持有中，拒绝取消')}
+   if(f===48&&hold)fire(f,'进入搬运')
+   if(f===121&&hold)fire(f,'松开方向')
+   let cmd=hold&&f>48&&f<=120?speed:0
+   let a=hold&&f>48?(fade===0?(f<=120?1:0):Math.min(clamp((f-48)/fade),clamp((120+fade-f)/fade))):0
+   anim+=a*avg/fps*scale;control+=cmd/fps
+   let x=owner==='clip'?anim:owner==='input'?control:anim+control
+   let phase=Math.max(0,f-48)/16
+   let occupied=hold?smooth((f-36)/12):0
+   let wave=look&&hold?smooth((f-64)/8)*(1-smooth((f-94)/10)):0
+   let local=retract<0?Math.min(48,f):Math.min(f,Math.max(0,2*retract-f))
+   let state=retract>=0?(local>0?'撤回':'空手待机'):f<48?'抬箱':f===48?'持箱待机':cmd?'搬运':a>0?'制动':'持箱待机'
+   let pose=Lift.pose(local),upper=mask?1:1-occupied
+   let [hx,hy]=pose.hip
+   let add=(p,q)=>[p[0]+q[0],p[1]+q[1]]
+   let shift=[-hx*a,(-.035+.012*Math.cos(phase*4*Math.PI))*a]
+   let hip=add(pose.hip,shift),shoulder=add(pose.shoulder,shift)
+   let foot=t=>{
+      t-=Math.floor(t)
+      let step=avg/1.5
+      let dx=step*(t<.5?.25-t:smooth(2*t-1)*.5-.25)
+      return [a*dx,.112+a*(t<.5?0:.102*Math.sin(Math.PI*(2*t-1))**2)]
+   }
+   let feet=[foot(phase),foot(phase+.5)],knees=feet.map(p=>Lift.limb(hip,p,.41,.415,1))
+   let box=add(pose.box,shift)
+   let armFree=add(shoulder,[.05+.28*Math.sin(2*Math.PI*phase),-.637])
+   let hand=add(pose.hand,shift).map((v,i)=>armFree[i]*(1-upper)+upper*v)
+   let elbow=Lift.limb(shoulder,hand,.40,.39,-1)
+   let head=add(shoulder,[.018+.177*Math.sin(pose.theta*.5-.4*wave),.177*Math.cos(pose.theta*.5-.4*wave)])
+   let miss=hold?Math.hypot(hand[0]-box[0],hand[1]-box[1]):null
+   let leg=phase%1<.5?0:1
+   let worldFoot=x+feet[leg][0]*scale
+   let z=rows.at(-1),drift=z&&leg===z.leg&&a===1&&z.a===1?worldFoot-z.worldFoot:null
+   if(drift!=null)stride+=Math.abs(drift)
+   let worldBox=x+box[0]*scale
+   rows.push({f,state,cmd,a,w,phase,x,anim,control,scale,hip,shoulder,elbow,hand,head,box,knees,feet,leg,hold,miss:miss==null?null:miss*scale,worldBox,worldFoot,drift,stride,wave})
+ }
+ return {rows,events}
+}
+return {weights,track,fps}
+})()
+if(typeof module==='object')module.exports=Courier
+const $=id=>document.getElementById(id),g=$('stage').getContext('2d')
+let data,playing=false,base,then,frame=78,settings
+function stop(){playing=false;$('run').textContent='播放'}
+function refresh(){
+ stop()
+ settings={owner:$('owner').value,speed:+$('speed').value,fade:+$('fade').value,scale:+$('scale').value,cancel:+$('cancel').value,mask:$('mask').checked,look:$('look').checked}
+ for(let k of ['speed','fade','scale'])$(k+'V').textContent=settings[k]
+ data=Courier.track(settings)
+ $('events').innerHTML='<b>事件表　</b>'+data.events.map(e=>'<button data-seek="'+e.f+'">'+e.f+'　'+e.name+'</button>').join(' ')
+ for(let b of document.querySelectorAll('[data-seek]'))b.onclick=()=>{stop();seek(+b.dataset.seek)}
+ seek(frame)
+}
+function line(p,q,col,w=3){g.beginPath();g.moveTo(...p);g.lineTo(...q);g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+function dot(p,r,c){g.beginPath();g.arc(...p,r,0,7);g.fillStyle=c;g.fill()}
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function txt(s,x,y,c='#f9edd2',r=24){g.fillStyle=c;g.font=r+'px system-ui';g.fillText(s,x,y)}
+function seek(f){
+ frame=Math.min(144,Math.max(0,f));$('f').value=frame;$('fV').textContent=frame+' / 144'
+ let p=data.rows[frame],unit=243*p.scale,scale=p.scale,ref=450,pt=([x,y])=>[ref+x*unit,570-y*unit],world=x=>ref+(x-p.x)*243
+ box(0,0,1080,820,'#10333b')
+ for(let i=-8;i<31;i++){let x=world(i*.5);if(x<0||x>1080)continue;line([x,88],[x,578],'#1e4951');line([x,570],[x,585],'#ddb960',3);txt((i*.5).toFixed(1),x-18,611,'#e5dfbf',19)}
+ line([0,570],[1080,570],'#d9bc76',4)
+ let anchor=world(.59*scale),y=570-.53*unit+.18*unit
+ box(anchor-.212*unit,y,.424*unit,570-y,'#4b5951');box(anchor-.235*unit,y,.47*unit,10,'#e0b574')
+ g.lineCap='round'
+ function bone(a,b,color,w){line(pt(a),pt(b),color,unit*w)}
+ for(let j of [1,0]){
+   let c=j?'#235962':'#51a39b'
+   bone(p.hip,p.knees[j],c,.155);bone(p.knees[j],p.feet[j],j?'#386868':'#66ac9c',.117)
+   let [x,y]=p.feet[j];bone([x-.044,y-.06],[x+.124,y-.06],j?'#8e6e43':'#daa94e',.10)
+   dot(pt(p.knees[j]),.043*unit,'#153338')
+ }
+ if(p.a===1){let a=pt(p.feet[p.leg]);line([a[0]-18,a[1]+unit*.108],[a[0]+34,a[1]+unit*.108],'#fef2a9',5)}
+ bone(p.hip,p.shoulder,'#e0c497',.222);bone(p.hip,p.shoulder,'#257374',.168)
+ bone(p.shoulder,p.head,'#e8c389',.091)
+ let [x1,y1]=pt(p.head);dot([x1,y1],.132*unit,'#f0d69d')
+ dot([x1+(.082-p.wave*.11)*unit,y1],.020*unit,'#16303a')
+ line([x1-.138*unit,y1-.072*unit],[x1+.157*unit,y1-.072*unit],'#eda240',unit*.069)
+ let [x,yb]=pt(p.box)
+ box(x-unit*.225,yb-unit*.18,.45*unit,.36*unit,'#b54d33')
+ for(let s of [-1,1])box(x+unit*s*.15-3,yb-unit*.18,6,unit*.36,'#ffaf60')
+ line([x-unit*.10,yb],[x+unit*.10,yb],'#682d21',17)
+ bone(p.shoulder,p.elbow,'#4f9d93',.119);bone(p.elbow,p.hand,'#98c0a9',.102);dot(pt(p.elbow),unit*.037,'#163b43');dot(pt(p.hand),unit*.054,'#fac45b')
+ if(p.miss>.001)line(pt(p.hand),pt(p.box),'#fb7350',3)
+ txt('F '+frame.toString().padStart(3,'0')+'　'+p.state,25,54,'#f1d796',32);txt('根 X　'+p.x.toFixed(3)+' m',777,54)
+ txt('步态 '+p.a.toFixed(2),820,140);txt('回望 '+p.wave.toFixed(2),820,183)
+ box(0,627,1080,198,'#0b2129')
+ let target=Math.max(.1,...data.rows.map(z=>Math.max(z.anim,z.control,z.x)))
+ txt(target.toFixed(2)+' m',21,678);txt('0',30,796)
+ let xx=f=>127+f*6.36,yy=v=>781-121*v/target
+ for(let [key,col,w] of [['anim','#46afa3',12],['control','#fbc75f',7],['x','#e65b40',3]]){
+  for(let i=1;i<=144;i++)line([xx(i-1),yy(data.rows[i-1][key])],[xx(i),yy(data.rows[i][key])],col,w)
+ }
+ line([xx(frame),644],[xx(frame),796],'#eee8d8',2);dot([xx(frame),yy(p.x)],6,'#f9fbf4')
+ for(let i of [0,48,120,144])txt(i,xx(i)-12,811,'#c6d6c2',17)
+ $('stats').innerHTML='候选权重　'+p.w.map(t=>t.toFixed(2)).join(' / ')+'<br>动画　'+p.anim.toFixed(3)+' m<br>输入　'+p.control.toFixed(3)+' m<br>实际　'+p.x.toFixed(3)+' m<br>帧间脚滑　'+(p.drift==null?'本帧不统计':(1000*p.drift).toFixed(2)+' mm')+'<br>握持偏差　'+(p.miss==null?'未抓住':(p.miss*1000).toFixed(2)+' mm')
+ $('report').textContent='全程位移 '+data.rows.at(-1).x.toFixed(3)+' m，计入的绝对滑移之和 '+(1000*data.rows.at(-1).stride).toFixed(1)+' mm。'
+}
+for(let b of document.querySelectorAll('[data-case]'))b.onclick=()=>{
+ let k=b.dataset.case;stop();for(let d of document.querySelectorAll('[data-case]'))d.classList.toggle('primary',d===b)
+ $('speed').value=1.5;$('fade').value=12;$('look').checked=true;$('scale').value=k==='small'?.8:1;$('mask').checked=k!=='swing';$('cancel').value=k==='cancel'?8:-1
+ $('owner').value=k==='small'?'input':k==='twice'?'twice':'clip';frame=k==='cancel'?8:78;refresh()
+}
+for(let el of document.querySelectorAll('aside select,aside input'))el.oninput=refresh
+$('f').oninput=()=>{stop();seek(+$('f').value)}
+$('next').onclick=()=>{stop();seek(frame+1)}
+$('prev').onclick=()=>{stop();seek(frame-1)}
+$('jump').onclick=()=>{stop();seek(8)}
+function animate(t){if(!playing)return;seek(base+Math.max(0,Math.floor((t-then)*.024)));if(frame===144)stop();else requestAnimationFrame(animate)}
+$('run').onclick=()=>{if(playing)return stop();base=frame===144?0:frame;then=performance.now();playing=true;$('run').textContent='暂停';requestAnimationFrame(animate)}
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings,...data},null,2)],{type:'application/json'}));a.download='Courier.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+refresh()
+</script></html>

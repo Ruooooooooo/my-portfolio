@@ -1,0 +1,76 @@
+// Houdini: Attribute Wrangle, Run Over = Detail (only once), empty input.
+// No bit shift is required. Dx and Dy are map increments, row 0 is north.
+function int cw(int x)
+{
+    int turned = 0;
+    int frombits[] = array(1,2,4,8,16,32,64,128);
+    int tobits[]   = array(2,4,8,1,32,64,128,16);
+    for (int k = 0; k < 8; k++)
+        if ((x & frombits[k]) != 0)
+            turned |= tobits[k];
+    return turned;
+}
+function int normalized_edge(int raw)
+{
+    int n = raw & 15;
+    int need[] = array(3,6,12,9);
+    int diag[] = array(16,32,64,128);
+    for (int d = 0; d < 4; d++)
+        if ((raw & need[d]) == need[d])
+            n |= (raw & diag[d]);
+    return n;
+}
+// @board.begin
+int cols = 3;
+int rows = 3;
+int wet[] = array(0,1,1, 0,1,0, 0,0,0);
+// @board.end
+if (cols<1 || cols>64 || rows<1 || rows>48 || len(wet)!=cols*rows)
+{
+    error("Pond size must be between 1x1 and 64x48 and match the cell count.");
+    return;
+}
+if (npoints(0)!=0) { error("Supply an empty geometry."); return; }
+foreach (int flag; wet)
+    if (flag!=0 && flag!=1) { error("Expected 0 or 1."); return; }
+int dx[] = array(0,1,0,-1,1,1,-1,-1);
+int dy[] = array(-1,0,1,0,-1,1,1,-1);
+int bits[] = array(1,2,4,8,16,32,64,128);
+int records[];
+for (int y = 0; y < rows; y++)
+{
+    for (int x = 0; x < cols; x++)
+    {
+        int cell = y*cols+x;
+        if (!wet[cell]) { append(records,-1); continue; }
+        int raw = 0;
+        for (int d=0; d<8; d++)
+        {
+            int i=x+dx[d];
+            int j=y+dy[d];
+            if (i<0 || j<0 || i>=cols || j>=rows) continue;
+            if (wet[j*cols+i]) raw |= bits[d];
+        }
+        int ec = normalized_edge(raw);
+        int smallest = ec;
+        int s = ec;
+        for (int q=0; q<3; q++)
+        {
+            s = cw(s);
+            smallest = min(smallest, s);
+        }
+        int turns = 0;
+        s = smallest;
+        while (s!=ec && turns<4) { s = cw(s); turns++; }
+        if (turns==4) { error("Rotation failed."); return; }
+        int id = addpoint(0, set(float(x), 0.0, float(y)));
+        if (id < 0) { error("Could not add a point."); return; }
+        setpointattrib(0, "cell", id, cell, "set");
+        setpointattrib(0, "raw", id, raw, "set");
+        setpointattrib(0, "edgecode", id, ec, "set");
+        setpointattrib(0, "tile", id, smallest, "set");
+        setpointattrib(0, "turns", id, turns, "set");
+        append(records,raw + ec*256 + smallest*65536 + turns*16777216);
+    }
+}
+setdetailattrib(0, "records", records, "set");

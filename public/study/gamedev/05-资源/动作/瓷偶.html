@@ -1,0 +1,341 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>瓷偶　·　从表情信号追到网格</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+label{margin:8px 0}#sliders label{grid-template-columns:1fr auto;font-size:14px}#head,#lines{max-width:650px;margin:auto}#file{display:block;width:100%;margin:10px 0}#status{font-size:13px;color:#974a26}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">157</em><span class="title">瓷偶</span><span class="note">从表情信号追到网格</span></h1>
+<main><article><nav><button data-shot=61>中性</button><button data-shot=62>左笑</button><button data-shot=13>眨眼</button><button data-shot=65>张嘴过宽</button><button data-shot=66>修嘴</button><button data-shot=67>眼缘翻转</button><button data-shot=68>修眼</button></nav>
+<canvas width=760 height=690 id="head" aria-label="由形态键生成的船灯瓷偶面部网格"></canvas>
+<label>转动视角<output id="yawV"></output><input id="yaw" type=range min=-60 max=60 value=0></label>
+<canvas id="lines" width=760 height=202 aria-label="原始信号、校准目标和输出曲线"></canvas>
+<label>信号帧　30 Hz<output id="frameV"></output><input id="frame" type=range min=0 max=60 value=13></label>
+<nav><button id="play" class="primary">播放</button><button id="lost">示例掉帧</button><button id="export">导出处理结果</button></nav>
+<small>橙线为输入，灰线为本帧目标，绿线为输出。自定义形态只改变上图。可读入与附带 Input.csv 同列的本地数字文件，最多 900 帧。演示信号由程序生成。</small><input type=file id="file" accept=".csv"><p id="status"></p>
+</article><aside><em>01</em>　表情形态
+<div id="sliders"></div>
+<label>打开组合修正<input id="correct" type=checkbox checked></label><label>画出测量点<input id="marks" type=checkbox checked></label>
+<div id="stats"></div><p><em>02</em>　输入处理</p>
+<label>曲线通道<select id="channel"></select></label>
+<label>去中性并标定范围<input type=checkbox id="cal" checked></label><label>误交换左右<input type=checkbox id="swap"></label>
+<label>滤波时间常数（毫秒）<output id="tauV"></output><input id="tau" type=range min=0 max=180 value=35></label>
+<label>丢信号保持（帧）<output id="holdV"></output><input id="hold" type=range min=0 max=12 value=2></label>
+<label>脸颊跟随幅度<output id="ampV"></output><input id="amp" type=range min=0 max=1 step=.05 value=.65></label>
+<small>左右按角色本人，正面看时角色左侧在画面右边。模型单位米。眼缘为一对顶点的有符号高度差。自定义数据只在当前页面内处理。</small>
+</aside></main>
+<script>
+const FerryFace=(()=>{
+ const names=['SmileL','SmileR','BlinkL','BlinkR','Jaw','Brow','Bounce']
+ const keys=names.concat(['FixL','FixR','LidFixL','LidFixR','TrailFixL','TrailFixR'])
+ const pal={ivory:'ffe1ab',light:'fff2c6',black:'142d38',hair:'154556',glaze:'328483',pale:'87c7b2',gold:'ffa938',brass:'bc692a',red:'cd432b',rose:'f98962',lip:'732438',gleam:'fffef1'}
+ const clamp=x=>Math.min(1,Math.max(0,x)),bell=x=>Math.exp(-x*x),S=.1
+ const zero=Object.fromEntries(names.map(k=>[k,0]))
+ function build(){
+  let make=(q,write=false)=>{
+   let pts=[],faces=[],colors=[],marks={}
+   function point(x,y,z){pts.push([x*S,y*S,z*S]);return pts.length-1}
+   function tris(a,b,c,col){if(!write)return;faces.push([a,b,c]);colors.push(col)}
+   function shell(n,m,col,fn,rev=false){
+     let base=pts.length
+     for(let j=0;j<=m;j++){
+       for(let i=0;i<n;i++){
+         const t=2*Math.PI*i/n
+         let p=fn(Math.cos(t),Math.sin(t),j/m,i,j)
+         point(...p)
+         if(j===0)continue
+         let a=base+(j-1)*n+i,b=base+(j-1)*n+(i+1)%n,c=a+n,d=b+n
+         let k=typeof col==='function'?col(i,j):col
+         if(rev){tris(a,c,b,k);tris(c,d,b,k)}
+         else{tris(a,b,c,k);tris(c,b,d,k)}
+       }
+     }
+     return base
+   }
+   function ball(k,x,y,z,w,d,h,n=24,m=12){
+     return shell(n,m,k,(c,s,t)=>{let a=(t-.5)*Math.PI*.99999;return [x+w*c*Math.cos(a),y+d*s*Math.cos(a),z+h*Math.sin(a)]})
+   }
+   function lathe(k,r1,r2,z1,z2,depth=.83,n=52){
+     return shell(n,1,k,(c,s,t)=>[c*(r1+(r2-r1)*t),s*depth*(r1+(r2-r1)*t),z1+t*(z2-z1)])
+   }
+   function warp(x,y,z){
+     let mask=clamp(-y/.3),sgn=x>=0?1:-1,v=q[x>=0?'SmileL':'SmileR'],cheek=bell((Math.abs(x)-.395)/.19)*bell((z+.198)/.195)*mask
+     let chin=clamp((-z-.25)/.55)
+     return [x+sgn*.017*cheek*v,y-.038*cheek*v+.029*chin*q.Jaw*mask,z+.051*cheek*v-.085*chin*q.Jaw+.030*cheek*q.Bounce]
+   }
+   function skin(x,z,h=0){
+     let y=-.648*Math.sqrt(Math.max(.001,1-(x/.815)**2-(z/.89)**2))
+     let p=warp(x,y,z);p[1]-=h;return p
+   }
+   // Color inlays are concentric rings on the front ellipsoid, same vertex order in every key.
+   function inlay(k,fn,n=28,m=4){
+     return shell(n,m,k,(c,s,u,i,j)=>fn(c*Math.max(.001,u),s*Math.max(.001,u),i,j),true)
+   }
+   shell(64,40,'ivory',(c,s,t)=>{let h=(t-.5)*Math.PI*.999999;return warp(.815*Math.cos(h)*c,.648*Math.cos(h)*s,.89*Math.sin(h))})
+   for(let d of [-1,1]){
+     let side=d>0?'L':'R',sm=q['Smile'+side],bl=q['Blink'+side]
+     ball('gold',d*.784,0,-.066,.116,.097,.144)
+     ball('red',d*.804,-.062,-.068,.064,.052,.082)
+     ball('glaze',d*.814,-.025,-.28,.063,.058,.099)
+     ball('hair',d*.708,-.09,.216,.100,.171,.224)
+     let lid=(u,v,zoff=0)=>skin(d*.319+u*.079,.033+v*(.108-.098*bl)+.034*sm+bl*(.025-.043*u*u)+zoff,.019)
+     let eye=inlay('black',(u,v)=>lid(u,v),32,5)
+     marks['LidTop'+side]=eye+160+8;marks['LidBottom'+side]=eye+160+24
+     inlay('gleam',(u,v)=>{let p=lid(-.264+.225*u,.34+.164*v);p[1]-=.006*(1-bl)-.027*bl;return p},18,2)
+     inlay('black',(u,v)=>skin(d*.324+.145*u,.239+.026*v+.042*(1-u*u)+.019*u*d+.090*q.Brow+.013*sm,.021),32)
+     let cheek=inlay('rose',(u,v)=>skin(d*.446+.111*u,-.187+.044*v,.015))
+     marks['Cheek'+side]=cheek
+     for(let j=0;j<3;j++){
+       let v=d*(.422+.037*j)
+       inlay('red',(c,s)=>skin(v+.008*c+.007*s,-.180+.014*s,.021),12,2)
+     }
+   }
+   ball('rose',0,-.647,-.104,.044,.037,.028)
+   function mouth(u,v,h){
+     let r=clamp(.5+u*1.8),sm=q.SmileR*(1-r)+q.SmileL*r,j=q.Jaw
+     let x=u*(.28+.11*sm+.07*j-.08*j*sm)
+     let z=-.344+.032*u*u+sm*(.109*u*u-.012)-j*(.096-.066*u*u)+v*(.021+.119*j+.014*sm-.031*j*sm)
+     return skin(x,z,h)
+   }
+   let lip=inlay('lip',(u,v)=>mouth(u,v,.032),48,7)
+   marks.CornerL=lip+48*7;marks.CornerR=lip+48*7+24
+   marks.UpperLip=lip+48*7+12;marks.LowerLip=lip+48*7+36
+   inlay('red',(u,v)=>mouth(.62*u,.38*v-.47,.039),32,3)
+   // Dark collar, lacquered cap, bronze edges and a lit ship emblem.
+   lathe('hair',.55,.35,-1.13,-.758)
+   lathe('gold',.552,.531,-1.126,-1.086)
+   lathe('red',.449,.423,-.947,-.9)
+   ball('gold',0,-.429,-.99,.065,.049,.065)
+   ball('hair',0,.03,.522,.886,.717,.456,48,16)
+   lathe('hair',.865,.836,.402,.594)
+   lathe('glaze',.919,.871,.475,.616)
+   lathe('gold',.871,.866,.613,.633)
+   lathe('brass',.937,.917,.462,.479)
+   lathe((i,j)=>i%6===0?'glaze':'hair',.875,.285,.632,.974,.83,60)
+   ball('gold',0,0,.998,.167,.167,.095)
+   ball('red',0,0,1.082,.079,.079,.080)
+   ball('gold',0,-.749,.557,.137,.058,.136)
+   ball('red',0,-.795,.557,.108,.025,.108)
+   ball('light',0,-.82,.563,.034,.015,.066)
+   for(let i of [-3,-2,-1,1,2,3]){
+     let a=i*.269
+     ball('gold',.899*Math.sin(a),-.752*Math.cos(a),.548,.026,.022,.025,12,6)
+   }
+   return {pts,faces,colors,marks}
+  }
+  let mesh=make(zero,true),delta={}
+  for(let name of names){
+    let q=make({...zero,[name]:1})
+    delta[name]=q.pts.map((p,i)=>p.map((v,k)=>v-mesh.pts[i][k]))
+  }
+  for(let s of ['L','R']){
+    let q=make({...zero,Jaw:1,['Smile'+s]:1})
+    delta['Fix'+s]=q.pts.map((p,i)=>p.map((v,k)=>v-mesh.pts[i][k]-delta.Jaw[i][k]-delta['Smile'+s][i][k]))
+  }
+  for(let s of ['L','R'])for(let name of ['Smile'+s,'Bounce']){
+    let k=name==='Bounce'?'TrailFix':'LidFix'
+    let q=make({...zero,['Blink'+s]:1,[name]:1})
+    delta[k+s]=q.pts.map((p,i)=>p.map((v,j)=>v-mesh.pts[i][j]-delta['Blink'+s][i][j]-delta[name][i][j]))
+  }
+  return {...mesh,delta,pal}
+ }
+ function weights(w,fix=true){
+   let a={...zero,...w}
+   for(let n of names)a[n]=clamp(a[n])
+   return {...a,FixL:fix?a.Jaw*a.SmileL:0,FixR:fix?a.Jaw*a.SmileR:0,LidFixL:fix?a.BlinkL*a.SmileL:0,LidFixR:fix?a.BlinkR*a.SmileR:0,TrailFixL:fix?a.BlinkL*a.Bounce:0,TrailFixR:fix?a.BlinkR*a.Bounce:0}
+ }
+ function deform(mesh,w){
+   let pts=mesh.pts.map(p=>p.slice())
+   for(let k of keys){
+    if(!w[k])continue
+    let ds=mesh.delta[k]
+    for(let i=0;i<pts.length;i++)for(let c=0;c<3;c++)pts[i][c]+=w[k]*ds[i][c]
+   }
+   return pts
+ }
+ return {names,keys,zero,pal,build,weights,deform}
+})()
+if(typeof module==='object')module.exports=FerryFace
+const Capture=(()=>{
+ const controls=FerryFace.names.slice(0,6),fps=30
+ const low=[.08,.11,.06,.09,.12,.04],high=[.88,.91,.94,.94,.84,.82]
+ const sat=x=>Math.max(0,Math.min(1,x))
+ function source(){
+   let rows=[]
+   for(let f=0;f<=60;f++){
+    function ramp(a,b){let t=sat((f-a)/(b-a));return t*t*(3-2*t)}
+    let y=[ramp(5,14)-ramp(43,51),ramp(14,22)-ramp(43,51),ramp(11,13)-ramp(14,17),ramp(44,46)-ramp(47,50),ramp(22,28)-ramp(36,42),ramp(19,24)-ramp(38,43)]
+    let confidence=(f>=31&&f<=34)?.1:1
+    let values=controls.map((k,j)=>confidence<.5?0:Math.min(1,low[j]+(high[j]-low[j])*y[j]+(f<4?0:.012*Math.sin(f*1.7+j*3.9))))
+    rows.push({f,confidence,values})
+   }
+   return rows
+ }
+ function stream(rows=source(),{smooth=.035,calibrate=true,mirror=false,hold=2,amp=.65}={}){
+   let previous=controls.map(()=>0),lost=0,trail=0,result=[]
+   if(!Number.isFinite(smooth)||smooth<0||!Number.isInteger(hold)||hold<0)throw Error('options')
+   for(let [i,r] of rows.entries()){
+     if(r.f!==i||r.values.length!==6||[...r.values,r.confidence].some(x=>!Number.isFinite(x)||x<0||x>1))throw Error('invalid input at '+i)
+     let input=r.values.slice()
+     if(mirror)input=[input[1],input[0],input[3],input[2],input[4],input[5]]
+     let target=input.map((x,j)=>calibrate?sat((x-low[j])/(high[j]-low[j])):x)
+     let valid=r.confidence>=.5
+     lost=valid?0:lost+1
+     if(!valid)target=lost<=hold?previous.slice():controls.map(()=>0)
+     let frame={}
+     for(let j=0;j<6;j++){
+       let tau=valid?(j===2||j===3?smooth*.35:smooth):.1
+       let a=tau===0?1:1-Math.exp(-1/(fps*tau))
+       previous[j]+=a*(target[j]-previous[j])
+       frame[controls[j]]=previous[j]
+     }
+     let mean=.5*(frame.SmileL+frame.SmileR)
+     trail+=(mean-trail)*(1-Math.exp(-1/(fps*.085)))
+     frame.Bounce=sat(amp*trail)
+     result.push({f:i,valid,lost,frame,target})
+   }
+   return result
+ }
+ return {controls,fps,low,high,source,stream}
+})()
+if(typeof module==='object')module.exports={FerryFace,Capture}
+// Projected orthographic coordinates (screen x,y in pixels, depth toward the eye).
+function triangleFill(ctx,pts,faces,color){
+ const W=ctx.canvas.width,H=ctx.canvas.height,rgba=ctx.getImageData(0,0,W,H),data=rgba.data,zbuf=new Float32Array(W*H).fill(-1e20)
+ for(let k=0;k<faces.length;k++){
+   let [i,j,l]=faces[k],a=pts[i],b=pts[j],c=pts[l],x=a[0],y=a[1],z=a[2]
+   let ux=b[0]-x,uy=b[1]-y,uz=b[2]-z,vx=c[0]-x,vy=c[1]-y,vz=c[2]-z,det=ux*vy-uy*vx
+   if(Math.abs(det)<1e-8)continue
+   let n=[uz*vy-uy*vz,ux*vz-uz*vx,-det],size=Math.hypot(...n)
+   let col=color(k,i,j,l,n.map(t=>t/size))
+   if(!col)continue
+   let x1=Math.max(0,Math.floor(x+Math.min(0,ux,vx))),y1=Math.max(0,Math.floor(y+Math.min(0,uy,vy)))
+   let x2=Math.min(W-1,Math.ceil(x+Math.max(0,ux,vx))),y2=Math.min(H-1,Math.ceil(y+Math.max(0,uy,vy)))
+   for(let py=y1;py<=y2;py++)for(let px=x1;px<=x2;px++){
+    let u=((px+.5-x)*vy-(py+.5-y)*vx)/det,v=((py+.5-y)*ux-(px+.5-x)*uy)/det
+    if(u< -1e-7||v< -1e-7||u+v>1.0000001)continue
+    let d=z+u*uz+v*vz,t=py*W+px
+    if(d>zbuf[t]){
+      zbuf[t]=d;data[4*t]=col[0];data[4*t+1]=col[1];data[4*t+2]=col[2];data[4*t+3]=255
+    }
+   }
+ }
+ ctx.putImageData(rgba,0,0)
+}
+const $=id=>document.getElementById(id),F=FerryFace,C=Capture,mesh=F.build(),g=$('head').getContext('2d',{willReadFrequently:true}),a=$('lines').getContext('2d'),pal=Object.fromEntries(Object.entries(mesh.pal).map(([k,v])=>[k,v.match(/../g).map(s=>parseInt(s,16))]))
+let input=C.source(),stream,frame=13,manual=false,playing=false,t0,first
+let titles=['左笑','右笑','眨左眼','眨右眼','张嘴','提眉','脸颊跟随']
+$('sliders').innerHTML=F.names.map((k,i)=>'<label>'+titles[i]+' '+k+'<output id="'+k+'V"></output><input id="'+k+'" type=range min=0 max=1 step=.001 value=0></label>').join('')
+$('channel').innerHTML=C.controls.map((k,i)=>'<option value="'+i+'">'+titles[i]+'</option>').join('')
+function options(){return {smooth:+$('tau').value/1000,calibrate:$('cal').checked,mirror:$('swap').checked,hold:+$('hold').value,amp:+$('amp').value}}
+function values(){return manual?Object.fromEntries(F.names.map(n=>[n,+$(n).value])):stream[frame].frame}
+function draw(){
+ const correct=$('correct').checked,pose=values(),w=F.weights(pose,correct),pts=F.deform(mesh,w),rot=+$('yaw').value*Math.PI/180
+ for(let n of F.names){if(!manual)$(n).value=pose[n];$(n+'V').textContent=pose[n].toFixed(3)}
+ for(let k of ['yaw','tau','hold','amp','frame'])$(k+'V').textContent=$(k).value
+ let proj=pts.map(([x,y,z])=>[380+2670*(x*Math.cos(rot)+y*Math.sin(rot)),349-z*2670,2670*(x*Math.sin(rot)-y*Math.cos(rot))])
+ let grad=g.createLinearGradient(0,0,760,720);grad.addColorStop(0,'#0c2b33');grad.addColorStop(1,'#39626a');g.fillStyle=grad;g.fillRect(0,0,760,690)
+ triangleFill(g,proj,mesh.faces,(k,i,j,l,n)=>{
+   let [x,y,z]=n;if(z<0){x=-x;y=-y;z=-z}
+   let tone=.64+.44*Math.max(0,-x*.44+y*.57+z*.7),shine=38*Math.max(0,-x*.27+y*.32+z*.90)**20
+   return pal[mesh.colors[k]].map(v=>tone*v+shine)
+ })
+ let at=k=>pts[mesh.marks[k]]
+ if($('marks').checked)for(let [k,v]of Object.entries(mesh.marks)){
+   let [x,y]=proj[v];g.beginPath();g.arc(x,y,3.7,0,Math.PI*2);g.fillStyle='#54efd6';g.fill();g.strokeStyle='#082531';g.lineWidth=1.6;g.stroke()
+ }
+ g.fillStyle='#fff3cb';g.font='20px system-ui';g.fillText(manual?'手动检查':'F '+frame+' / '+(input.length-1),22,37);g.fillText(correct?'修正开':'原始混合',627,37)
+ g.fillText('角色右',32,650);g.fillText('角色左',665,650)
+ let gap=s=>1000*(at('LidTop'+s)[2]-at('LidBottom'+s)[2]),L=gap('L'),R=gap('R')
+ let width=1000*(at('CornerL')[0]-at('CornerR')[0])
+ $('stats').innerHTML='嘴角横距 '+width.toFixed(2)+' mm<br>眼缘 左 '+L.toFixed(2)+' / 右 '+R.toFixed(2)+' mm<br>'+(Math.min(L,R)<=0?'警告　上下顺序翻转':'眼缘测点顺序正常')+'<br>左嘴修正 '+w.FixL.toFixed(3)+'，左眼修正 '+w.LidFixL.toFixed(3)
+ let id=+$('channel').value,chan=C.controls[id],pt=(f,y)=>[14+730*f/(input.length-1),169-112*y]
+ a.fillStyle='#10282f';a.fillRect(0,0,760,202);a.font='19px system-ui'
+ for(let [j,name]of ['输入','目标','输出'].entries()){
+   let col=['#ffa95e','#b5bfb9','#5adbb9'][j];a.fillStyle=col;a.fillText(name,19+83*j,31);a.strokeStyle=col;a.lineWidth=2+j;a.beginPath()
+   stream.forEach((p,i)=>{let v=[input[i].values[id],p.target[id],p.frame[chan]][j];let pos=pt(i,v);if(!i)a.moveTo(...pos);else a.lineTo(...pos)});a.stroke()
+ }
+ a.fillStyle='#edf0d7';a.fillText(chan+'  '+stream[frame].frame[chan].toFixed(3),287,31);a.fillText(stream[frame].valid?'信号有效':'丢失 '+stream[frame].lost+' 帧',612,31)
+ a.fillRect(pt(frame,0)[0],47,2,136)
+}
+function stop(){playing=false;$('play').textContent='播放'}
+function select(i){frame=i;$('frame').value=i;manual=false;draw()}
+function refresh(){stop();stream=C.stream(input,options());select(Math.min(frame,input.length-1))}
+function reset(f){
+ input=C.source();$('frame').max=60;$('cal').checked=true;$('swap').checked=false;$('tau').value=35;$('hold').value=2;$('amp').value=.65;$('yaw').value=0;$('correct').checked=![65,67].includes(f)
+ $('status').textContent='已启用内置测试数据。';frame=f===13?13:0;$('channel').value=f===13?2:0;refresh()
+ if(f===13)return
+ manual=true
+ let sets={61:[],62:[0],63:[2],64:[4],65:[0,1,4],66:[0,1,4],67:[0,1,2,3,4,5,6],68:[0,1,2,3,4,5,6]}
+ F.names.forEach((k,i)=>$(k).value=sets[f].includes(i)?1:0);draw()
+}
+for(let n of F.names)$(n).oninput=()=>{stop();manual=true;draw()}
+for(let k of ['tau','hold','amp','swap','cal'])$(k).oninput=refresh
+for(let k of ['yaw','marks','correct','channel'])$(k).oninput=draw
+$('frame').oninput=()=>{stop();select(+$('frame').value)}
+document.querySelectorAll('button[data-shot]').forEach(b=>b.onclick=()=>reset(+b.dataset.shot))
+$('lost').onclick=()=>{reset(13);$('channel').value=4;select(33)}
+function tick(t){if(!playing)return;let f=first+Math.floor(Math.max(0,t-t0)*.03);if(f!==frame||manual)select(Math.min(f,input.length-1));if(f>=input.length-1)stop();else requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return stop();playing=true;first=frame===input.length-1?0:frame;t0=performance.now();$('play').textContent='暂停';requestAnimationFrame(tick)}
+$('export').onclick=()=>{let b=document.createElement('a');b.download='Solved.json';b.href=URL.createObjectURL(new Blob([JSON.stringify({input,options:options(),stream,display:F.weights(values(),$('correct').checked)})],{type:'application/json'}));b.click();setTimeout(()=>URL.revokeObjectURL(b.href),3000)}
+$('file').onchange=async e=>{
+ try{
+  let f=e.target.files[0];if(!f)return
+  if(f.size>300000)throw Error('文件太大')
+  let lines=(await f.text()).trim().split(/\r?\n/)
+  if(lines.shift()!=='f,confidence,'+C.controls.join(',')||lines.length<2||lines.length>900)throw Error('表头或帧数不符')
+  let rows=lines.map((r,i)=>{let p=r.split(',');if(p.some(x=>!x.trim()))throw Error('空值 '+i);let [f,confidence,...values]=p.map(Number);return {f,confidence,values}})
+  C.stream(rows)
+  input=rows;frame=0;$('frame').max=input.length-1;refresh();$('status').textContent='已读取 '+rows.length+' 帧。点击上方预设会恢复内置信号。'
+ }catch(e){$('status').textContent='未切换　'+e.message}
+}
+reset(13)
+</script></html>

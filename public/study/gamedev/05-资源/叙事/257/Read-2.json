@@ -1,0 +1,60 @@
+{
+ "v": "line-read/1",
+ "scene": 2,
+ "beats": [
+  {
+   "who": "P",
+   "line": "妈，最后一回了，你就站过去吧。",
+   "wait": 250,
+   "dur": 2700,
+   "eye": 1,
+   "hand": 2,
+   "feel": 1
+  },
+  {
+   "who": "G",
+   "line": "东门那张……",
+   "wait": 450,
+   "dur": 1450,
+   "eye": 2,
+   "hand": 2,
+   "feel": 2
+  },
+  {
+   "who": "P",
+   "line": "那时候的照片，多漂亮。",
+   "wait": 0,
+   "dur": 2100,
+   "eye": 1,
+   "hand": 2,
+   "feel": 1
+  },
+  {
+   "who": "G",
+   "line": "你也在东门见过？",
+   "wait": 400,
+   "dur": 2000,
+   "eye": 2,
+   "hand": 1,
+   "feel": 3
+  },
+  {
+   "who": "P",
+   "line": "嗯。",
+   "wait": 700,
+   "dur": 1050,
+   "eye": 3,
+   "hand": 1,
+   "feel": 0
+  },
+  {
+   "who": "G",
+   "line": "我也是。",
+   "wait": 1400,
+   "dur": 1500,
+   "eye": 3,
+   "hand": 1,
+   "feel": 3
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+位置	章号	去原作查什么	用自己的场景怎样试	哪里会推翻判断，有什么代价	参考链接
+山的层次是怎样留下来的	094	Firewatch · 49～50 页 灰球能替树回答什么	近中远各挂一个无光灰球，换两张树叶纹理。灰球不变而树变暗，先找纹理导入和受光	灰球与树都变，再锁自动曝光。远树要留层次，也得让近树根守住黑位	https://media.gdcvault.com/gdcchina15/slides/Ng_Jane_Art%20of%20Firewatch_CN.pdf
+山的层次是怎样留下来的	094	Firewatch · 近远色带 暖色为什么只在中景	画一条中段偏橘的查找条，与单色雾同取近远两端。把五块灰板按距离摆开，记录线性颜色轨迹	若中段仍在两端连线上，镜头没拍到拐点或中段透明。移动灰板，别先加饱和度	https://media.gdcvault.com/gdcchina15/slides/Ng_Jane_Art%20of%20Firewatch_EN.pdf
+山的层次是怎样留下来的	094	Firewatch · 后处理 有雾的玻璃	在自己的玻璃前后各放一盏等亮灯。先画玻璃再按不透明深度加雾，和玻璃材质自己算路程对照	后面的山越远，近玻璃也跟着变浅，查深度归属。透明叠层多时记录额外采样	https://media.gdcvault.com/gdcchina15/slides/Ng_Jane_Art%20of%20Firewatch_CN.pdf
+山的层次是怎样留下来的	094	Firewatch · 场景制作 林中路从缩略图消失	把路、树干、林冠先各化成一个值。路口固定，分两版只改树干明度或地面纹理密度	缩到 160 像素再认路。若小图只对明度敏感，继续刻树皮只会增加近景成本	https://www.gdcvault.com/play/1022923/Making-the-World-of
+山的层次是怎样留下来的	094	对马岛之魂 · 气氛 雾被误看成虚焦	远处摆一组黑白杆。调到两版远景反差相近，再看一根杆的边缘有多少像素由黑过渡到白	雾可压反差，模糊会拓宽边缘。关闭时域滤波复测，缩图本身也会把边抹开	https://advances.realtimerendering.com/s2021/jpatry_advances2021/index.html
+山的层次是怎样留下来的	094	听山 · 本书对照 能从颜色倒推固定距离吗	对红标用绿色求 T，再在两机位按同一 σ 反算 d。重做一次，故意错用 sRGB 码值	先用没有组内差异的起点查公式。未知多次调色时只交可能区间，不给商业原作报密度	https://media.gdcvault.com/gdcchina15/slides/Ng_Jane_Art%20of%20Firewatch_EN.pdf
+为何能飞进云里	092	Horizon Zero Dawn · 2015 原型 天空运动是云在长大吗	做两层不同速度的平面，再做一团可穿行的密度。只转头可以很像，改为升高到云层中间	穿层时整片突然越过相机，检查是否只有两张面。远眺镜头保留平面可能更划算	https://www.guerrilla-games.com/read/the-real-time-volumetric-cloudscapes-of-horizon-zero-dawn
+为何能飞进云里	092	2017 · Nubis 山脊两边需要不同天气	在一张区域图里画厚薄两侧。让密度连续变化，再把两个各自完整的画面淡入淡出	看云边是分裂成双影还是改变厚度。允许两个天气系统同屏会影响纹理和绘制预算	https://www.guerrilla-games.com/read/nubis-authoring-real-time-volumetric-cloudscapes-with-the-decima-engine
+为何能飞进云里	092	Nubis · 动画与过渡 阴影先走，云才动	以河口作地标，每秒记录云洞中心与地面亮斑。固定太阳，强制两者共用一次位移	两者应有投影偏移，不能要求屏幕重合。若偏移随时间漂，查风速和低频更新	https://www.guerrilla-games.com/read/nubis-authoring-real-time-volumetric-cloudscapes-with-the-decima-engine
+为何能飞进云里	092	Nubis Evolved 高空轮廓能否沿用近景	一版删小噪声，一版把步数减半，输出天际线、穿云和穿出厚层三个片段	只在厚层里出现层带，先查步长。只在剪影出问题，优先守住形状频率	https://www.guerrilla-games.com/read/nubis-evolved
+为何能飞进云里	092	Nubis³ · 体素与距离场 空白处能跨几步	把薄云切成一维数组，只有第 31 和 63 格有值。按保守空距跳，再故意多跳一格	结果少一片就撤回加速。压缩、插值、动画都可能破坏保守界。记下多查一次能省多少步	https://www.guerrilla-games.com/read/nubis-cubed
+为何能飞进云里	092	Nubis³ · 穿行 云中转头后的深色尾巴	固定云，仅开关历史混合。拍急转、切镜、进入密云三段，每段保留首帧和恢复帧	只在有历史时拖尾，先清历史再调相位。关历史后噪声闪动要另记，静态图无法评这一代价	https://www.guerrilla-games.com/read/nubis-cubed
+同一场雨要改动哪些东西	093	Far Cry 6 · 热带天气 天阴了屋内仍然发黄	窗外关直射，检查灰卡与屋内白墙。再只让间接分量随云量变。记录阴天的门口反差	若关环境项后黄斑仍在，查局部灯或烘焙发光。全局压暗会连洞穴也一起变	https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6
+同一场雨要改动哪些东西	093	Far Cry 6 · 反射 天黑了，水坑里还是蓝天	在同一处放粗球、镜面球、水坑。让云量跨过中点，分别冻结反射环境与太阳	三者的变色时间不同，核对立方体贴图更新和屏幕空间来源。刷新更勤要量峰值	https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6
+同一场雨要改动哪些东西	093	Far Cry 6 · 风雨 雨斜向右，树梢却向左	将相机转 180°。在地上画风向箭头，让粒子、枝梢和旗子分别读取世界风与屏幕风	只在反向拍摄时冲突，查坐标。旗子可滞后，不能让树干、枝梢同幅刚性偏移	https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6
+同一场雨要改动哪些东西	093	Far Cry 6 · 大气查表 湿度过渡时天色跳变	先在两张自制天空表间切换，再按湿度连续混。固定曝光在黄昏连续采样天顶和地平线	只有地平线仍跳，查角度取样密度、插值域和层界。表加倍前先确定坏的是哪一维	https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6
+同一场雨要改动哪些东西	093	对马岛之魂 · 天光 剪影清楚，背后山却发白	锁定人物明度，把雾色从常量换成跟天光取色。分别向日和背日拍轮廓	背日也漂白时查局部色调映射。为衬人物而改天空可能丢掉远景层次与天气可读性	https://advances.realtimerendering.com/s2021/jpatry_advances2021/index.html
+同一场雨要改动哪些东西	093	对马岛之魂 · 色调映射 一次拉亮全画还是只救脸	在暗门口放脸和一小块亮窗。同一曝光下对照全局曲线和一层低频亮度补偿	走过窗框看明暗交界有没有光环和呼吸。低分辨率的亮度层省带宽，也会越过细框	https://advances.realtimerendering.com/s2021/jpatry_advances2021/index.html
+水往哪儿流，谁来决定	089	神秘海域 4 · 流向图 拐弯处水穿过石头	沿河画四根方向箭头。对照全河同速平移与逐段采样流图，让一段泡沫绕过礁石	若静帧相同，追踪泡沫轨迹。图只能描述给定场，临时加的箱子不会自动让水分流	https://www.sidefx.com/community/fx-adventures-in-uncharted-4-a-thiefs-end/
+水往哪儿流，谁来决定	089	神秘海域 4 · 模拟与手绘 手改后泡沫聚成白团	给一小块速度场画向中心汇聚的箭头，再试只扭方向不改速度。放均匀标点跑十秒	采样纹理拉长与粒子真实堆积是两类问题。手绘的漩涡不保证守恒，先定镜头要哪一个	https://www.sidefx.com/community/fx-adventures-in-uncharted-4-a-thiefs-end/
+水往哪儿流，谁来决定	089	神秘海域 4 · 高度编码 平静处出现等高线	用单通道 8 位与高低字节各 8 位保存六米高度，理论步距分别约 23.5 毫米与 0.092 毫米	扫过低字节进位处，测试逐点解码及滤波。关 sRGB 和有损压缩，比较单通道半浮点	https://www.sidefx.com/community/fx-adventures-in-uncharted-4-a-thiefs-end/
+水往哪儿流，谁来决定	089	神秘海域 4 · 导出范围 上下游拼接有台阶	给两块水各用本地最低与最高值归一。故意互换解码范围，再用同一世界点验交界处的高度	高度对上仍有线，检查法线差分有没有邻块边界。每块多存一圈样本会影响总尺寸	https://www.sidefx.com/community/fx-adventures-in-uncharted-4-a-thiefs-end/
+水往哪儿流，谁来决定	089	英雄联盟 · 水面所在的绘制阶段 岸边亮线粘着镜头	把岸线画在岸上、随水面采深度、用屏幕滤镜找边，各拍一次升降镜头	只在轮廓处断开的先查深度和视口边缘。手绘便宜且能定形，水位变化要另处理	https://www.riotgames.com/en/news/trip-down-lol-graphics-pipeline
+水往哪儿流，谁来决定	089	Far Cry 6 · 水与天气 粗糙水面真在变深吗	锁水底与雾，先只改法线幅度，再只改吸收率。在同一条深度带拍顺光和逆光	角度一变颜色就追回来，核对反射覆盖。用一张水底图推水深前要先去掉反射	https://www.ubisoft.com/en-us/company/how-we-make-games/technologies/articles/simulating-tropical-weather-in-far-cry-6
+一片草从近景走到远景	086	Horizon Zero Dawn · 植被 草越远越秃	铺相同叶卡，逐级显示 mip。比较原始阈值、保面积阈值与简化几何，记录遮住地面的比例	关风后还会缩，先查贴图与裁切。保面积可能使细叶连成一片，顺光逆光都拍	https://www.gdcvault.com/play/1025530/
+一片草从近景走到远景	086	Fortnite 第四章 · Nanite 叶片多边形数变多为何值得试	等屏幕占比下做带大片透明区的卡片与贴边切片。分别看覆盖次数、三角形与阴影耗时	近看裁切节约可能大，远看小三角代价可能反超。目标平台不支持时保留传统层级	https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4
+一片草从近景走到远景	086	Fortnite · 可编程光栅化 风一开树冠会被切掉	关掉世界位置偏移再打开。输出包围盒与最大顶点偏移，在屏幕边和阴影里各走一遍	相机看得见而影子消失，查投影通道和剔除范围。放大全部包围盒会减少剔除收益	https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4
+一片草从近景走到远景	086	Far Cry 5 · 生物群落 换坡之后草仍长在旧河床	小地形只改一条水线。把坡度、湿度、禁种区和个别手放灌木分层，分别导出差异图	全区重抽会毁掉已构图的路口。核算受影响块与邻块，确认手工例外能否保留	https://www.gdcvault.com/play/1025557/Procedural-World-Gen
+一片草从近景走到远景	086	Far Cry 5 · 岩壁生成 转角岩块露底	沿一段折线生成石块。改一个折点，比对沿线等距铺设和按曲率补块。低角度拍缝隙	补块若挡住设计好的跳点，先让碰撞、落脚区和剪影参与验收，别只数生成件数	https://www.gdcvault.com/play/1025557/Procedural-World-Gen
+一片草从近景走到远景	086	Horizon · 生产与性能 近草能让路，远草也需要吗	保留一条相同跑动路径。先给全部草写交互，再只更新脚边纹理并在外圈淡出	高速回头看交互痕迹有没有突然消失。省下更新后再查额外采图和历史清理成本	https://www.gdcvault.com/play/1025530/
+轮廓出现在哪里	081	VALORANT · 敌我轮廓 是补光还是描边	用一只弯曲陶罐模拟肩甲。做一版按视线与法线夹角提亮，一版膨胀背面。转动带折面的罐口	亮带进入罐腹，说明内部法线也参与。外扩版看镂空和薄片破面，不能只看球体	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+轮廓出现在哪里	081	VALORANT · 上下方向 为什么脚边不必一样亮	一版匀亮，一版按朝上的法线与身体高度给肩部更多权重。让角色蹲下再换高台	若蹲下就失去加亮，查是否偷用了世界绝对高度。压低脚部也可能让玩家看错落点	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+轮廓出现在哪里	081	VALORANT · 距离修正 远处人物亮了多少	让同一人站在四个距离。锁曝光，截取后按相同头高排列。测胸口中值与亮边占剪影的比例	先换成同尺寸平涂假人，排除缩放插值。远距增益设上限，检查亮墙前能否反向丢失对比	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+轮廓出现在哪里	081	VALORANT · 敌我区别 换色能代替轮廓吗	把两种标识做成等明度，再缩到实际对战大小。另加不同断口或形状，比较读错对象的位置	用灰度可发现只靠色相的设计。色觉模拟只作预检，真要报误识率还需目标玩家	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+轮廓出现在哪里	081	罪恶装备 Xrd · 二维感 同一条线为什么忽粗忽细	自建带硬折边的手套，按顶点权重控制外扩，再试屏幕边缘。逐帧看手掌压住手指时内部线条	只靠外轮廓补不出重叠细节。深度阈值救回手指，也可能把袖口细褶全描黑	https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The
+一张脸上有几种软	074	VALORANT · 皮肤渐变 阴影交界的红怎样来	在半球上把受光映射到色带，再做一版各通道半径不同的扩散。让细杆投下第二条影子	随光角变红却不跨越投影边界，先查色带输入。用一张角度表很难表达邻域中的细节	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+一张脸上有几种软	074	使命召唤 二战 · 材质讲义第 103 页附近 粗糙漫反射和皮下散射一样吗	保留一样的镜面。对照只改角度响应与只对光照图滤波，再拍正脸、逆光脸和一道窄阴影	转头时脸颊亮度变与鼻翼阴影变软各量一遍。一个效果改善不能证明另一个已经存在	https://advances.realtimerendering.com/s2018/MaterialAdvancesInWWII.pdf
+一张脸上有几种软	074	VALORANT · 角色用图 法线与遮蔽谁让眼窝更深	把基础色改成中性灰。依次给平法线、全白遮蔽，再关方向光，按同一眉骨剖面取值	凹陷仍然黑，先找顶点色或几何。通道打包要把遮蔽当数据采样，别给整张图套颜色转换	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+一张脸上有几种软	074	罪恶装备 Xrd · 美术与程序 鼻影怎样不抢表情	自制一张面部朝向遮罩，与普通法线分档并列。让头部转动，光源不动，拍笑和皱眉	特定角度若眉鼻粘成一整块，先分角色局部朝向和表情影响。逐角度绘图会增加新脸成本	https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The
+一张脸上有几种软	074	二战 · 漫反射比较 一改脸光眼珠也糊了	相同照明下在皮肤与眼白之间写材质编号，分别做全屏滤波和拒绝跨区后重归一	眼缘发暗可能因为拒绝样本后仍除以原个数。检查细睫毛和半透明发梢，单一编号未必够用	https://advances.realtimerendering.com/s2018/MaterialAdvancesInWWII.pdf
+布料、金属与皮肤能否共用一把旋钮	056	Black Ops II · 正文 旧高光图能直接接粗糙度吗	取 0、0.25、0.5、0.75、1 五个光泽值，按原文约定还原指数。与简单反相后送进新模型的五球并排	对齐正视半高宽再测斜视。分布函数和可见性改变时，不存在一条保证所有角度一致的反相线	https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_notes.pdf
+布料、金属与皮肤能否共用一把旋钮	056	Black Ops II · 直接与间接高光 太阳和玻璃窗模糊程度冲突	让一个小光源与环境中的小亮块同方向，分开渲染。转动粗糙度，记录两条亮斑宽度曲线	两者原始角宽也会不同。先校亮块尺寸和环境预滤波级别，再比较材质响应	https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_slides_v2.pdf
+布料、金属与皮肤能否共用一把旋钮	056	Black Ops II · 反射率 0.04 该填黑白图的多少	在一张当作数据的贴图填线性 0.04，在另一张启用 sRGB 解码的贴图填相应码值约 0.221	只核对采样后的线性数。旧材质中某个电介质常量没有涵盖所有折射率，也不能当金属通用值	https://blog.selfshadow.com/publications/s2013-shading-course/lazarov/s2013_pbs_black_ops_2_notes.pdf
+布料、金属与皮肤能否共用一把旋钮	056	二战 · 表面模型 粗布变暗要不要拉亮底色	固定底色，用窄光源旋转，再换全白环境。分别记录峰值、半高宽和白炉输出	高光峰变低不等于总能量损失。补色前将漫反射和镜面拆开，防止衣角变塑料	https://advances.realtimerendering.com/s2018/MaterialAdvancesInWWII.pdf
+布料、金属与皮肤能否共用一把旋钮	056	英雄联盟 · 材质技术 石化过程换了哪些输入	给一块有纹理的胸甲做三阶段石化。先只混最终颜色，再混底色、粗糙度和法线。移动点灯	静帧都像灰石，转灯时原金属高光若还在，检查混合在哪一层。保留双套材质要数采样	https://www.riotgames.com/en/news/better-living-through-materials
+布料、金属与皮肤能否共用一把旋钮	056	英雄联盟 · 多种绘制用途 主视图已经消失，影子还在	同一溶解阈值分别喂给颜色、深度、阴影。故意删掉一路，在侧光和画面交叉处看残留	噪声来自不同坐标也会错位。先画阈值黑白图再合成，新增一遍绘制要单独计成本	https://www.riotgames.com/en/news/better-living-through-materials
+动画感怎样从一帧走到下一帧	095	罪恶装备 Xrd · 风格研发 分档后就像手绘吗	用自己的小人做抬手。保持着色相同，分别每帧插值和按姿势停拍。把最清楚的轮廓放在同一时刻	若剪影仍像橡胶，先改节奏和关节弧线。停帧救不了不清楚的起势，快速输入还要核响应	https://www.gdcvault.com/play/1022031/GuiltyGearXrd-s-Art-Style-The
+动画感怎样从一帧走到下一帧	095	茶杯头 · 手绘流程 画得少是否显得更有力	自绘纸袋弹起的七张姿势。第一轮等时，第二轮压缩离地前间隔、延长最高点。总时长相同	看哪一帧开始误判落点。删帧不能改掉触地与命中的约定，游戏判断单独按时间测	https://www.gdcvault.com/play/1026941/Animation-Bootcamp-Cuphead-Process-and
+动画感怎样从一帧走到下一帧	095	Sable · 团队限制 不完美的线如何可控	给原创石屋画三种线。每帧随机抖、固定在模型上、每个镜头只换一次。移动和停镜都录	转头时线跳可能是采样，原地也闪再查随机种子。减少细节省手工，轮廓整理还要记工时	https://www.gdcvault.com/play/1027721/The-Art-of-Sable-Imperfection
+动画感怎样从一帧走到下一帧	095	纪念碑谷 · 透视错觉 桥面究竟接上没有	搭两片错开的原创栈桥。沿固定投影看边线对齐，再移机半米。给连接时刻加一条可行走规则	画面连续与角色能否过桥分开测。镜头一松就穿帮时，限制机位和重做空间都有设计代价	https://www.gdcvault.com/play/1022476/The-Art-of-Monument
+动画感怎样从一帧走到下一帧	095	盗贼之海 · 视觉规则 同一条轮廓规则能不能跨物件	自定一条规则，长直边只破一次形。用它做船桨、箱子和灯，再去掉颜色混进普通道具	若只凭红色认出一组，轮廓还不够强。限制规则要给交互手柄和细小图标留例外	https://www.gdcvault.com/play/1025015/Visual-Adventures-on-Sea-of
+动画感怎样从一帧走到下一帧	095	Sable · 制作约束 远山的细线去哪了	同一山形配近、中、远三档线条密度。锁定日照，录制慢推和瞬切。比较线段数与屏幕覆盖	切档处若像突然脱色，守住暗部总面积。没必要让所有山在所有距离保住每一道裂纹	https://www.gdcvault.com/play/1027721/The-Art-of-Sable-Imperfection
+烟雾能软到哪儿	161	VALORANT · 视线遮挡 两人看到同一片烟吗	用平面看向两台相机，各自站在烟边。再以固定球体作遮挡边界，薄雾只添在外圈	交换相机和人物位置，标出只允许一边看见的角度。规则要求对称时优先稳边，代价是轮廓会硬	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+烟雾能软到哪儿	161	VALORANT · 画质与烟边 低画质可以删哪层	用同一条路径穿过自制的遮蔽球。只删高档细丝，再删边界。逐帧记目标第一次可见时间	装饰层若让识别早了一拍，就仍在影响对局。不同画质用同样的视场和输出尺寸复核	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+烟雾能软到哪儿	161	VALORANT · 半透明次序 火焰把烟里的人描出来了	在前后交叠的两片透明面之间放人偶，让明亮火苗轮流在前和后。只看人物轮廓是否泄漏	交换绘制次序只能修部分视角。固定遮挡、单独深度或专用合成各有边缘与带宽代价	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+烟雾能软到哪儿	161	神秘海域 4 · 离线贴图序列 烟像一张转动的纸	用同一段自制序列做朝向相机的单片和交叉两片。看正面、侧移与顶视	双片能减弱穿帮，却会在交叉处加浓。归一透明度后再看过绘次数与图集压缩	https://www.sidefx.com/community/fx-adventures-in-uncharted-4-a-thiefs-end/
+烟雾能软到哪儿	161	英雄联盟 · 粒子阶段 两招叠在一起看不见危险圈	固定预警圆尺寸和生效时间。只减少中央高亮的驻留帧，再试将边界独立绘制	若边界压住前景遮挡，可能泄漏墙后信息。战斗判定、玩家所见与屏幕录制逐帧对齐	https://www.riotgames.com/en/news/trip-down-lol-graphics-pipeline
+烟雾能软到哪儿	161	VALORANT · 近视范围 雾变厚有明确截止点吗	在边界两侧摆等大的三个符号。比较连续衰减和明确截断外加一圈软化，改变背景明度	若可见距离随背景颜色大幅变，不能把纯视觉衰减当稳定的可见规则。近边反复进出还要查闪烁	https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity
+一点间接光从哪一帧追上来	068	Fortnite 第四章 · Lumen 拆了红墙，白墙还发红	固定曝光，拆掉红色挡板。按帧记相邻白区红绿差。同时把屏幕中的红物体移出视野一次	离屏就变和拆墙后慢慢变要分开。更新频率加倍之前，先查几何代理、缓存与时域残影	https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4?lang=en-US
+一点间接光从哪一帧追上来	068	Fortnite · 反弹光 提亮暗屋会牺牲什么	一个有窗的房间连一个无窗的房间。分别提高间接项、加入局部灯、抬起暗部曲线	对照窗框、墙角和没有物体遮挡的地面。曲线提亮未必能补回方向，局部灯也会穿墙	https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4?lang=en-US
+一点间接光从哪一帧追上来	068	Fortnite · 反射档位 水壶还能看到门外吗	让发光门牌在画面边缘进出。镜面壶与粗陶壶并排，切反射方案，记录遮挡瞬间	屏幕信息消失后的补全决定过渡。不要用粗陶上差别小来证明能删掉镜面路径	https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4?lang=en-US
+一点间接光从哪一帧追上来	068	对马岛之魂 · 大气驱动照明 天色变了阴影没动	复制同一片受遮挡的中性地面。分别锁天空环境、主光和雾色。快进到日落，记方向、亮度、色相	阴影方向对而色彩不对，先找天空与环境更新。只改最终调色会把发光标识一起染上	https://advances.realtimerendering.com/s2021/jpatry_advances2021/index.html
+一点间接光从哪一帧追上来	068	英雄联盟 · 逐段画面 哪一步把脚下压暗了	保存自己项目的不含人物、仅阴影、人物加入、粒子加入四张图。给人物和地面同样的深色底	若暗斑跟角色动却在影图里没有，找贴花或局部遮蔽。区分真实投影和接地提示的用途	https://www.riotgames.com/en/news/trip-down-lol-graphics-pipeline
+高分辨率要付在哪一段	110	Fortnite · 内部分辨率与 TSR 同一输出有几种算法预算	固定输出做两版。A 缩内部尺寸保留光照质量，B 保持内部尺寸降低光照。让栅栏横移，保留时间轴	只用最终截图会漏掉边缘闪动。分开报内部尺寸、输出尺寸、重建耗时和切镜后的第一帧	https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4?lang=en-US
+高分辨率要付在哪一段	110	Decima · 抗锯齿 发丝边缘是柔软还是拖尾	用自制发束划过斜条背景。对照静止累积、移动时清历史与移动时保留，测背景恢复帧数	关历史后仍然糊，查纹理和运动模糊。细透明层缺少速度时另拍一组不透明替身	https://www.guerrilla-games.com/media/News/Files/DecimaSiggraph2017.pdf
+高分辨率要付在哪一段	110	对马岛之魂 · 雾的时域问题 薄树后面留下光带	固定灯和雾。只移树，先用低分辨率雾，再重置历史。对照树后第一帧与稳定帧	低分辨率上采样漏光通常停住也能看见，重投影痕迹可能渐退。两种都存在时先拆开修	https://advances.realtimerendering.com/s2021/jpatry_advances2021/index.html
+高分辨率要付在哪一段	110	Fortnite · 虚拟阴影贴图 缓存为何没省到时间	按静止正午、太阳转动、风吹满林和切镜四段量新页、失效页及阴影总时长	团队写过特定帧率下舍弃方向光缓存的取舍。室内固定光不能照搬，先查自己的复用率	https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4
+高分辨率要付在哪一段	110	Fortnite · 非 Nanite 投影物 一座栏杆拖慢整个阴影阶段	同面数改成一整件和分段剔除两版。让影子横跨多个区域，记录实际投影工作量	拆分过细会增加提交。只有阴影关闭后差异随之消失，才继续追投影范围	https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4
+高分辨率要付在哪一段	110	Fortnite · 植被与阴影 树叶停住，影子却抖	输出无位移、只有主通道位移、主影两路同参数三组。再改变阴影分辨率	两路同相位仍抖，查子像素采样与页更新。远树冻结可以省算力，需要在过渡带看风是否断开	https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4
+一条快路要提早加载几站	129	Sunset Overdrive · 城市流送 走路正常，滑行就见空楼	用每秒 36 米和最慢一轮 2.4 秒准备时间算直行预取距离，至少 86.4 米。另留转角和调度余量	只加预取范围还在越跑越迟，按每秒跨块数核持续吞吐。提前量不能替代稳定供给	https://www.gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-sPPT
+一条快路要提早加载几站	129	Sunset Overdrive · 路线 在十字路口猛拐	一版优先正前扇区，另一版给四面保低细节外壳。录急转与直行的最差空洞帧	只跑策划主路会高估方向预测。保底外壳要占常驻内存，并确认不会多出不可穿越的假墙	https://www.gdcvault.com/play/1022268/Streaming-in-Sunset-Overdrive-sPPT
+一条快路要提早加载几站	129	Far Cry 5 · 生产迭代 改一条河重建了几块地	画八块地。河改道只让涉及水系、湿地植被和交界道路三类输出失效。和全量重生成比对	增量快却漏改下游，把依赖从空间相邻扩到有向水系。记录最远的一处必要重建	https://www.gdcvault.com/play/1025557/Procedural-World-Gen
+一条快路要提早加载几站	129	Far Cry 5 · 局部手工修订 生成后怎么保住玩家看见的第一棵树	锁定一个入场构图和一棵手放树。换生成顺序、块名与随机种子，逐一对照预留区	只锁随机种子不一定锁得住树。改资产版本还会改变树冠体积，验收屏幕剪影	https://www.gdcvault.com/play/1025557/Procedural-World-Gen
+一条快路要提早加载几站	129	Fortnite · 细节与覆盖 山上看得见岸边每根栏杆值得吗	同距离准备整排几何、轮廓简模与一张远景替身。拍远眺、瞄准放大和高速接近	放大镜头会改变投影误差。省包体或显存时也要拍反射和影子，别只看主相机	https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4
+镜头里的动作，包里留下什么	165	神秘海域 4 · 预烘焙动画 一群鸟都在同一拍扇翅	给自己的纸鸟存一段顶点位置。只改变每只鸟的开始相位，再变播放速率，观察群体轮廓	随机相位能破整齐，不能让鸟避开新障碍。位置贴图省骨骼求值，也占纹理带宽	https://www.sidefx.com/community/fx-adventures-in-uncharted-4-a-thiefs-end/
+镜头里的动作，包里留下什么	165	神秘海域 4 · 数据传递 导出后水朝反方向流	拿四个角标出 +X 与 +Z。把方向图按向量和颜色分别导入。先沿单个轴跑一个标点	若只有斜流出错，查归一化及长度编码。坐标翻转、UV 翻转和颜色空间最好各有一条测试	https://www.sidefx.com/community/fx-adventures-in-uncharted-4-a-thiefs-end/
+镜头里的动作，包里留下什么	165	英雄联盟 · 动画对象 新皮肤通过了，草却变慢了	把共享路径先用于一个对象，再用于数千个小对象。量每帧提交、骨骼数和剔除前后的项数	原文记录过草的性能回退。单个角色的改良不保证成片实例受益。按资产类分批和回滚	https://www.riotgames.com/en/news/reducing-rendering-complexity-gun-goddess-miss-fortune
+镜头里的动作，包里留下什么	165	英雄联盟 · 渲染重构 换装瞬间有一帧旧手臂	逐帧记录骨架姿势、挂点版本和渲染队列中真正提交的网格。在一次切换中故意延迟一项	贴图完成加载不代表挂点已经刷新。保留旧整套到新整套就绪，估算同时驻留峰值	https://www.riotgames.com/en/news/reducing-rendering-complexity-gun-goddess-miss-fortune
+镜头里的动作，包里留下什么	165	茶杯头 · 画面节奏 烘完后所有动作一样快	把同一组自画姿势按每张等长和带曝光表两种导出。逐张标出脚触地和声音触发时间	缺的是停留时长就不要重画中间张。用非整倍速和丢一帧测试事件是否仍只播一次	https://www.gdcvault.com/play/1026941/Animation-Bootcamp-Cuphead-Process-and
+按了键，画面为何先动	234	英雄联盟 · 彗的输入缓冲 冷却还差一点时能否预按	在自制二段技能里，把输入放到窗口前一拍、第一拍、最后一拍和后一拍。记录接受、等待、施放	图标变亮只能证明界面更新。看技能是否真的出手，有没有在换页时错误消耗同一次输入	https://www.riotgames.com/en/news/art-of-spell-casting-part-2
+按了键，画面为何先动	234	彗 · 排队失效 旧招为什么自己放了	把新命令、超时和目标失效分别插在预按与生效之间。让图标、前摇和队列共用一次请求编号	只清图标而未撤销排队，旧技能仍可能触发。取消后再按同一键，另检新编号能否生效	https://www.riotgames.com/en/news/art-of-spell-casting-part-2
+按了键，画面为何先动	234	彗 · 移动到射程 目标刚好在边缘	给本地和裁决端各一份纸上距离，故意差一步。记录预测走向目标、纠正、实际出手三段	距离修正时若短暂出现两次高亮，检查谁拥有当前槽位。先测固定延迟，再加抖动	https://www.riotgames.com/en/news/art-of-spell-casting-part-2
+按了键，画面为何先动	234	英雄联盟 · 指示器与 HUD 为什么血条清晰，场景字却泛光	在自己的画面分别于色调映射之前和之后画同一白字，切换曝光。再让它紧跟角色横移	跟着世界点移动的字也可在屏幕层绘制。看遮挡、曝光与边缘稳定三个条件，别靠位置猜通道	https://www.riotgames.com/en/news/trip-down-lol-graphics-pipeline
+按了键，画面为何先动	234	最后生还者 第二部 · 输入选项 连按能改为按住吗	同一段互动分别用短按连发和持续按住推进，测试松开、暂停、过场切入再回来	若替换后少一次关键选择，调整节奏和确认逻辑。检查图标、说明、触觉提示同步	https://www.naughtydog.com/blog/the_last_of_us_part_ii_accessibility_features_detailed
+按了键，画面为何先动	234	最后生还者 第二部 · 视觉辅助 高对比会抹掉哪条线索	用自制暗室画面切高对比，保留可交互物、危险、队友与背景四组。对照一道刚关上的门	色彩分组足以显物不代表保留了门的状态。补形状和动作提示，检查会否误显隔墙目标	https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/
+一帧可以删掉哪一步	113	英雄联盟 · 绘制阶段 最后看见的东西最晚画吗	自己排一条水、深度、人物、粒子、界面链。先保存每一步，再改成只请求最终图	某次绘制能被后写入的深度挡掉。抓帧里的顺序比画面压盖关系多一层证据	https://www.riotgames.com/en/news/trip-down-lol-graphics-pipeline
+一帧可以删掉哪一步	113	英雄联盟 · 材质系统 阴影能共用最便宜的几何吗	保留一件带洞披风。把不透明简模、裁切和动态摆动逐一接进投影，量影子面积误差	视线外的人物也可能投影入画。删掉颜色取样时别误删裁切，贴图读取要在目标平台量	https://www.riotgames.com/en/news/better-living-through-materials
+一帧可以删掉哪一步	113	Fortnite · 画质选择 缩一半尺寸能快四倍吗	把内部宽高都乘 0.5，统计着色、几何、重建和界面四段。用相同输出尺寸录制动态镜头	像素格数只剩四分之一，几何和最终合成未必跟着缩。CPU 限制时还要核对整帧	https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4?lang=en-US
+一帧可以删掉哪一步	113	英雄联盟 · 渐进上线 谁来验证共享路径	挑一个角色、成片草、带动画建筑、关闭特效的低配各录一段。换版本仅改渲染组件	平均通过仍看每类最差帧。准备按资产类切回旧版的开关，确认回切不丢姿势与可见状态	https://www.riotgames.com/en/news/reducing-rendering-complexity-gun-goddess-miss-fortune
+一帧可以删掉哪一步	113	Fortnite · 阴影取舍 诊断层自己也有成本	同一重放跑三次，原版、开启页统计、再加彩色覆盖。分开记峰值与缓冲区占用	打开调试图会增加读者，可能延长纹理寿命。收集完空间分布后关掉覆盖重测计时	https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4

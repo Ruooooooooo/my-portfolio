@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>印塘 · 用十五块砖拼岸线</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f8f3de;color:#143962;--rule:#b9c0bb;--c:#b83219;--f:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--n:Consolas,ui-monospace,monospace;font:15px/1.65 system-ui,sans-serif}button,a,textarea,input{font:inherit;color:inherit;border:0;border-radius:0;outline-offset:3px}button,a,summary{padding:0;background:transparent;cursor:pointer;min-height:32px}a{text-underline-offset:4px}button:hover,a:hover,summary:hover,button[aria-pressed=true]{color:var(--c)}button:disabled{color:#80877d;cursor:default}canvas:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--c)}main{width:min(90%,1056px);margin:32px auto 64px}header,nav,.acts,.caption,.caption div,.impress,#fileActions,#preview{display:flex;align-items:center;gap:26px}header{padding:0 0 15px;border-bottom:2px solid currentColor}h1{font:400 45px/1.22 var(--f);letter-spacing:.1em;margin:0 18px 0 0}nav{font-size:16px}nav button[aria-pressed=true]{position:relative;font-weight:620}nav button[aria-pressed=true]:before{position:absolute;content:"";width:6px;height:6px;top:50%;left:-11px;transform:translateY(-50%);border-radius:50%;background:currentColor}.acts{margin-left:auto;font-size:14px;gap:19px}#pond{display:block;width:100%;height:auto;outline-offset:3px;touch-action:none;cursor:crosshair}#pond[data-tool="2"]{cursor:help}.work{margin-top:13px}.caption{justify-content:space-between;min-height:66px;border-bottom:1px solid var(--rule);gap:15px}.caption p{margin:0;padding:12px 0;font:18px/1.65 var(--f)}.caption div{white-space:nowrap;font-size:14px}.caption #add,#place,#open,.math #reason{color:var(--c)}
+.test{display:grid;grid-template-columns:124px 1fr auto;gap:clamp(30px,4.5vw,52px);align-items:center;margin:25px 0}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.cells button{font:15px var(--n);color:#425371;aspect-ratio:1;background:#e9e3ce;min-height:0}.cells button[aria-pressed=true]{background:#124a82;color:#fff5d6}.cells .pin{box-shadow:inset 0 0 0 3px var(--c)}.cells button:disabled{color:#7b807c}.cells button:enabled:hover{outline:2px solid var(--c)}.math>div,.math>span{font-size:14px}.math>div{display:flex;justify-content:space-between;color:#586879;gap:10px;flex-wrap:wrap}#runtime{font:12px/1.8 var(--n)}.math p{font:clamp(19px,2.1vw,26px)/1.45 var(--f);margin:8px 0;overflow-wrap:anywhere}.impress{gap:24px}.impress figure{margin:0}.impress canvas{width:84px;height:auto;display:block;background:#ece7d5}.impress figcaption{font-size:13px;text-align:center;margin-top:5px}.impress>span{margin-top:-18px;font-size:22px}
+details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}summary{padding:15px 0;list-style:none}summary:after{content:"+";float:right;color:var(--c)}summary::-webkit-details-marker{display:none}details[open] summary:after{content:"−"}details p{max-width:44em;margin:0 0 1.25em;line-height:1.85}
+#rack{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:10px}#rack button{font:12px var(--n);position:relative;padding-bottom:7px;border-bottom:2px solid transparent}#rack button[aria-pressed=true]{border-color:currentColor}#rack canvas{width:100%;display:block;margin-bottom:5px}#preview{margin:25px 0}#seal{width:110px}#preview button{margin:5px 18px 0 0}#total{font-size:16px}textarea{display:block;max-width:720px;width:100%;padding:12px;font:15px/1.6 var(--n);resize:vertical;background:#eee7d1;border:1px solid var(--rule)}#fileActions{padding:12px 0 5px;flex-wrap:wrap;gap:18px}#note{font-size:14px;color:var(--c)}
+@media(max-width:870px){main{width:93%;margin:22px auto 44px}h1{font-size:39px;margin-right:9px}.impress{gap:12px}.impress canvas{width:70px}.test{grid-template-columns:112px 1fr auto;gap:24px}.math>div{gap:3px}.caption p{font-size:17px}#rack{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:670px){header{gap:12px;flex-wrap:wrap}h1{font-size:32px}nav{margin-left:auto;font-size:15px;gap:19px}.acts{width:100%;justify-content:space-between;border-top:1px solid var(--rule);padding-top:4px}header{padding-bottom:4px;gap:7px;border-bottom-width:1px}.work{margin-top:10px}.test{grid-template-columns:100px 1fr;gap:16px 22px;margin:17px 0}.math p{margin:3px 0 7px}.impress{grid-column:2}.impress canvas{width:64px}.impress{gap:14px}.cells{align-self:start}.caption,.caption div{gap:15px}.caption p{font-size:16px}.caption div{flex-direction:column;gap:0;align-items:flex-end}.math>div,.math>span{font-size:13px}.caption div button{font-size:13px}#rack{grid-template-columns:repeat(5,minmax(0,1fr))}#fileActions{font-size:14px;gap:7px 15px}details p,summary{font-size:14px}#seal{width:80px}#preview{gap:17px}}
+@media(max-width:445px){main{width:92%;margin:18px auto 40px}.test{grid-template-columns:106px 1fr;gap:14px 18px}.math p{font-size:18px}.math>div #runtime{font-size:11px}.impress{justify-content:flex-start}.caption p{font-size:15px}.caption{padding:5px 0}.impress canvas{width:59px}.impress figure{min-width:60px}.impress{gap:10px}.cells button{font-size:13px}.math>div{display:block;line-height:1.45}#runtime{display:block}}
+@media(max-width:365px){.test{grid-template-columns:89px 1fr;gap:12px 11px}.impress{gap:7px}.impress canvas{width:52px}.caption{gap:8px}.impress figcaption{font-size:12px}.math p{font-size:16px}#fileActions{gap:0 14px}}
+</style></head><body>
+<main>
+<header>
+<h1>印塘</h1>
+<nav aria-label="笔刷"><button data-tool="1" aria-pressed="true">添水</button><button data-tool="0">拭去</button><button data-tool="2">看砖</button></nav>
+<span class="acts"><button id="undo" disabled>撤回</button><button id="fresh">重来</button><button id="pure" aria-pressed="false">收起花纹</button></span>
+</header>
+<section class="work">
+<canvas id="pond" width="1600" height="800" tabindex="0" aria-label="十六列八行的池塘。用方向键移动指针，空格使用当前工具，回车选为观察格。"></canvas>
+<div class="caption">
+<p id="goal">给红框右边添一格水。右上角的两道岸线还在吗？</p>
+<div><button id="add">添这一格</button><button id="print">存图 ↘</button></div>
+</div>
+</section>
+<section class="test">
+ <div class="cells" id="around" role="group" aria-label="观察格周围，点击改变相邻格"></div>
+ <div class="math"><div><span id="location"></span><span id="runtime"></span></div>
+ <p id="rule" aria-live="polite"></p><span id="reason"></span></div>
+ <div class="impress"><figure><canvas id="cut" width="128" height="128"></canvas><figcaption id="cc"></figcaption></figure><span>→</span><figure><canvas id="final" width="128" height="128"></canvas><figcaption id="ff"></figcaption></figure></div>
+</section>
+<details id="tray"><summary>十五块底砖怎么拼出四十七种岸线</summary>
+<p>每块底砖可以顺时针转。下方选一块，再按「转一格」。上图不会被改动。点「放到红框」会修改红框周围的九格。若靠边放不下，先用「看砖」选择中间的位置。</p>
+<div id="rack" aria-label="可选择的十五块底砖"></div>
+<div id="preview"><canvas id="seal" width="128" height="128"></canvas><div><div id="total"></div><button id="cw">转一格</button><button id="place">放到红框</button></div></div>
+<p>按北、东、南、西、东北、东南、西南、西北给邻居记 1、2、4、8、16、32、64、128。只让两侧正邻都在的斜角接水。256 种输入经此规则得到 47 种岸线。每一组旋转中取编号最小的图当底砖。圆对称的砖转了也看不出变化。</p>
+</details>
+<details id="files"><summary>带走地图和代码</summary>
+<p>下方是当前的地图。每格 1 是水，0 是岸。这里固定 16 列 8 行，以 / 分行。从别处粘贴再按「读入」，内容不合规会保留原图。保存 JSON 可以把每块砖的位置、原始编号、岸线、底砖和顺时针转数交给程序。</p>
+<textarea id="rows" rows="3" spellcheck="false" aria-label="地图文本，十六列八行" maxlength="200"></textarea>
+<div id="fileActions"><button id="open">读入</button><button id="export">存地图 JSON</button><button id="generate">存这张图的 VEX</button></div>
+<p id="note" role="status"></p>
+<p><a download href="A12/Atlas15.png">15 块底砖</a>　<a download href="A12/Atlas47.png">47 块整套</a>　<a download href="A12/Atlas.json">图集坐标与转数</a></p>
+<p><a download href="A12/Edges.cs">C#</a>　<a download href="A12/Edges.hpp">C++</a>　<a download href="A12/Edges.py">Python</a>　<a download href="A12/Pond.vfl">VEX</a>　<a download href="A12/Verify.py">检查程序</a></p>
+<p>网页优先运行书中 C++ 编出的 WebAssembly。不可用时会标明切到 JavaScript。导出 VEX 将本图写进 Detail Wrangle 练习源码，在空几何上生成点。未在 Houdini 中运行。鱼和荷叶只是独立的装饰，不占用岸线编号。</p>
+</details>
+<details><summary>用键盘画</summary>
+<p>Tab 聚焦大图。方向键移动，空格落笔，回车把该格设为红框。也可以用下方九宫格单独改变邻居。选择「看砖」再点地图，会移动红框，不改地图。右侧小图从底砖到成品的转数按顺时针算，每转一格是 90°。</p></details>
+</main>
+<script src="A12/Core.js"></script>
+<script src="A12/Plain.js"></script>
+<script src="A12/Glaze.js"></script>
+<script src="A12/Pattern.js"></script>
+<script src="A12/WriteVex.js"></script>
+<script>
+const startCode="0001110000011100/0111111111111110/1110011111000111/1100001100011111/1111001000001110/0111000011100110/0011111111111100/0000110011111000"
+const $=name=>document.getElementById(name),kit=StartPond(),api=kit.api,canvas=$('pond')
+const art=PaintedPond(),{key,one}=art.glaze,pieces=key(api)
+const digits=[128,1,16,8,0,2,64,4,32],sideName=['西北','北','东北','西','本格','东','西南','南','东南']
+const cw0=n=>(n&0x77)*2+(n&0x88)/8,valid12=(x,y)=>x>=0&&y>=0&&x<16&&y<8
+const stack=[]
+let select=70,hot=-1,tool=1,pattern=true,base=3,turn=0,painting=null,last=null
+function state(){return Array.from({length:128},(_,i)=>api.read_cell(i%16,i>>4))}
+function codeFor(data=state()){
+ let result=[];for(let i=0;i<128;i+=16)result.push(data.slice(i,i+16).map(k=>+(k>=0)).join(''))
+ return result.join('/')
+}
+function loadMap(src){
+ const rows=src.split('/')
+ if(rows.length!==8||rows.some(s=>!/^[01]{16}$/.test(s)))return false
+ if(!api.init(16,8))throw Error('bad board')
+ for(let [j,r] of rows.entries())for(let x=0;x<16;x++)if(+r[x])api.toggle(x,j)
+ return true
+}
+function remember(code=codeFor()){if(stack.at(-1)!==code){stack.push(code);if(stack.length>100)stack.shift()}}
+function tile(c,n){
+ const d=c.getContext('2d');d.clearRect(0,0,c.width,c.height)
+ if(n>=0)d.drawImage(one(n),0,0)
+}
+function draw(){
+ let data=state(),x=select%16,y=select>>4,k=data[select]
+ art.show(canvas,data,pattern,select,hot,true)
+ $('rows').value=codeFor(data)
+ $('location').textContent='红框　('+x+', '+y+')'
+ $('runtime').textContent=kit.kind
+ $('undo').disabled=stack.length===0
+ let raw=k&255,n=(k>>8)&255,b=(k>>16)&255,t=k>>24
+ for(let [i,q] of [...$('around').children].entries()){
+    let xx=x+i%3-1,yy=y+Math.floor(i/3)-1,ok=valid12(xx,yy)
+    q.disabled=!ok
+    q.setAttribute('aria-pressed',String(ok&&data[xx+yy*16]>=0))
+    q.textContent=!ok?'·':i===4?'中':digits[i]
+ }
+ if(k>=0){
+    let terms=[1,2,4,8,16,32,64,128].filter(a=>a&raw)
+    $('rule').textContent=(terms.length?(terms.length<5?terms.join(' + ')+(terms.length>1?' = '+raw:''):'邻格合计 '+raw):'孤立水格')+'　→　'+n
+    let suppressed=terms.filter(q=>!(q&n))
+    let reason=suppressed.length?'缺少一侧的正邻，去掉 '+suppressed.join('、')+'。':raw===0?'编号 0 是一小块水，和干地分开记。':'同色的边相接，满足条件的斜角也保留。'
+    if(raw===17)reason='东北角有水，但东边还是岸。去掉东北的 16，留下北边的 1。'
+    if(raw===19)reason='北、东都有水，东北角的 16 也能连进来。'
+    $('reason').textContent=reason
+    $('ff').textContent='岸线 '+n;$('cc').textContent='底砖 '+b
+    tile($('cut'),b);tile($('final'),n)
+    document.querySelector('.impress>span').textContent=t?t*90+'°':'→'
+ }else{
+    $('rule').textContent='这里暂时是岸。';$('reason').textContent='点小图中央的「中」添一格水。'
+    tile($('cut'),-1);tile($('final'),-1);$('ff').textContent='无岸线';$('cc').textContent='无底砖'
+    document.querySelector('.impress>span').textContent='·'
+ }
+ if(select===70&&k>=0&&raw===17)$('goal').textContent='给红框右边添一格水。右上角的两道岸线还在吗？'
+ else if(select===70&&raw===19&&k>=0)$('goal').textContent='东侧接上了，东北角也随之连成一片。拭去东侧再看。'
+ else $('goal').textContent='点下面的九宫格试邻居，或用「看砖」把红框移到别处。'
+ $('add').hidden=x===15
+ $('add').textContent=x<15&&data[select+1]>=0?'拭去右格':'添这一格'
+}
+function toggle(x,y,change=-1){
+ if(!valid12(x,y))return false
+ if(change!==-1&&Number(api.read_cell(x,y)>=0)===change)return false
+ api.toggle(x,y);return true
+}
+for(let i=0;i<9;i++){
+ let b=document.createElement('button');b.setAttribute('aria-label','切换'+sideName[i]+(i===4?'':'邻格，权值 '+digits[i]));if(i===4)b.className='pin'
+ b.onclick=()=>{remember();toggle(select%16+i%3-1,(select>>4)+Math.floor(i/3)-1);draw()}
+ $('around').append(b)
+}
+$('add').onclick=()=>{remember();toggle(select%16+1,select>>4);draw()}
+function brush(k){
+ tool=k;canvas.dataset.tool=tool
+ for(let b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(+b.dataset.tool===tool))
+}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>brush(+b.dataset.tool)
+$('undo').onclick=()=>{if(stack.length){loadMap(stack.pop());draw()}}
+$('fresh').onclick=()=>{if(codeFor()!==startCode)remember();loadMap(startCode);select=70;hot=-1;brush(1);pattern=true;visible();draw()}
+function visible(){$('pure').textContent=pattern?'收起花纹':'摊开花纹';$('pure').setAttribute('aria-pressed',String(!pattern))}
+$('pure').onclick=()=>{pattern=!pattern;visible();draw()}
+function hit(e){
+ let rect=canvas.getBoundingClientRect(),x=Math.floor(16*(e.clientX-rect.left)/rect.width),y=Math.floor(8*(e.clientY-rect.top)/rect.height)
+ return valid12(x,y)?16*y+x:-1
+}
+function drag(k){
+ if(k<0){last=null;return}
+ if(tool===2){select=k;hot=-1;draw();return}
+ const x=k%16,y=k>>4,sx=last===null?x:last%16,sy=last===null?y:last>>4
+ const len=Math.max(1,Math.abs(x-sx),Math.abs(y-sy));let changed=false
+ for(let t=1;t<=len;t++)if(toggle(Math.round(sx+(x-sx)*t/len),Math.round(sy+(y-sy)*t/len),tool))changed=true
+ last=k
+ if(changed){if(!painting.did)remember(painting.before);painting.did=true;draw()}
+}
+canvas.onpointerdown=e=>{
+ if(e.button!==0||painting)return
+ canvas.setPointerCapture(e.pointerId)
+ painting={id:e.pointerId,before:codeFor(),did:false}
+ last=null;hot=-1;drag(hit(e))
+}
+canvas.onpointermove=e=>{
+ let k=hit(e)
+ if(painting&&painting.id===e.pointerId){if(k!==last&&tool!==2)drag(k);return}
+ if(!painting&&k!==hot){hot=k;art.show(canvas,state(),pattern,select,hot,true)}
+}
+function end(e){if(painting?.id===e.pointerId){painting=null;last=null;hot=-1;draw()}}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=end
+canvas.onpointerleave=()=>{if(!painting){hot=-1;art.show(canvas,state(),pattern,select,hot,true)}}
+canvas.onkeydown=e=>{
+ let k=hot<0?select:hot
+ let x=k%16,y=k>>4
+ if(e.key==='ArrowLeft')x--;else if(e.key==='ArrowRight')x++
+ else if(e.key==='ArrowUp')y--;else if(e.key==='ArrowDown')y++
+ else if(e.key==='Enter'||e.key===' '&&tool===2)select=k
+ else if(e.key===' '){let code=codeFor();if(toggle(x,y,tool))remember(code)}
+ else return
+ e.preventDefault()
+ hot=valid12(x,y)?x+y*16:k;draw()
+}
+function stamp(){
+ let t=base;let l=[]
+ for(let i=0;i<4;i++){if(!l.includes(t))l.push(t);t=cw0(t)}
+ let m=base;for(let j=0;j<turn;j++)m=cw0(m)
+ $('total').textContent='底砖 '+base+'　顺时针 '+turn*90+'°　岸线 '+m+'　共 '+l.length+' 种朝向'
+ tile($('seal'),m)
+ for(let b of $('rack').children)b.setAttribute('aria-pressed',String(+b.dataset.base===base))
+ return m
+}
+for(let n of pieces.basis){
+ let b=document.createElement('button');b.dataset.base=n
+ let c=document.createElement('canvas');c.width=c.height=128;tile(c,n);b.append(c,String(n));b.setAttribute('aria-label','底砖 '+n)
+ b.onclick=()=>{base=n;turn=0;stamp()};$('rack').append(b)
+}
+$('cw').onclick=()=>{turn=(turn+1)%4;stamp()}
+$('place').onclick=()=>{
+ let m=stamp(),x=select%16,y=select>>4
+ if(!x||x===15||!y||y===7){$('total').textContent='红框靠边。用「看砖」在内部选一格再试。';return}
+ let old=codeFor()
+ for(let [i,k] of digits.entries())toggle(x+i%3-1,y+Math.floor(i/3)-1,i===4||Boolean(k&m)?1:0)
+ if(old!==codeFor())remember(old)
+ draw()
+}
+function writeBlob(blob,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4500)
+}
+$('print').onclick=()=>{
+ let c=document.createElement('canvas');c.width=1600;c.height=800
+ art.show(c,state(),pattern)
+ c.toBlob(blob=>writeBlob(blob,'Pond.png'))
+}
+$('open').onclick=()=>{
+ let code=$('rows').value.trim(),old=codeFor()
+ if(!loadMap(code)){$('note').textContent='格式有误，请检查行数、列数和字符。画面未改动。';return}
+ if(code!==old)remember(old)
+ draw();$('note').textContent='已读入，位置从左上角 (0, 0) 开始。'
+}
+$('export').onclick=()=>{
+ let all=state(),cells=[]
+ for(let [k,d] of all.entries())if(d>=0)cells.push({x:k%16,y:k>>4,...pieces.pairs[d&255]})
+ let v={schema:'pond/1',origin:'top-left',turn:'clockwise quarter turns from base to edge',width:16,height:8,board:codeFor(),cells}
+ writeBlob(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}),'Pond.json')
+}
+$('generate').onclick=()=>{
+ let tag='// @board.begin\nint cols = 16;\nint rows = 8;\nint wet[] = array('+state().map(q=>Number(q>=0)).join(',')+');\n// @board.end'
+ let script=vexSource.replace(/\/\/ @board\.begin[\s\S]*?\/\/ @board\.end/,tag)
+ writeBlob(new Blob([script],{type:'text/plain'}),'PondMap.vfl')
+}
+loadMap(startCode);brush(1);draw();stamp()
+</script></body></html>

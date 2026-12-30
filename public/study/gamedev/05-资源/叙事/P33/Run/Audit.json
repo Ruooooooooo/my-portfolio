@@ -1,0 +1,4990 @@
+{
+  "edges": 150,
+  "states": 135,
+  "longest": 16,
+  "examples": {
+    "duo": [
+      "in",
+      "roll",
+      "rules",
+      "help",
+      "ad",
+      "from",
+      "back",
+      "slip",
+      "turn",
+      "back",
+      "east",
+      "back",
+      "bell",
+      "blank",
+      "next",
+      "duo"
+    ],
+    "home": [
+      "in",
+      "roll",
+      "rules",
+      "help",
+      "ad",
+      "from",
+      "back",
+      "slip",
+      "turn",
+      "back",
+      "east",
+      "back",
+      "bell",
+      "blank",
+      "next",
+      "home"
+    ],
+    "pack": [
+      "in",
+      "roll",
+      "rules",
+      "help",
+      "ad",
+      "from",
+      "back",
+      "slip",
+      "turn",
+      "back",
+      "east",
+      "back",
+      "bell",
+      "blank",
+      "next",
+      "pack"
+    ],
+    "mitts": [
+      "in",
+      "roll",
+      "rules",
+      "help",
+      "ad",
+      "from",
+      "back",
+      "slip",
+      "turn",
+      "back",
+      "hands",
+      "back",
+      "bell",
+      "blank",
+      "next",
+      "hands"
+    ]
+  },
+  "routes": 108,
+  "ends": {
+    "duo": 33,
+    "home": 21,
+    "mitts": 21,
+    "pack": 33
+  },
+  "proof": [
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "invite",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "invite",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "invite",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "invite",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "invite",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "invite",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "hands",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "hands",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "hands",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "hands",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "hands",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "hands",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "sign",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "sign",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "ad",
+        "slip",
+        "sign",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "slip",
+          "sign",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "ad",
+        "invite",
+        "slip",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "invite",
+          "slip",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "ad",
+        "invite",
+        "slip",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "invite",
+          "slip",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "ad",
+        "invite",
+        "slip",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "invite",
+          "slip",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "ad",
+        "invite",
+        "hands",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "invite",
+          "hands",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "ad",
+        "invite",
+        "hands",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "invite",
+          "hands",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "ad",
+        "invite",
+        "hands",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "invite",
+          "hands",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "ad",
+        "invite",
+        "hands",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "invite",
+          "hands",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "ad",
+        "hands",
+        "slip",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "hands",
+          "slip",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "ad",
+        "hands",
+        "slip",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "hands",
+          "slip",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "ad",
+        "hands",
+        "slip",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "hands",
+          "slip",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "ad",
+        "hands",
+        "invite",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "hands",
+          "invite",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "ad",
+        "hands",
+        "invite",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "hands",
+          "invite",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "ad",
+        "hands",
+        "invite",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "hands",
+          "invite",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "ad",
+        "hands",
+        "invite",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "ad",
+          "hands",
+          "invite",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "invite",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "invite",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "invite",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "invite",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "invite",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "invite",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "hands",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "hands",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "hands",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "hands",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "hands",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "hands",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "sign",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "sign",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "ad",
+        "sign",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "ad",
+          "sign",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "ad",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "ad",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "ad",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "ad",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "ad",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "ad",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "hands",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "hands",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "hands",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "hands",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "hands",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "hands",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "hands",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "hands",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "sign",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "sign",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "sign",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "sign",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "invite",
+        "sign",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "invite",
+          "sign",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "ad",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "ad",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "ad",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "ad",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "ad",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "ad",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "invite",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "invite",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "invite",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "invite",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "invite",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "invite",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "invite",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "invite",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "sign",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "sign",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "sign",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "sign",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "hands",
+        "sign",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "hands",
+          "sign",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "ad",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "ad",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "ad",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "ad",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "invite",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "invite",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "invite",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "invite",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "invite",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "invite",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "hands",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "hands",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "hands",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "hands",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "slip",
+        "sign",
+        "hands",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "slip",
+          "sign",
+          "hands",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "invite",
+        "ad",
+        "slip",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "ad",
+          "slip",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "invite",
+        "ad",
+        "slip",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "ad",
+          "slip",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "invite",
+        "ad",
+        "slip",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "ad",
+          "slip",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "invite",
+        "ad",
+        "hands",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "ad",
+          "hands",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "invite",
+        "ad",
+        "hands",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "ad",
+          "hands",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "invite",
+        "ad",
+        "hands",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "ad",
+          "hands",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "invite",
+        "ad",
+        "hands",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "ad",
+          "hands",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "ad",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "ad",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "ad",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "ad",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "ad",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "ad",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "hands",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "hands",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "hands",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "hands",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "hands",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "hands",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "hands",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "hands",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "hands",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "sign",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "sign",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "sign",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "sign",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "invite",
+        "slip",
+        "sign",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "slip",
+          "sign",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "ad",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "ad",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "ad",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "ad",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "ad",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "ad",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "ad",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "ad",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "slip",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "slip",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "slip",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "slip",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "slip",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "slip",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "ask",
+        "back",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "invite",
+        "hands",
+        "slip",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "invite",
+          "hands",
+          "slip",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "hands",
+        "ad",
+        "slip",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "ad",
+          "slip",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "hands",
+        "ad",
+        "slip",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "ad",
+          "slip",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "hands",
+        "ad",
+        "slip",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "ad",
+          "slip",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "hands",
+        "ad",
+        "invite",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "ad",
+          "invite",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "hands",
+        "ad",
+        "invite",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "ad",
+          "invite",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "hands",
+        "ad",
+        "invite",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "ad",
+          "invite",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "east",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "hands",
+        "ad",
+        "invite",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "ad",
+          "invite",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "ad",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "ad",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "ad",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "ad",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "ad",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "ad",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "invite",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "invite",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "invite",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "invite",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "invite",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "invite",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "ask",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "invite",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "invite",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "sign",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "G",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "sign",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "sign",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "sign",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "sign",
+        "back",
+        "bell",
+        "signed",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "hands",
+        "slip",
+        "sign",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "slip",
+          "sign",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "ad",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "ad",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "ad",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "ad",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "ad",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "ad",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "ad",
+        "from",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "ad",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "ad",
+          "pack"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "duo"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "slip",
+        "duo"
+      ],
+      "item": {
+        "end": "duo",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 5,
+        "faces": "DY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "slip",
+          "duo"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "home"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "slip",
+        "home"
+      ],
+      "item": {
+        "end": "home",
+        "printed": true,
+        "public": false,
+        "film": 0,
+        "slot": 4,
+        "faces": "DGY",
+        "credit": "",
+        "copies": 4
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "slip",
+          "home"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "hands"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "slip",
+        "mitts"
+      ],
+      "item": {
+        "end": "mitts",
+        "printed": true,
+        "public": true,
+        "film": 0,
+        "slot": 6,
+        "faces": "",
+        "credit": "",
+        "copies": 1
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "slip",
+          "mitts"
+        ]
+      }
+    },
+    {
+      "path": [
+        "in",
+        "roll",
+        "rules",
+        "help",
+        "hands",
+        "back",
+        "ask",
+        "back",
+        "slip",
+        "turn",
+        "back",
+        "bell",
+        "blank",
+        "next",
+        "pack"
+      ],
+      "acts": [
+        "hands",
+        "invite",
+        "slip",
+        "pack"
+      ],
+      "item": {
+        "end": "pack",
+        "printed": false,
+        "public": false,
+        "film": 1,
+        "slot": 7,
+        "faces": "",
+        "credit": "",
+        "copies": 0
+      },
+      "route": {
+        "v": "last-roll/1",
+        "count": 3,
+        "path": [
+          "hands",
+          "invite",
+          "slip",
+          "pack"
+        ]
+      }
+    }
+  ]
+}
