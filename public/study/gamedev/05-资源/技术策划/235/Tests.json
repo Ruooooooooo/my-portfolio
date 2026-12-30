@@ -1,0 +1,43 @@
+[
+  {
+    "id": "clean",
+    "seq": "ab..!..!..",
+    "expect": {
+      "hp": 0,
+      "gifts": 1,
+      "casts": 2,
+      "hit": 2,
+      "finish": 10
+    }
+  },
+  {
+    "id": "miss",
+    "seq": "ab..!.a",
+    "expect": {
+      "hp": 48,
+      "gifts": 1,
+      "casts": 1,
+      "hit": 0
+    }
+  },
+  {
+    "id": "closed",
+    "seq": "!",
+    "expect": {
+      "hp": 48,
+      "gifts": 0,
+      "casts": 0,
+      "hit": 0
+    }
+  },
+  {
+    "id": "repeat",
+    "seq": "ab..!!!!..",
+    "expect": {
+      "hp": 0,
+      "gifts": 1,
+      "casts": 2,
+      "finish": 10
+    }
+  }
+]

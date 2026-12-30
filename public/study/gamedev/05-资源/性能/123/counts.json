@@ -1,0 +1,80 @@
+[
+  {
+    "nearFirst": false,
+    "instancesPerCall": 1,
+    "drawCalls": 288,
+    "stats": {
+      "vertices": 1728,
+      "triangles": 576,
+      "vs": 1728,
+      "ps": 293760
+    },
+    "passedSamples": 249984,
+    "visiblePixels": 87120
+  },
+  {
+    "nearFirst": false,
+    "instancesPerCall": 72,
+    "drawCalls": 4,
+    "stats": {
+      "vertices": 1728,
+      "triangles": 576,
+      "vs": 1728,
+      "ps": 293760
+    },
+    "passedSamples": 249984,
+    "visiblePixels": 87120
+  },
+  {
+    "nearFirst": false,
+    "instancesPerCall": 288,
+    "drawCalls": 1,
+    "stats": {
+      "vertices": 1728,
+      "triangles": 576,
+      "vs": 1728,
+      "ps": 293760
+    },
+    "passedSamples": 249984,
+    "visiblePixels": 87120
+  },
+  {
+    "nearFirst": true,
+    "instancesPerCall": 1,
+    "drawCalls": 288,
+    "stats": {
+      "vertices": 1728,
+      "triangles": 576,
+      "vs": 1728,
+      "ps": 293760
+    },
+    "passedSamples": 87120,
+    "visiblePixels": 87120
+  },
+  {
+    "nearFirst": true,
+    "instancesPerCall": 72,
+    "drawCalls": 4,
+    "stats": {
+      "vertices": 1728,
+      "triangles": 576,
+      "vs": 1728,
+      "ps": 293760
+    },
+    "passedSamples": 87120,
+    "visiblePixels": 87120
+  },
+  {
+    "nearFirst": true,
+    "instancesPerCall": 288,
+    "drawCalls": 1,
+    "stats": {
+      "vertices": 1728,
+      "triangles": 576,
+      "vs": 1728,
+      "ps": 293760
+    },
+    "passedSamples": 87120,
+    "visiblePixels": 87120
+  }
+]

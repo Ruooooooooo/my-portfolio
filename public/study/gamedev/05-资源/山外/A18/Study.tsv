@@ -1,0 +1,79 @@
+位置	章号	问题	怎么做	在哪里会出错	参考链接
+研究前先决定要改变什么	170	先问负责人	如果明天知道答案，会改哪个决策？相机可以改动词、减步骤，也可以只补失败反馈	换两种相反结果，决策都不变时，重写研究问题。见研究计划	https://www.gov.uk/service-manual/user-research/plan-round-of-user-research
+研究前先决定要改变什么	170	目标人群	分别写准备推给谁、能接触到谁、实际来了谁	只在摄影协会招人，别把结论写成首次玩手游的人。招募方法	https://www.gov.uk/service-manual/user-research/find-user-research-participants
+研究前先决定要改变什么	170	使用情境	交代初始状态、目标、设备、地点、可用帮助和干扰	整卷拍三张和只拍一张对风险的容忍度不同。对照可用性的语境	https://www.iso.org/standard/63500.html
+研究前先决定要改变什么	170	竞争解释	没装镜头就按快门，可能误解状态，也可能主动试探灰钮	每个假设都写下一条能让它站不住的观察。复核情境观察	https://www.gov.uk/service-manual/user-research/contextual-research-and-observation
+研究前先决定要改变什么	170	先做哪一轮	先走查找明显断路，再做探索试玩，再用定版比较效果	把第一轮边说边试的用时并进最后一轮会污染结果。见以人为中心的设计	https://www.iso.org/standard/77520.html
+研究前先决定要改变什么	170	原型保真度	要判断文案可先低成本，要判断多点触控误按得接真实控件	用纸片无法据实评估输入延迟。给原型写可测试范围	
+研究前先决定要改变什么	170	改变的代价	明确按钮换词、重排流程和更换引擎各需什么证据	能撤回的低成本修正，可带着不确定性小范围复验。重大变更事先立门槛	
+研究前先决定要改变什么	170	预先锁定	主要问题、样本、纳入、分组、停止条件、分析代码和异常策略写入带版本的方案	跑完另起探索记录。删去失败预测会把新猜想写成老预测。参看预注册	https://www.cos.io/initiatives/prereg
+同意、接触和退出	167	研究说明	用参与者理解的语言讲活动、负担、收益或酬谢、用途、接触范围与负责人	请对方复述如何中止，别把点了按钮当作全部同意流程。知情同意	https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research
+同意、接触和退出	167	单独的选择	参与任务、录屏、录音、对外展示原话与画面分开问	允许参加又拒绝录像。把拒绝后的主持路线也写好。记录实践	https://www.gov.uk/service-manual/user-research/taking-notes-and-recording-user-research-sessions
+同意、接触和退出	167	最小记录	先做一张用途和字段对应表，不需账号、桌面、人脸、通讯录就不采集	下载示例 JSON，逐个字段找用途。对照资料保管	https://www.gov.uk/service-manual/user-research/managing-user-research-data-participant-privacy
+同意、接触和退出	167	假名的局限	席位、相对时长和行动序列连上日程可能重新认出个人	把联系表与行为分开，限制能同时访问的人。对照职业伦理	https://acm.org/binaries/content/assets/about/acm-code-of-ethics-and-professional-conduct.pdf
+同意、接触和退出	167	退出以后	说清可退到哪一步、联系谁，预演原始记录、旧批次、分析快照和报告如何处理	当事人撤回后只删本页一行远远不够。按约定检查下游副本。撤回流程示例	https://user-research.education.gov.uk/guidance/informed-consent-26/8
+同意、接触和退出	167	权力关系	老师、上级和熟人招募时留出不受注视的拒绝机会，分开成绩与参与	如果拒绝需要向打分的人解释，先改招募方式	
+同意、接触和退出	167	可及性	先问需要何种支持，测试可替代输入、说明格式和休息安排	90 秒并不适合所有问题。另设无时限的发现轮，避免混并口径。游戏无障碍	https://learn.microsoft.com/en-us/gaming/accessibility/guidelines
+同意、接触和退出	167	参与设计	受影响的人可以一起定义问题、试改稿、指出评价遗漏	把“看过成品”写成共同设计前，找出哪一项决策实际由参与者改变。参与原则	https://designjustice.org/read-the-principles
+主持探索与验证	176	启发式评估	按系统状态、控制、预防错误和恢复等独立记录风险后再合并	评审者写“看不懂”属于预测，不能当玩家原话。评估流程	https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+主持探索与验证	176	认知走查	逐步问想做什么、动作能否发现、含义能否对应、反馈是否足以继续	一条成功录像不解释新人为何会想到点那里。走查方法	https://www.nngroup.com/articles/cognitive-walkthroughs/
+主持探索与验证	176	情境任务	说清目标和约束，给对方真实的选择，不出现待评控件原词	把“点击装上”换成“拍一张看得清整辆缆车的相片”。主持式测试	https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+主持探索与验证	176	沉默等多久	先定等待、重复任务、一般提示、指向动作、演示五级协助和触发条件	独立完成在首次实质协助前结算。后续成功另记。见试玩提问	https://gamesuserresearch.com/expert-playtest-moderation-ask-unbiased-questions/
+主持探索与验证	176	出声思考	探索决策时请人描述当前目标和预期。做反应时间测量时优先保持安静	若两组只有一组一直在说话，时间不可直接归于按钮。出声思考	https://www.gov.uk/guidance/think-aloud-study-qualitative-studies
+主持探索与验证	176	回放访谈	让对方先回忆，再给一段未加解释的录像，问当时在找什么	回忆也会重建。把未经提示的描述和看完重放的新解释分栏。深访	https://www.gov.uk/service-manual/user-research/using-in-depth-interviews
+主持探索与验证	176	实验场与日常	想知道玩家一周会不会再打开，安排跨日观察、日记或后访	当下说“愿意回来”与后来真的返回分开。见体验研究	https://www.gov.uk/service-manual/user-research/researching-user-experiences
+主持探索与验证	176	不推销改稿	主持人可照读固定说明。比较完再问感受，别替某个方案辩解	两份录像中若只有 A 被解释“多一步更安全”，要标程序偏差。测试基础	https://www.nngroup.com/articles/usability-testing-101/
+事实、解释与归纳	171	观察句	短句只写时间、前置状态、动作、响应。另起一列记引语或经过同意的转述	“不耐烦地狂按”拆成“1 秒内按 4 次，无状态变化”。再问原因	
+事实、解释与归纳	171	编码单元	一次连续尝试、一段话或一个转折，各自给唯一来源位置	一人连按四次记作一次受阻、四个请求，报告人次时仍只有一人。研究分析	https://www.gov.uk/service-manual/user-research/analyse-a-research-session
+事实、解释与归纳	171	代码本	给每个标签写定义、纳入例、排除例和允许重叠的情形	把“误以为已装”和“主动试探”分开，只有截图时用原因未明	
+事实、解释与归纳	171	双人核对	若目标是稳定复核，先对同一小段独立编码，再处理异议并记录版本	两人一致只能支持这套规则较易重现，仍要找缺少的解释	
+事实、解释与归纳	171	归纳主题	从多条材料提出可以被反例修正的共同关系，保留分歧和语境	“换装”只是话题。改写为“画面先变时，部分人用画面判断是否已生效”，并标证据范围	
+事实、解释与归纳	171	反例	单独找一个装好了却仍然困惑的人和一个没装但很清楚原因的人	若反例只出现在键盘端，回查焦点策略，再决定是否按设备拆开	
+事实、解释与归纳	171	画像与旅程	按目标、行为和障碍组织。每个关键转折连回材料，空白保留未知	删掉虚构年龄和星座，保留是否常用快捷键。参考旅程图	https://www.nngroup.com/articles/journey-mapping-101/
+事实、解释与归纳	171	服务蓝图	把玩家动作、可见界面、后台事实和团队支持过程对齐	领取按钮已亮，后台库存仍旧。写清同步时点与恢复责任。服务蓝图	https://www.nngroup.com/articles/service-blueprints-definition/
+事实、解释与归纳	171	卡片分类和树测试	前者看参与者怎么分，后者看给定层级能不能找到目标	同一人刚替你命名了树，再去测能否找到会熟悉。分组与寻路	https://www.nngroup.com/articles/card-sorting-definition/ https://www.nngroup.com/articles/tree-testing/
+问卷与量表	176	单一问题	把“镜头好看且容易操作吗”拆成可区分的两项，给明确任务范围	两问答案相反时，合成一题无法解释。问卷措辞	https://www.pewresearch.org/writing-survey-questions/
+问卷与量表	176	选项覆盖	互斥且含必要的未体验、不适用和不愿答选项	没进过背包的人没有满意度。别把未体验填成中立。调查实践	https://aapor.org/standards-and-ethics/best-practices/
+问卷与量表	176	顺序影响	保持有序量表方向清楚，适合随机化的无序选项可变换顺序	先讲后悔再问满意，比较是否诱导负评价。试玩问卷	https://gamesuserresearch.com/how-to-write-a-playtest-survey/
+问卷与量表	176	SUS 原始规则	十题各 1 至 5。奇数题用回答减 1，偶数题用 5 减回答，合计乘 2.5	全选中间档得 50，正向全 5 反向全 1 得 100。参看原始说明	https://hci-studies.org/methods-and-measures/downloads/SUS_Brooke1996.pdf
+问卷与量表	176	SUS 的解释	报告所评系统、量表语言和时点。总分是标度分，不能直接当通过人数比例	只体验一个动作时先问任务难度。随意改写或删题后不可照搬整表常模。量表解释	https://measuringu.com/sus/
+问卷与量表	176	难度与行为	同一人先完成任务，再报告主观难度，两项分别列	顺利做完却没有把握，检查确认反馈。满意也可能一连失败	
+问卷与量表	176	开放题	问“哪一次操作与你预期不同”。允许没有这种情况，再追问前后发生了什么	引用时去掉可识别信息，区分逐字和概述。不要只挑最戏剧化的一句	
+问卷与量表	176	响应者偏差	同时记邀请数、符合条件数、开始数、有效答卷数及收集渠道	论坛愿意留言者不能代替所有沉默玩家。按招募来源说明缺口	
+行为记录与分母	230	最小事件表	每行含研究批次、位次、条件、事件顺序、相对时间、意图、响应、结果状态	从空相机重放一次，不能解释的状态变化回到记录点查。数据质量	https://www.microsoft.com/en-us/research/articles/data-quality-fundamental-building-blocks-for-trustworthy-a-b-testing-analysis/
+行为记录与分母	230	曝光	进入页面、操作系统已可用、真正显示过试用按钮，三个时刻分别定义	先分配后从未试用也是已分配的一员。不要用实际点过按钮的人替换原组	
+行为记录与分母	230	请求和结果	在可用性检查前接住请求，检查后再记实际效果。描述被引擎吞掉的输入范围	原生禁用按钮可能根本不发点击。检查采集点看到的是按下、释放还是激活	
+行为记录与分母	230	人、局与次	新手首拍按人，关卡通关按约定的局，按钮误触率必须明确机会数	一个人磨了 40 局，不能当作 40 名互不相干的新手。指标误读	https://www.microsoft.com/en-us/research/publication/a-dirty-dozen-twelve-common-metric-interpretation-pitfalls-in-online-controlled-experiments/
+行为记录与分母	230	独立、辅助、失败	完成一项既定目标时，分别查是否提示、是否超时、是否达成质量线	10 人里 6 人独立、2 人听提示后完成，独立率 60%。任务指标	https://measuringu.com/task-based-metrics/
+行为记录与分母	230	时间戳	写清时钟、计时起终点、加载和暂停、失焦、中断与设备	浏览器收到事件和屏幕真正亮起存在距离。见高精度计时和事件时间戳	https://developer.mozilla.org/en-US/docs/Web/API/Performance/now https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp
+行为记录与分母	230	没做完要多久	分别报全体时限内成功、成功者完成用时和放弃前耗时。若研究到达时间，另写删失与退出机制	删掉慢的失败者会让平均数更好看。别给每个没完成的人填成功用时。失败时长	https://measuringu.com/failed-times/
+行为记录与分母	230	长尾	同时给分布、人数、中位数、四分位数。需要总占用时要看算术平均与总量	3、4、5、6、82 秒的中位数是 5，均值是 20。一个回答典型值，一个关系到总耗时。时间汇总	https://measuringu.com/average-times/
+行为记录与分母	230	漏报与重复	给一次提交稳定的编号。查重发、撤销、断网补报和乱序到达	同一请求在网络侧重试三次，材料只扣一次。分开核对日志与真实状态	
+比较方案怎么选	177	简单随机与固定总量	每人独立掷币会有数量波动。先配等量条件再打乱，最终人数固定	后一种只看前半段仍可失衡。按完全随机化记录实际方案	https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm
+比较方案怎么选	177	按设备分层	设备在分配前可知且会影响结果时，可事先设层，层内分别随机	电脑全 A、手机全 B 时无法单凭汇总分离影响。对照随机区组	https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm
+比较方案怎么选	177	配对测试	同一人试两种常用操作，记录每人的差值和顺序	十个人各试两次，配对差只有十个。漏一个条件的成对分析怎么办要预定。配对比较	https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm
+比较方案怎么选	177	整队分配	同队会交流，在队级分配并按群组相关性规划人数和分析	十队每队五个玩家，不能沿用五十个独立单位的精度	
+比较方案怎么选	177	练习与残留	换素材、平衡次序、设休息，检查第二次是否普遍更好	会学到答案的首见谜题，换序仍洗不掉知识。用独立组问首见	
+比较方案怎么选	177	基线和门槛	用相似历史人群估基线，事前决定最小值得改变的绝对差与保护指标	两成到三成是加 10 个百分点，相对加 50%。别用相对数字掩盖基量。效应量	https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00863/full
+比较方案怎么选	177	人数规划	把假阳性容忍度、功效、预期基线、目标差、分配比和丢失预算放在一起	先写自己最多能找到多少人，再反算能看清多大差异。功效与样本	https://stats.oarc.ucla.edu/other/gpower/two-independent-proportions-power-analysis/ https://online.stat.psu.edu/stat509/Lesson08
+比较方案怎么选	177	提前停止	定好份数或专门的序贯边界。伤害和严重故障按保护计划提前停并记录	每天都看一次，到过线就停，再套固定样本阈值会改变误报率。实验注意点	https://learn.microsoft.com/en-us/xbox/playfab/live-service-management/game-configuration/experiments/experimentation-keys
+比较方案怎么选	177	仅看一部分人	按设备或经验探索时，先检查分组前定义、每格人数和交互效应	一组显著另一组没显著，单凭这点无法证明组间效果不同	
+从数表到结论	177	单个成功率	给 x/n 和 Wilson 区间，说明抽样与独立条件	3 人全过，Wilson 95% 下限仍约 43.9%，不能许诺新人全过。比例区间	https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+从数表到结论	177	成功率差	事先写清 B 减 A。分别取不带连续性校正的 Wilson 端点，按不对称距离组合	交换 A、B 后区间要变号并调换两端。论文与接口	https://pubmed.ncbi.nlm.nih.gov/9595617/ https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html
+从数表到结论	177	双侧 Fisher	独立的两组二元结局，固定边际后按表概率累加。声明双侧定义	普通事件日志里同一人可占十行时先聚合。读精确检验	https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html
+从数表到结论	177	配对二元	同一批人两次二元结果，把两次通过、两次失败、仅 A 过、仅 B 过列成四格	McNemar 关注两类不一致对。只保留两版总通过数会丢掉配对结构。用法	https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html
+从数表到结论	177	置换	按设计允许的重排单位重算统计量，说明零假设和抽取方式	组内配对情况下交换每对条件，别把所有时间点混成一池。置换检验	https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html
+从数表到结论	177	p 值	先说清零假设和统计量，再解释同等或更极端的概率	看到 0.08 就说“八成以上有效”没有这个换算。ASA 声明	https://www.amstat.org/docs/default-source/amstat-documents/p-valuestatement.pdf
+从数表到结论	177	多重比较	一批确认性检验预设家族，Holm 由小到大依次比较 α/(m−i+1)，首次未过即停	三项 p 为 .01、.03、.04，α 为 .05，只有第一项过。对照校正方法	https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html
+从数表到结论	177	无差异主张	若需证明足够接近，先定可接受的上下差距与适合的等效检验	宽区间跨零可能同时容纳不能接受的伤害和明显的收益	
+从数表到结论	177	缺失敏感性	已知各组缺失数时，把未知二元结果向两个相反方向填满，另做现实可行假设	范围只描述目前这批记录，不能直接标成 95% 区间。缺失偏倚	https://training.cochrane.org/handbook/current/chapter-08
+从数表到结论	177	分流数量	对比分配表、应曝光、实际加载、回传、有效结局。留意分配比例异常	固定 12 比 12 的练习只回来 6 比 12，先追丢失路径。随机掷币另按设计查。分配异常	https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/
+把方法放回游戏制作	228	战斗预警	先用固定录像检验识别，再给实机控制看能否及时躲。锁相机和帧率，记速度	看出来却来不及躲时，分别查动作锁定、输入延迟和预警出现时点	
+把方法放回游戏制作	228	光照引路	固定几何和出生朝向，只改入口附近的亮度组织。记第一段路径和折返	玩家先去亮门也可能为了搜资源。走完再问目标，别把路线当作动机	
+把方法放回游戏制作	228	描边可读性	原分辨率记录识别正确率、误报和用时，再换小屏，固定显示条件和呈现顺序方案	多画每一棵树的边线，也许角色边缘更难找。准备没有目标的画面	
+把方法放回游戏制作	228	镜头舒适	让人可暂停、改视角和随时停止，过程先做低风险检查。记录中止，审慎处理体验资料	只问坚持到最后的人就会漏掉最不舒服的群体。镜头与动效	https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117
+把方法放回游戏制作	228	菜单与手柄	从同一初始焦点开始，录移动序列、绕路、误触与弹窗返回位置	鼠标点得到不代表手柄能到。做一次掉线和换设备。输入	https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107
+把方法放回游戏制作	228	程序化关卡	固定生成器版本与种子集，记录种子、初始位置和难度。先批量查不可通，再按设计安排试玩	若把好种子只给 B，效果可能来自地图。另留一批未见种子做复验	
+把方法放回游戏制作	228	生产工具	同一资产难度、批量大小和返工成本下，测完成、误改、回滚与最后验收时间	点按钮快了 20 秒，人工修错多花半小时。把两段放在同一流程	
+把方法放回游戏制作	228	剧情选择	先让人自由复述谁做了什么，再问选项预期和看到的后果。记录跳过与返回	选第一项可能因为位置、时限或演出暗示。换序前确认没有语义依赖	
+把方法放回游戏制作	228	交付的下一轮	写明原始证据、影响、反例、修改、待确认和复验输入。新测试任务只替换能分出解释的一项	把本次演练、真实观察、推断和计划用不同动词标清，让同伴从材料重写结论

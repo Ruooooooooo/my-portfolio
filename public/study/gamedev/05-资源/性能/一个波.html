@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一个波　·　资源与地址计算器</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">120</em><span class="title">一个波</span><span class="note">资源与地址计算器</span></h1>
+<main><article>
+<canvas id="art" width="1240" height="690"></canvas>
+<div id="stats"></div><nav><button id="restore">还原</button><button id="mix">奇偶分支</button><button id="offset">错开四字节</button><button id="tight">寄存器多一个</button></nav>
+<p id="memo"></p><small>这是自定资源上限的教学单元。每单元 64 个驻留波槽、16 个组槽、65,536 个寄存器和 64 KiB 共享区。每组总寄存器按 256 向上取整，末波补齐。图中地址是假设线性缓冲的字节地址，每块 32 B。模型不预测设备耗时。</small>
+</article><aside>
+<label>每波通道<select id="wave"><option>32</option><option>64</option></select></label>
+<label>每组线程<output id="gv"></output><input type="range" id="g" min="1" max="512" value="128"></label>
+<label>每线程寄存器<output id="rv"></output><input id="r" type="range" min="8" max="192" value="64"></label>
+<label>每组共享区 KiB<output id="sv"></output><input type="range" id="s" min="0" max="64" value="0"></label>
+<label>分支分布<select id="kind"><option>前半 A 后半 B</option><option>偶数 A，奇数 B</option><option>只有 A</option></select></label>
+<label>一项的大小<select id="bytes"><option>4</option><option>8</option><option>16</option></select></label>
+<label>地址步长（项）<output id="dv"></output><input type="range" id="d" min="1" max="32" value="1"></label>
+<label>起始偏移 B<output id="av"></output><input id="a" type="range" min="0" max="28" value="0" step="4"></label>
+</aside></main>
+<script>
+// Teaching bounds. Not chip specifications. Registers use a group rounding rule defined below.
+function Lanes120(){
+ function limits({wave=32,group=128,reg=40,shared=8,maxWaves=64,maxGroups=16,regs=65536,bytes=65536}={}){
+    let w=Math.ceil(group/wave),padded=w*wave
+    const per=Math.ceil(reg*padded/256)*256,smem=shared*1024
+    const caps=[maxGroups,Math.floor(maxWaves/w),per?Math.floor(regs/per):Infinity,smem?Math.floor(bytes/smem):Infinity]
+    let resident=Math.min(...caps)
+    return {caps,w,padded,per,resident,busy:w*resident/maxWaves,tail:group/padded}
+ }
+ function touch({wave=32,stride=1,bytes=4,offset=0,sector=32}={}){
+    const seen=new Set,addresses=[],blocks=[]
+    for(let i=0;i<wave;i++){
+       let start=offset+i*bytes*stride
+       let a=Math.floor(start/sector),b=Math.floor((start+bytes-1)/sector)
+       addresses.push(start);blocks.push([a,b])
+       for(let k=a;k<=b;k++)seen.add(k)
+    }
+    return {addresses,blocks,count:seen.size,demand:wave*bytes,footprint:seen.size*sector,ratio:wave*bytes/(seen.size*sector)}
+ }
+ function branch(wave=32,group=128,kind=0){
+    let cycles=0,units=0,rows=[]
+    for(let i=0;i<group;i+=wave){
+       let a=0,b=0,marks=[]
+       for(let j=0;j<wave;j++){
+          let t=i+j,active=t<group,x=kind===0?t<Math.floor(group/2):kind===1?t%2===0:true
+          marks.push(active?(x?1:2):0)
+          if(active){if(x)a++;else b++}
+       }
+       let span=(a?8:0)+(b?2:0)
+       cycles+=span;units+=a*8+b*2
+       rows.push({a,b,marks,span})
+    }
+    return {rows,cycles,units,util:units/(cycles*wave)}
+ }
+ return {limits,touch,branch}
+}
+if(typeof module!=='undefined')module.exports=Lanes120
+const $=id=>document.getElementById(id),lab=Lanes120()
+function run(){
+ for(let k of ['g','r','s','d','a'])$(k+'v').value=$(k).value
+ let wave=+$('wave').value,g=+$('g').value
+ let l=lab.limits({wave,group:g,reg:+$('r').value,shared:+$('s').value})
+ let q=lab.branch(wave,g,$('kind').selectedIndex)
+ let m=lab.touch({wave,stride:+$('d').value,bytes:+$('bytes').value,offset:+$('a').value})
+ const ctx=$('art').getContext('2d')
+ ctx.setTransform(2,0,0,2,0,0)
+ const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ const text=(s,x,y,c='#173436',px=15)=>{ctx.fillStyle=c;ctx.font=px+'px system-ui';ctx.fillText(s,x,y)}
+ const pc=v=>(100*v).toFixed(1)+'%'
+ rect(0,0,620,345,'#fdf9ed')
+ text('每行一波　绿 A 路 8 步　橙 B 路 2 步　灰色空位',10,19)
+ let h=Math.min(23,130/q.rows.length)
+ for(let [i,row] of q.rows.entries()){
+   let y=32+i*h
+   for(let [j,k] of row.marks.entries())rect(13+j*(485/wave),y,485/wave-1,h-1,['#d3d9d4','#137469','#c65936'][k])
+   if(h>12)text(row.a+' A　'+row.b+' B',510,y+h*.76,'#1f514a',13)
+ }
+ text('一个满波内，线性地址落入的 32 B 块',11,189)
+ for(let [i,[a,b]] of m.blocks.entries()){
+    let w=592/wave
+    rect(12+i*w,201,w-1,27,['#93472e','#e6a657','#316180','#125456','#5c9065'][a%5])
+    if(b!==a)rect(12+i*w,220,w-1,8,'#ec6658')
+ }
+ text('前 6 个起始地址　'+m.addresses.slice(0,6).join('，')+' B',12,251,'#316180',14)
+ text('驻留槽　'+l.resident+' 组 × '+l.w+' 波 / 64',12,280)
+ for(let k=0;k<64;k++)rect(12+9.25*k,294,8,31,k<l.resident*l.w?'#165365':'#d8dbd4')
+ $('stats').textContent='分支有效槽 '+pc(q.util)+'　触及 '+m.count+' 块　有效字节 '+pc(m.ratio)+'　驻留占比 '+pc(l.busy)
+ $('memo').textContent='每组 '+l.per+' 寄存器。组槽、波槽、寄存器、共享区分别允许的组数为 '+l.caps.map(v=>isFinite(v)?v:'不限').join('、')+'。'+(!l.resident?'本模型中无法驻留一个组。':'')+' 地址色按块号循环，红底表示单项跨块。'
+}
+function set(k){$('wave').value=32;$('g').value=128;$('r').value=k===3?65:64;$('s').value=0;$('kind').selectedIndex=k===1?1:0;$('bytes').value=4;$('d').value=1;$('a').value=k===2?4:0;run()}
+for(let e of document.querySelectorAll('select,input'))e.oninput=run
+;['restore','mix','offset','tight'].forEach((k,i)=>$(k).onclick=()=>set(i))
+run()
+</script></html>

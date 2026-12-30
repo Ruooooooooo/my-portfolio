@@ -1,0 +1,515 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>寻羽　·　阅片</title><style>
+:root{--red:#b53719;--paper:#f6f3eb;--ink:#15292b;--note:#56615c;--ser:'STSong','Songti SC',SimSun,serif;font:16px/1.85 'Microsoft YaHei',sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body,h1,h2,p,figure{margin:0}
+button,input,select{font:inherit;color:inherit;border:0;background:transparent;border-radius:0;cursor:pointer;padding:0;accent-color:var(--red)}
+button{min-height:42px}
+button:hover:not(:disabled){color:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+button:disabled{cursor:auto;opacity:.46}
+.primary{display:inline-block;font-size:16px;padding:10px 23px;color:#fff9ec;background:var(--red)}
+.primary:hover:not(:disabled){color:white;background:#982b11}
+h1,h2{font-family:var(--ser);text-wrap:balance;font-weight:600}
+svg{display:block}
+
+:root{--paper:#fbfaf6;--line:#c2c6bd;--blue:#186771;--note:#546361;font-size:16px}
+body{width:min(90vw,1540px);margin:auto;padding:0 0 8vh}
+a{text-decoration:none;color:var(--blue)}
+header,nav,h1,.lead,figcaption,.legend{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap}
+header{min-height:78px;border-bottom:1px solid var(--ink);justify-content:space-between;font-size:15px}
+h1{font-size:25px;gap:12px}h1 span{font-family:'Microsoft YaHei',sans-serif;font-size:16px;padding-left:14px;border-left:1px solid var(--line);line-height:1.2;font-weight:400}
+h1 svg{color:var(--red);width:35px}
+button[aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:7px}
+button,summary{color:var(--blue)}nav button{font-size:15px;min-width:34px}
+main{margin-top:clamp(24px,5vh,54px)}
+#sheets{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,23%);gap:clamp(44px,6vw,112px)}
+main>*{min-width:0}
+.lead,.legend,figcaption{justify-content:space-between;gap:6px 18px}
+.lead{margin:0 0 18px;min-height:50px}
+h2{font-size:clamp(26px,2.28vw,38px);line-height:1.5}
+h3{margin:0;font:600 23px/1.55 var(--ser)}
+#choice,#who{border-bottom:1px solid var(--line);padding:3px 6px;font-size:15px}
+#before,#after{font-size:21px}#sheets .lead nav{gap:7px}
+canvas{width:100%;display:block;height:auto;background:#102427}
+figcaption{margin-top:9px;font-size:14px}
+label,summary{cursor:pointer}input{vertical-align:-.13em;width:16px;height:16px;margin-right:8px}
+.in figcaption{justify-content:start;gap:9px 27px}figcaption nav{margin-right:auto}
+.in p,.light{color:var(--note);font-size:14px;margin-top:12px}
+aside{padding-top:6px;font-size:15px;min-width:0}
+.strip{margin-top:22px;display:grid;gap:16px}
+.strip figure{position:relative}
+.strip figcaption{position:absolute;inset:auto auto 0 0;padding:2px 11px;color:#fff2cc;background:#0f292e;font:17px/1.5 Georgia,serif}
+.strip canvas{image-rendering:pixelated}
+aside p,details p,#other{margin-top:18px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:22px;line-height:1.85}
+#empty{max-width:35em;margin:10vh auto 0;font:22px/1.95 var(--ser)}#empty p+p{font-size:17px;margin-top:18px}
+#alert{color:var(--red);overflow-wrap:anywhere}
+#alert:not(:empty){margin:11px 0}
+#name[data-mock="true"]{color:var(--red)}
+.legend{border-block:1px solid var(--line);font-size:14px;min-height:56px}
+#spread{display:grid;grid-template-columns:1.16fr 1fr;gap:clamp(32px,7vw,126px);margin:36px 0 32px}
+#spread section{min-width:0}#spread p,#review p{font-size:15px;margin:12px 0}
+#spread #headline{font:22px/1.7 var(--ser)}
+#pairs{margin:22px 0}
+.pair{display:grid;grid-template-columns:minmax(78px,25%) 1fr 42px 42px;align-items:center;gap:4px 14px;line-height:1.6;min-height:33px;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.pair span:first-child{text-align:left;overflow-wrap:anywhere;font-size:13px}
+.pair span:nth-child(3){color:var(--blue)}.pair span:nth-child(4){color:var(--red)}
+button.pair:hover,button.pair:focus-visible{background:#efefe5}
+.trace{position:relative;display:block;height:18px;background:linear-gradient(to bottom,transparent 48%,#d5d9d1 48% 52%,transparent 52%)}
+.trace i{position:absolute;top:8px;height:2px;background:#98a3a0}.trace b{position:absolute;top:4px;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:var(--blue)}.trace b+b{background:var(--paper);border:2px solid var(--red);width:14px;height:14px;top:2px}.trace b.eq{background:var(--blue)}
+.scale{display:flex;justify-content:space-between;color:var(--note);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums;margin:14px 0 19px}
+td,th{padding:7px 3px;border-bottom:1px solid #d7dacf;text-align:right;font-weight:400}
+td:first-child,th:first-child{text-align:left}th{color:var(--note)}
+#review{border-top:1px solid var(--ink);padding-top:20px}
+#allTrials{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;grid-auto-flow:column;grid-template-rows:repeat(10,1fr)}
+#allTrials button{display:grid;grid-template-columns:1fr 1fr 1.5fr 1.45fr;gap:6px;align-items:center;font-size:14px;min-height:40px;text-align:left;border-bottom:1px solid #d7dacf;font-variant-numeric:tabular-nums;color:var(--ink)}
+#allTrials button:hover{background:#eeeee1}#allTrials button em{font-style:normal;text-align:right}
+#allTrials .bad span:nth-child(3){color:var(--red)}
+#breaks{color:var(--note)}#forget,#remove{color:var(--red)}
+@media(max-width:1024px){body{width:93%}#sheets{gap:28px;grid-template-columns:minmax(0,1fr) 23%}nav{gap:12px}#spread{gap:36px}.pair{gap:6px}#allTrials{gap:0 26px}}
+@media(max-width:832px){body{width:91%}#sheets,#spread{display:block}aside{margin-top:26px}#spread section+section{margin-top:30px}#allTrials{display:block}#allTrials button{width:100%}#sheets .strip{grid-template-columns:1fr 1fr;margin:13px 0}.lead{margin-bottom:12px}main{margin-top:20px}header{min-height:60px}header h1{font-size:21px;gap:7px}h1 svg{width:29px}.legend{padding:7px 0}#empty{font-size:19px}.pair{grid-template-columns:minmax(76px,24%) 1fr 38px 38px;min-height:39px}.pair span:first-child{font-size:12px}h3{font-size:21px}.strip figcaption{font-size:14px;padding:1px 6px}}
+@media(max-width:610px){header{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 0 0}header a{grid-row:1;grid-column:2;font-size:14px}header nav{grid-row:2;grid-column:1/-1;gap:25px}.lead{gap:4px 13px}.lead h2{font-size:22px}#sheets .lead h2{font-size:20px}#sheets .lead nav{gap:2px}#choice{font-size:14px;padding:2px 0}#before,#after{min-width:22px}.in figcaption{gap:2px 14px}nav button{font-size:14px}.primary{padding:6px 14px}#spread #headline{font-size:19px}.pair{gap:6px}#allTrials button{min-height:44px}#lab nav{gap:19px}#review .lead nav{width:100%;justify-content:space-between}#who{max-width:65%}#sheets aside{margin-top:17px}#sheets .strip{gap:8px}#sheets main{margin-top:11px}}
+
+</style></head><body>
+<header>
+ <h1><svg viewBox="0 0 166 135" fill="currentColor" aria-hidden="true"><path d="M5 129Q64 61 141 22Q103 39 74 56L103 29Q125 15 159 7L141 37L119 40L137 43L112 67L77 66L99 75L77 86L53 81Q42 91 5 129Z"/><path d="M44 78L51 47L64 34L60 57L76 26L99 19L74 53Z" opacity=".86"/><path d="M46 88L72 91L52 97Z"/></svg>寻羽<span>阅片</span></h1>
+ <nav><button id="plates" aria-pressed="true">底片对照</button><button id="summary" aria-pressed="false">读记录</button></nav>
+ <a href="寻羽.html">去试两张　↗</a>
+</header>
+<main id="sheets">
+ <section class="in">
+   <div class="lead">
+     <h2 id="caption">红羽的横向宽度</h2>
+     <nav><button id="before" aria-label="上一张">←</button><select id="choice" aria-label="底片编号"></select><button id="after" aria-label="下一张">→</button></nav>
+   </div>
+   <figure>
+    <canvas id="large" width="1280" height="720" aria-label="同一画面中的两种宽度"></canvas>
+    <figcaption><nav><button id="A" aria-pressed="true">A　原宽</button><button id="B" aria-pressed="false">B　两倍宽</button></nav>
+      <label><input type="checkbox" id="zone">看判定框</label><label id="clickHelp" hidden><input id="taps" type="checkbox" checked>看本版落点</label>
+    </figcaption>
+   </figure>
+   <p id="caption2" aria-live="polite"></p>
+   <button id="return" hidden>←　回到这份记录</button>
+ </section>
+ <aside>
+  <h3>镜框上沿</h3>
+  <div class="strip">
+   <figure><canvas id="partA" width="128" height="80"></canvas><figcaption>A</figcaption></figure>
+   <figure><canvas id="partB" width="128" height="80"></canvas><figcaption>B</figcaption></figure>
+  </div>
+  <p id="condition"></p>
+  <details><summary>怎样做这对图</summary>
+   <p>用《照归》的镜件，拿掉底座上的独有装饰。只把红羽、羽轴的局部 X 坐标乘二。相机、光线、角度和时刻锁定。倒影和投影也会跟着变化。</p>
+   <p>原图 1280 × 720，点中区为 112 × 100 像素。比较阈值为 RGB 三个字节差的绝对值均值达到 8。图像差只能帮你找检查的位置。</p>
+  </details>
+ </aside>
+</main>
+<main id="lab" hidden>
+ <div class="lead line"><h2 id="name">看一次找图记录</h2>
+  <nav><button id="sample">读模拟样本</button><button class="primary" id="read">读本地记录　↑</button><input type="file" id="files" accept=".json" multiple hidden></nav>
+ </div>
+ <p id="alert" role="alert"></p>
+ <article id="empty">
+   <p>同一人各看十张 A、十张 B。你觉得，哪一版会让人更常在两秒内点对？先试着预测，再读模拟样本核对计算。</p>
+   <p>已有测试文件，可以一次读入多份，也能分批追加。只接收寻羽导出的原始 JSON。演算示例要与实际采集分开。所有文件只在本页临时使用。</p>
+ </article>
+ <section id="ledger" hidden>
+   <div class="legend"><p id="batch"></p><nav><button id="report">存汇总　↓</button><button id="forget">清空</button></nav></div>
+   <div id="spread">
+    <section>
+     <h3>两秒内首次点对</h3>
+     <p id="headline"></p>
+     <div id="pairs"></div>
+     <p id="breaks"></p>
+    </section>
+    <section>
+     <h3>结果怎么来的</h3>
+     <div id="counts"></div>
+     <p id="rt"></p>
+     <p id="random"></p>
+     <details><summary>换一种处理方式</summary><div id="cut"></div><p id="other"></p></details>
+    </section>
+   </div>
+   <section id="review">
+    <div class="lead"><h3>逐张回看</h3><nav><select id="who" aria-label="研究编号"></select><button id="remove">移除本份</button></nav></div>
+    <p id="quality"></p><div id="allTrials"></div>
+    <p class="light">点击一行可以回到当时的画面。金圈是当前记录的落点，白点是同版其余记录的落点。标记不代表视线位置。</p>
+   </section>
+ </section>
+</main>
+<script>
+// JSON.parse 先核语法；核对原文中每个对象的键，拒收重复与转义别名。
+// 此接口只给本册定长整数配置。遇有小数、指数或超出安全范围的数拒收。
+function plainTable(s,cap=35000,depth=24) {
+ if(typeof s!=='string'||s.length>cap)throw Error('需 '+cap+' 字符以内的 JSON')
+ s=s.replace(/^\uFEFF/,'')
+ const tree=JSON.parse(s)
+ let stack=[]
+ let tokens=/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?|[{}[\]]/g,m
+ while((m=tokens.exec(s))){
+  let t=m[0],offset=m.index
+  if(t==='{'||t==='['){
+   stack.push(t==='{'?new Set():null)
+   if(stack.length>depth)throw Error('层级超过 '+depth)
+  }else if(t==='}'||t===']')stack.pop()
+  else if(t.startsWith('"')){
+    if(!/^\s*:/.test(s.slice(tokens.lastIndex)))continue
+    const key=JSON.parse(t),scope=stack[stack.length-1]
+    if(scope.has(key))throw Error('重复字段 '+key.slice(0,42)+'，偏移 '+offset)
+    scope.add(key)
+  }else if(!/^-?\d+$/.test(t)||!Number.isSafeInteger(Number(t)))throw Error('请用安全的十进制整数，偏移 '+offset)
+ }
+ return tree
+}
+function exactFields(v,fields,at){
+ if(!v||Array.isArray(v)||typeof v!=='object')throw Error(at+' 需要对象')
+ const names=fields.split(' ')
+ for(let k of names)if(!Object.prototype.hasOwnProperty.call(v,k))throw Error(at+' 缺少字段 '+k)
+ for(let k of Object.keys(v))if(!names.includes(k))throw Error(at+' 未知字段 '+k.slice(0,40))
+}
+
+
+const sheets=[{"code":"q0","t":0,"s":800,"nodes":[[1,0],[3,1],[3,2],[0,1],[0,0],[4,1],[2,2],[1,1],[2,1],[3,0]],"hits":3,"lit":true,"aim":4,"points":[[514,241],[777,343],[789,464],[367,343],[387,241],[913,343],[640,464],[503,343],[640,343],[766,241]],"stamp":1.22,"x0":325,"y0":195,"w":113,"h":144,"count":1606,"strong":922,"roi":645,"sum":45976,"extent":[[38,40],[38,46]]},{"code":"q1","t":1,"s":145,"nodes":[[3,0],[4,2],[0,2],[3,1],[1,2],[2,2],[2,0],[0,1],[1,0],[0,0]],"hits":2,"lit":false,"aim":1,"points":[[766,241],[937,464],[343,464],[777,343],[491,464],[640,464],[640,241],[367,343],[514,241],[387,241]],"stamp":1.5899999999999999,"x0":866,"y0":416,"w":107,"h":164,"count":1396,"strong":955,"roi":800,"sum":49139,"extent":[[37,45],[37,48]]},{"code":"q2","t":2,"s":920,"nodes":[[3,0],[4,0],[1,0],[0,2],[3,1],[2,0],[3,2],[4,1],[1,2],[0,0]],"hits":5,"lit":false,"aim":1,"points":[[766,241],[893,241],[514,241],[343,464],[777,343],[640,241],[789,464],[913,343],[491,464],[387,241]],"stamp":1.96,"x0":852,"y0":195,"w":70,"h":161,"count":997,"strong":432,"roi":404,"sum":29040,"extent":[[31,40],[31,46]]},{"code":"q3","t":3,"s":216,"nodes":[[3,1],[0,1],[1,0],[2,0],[4,2],[1,2],[4,1],[0,0],[3,0],[3,2]],"hits":2,"lit":true,"aim":1,"points":[[777,343],[367,343],[514,241],[640,241],[937,464],[491,464],[913,343],[387,241],[766,241],[789,464]],"stamp":2.33,"x0":297,"y0":296,"w":128,"h":154,"count":1889,"strong":1147,"roi":750,"sum":54374,"extent":[[42,43],[42,47]]},{"code":"q4","t":4,"s":741,"nodes":[[2,1],[4,0],[1,2],[4,1],[1,1],[3,2],[0,1],[2,0],[0,2],[1,0]],"hits":2,"lit":false,"aim":2,"points":[[640,343],[893,241],[491,464],[913,343],[503,343],[789,464],[367,343],[640,241],[343,464],[514,241]],"stamp":2.7,"x0":415,"y0":420,"w":116,"h":167,"count":1760,"strong":1266,"roi":662,"sum":56042,"extent":[[35,45],[35,45]]},{"code":"q5","t":5,"s":765,"nodes":[[3,1],[2,0],[1,2],[1,0],[3,0],[0,0],[0,1],[4,0],[2,1],[0,2]],"hits":3,"lit":false,"aim":4,"points":[[777,343],[640,241],[491,464],[514,241],[766,241],[387,241],[367,343],[893,241],[640,343],[343,464]],"stamp":3.0700000000000003,"x0":732,"y0":201,"w":62,"h":144,"count":777,"strong":519,"roi":482,"sum":37275,"extent":[[34,40],[34,40]]},{"code":"q6","t":6,"s":429,"nodes":[[0,1],[4,1],[3,0],[1,1],[0,2],[0,0],[2,0],[3,1],[1,2],[1,0]],"hits":2,"lit":true,"aim":4,"points":[[367,343],[913,343],[766,241],[503,343],[343,464],[387,241],[640,241],[777,343],[491,464],[514,241]],"stamp":3.4399999999999995,"x0":269,"y0":416,"w":140,"h":164,"count":2062,"strong":1349,"roi":933,"sum":66010,"extent":[[47,45],[47,48]]},{"code":"q7","t":7,"s":5,"nodes":[[1,2],[3,2],[0,1],[2,2],[0,0],[1,0],[1,1],[3,1],[0,2],[4,1]],"hits":2,"lit":false,"aim":9,"points":[[491,464],[789,464],[367,343],[640,464],[387,241],[514,241],[503,343],[777,343],[343,464],[913,343]],"stamp":3.8099999999999996,"x0":848,"y0":296,"w":97,"h":154,"count":1249,"strong":703,"roi":600,"sum":37686,"extent":[[33,43],[33,47]]},{"code":"q8","t":8,"s":163,"nodes":[[3,0],[1,2],[4,1],[1,0],[2,2],[3,2],[1,1],[0,2],[3,1],[4,2]],"hits":7,"lit":true,"aim":3,"points":[[766,241],[491,464],[913,343],[514,241],[640,464],[789,464],[503,343],[343,464],[777,343],[937,464]],"stamp":4.18,"x0":451,"y0":195,"w":101,"h":144,"count":1117,"strong":754,"roi":632,"sum":41192,"extent":[[34,40],[34,46]]},{"code":"q9","t":9,"s":751,"nodes":[[0,2],[3,2],[1,0],[2,1],[3,0],[2,0],[2,2],[0,0],[4,1],[4,2]],"hits":3,"lit":true,"aim":1,"points":[[343,464],[789,464],[514,241],[640,343],[766,241],[640,241],[640,464],[387,241],[913,343],[937,464]],"stamp":4.55,"x0":705,"y0":420,"w":118,"h":167,"count":2002,"strong":1511,"roi":883,"sum":74626,"extent":[[41,45],[41,45]]},{"code":"q10","t":0,"s":922,"nodes":[[0,1],[4,1],[3,1],[2,0],[1,0],[0,0],[4,2],[4,0],[3,0],[2,2]],"hits":3,"lit":true,"aim":5,"points":[[367,343],[913,343],[777,343],[640,241],[514,241],[387,241],[937,464],[893,241],[766,241],[640,464]],"stamp":5.659999999999999,"x0":325,"y0":195,"w":115,"h":144,"count":1330,"strong":809,"roi":646,"sum":44145,"extent":[[38,40],[38,46]]},{"code":"q11","t":1,"s":33,"nodes":[[1,2],[2,2],[4,2],[1,0],[3,1],[2,1],[4,1],[0,1],[0,0],[3,2]],"hits":3,"lit":false,"aim":2,"points":[[491,464],[640,464],[937,464],[514,241],[777,343],[640,343],[913,343],[367,343],[387,241],[789,464]],"stamp":6.029999999999999,"x0":866,"y0":416,"w":107,"h":164,"count":1271,"strong":915,"roi":798,"sum":48252,"extent":[[37,45],[37,48]]},{"code":"q12","t":2,"s":93,"nodes":[[3,0],[4,2],[2,2],[0,2],[2,1],[2,0],[0,0],[3,2],[4,0],[3,1]],"hits":4,"lit":false,"aim":8,"points":[[766,241],[937,464],[640,464],[343,464],[640,343],[640,241],[387,241],[789,464],[893,241],[777,343]],"stamp":6.3999999999999995,"x0":853,"y0":195,"w":69,"h":153,"count":850,"strong":413,"roi":406,"sum":28423,"extent":[[31,40],[31,46]]},{"code":"q13","t":3,"s":79,"nodes":[[3,1],[0,0],[3,2],[3,0],[1,1],[0,1],[0,2],[4,2],[2,2],[1,0]],"hits":2,"lit":true,"aim":5,"points":[[777,343],[387,241],[789,464],[766,241],[503,343],[367,343],[343,464],[937,464],[640,464],[514,241]],"stamp":6.77,"x0":297,"y0":296,"w":128,"h":154,"count":1966,"strong":1205,"roi":749,"sum":56506,"extent":[[42,43],[42,47]]},{"code":"q14","t":4,"s":891,"nodes":[[3,2],[1,0],[2,1],[0,0],[4,2],[1,2],[2,0],[0,2],[4,0],[3,1]],"hits":3,"lit":false,"aim":5,"points":[[789,464],[514,241],[640,343],[387,241],[937,464],[491,464],[640,241],[343,464],[893,241],[777,343]],"stamp":7.14,"x0":415,"y0":420,"w":117,"h":167,"count":1874,"strong":1423,"roi":663,"sum":59564,"extent":[[35,45],[35,45]]},{"code":"q15","t":5,"s":713,"nodes":[[2,0],[1,0],[4,0],[0,0],[1,1],[1,2],[2,1],[3,0],[4,2],[2,2]],"hits":4,"lit":false,"aim":7,"points":[[640,241],[514,241],[893,241],[387,241],[503,343],[491,464],[640,343],[766,241],[937,464],[640,464]],"stamp":7.51,"x0":732,"y0":201,"w":62,"h":152,"count":1026,"strong":544,"roi":481,"sum":38143,"extent":[[34,40],[34,40]]},{"code":"q16","t":6,"s":853,"nodes":[[4,0],[1,2],[4,1],[1,0],[1,1],[2,1],[0,1],[0,2],[3,2],[3,0]],"hits":2,"lit":true,"aim":7,"points":[[893,241],[491,464],[913,343],[514,241],[503,343],[640,343],[367,343],[343,464],[789,464],[766,241]],"stamp":7.88,"x0":269,"y0":416,"w":141,"h":164,"count":2112,"strong":1253,"roi":886,"sum":63974,"extent":[[47,45],[47,48]]},{"code":"q17","t":7,"s":422,"nodes":[[2,1],[0,1],[2,2],[1,2],[4,1],[2,0],[0,2],[3,2],[4,0],[1,0]],"hits":2,"lit":false,"aim":4,"points":[[640,343],[367,343],[640,464],[491,464],[913,343],[640,241],[343,464],[789,464],[893,241],[514,241]],"stamp":8.25,"x0":847,"y0":296,"w":98,"h":154,"count":1247,"strong":707,"roi":600,"sum":38192,"extent":[[33,43],[33,47]]},{"code":"q18","t":8,"s":644,"nodes":[[1,0],[3,2],[0,2],[2,1],[4,1],[1,2],[0,0],[2,2],[3,1],[2,0]],"hits":7,"lit":true,"aim":0,"points":[[514,241],[789,464],[343,464],[640,343],[913,343],[491,464],[387,241],[640,464],[777,343],[640,241]],"stamp":8.620000000000001,"x0":451,"y0":195,"w":99,"h":148,"count":1370,"strong":813,"roi":642,"sum":40915,"extent":[[34,40],[34,46]]},{"code":"q19","t":9,"s":1003,"nodes":[[3,2],[0,1],[4,1],[3,0],[1,0],[0,2],[1,1],[0,0],[2,1],[3,1]],"hits":3,"lit":true,"aim":0,"points":[[789,464],[367,343],[913,343],[766,241],[514,241],[343,464],[503,343],[387,241],[640,343],[777,343]],"stamp":8.99,"x0":705,"y0":420,"w":118,"h":167,"count":2099,"strong":1566,"roi":881,"sum":76043,"extent":[[41,45],[41,45]]},{"code":"p0","t":10,"s":813,"nodes":[[2,2],[4,2],[0,2],[3,0],[2,1],[1,1],[0,0],[4,1],[1,2],[2,0]],"hits":3,"lit":false,"aim":4,"points":[[640,464],[937,464],[343,464],[766,241],[640,343],[503,343],[387,241],[913,343],[491,464],[640,241]],"stamp":4.92,"x0":573,"y0":296,"w":91,"h":154,"count":1338,"strong":882,"roi":760,"sum":50367,"extent":[[32,43],[32,47]]},{"code":"p1","t":11,"s":451,"nodes":[[0,2],[2,0],[4,0],[2,2],[1,1],[3,2],[1,0],[3,0],[1,2],[2,1]],"hits":2,"lit":false,"aim":1,"points":[[343,464],[640,241],[893,241],[640,464],[503,343],[789,464],[514,241],[766,241],[491,464],[640,343]],"stamp":5.29,"x0":572,"y0":201,"w":90,"h":143,"count":1277,"strong":928,"roi":516,"sum":39959,"extent":[[30,40],[30,40]]}]
+const Study=(()=>{
+ const plan='plume/1', limit=4000, early=2000, size=[1024,576]
+ const order=[2,4,0,9,8,7,3,6,1,5,19,12,17,14,13,11,15,18,16,10],sides='ABAABBABBABBAABABAAB'
+ function list(group){
+   let a=order.map((item,j)=>({code:'q'+item,side:'AB'[Number(sides[j]==='B')^(group&1)]}))
+   return group<2?a:a.reverse()
+ }
+ const practice=g=>[0,1].map(i=>({code:'p'+i,side:'AB'[i]}))
+ const check=(a,msg)=>{if(!a)throw Error(msg)}
+ const int=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b
+ const scene=code=>sheets.find(r=>r.code===code)
+ function hit(code,x,y){
+    return scene(code).points.findIndex(([a,b])=>x>=a-56&&x<a+56&&y>=b-50&&y<b+50)
+ }
+ const stop=['hidden','focus','resize','clock','device']
+ function decode(v){
+    exactFields(v,'plan key kind group width height trials','记录')
+    check(v.plan===plan&&int(v.group,0,3),'计划号或序列不合')
+    check(v.width===size[0]&&v.height===size[1],'画幅不一致')
+    check(['sample','session'].includes(v.kind),'缺少采集类型')
+    check(typeof v.key==='string'&&(v.kind==='sample'?/^SIM[0-9]{3}$/:/^R[0-9A-F]{12}$/).test(v.key),'研究号格式不合')
+    check(Array.isArray(v.trials)&&v.trials.length===order.length,'缺失正式轮次，不能列入')
+    const script=list(v.group)
+    const trials=v.trials.map((q,k)=>{
+       const label='第 '+(k+1)+' 轮'
+       exactFields(q,'code side event x y ms',label)
+       check(q.code===script[k].code&&q.side===script[k].side,label+' 与序列表不合')
+       let clean=!stop.includes(q.event)
+       if(q.event==='tap'){
+          check(int(q.ms,0,limit-1)&&int(q.x,0,1279)&&int(q.y,0,719),label+' 点击越界')
+       }else{
+          check(q.event==='late'||!clean,label+' 类型无效')
+          check(q.x===null&&q.y===null&&q.ms===(clean?limit:null),label+' 缺测标记有误')
+       }
+       const spec=scene(q.code),chosen=q.event==='tap'?hit(q.code,q.x,q.y):-1
+       const good=chosen===spec.aim,fast=good&&q.ms<=early
+       return {...q,chosen,aim:spec.aim,t:spec.t,good,fast,clean,lit:spec.lit,k}
+    })
+    return {...v,trials}
+ }
+ function parse(text){return decode(plainTable(text,36000,6))}
+ const sum=a=>a.reduce((v,z)=>v+Number(z),0)
+ const mean=a=>a.length?sum(a)/a.length:null
+ function median(a){
+   if(!a.length)return null
+   let q=a.slice().sort((a,b)=>a-b),h=Math.floor(q.length/2)
+   return q.length%2?q[h]:(q[h-1]+q[h])*.5
+ }
+ function profile(rows){
+   let hit=rows.filter(t=>t.good),lost=rows.filter(t=>t.event==='late'),bad=rows.filter(t=>t.event==='tap'&&!t.good)
+   return {n:rows.length,fast:sum(rows.map(t=>t.fast)),good:hit.length,wrong:bad.length,late:lost.length,elsewhere:bad.filter(t=>t.chosen<0).length,mid:median(hit.map(t=>t.ms))}
+ }
+ function one(o){
+   const halves=['A','B'].map(j=>profile(o.trials.filter(t=>t.side===j)))
+   const [A,B]=halves
+   const bIndex=o.trials.filter(t=>!t.clean).map(t=>[t.k+1,t.event])
+   return {key:o.key,group:o.group,A,B,excluded:bIndex.length>0,bIndex,d:B.fast-A.fast,med:B.mid===null||A.mid===null?null:B.mid-A.mid}
+ }
+ // 完整研究号整体换 A、B。对两侧和的分布做离散卷积，不需要生成 2^n 个数组。
+ function flip(d){
+    if(!d.length)return null
+    let x=[1],radius=0
+    for(let v of d){
+       let w=Math.abs(v)
+       if(!w)continue
+       let next=new Float64Array(x.length+2*w)
+       for(let k=0;k<x.length;k++){next[k]+=.5*x[k];next[k+2*w]+=.5*x[k]}
+       radius+=w;x=next
+    }
+    const observed=Math.abs(sum(d))
+    if(!observed)return 1
+    let p=0
+    for(let i=0;i<x.length;i++)if(Math.abs(i-radius)>=observed)p+=x[i]
+    return Math.min(1,p)
+ }
+ function describe(rows){
+    check(rows.length<=500,'分批工具仅容纳 500 份')
+    const ids=new Set()
+    for(let r of rows){
+       check(!ids.has(r.key),'重复研究号 '+r.key+'，整批保留原状')
+       ids.add(r.key)
+       check(r.kind===rows[0].kind,'演示与现场记录不能合并')
+    }
+    const pairs=rows.map(one),included=pairs.filter(q=>!q.excluded),ok=rows.filter((q,j)=>!pairs[j].excluded)
+    const all=ok.flatMap(q=>q.trials),d=included.map(o=>o.d),rt=included.filter(o=>o.med!==null).map(o=>o.med)
+    const summarise=(q,k)=>profile(q.filter(t=>t.side===k))
+    const partial=rows.flatMap(o=>{
+       let bad=new Set(o.trials.filter(t=>!t.clean).map(t=>t.t))
+       return o.trials.filter(t=>!bad.has(t.t))
+    })
+    const sub=q=>{let A=summarise(q,'A'),B=summarise(q,'B')
+       return {A,B,pp:A.n&&B.n?100*(B.fast/B.n-A.fast/A.n):null}}
+    return {plan,kind:rows[0]?.kind||null,n:included.length,count:rows.length,excluded:pairs.length-included.length,
+       orderBalance:[0,1,2,3].map(j=>included.filter(p=>p.group===j).length),
+       pairs,primary:sub(all),p:flip(d),medDiff:median(rt),rtN:rt.length,
+       direction:[d.filter(x=>x>0).length,d.filter(x=>x===0).length,d.filter(x=>x<0).length],
+       first:sub(all.filter(t=>t.k<10)),last:sub(all.filter(t=>t.k>=10)),lit:sub(all.filter(t=>t.lit)),unlit:sub(all.filter(t=>!t.lit)),sensitivity:sub(partial)}
+ }
+ function make(group,key,kind,trials){return {plan,key,kind,group,width:size[0],height:size[1],trials}}
+ const noentry=(q,event)=>({...q,event,x:null,y:null,ms:event==='late'?limit:null})
+ return {plan,limit,early,size,list,practice,scene,hit,check,decode,parse,sum,mean,median,profile,one,flip,describe,make,noentry}
+})()
+if(typeof module!=='undefined')module.exports=Study
+const $=id=>document.getElementById(id)
+function offer(name,data,mime='application/json'){
+ let url=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:mime+';charset=utf-8'})),a=document.createElement('a')
+ a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2500)
+}
+function keepShot(element,name){
+ let a=document.createElement('a');a.download=name+'.png';a.href=element.toDataURL('image/png');a.click()
+}
+async function photograph(q){
+ const image=async key=>{
+   const sheet=new Image()
+   sheet.src='P37/Frames/'+q.code+key+'.png'
+   await sheet.decode()
+   return sheet
+ }
+ const info=Study.scene(q.code)
+ const [main,part]=await Promise.all([image('A'),q.side==='B'?image('D'):null])
+ if(main.naturalWidth!==1280||main.naturalHeight!==720||part&&(part.naturalWidth!==info.w||part.naturalHeight!==info.h))throw Error('底片尺寸有误')
+ const out=document.createElement('canvas')
+ out.width=1280;out.height=720
+ const c=out.getContext('2d',{alpha:false})
+ c.drawImage(main,0,0)
+ if(part)c.drawImage(part,info.x0,info.y0)
+ return out
+}
+// 以下人为设计了好坏两类反例以检验算法。没有让任何人参与。
+function rehearsal(){
+   const S=Study
+   const targets=[[5,8],[7,9],[8,6],[5,8],[7,7],[7,9],[6,9],[7,8],[7,6],[6,8],[9,8],[5,7],[3,8]]
+   return targets.map(([a,b],i)=>{
+      const group=i%4
+      let ix={A:0,B:0}
+      let trials=S.list(group).map((q,k)=>{
+        let n=ix[q.side]++,p=S.scene(q.code)
+        if(i===12&&[4,11].includes(k))return S.noentry(q,k===4?'hidden':'resize')
+        let fast=n<(q.side==='A'?a:b),wrong=!fast&&n%4===1
+        if(!fast&&n%4===0)return S.noentry(q,'late')
+        let t=wrong?(p.aim+1)%10:p.aim
+        const [x,y]=p.points[t],d=37*i+67*k+153
+        return {...q,event:'tap',x:x+d%37-18,y:y+d%33-16,ms:(fast?721:2021)+d%1149}
+      })
+      return S.make(group,'SIM'+String(i+1).padStart(3,'0'),'sample',trials)
+   })
+}
+const S=Study
+const num=(v,k=1)=>v==null?'—':v.toFixed(k).replace(/\.0$/,'')
+const sign=v=>v===null?'—':(v>0?'+':'')+num(v)
+const pc=v=>v.n?num(v.fast*100/v.n)+'%':'—'
+const fmt=(x,n=2)=>String(x).padStart(n,'0')
+const sceneTitle=code=>fmt(+code.slice(1)+1)
+const cause={late:'超时',clock:'时钟停顿',resize:'窗口变动',focus:'失焦',hidden:'切出',device:'换设备'}
+const node=(tag,s,cls='')=>{let q=document.createElement(tag);q.textContent=s;q.className=cls;return q}
+let version='A',frames=null,ticket=0,collection=[],sheet='q0',picked='',loading=false,mode='plates',rolling=0
+function table(id,content){
+ let t=document.createElement('table')
+ for(let [j,row] of content.entries()){
+    let tr=document.createElement('tr')
+    for(let s of row)tr.append(node(j?'td':'th',s))
+    t.append(tr)
+ }
+ $(id).replaceChildren(t)
+}
+function switchTo(kind){
+ mode=kind
+ $('plates').setAttribute('aria-pressed',String(kind==='plates'))
+ $('summary').setAttribute('aria-pressed',String(kind!=='plates'))
+ $('sheets').hidden=kind!=='plates';$('lab').hidden=kind==='plates'
+ window.scrollTo(0,0)
+}
+function paint(){
+ for(let key of ['A','B'])$(key).setAttribute('aria-pressed',String(key===version))
+ if(!frames)return
+ const spec=S.scene(sheet),[x,y]=spec.points[spec.aim]
+ const ctx=$('large').getContext('2d')
+ ctx.drawImage(frames[version],0,0)
+ if($('zone').checked)spec.points.forEach(([u,v],k)=>{
+     ctx.lineWidth=k===spec.aim?4:2
+     ctx.strokeStyle=k===spec.aim?'#ffcf6f':'#fff9e8'
+     ctx.strokeRect(u-56,v-50,112,100)
+ })
+ const rows=collection.map(q=>({key:q.key,z:q.trials.find(r=>r.code===sheet&&r.side===version)})).filter(q=>q.z)
+ rows.sort((a,b)=>Number(a.key===picked)-Number(b.key===picked))
+ let marks=0
+ if($('taps').checked)for(let {key,z} of rows){
+    if(z.event!=='tap')continue
+    marks++
+    const chosen=key===picked
+    ctx.beginPath()
+    ctx.arc(z.x,z.y,chosen?13:5,0,2*Math.PI)
+    ctx.strokeStyle='#193033';ctx.lineWidth=chosen?6:2;ctx.stroke()
+    if(!chosen){ctx.fillStyle='#fffae6';ctx.fill()}
+    else{ctx.strokeStyle='#ffd073';ctx.lineWidth=4;ctx.stroke()}
+ }
+ for(let k of ['A','B']){
+   let sub=$('part'+k).getContext('2d')
+   sub.drawImage(frames[k],x-64,y-63,128,80,0,0,128,80)
+ }
+ $('caption2').textContent='第 '+sceneTitle(sheet)+' 张　'+(spec.lit?'光穿过目标':'光没有穿过目标')+'。'+(collection.length?(collection[0].kind==='sample'?'模拟数据。':'')+'本版共有 '+rows.length+' 轮，包括中断。'+($('taps').checked?'正在显示 '+marks+' 个落点。':''):'点 A、B 换图，也可以用左右键翻页。')
+ $('condition').textContent='这对画面有 '+spec.strong+' 个像素的颜色变化达到阈值，其中 '+spec.roi+' 个在目标框内。'+(spec.strong>spec.roi?'框外的变化可以去水面和投影里找。':'')
+}
+async function choose(code=sheet,v=version){
+ let n=++ticket
+ version=v;sheet=code;$('choice').value=code
+ frames=null;paint()
+ $('large').getContext('2d').clearRect(0,0,1280,720)
+ $('caption2').textContent='正在取第 '+sceneTitle(code)+' 张底片。'
+ try{
+   let [A,B]=await Promise.all(['A','B'].map(side=>photograph({code,side})))
+   if(n!==ticket)return
+   frames={A,B};paint()
+ }catch(e){if(n===ticket)$('caption2').textContent='请检查同目录的 P37/Frames 底片夹。'}
+}
+function page(delta){choose('q'+((Number(sheet.slice(1))+delta+20)%20))}
+function inspect(key,jump=false){
+ let q=collection.find(q=>q.key===key)
+ if(!q)return
+ picked=key
+ $('who').value=key
+ const p=S.one(q)
+ $('quality').textContent=(q.kind==='sample'?'模拟记录　':'')+'序列 '+(q.group+1)+'　'+(p.excluded?'有中断，不纳入主分析。':'A、B 两版各十次。')+'点开一张，看这次点在了哪里。'
+ const deck=$('allTrials')
+ deck.replaceChildren()
+ for(let z of q.trials){
+    let label=z.event!=='tap'?cause[z.event]:z.fast?'及时命中':z.good?'较晚命中':z.chosen>=0?'误点他镜':'点在框外'
+    let b=node('button','',z.fast?'':'bad')
+    b.append(node('span',fmt(1+z.k)+'　'+z.side),node('span','图 '+sceneTitle(z.code)),node('span',label),node('em',z.event==='tap'?z.ms+' ms':'—'))
+    b.onclick=()=>{
+       switchTo('plates');$('zone').checked=true;$('taps').checked=true;choose(z.code,z.side)
+    }
+    deck.append(b)
+ }
+ if(jump)$('review').scrollIntoView({block:'start'})
+ paint()
+}
+function graph(m){
+ const block=$('pairs')
+ block.replaceChildren()
+ const head=node('div','','pair'),scale=node('span','','scale')
+ for(let n of [0,5,10])scale.append(node('span',n))
+ head.append(node('span','编号'),scale,node('span','A ●'),node('span','B ○'));block.append(head)
+ for(let {key,A,B,excluded} of m.pairs){
+    const b=node('button','','pair')
+    b.title='回看 '+key
+    b.onclick=()=>inspect(key,true)
+    let line=node('span',excluded?'整份中断':'',excluded?'':'trace')
+    if(!excluded){
+       let link=node('i',''),left=node('b',''),right=node('b','',A.fast===B.fast?'eq':'')
+       link.style.left=10*Math.min(A.fast,B.fast)+'%'
+       link.style.width=10*Math.abs(A.fast-B.fast)+'%'
+       left.style.left=10*A.fast+'%';right.style.left=10*B.fast+'%'
+       line.append(link,left,right)
+    }
+    b.append(node('span',key),line,node('span',excluded?'—':A.fast),node('span',excluded?'—':B.fast))
+    block.append(b)
+ }
+}
+function reflect(){
+ const m=S.describe(collection),n=m.count,demo=m.kind==='sample',r=m.primary
+ $('name').textContent=demo?'模拟演算 · 没有真人数据':n?'本地记录':'看一次找图记录'
+ $('name').dataset.mock=String(demo)
+ $('empty').hidden=!!n;$('ledger').hidden=!n
+ $('sample').disabled=!!n
+ $('clickHelp').hidden=!n;$('return').hidden=!n
+ $('who').replaceChildren(...collection.map(q=>new Option(q.key,q.key)))
+ $('allTrials').replaceChildren()
+ if(!n){
+   picked='';$('pairs').replaceChildren();$('quality').textContent='';$('batch').textContent=''
+   for(let id of ['counts','rt','breaks','random','headline','cut','other'])$(id).replaceChildren()
+   paint();return
+ }
+ $('batch').textContent='读入 '+m.count+' 份　采用 '+m.n+' 份　中断 '+m.excluded+' 份　｜　四种序列各 '+m.orderBalance.join(' / ')+' 份'
+ $('headline').textContent=m.n?'B 比 A '+(r.pp===0?'没有变化':(r.pp>0?'高 ':'低 ')+num(Math.abs(r.pp))+' 个百分点')+'。':'没有可用于配对的完整记录。'
+ graph(m)
+ $('breaks').textContent='每行一份，点数是十次中的成功数。B 较高、持平、较低各 '+m.direction.join(' / ')+' 份。点击一行逐张回看。'
+ const count=[['首次落点','原宽 A','加宽 B']]
+ for(let [k,l] of [['n','总轮次'],['fast','两秒内命中'],['share','两秒内命中率'],['slow','两至四秒命中'],['wrong','误点'],['late','超时']]){
+    let read=v=>k==='share'?pc(v):k==='slow'?v.good-v.fast:v[k]
+    count.push([l,read(r.A),read(r.B)])
+ }
+ table('counts',count)
+ $('rt').textContent=m.rtN?'每份先取命中用时的中位数，再作 B 减 A。'+m.rtN+' 份可比较，差值的中位数为 '+sign(m.medDiff)+' ms。失手的轮次没有用来算速度。':'两版都有命中的记录不足，无法比较速度。'
+ const pv=m.p===null?'—':m.p<.0001?'< 0.0001':m.p.toFixed(4)
+ $('random').textContent='按整份交换两版的双侧概率为 '+pv+'。只有原始分配独立等可能、两种标记对任何一轮都无影响等条件成立时，才有这个解释。'+(demo?'这里的数据是人为构造的，只看算法。':'它不表示改动有效的概率。')
+ table('cut',[['分开查看','A','B','差值 / 百分点'],...['first','last','lit','unlit','sensitivity'].map((k,i)=>{
+    let q=m[k];return [['前十张','后十张','被照亮','未照亮','只去坏对子'][i],pc(q.A),pc(q.B),sign(q.pp)]
+ })])
+ $('other').textContent='主分析整份排除有中断的记录。最后一行只拿掉中断图及其同位置的配对图，按剩余 '+m.sensitivity.A.n+' 对计数。这会让部分人权重更高。其余分行只帮助查问题。'
+ inspect(collection.some(q=>q.key===picked)?picked:collection[0].key)
+}
+function load(next){
+ S.describe(next)
+ collection=next
+ $('alert').textContent=''
+ reflect()
+}
+for(let i=0;i<20;i++)$('choice').add(new Option(fmt(i+1)+' / 20','q'+i))
+$('choice').onchange=e=>choose(e.target.value)
+$('before').onclick=()=>page(-1);$('after').onclick=()=>page(1)
+for(let v of ['A','B'])$(v).onclick=()=>{version=v;paint()}
+$('plates').onclick=()=>switchTo('plates')
+$('summary').onclick=()=>switchTo('lab')
+$('zone').onchange=paint;$('taps').onchange=paint
+$('return').onclick=()=>{switchTo('lab');inspect(picked,true)}
+$('sample').onclick=()=>{if(!loading&&!collection.length)load(rehearsal().map(S.decode))}
+$('read').onclick=()=>$('files').click()
+$('files').onchange=async e=>{
+ const files=Array.from(e.target.files)
+ e.target.value=''
+ if(!files.length||loading)return
+ const marker=++rolling
+ loading=true;$('read').disabled=true
+ try{
+    S.check(files.length+collection.length<=500,'一次最多查看 500 份')
+    const part=[]
+    for(let [i,f] of files.entries()){
+       if(marker!==rolling)return
+       try{
+          S.check(f.size<=48000,'超出大小上限')
+          part.push(S.parse(await f.text()))
+       }catch(err){throw Error('文件 '+(i+1)+'　'+err.message.slice(0,128))}
+    }
+    if(marker===rolling)load(collection.concat(part))
+ }catch(err){if(marker===rolling)$('alert').textContent='这批没有加入。'+err.message}
+ finally{loading=false;$('read').disabled=false}
+}
+$('who').onchange=e=>inspect(e.target.value)
+$('forget').onclick=()=>{rolling++;load([])}
+$('remove').onclick=()=>{rolling++;load(collection.filter(q=>q.key!==picked))}
+$('report').onclick=()=>{if(collection.length){const m=S.describe(collection);offer(m.kind==='sample'?'模拟演算-仅供校验.json':'寻羽-配对汇总.json',m)}}
+addEventListener('keydown',e=>{
+ if(mode==='plates'&&!['SELECT','INPUT'].includes(e.target.tagName)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();page(e.key==='ArrowLeft'?-1:1)}
+    if(['a','b','A','B'].includes(e.key)){version=e.key.toUpperCase();paint()}
+ }
+})
+addEventListener('pagehide',()=>{rolling++;load([])})
+choose();reflect()
+
+</script></body></html>

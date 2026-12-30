@@ -1,0 +1,3500 @@
+{
+ "total": 61104,
+ "family": [
+  {
+   "name": "暮春",
+   "values": [
+    8,
+    1,
+    7,
+    6,
+    4,
+    5
+   ],
+   "style": 0,
+   "nodes": 1957,
+   "ends": 720,
+   "best": 5,
+   "cache": 63,
+   "play": [
+    0,
+    2,
+    3,
+    5,
+    4,
+    1
+   ],
+   "score": [
+    18,
+    13
+   ]
+  },
+  {
+   "name": "暮春",
+   "values": [
+    8,
+    1,
+    7,
+    6,
+    4,
+    5
+   ],
+   "style": 1,
+   "nodes": 535,
+   "ends": 144,
+   "best": 3,
+   "cache": 97,
+   "play": [
+    2,
+    0,
+    3,
+    5,
+    4,
+    1
+   ],
+   "score": [
+    17,
+    14
+   ]
+  },
+  {
+   "name": "暮春",
+   "values": [
+    8,
+    1,
+    7,
+    6,
+    4,
+    5
+   ],
+   "style": 2,
+   "nodes": 535,
+   "ends": 144,
+   "best": 1,
+   "cache": 97,
+   "play": [
+    0,
+    4,
+    2,
+    5,
+    1,
+    3
+   ],
+   "score": [
+    16,
+    15
+   ]
+  },
+  {
+   "name": "暮春",
+   "values": [
+    8,
+    1,
+    7,
+    6,
+    4,
+    5
+   ],
+   "style": 3,
+   "nodes": 535,
+   "ends": 144,
+   "best": 3,
+   "cache": 97,
+   "play": [
+    0,
+    2,
+    5,
+    3,
+    4,
+    1
+   ],
+   "score": [
+    17,
+    14
+   ]
+  },
+  {
+   "name": "浅秋",
+   "values": [
+    8,
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "style": 0,
+   "nodes": 1957,
+   "ends": 720,
+   "best": 5,
+   "cache": 63,
+   "play": [
+    0,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "score": [
+    16,
+    11
+   ]
+  },
+  {
+   "name": "浅秋",
+   "values": [
+    8,
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "style": 1,
+   "nodes": 535,
+   "ends": 144,
+   "best": 1,
+   "cache": 97,
+   "play": [
+    4,
+    0,
+    5,
+    2,
+    1,
+    3
+   ],
+   "score": [
+    14,
+    13
+   ]
+  },
+  {
+   "name": "浅秋",
+   "values": [
+    8,
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "style": 2,
+   "nodes": 535,
+   "ends": 144,
+   "best": 5,
+   "cache": 97,
+   "play": [
+    5,
+    4,
+    0,
+    3,
+    1,
+    2
+   ],
+   "score": [
+    16,
+    11
+   ]
+  },
+  {
+   "name": "浅秋",
+   "values": [
+    8,
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "style": 3,
+   "nodes": 535,
+   "ends": 144,
+   "best": 5,
+   "cache": 97,
+   "play": [
+    0,
+    1,
+    4,
+    5,
+    2,
+    3
+   ],
+   "score": [
+    16,
+    11
+   ]
+  },
+  {
+   "name": "短夜",
+   "values": [
+    5,
+    2,
+    4,
+    6
+   ],
+   "style": 0,
+   "nodes": 65,
+   "ends": 24,
+   "best": 3,
+   "cache": 15,
+   "play": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "score": [
+    10,
+    7
+   ]
+  },
+  {
+   "name": "短夜",
+   "values": [
+    5,
+    2,
+    4,
+    6
+   ],
+   "style": 1,
+   "nodes": 29,
+   "ends": 8,
+   "best": 1,
+   "cache": 17,
+   "play": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "score": [
+    9,
+    8
+   ]
+  },
+  {
+   "name": "短夜",
+   "values": [
+    5,
+    2,
+    4,
+    6
+   ],
+   "style": 2,
+   "nodes": 29,
+   "ends": 8,
+   "best": 3,
+   "cache": 17,
+   "play": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "score": [
+    10,
+    7
+   ]
+  },
+  {
+   "name": "短夜",
+   "values": [
+    5,
+    2,
+    4,
+    6
+   ],
+   "style": 3,
+   "nodes": 29,
+   "ends": 8,
+   "best": 1,
+   "cache": 17,
+   "play": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "score": [
+    9,
+    8
+   ]
+  },
+  {
+   "name": "长夏",
+   "values": [
+    6,
+    4,
+    1,
+    8,
+    7,
+    5,
+    2,
+    3
+   ],
+   "style": 0,
+   "nodes": 109601,
+   "ends": 40320,
+   "best": 4,
+   "cache": 255,
+   "play": [
+    3,
+    4,
+    0,
+    5,
+    1,
+    7,
+    6,
+    2
+   ],
+   "score": [
+    20,
+    16
+   ]
+  },
+  {
+   "name": "长夏",
+   "values": [
+    6,
+    4,
+    1,
+    8,
+    7,
+    5,
+    2,
+    3
+   ],
+   "style": 1,
+   "nodes": 21417,
+   "ends": 5760,
+   "best": 4,
+   "cache": 513,
+   "play": [
+    3,
+    5,
+    4,
+    0,
+    6,
+    1,
+    7,
+    2
+   ],
+   "score": [
+    20,
+    16
+   ]
+  },
+  {
+   "name": "长夏",
+   "values": [
+    6,
+    4,
+    1,
+    8,
+    7,
+    5,
+    2,
+    3
+   ],
+   "style": 2,
+   "nodes": 21417,
+   "ends": 5760,
+   "best": 2,
+   "cache": 513,
+   "play": [
+    3,
+    5,
+    0,
+    4,
+    1,
+    7,
+    2,
+    6
+   ],
+   "score": [
+    19,
+    17
+   ]
+  },
+  {
+   "name": "长夏",
+   "values": [
+    6,
+    4,
+    1,
+    8,
+    7,
+    5,
+    2,
+    3
+   ],
+   "style": 3,
+   "nodes": 21417,
+   "ends": 5760,
+   "best": 4,
+   "cache": 513,
+   "play": [
+    3,
+    4,
+    0,
+    5,
+    1,
+    2,
+    6,
+    7
+   ],
+   "score": [
+    20,
+    16
+   ]
+  },
+  {
+   "name": "重月",
+   "values": [
+    6,
+    6,
+    3,
+    5,
+    3,
+    5
+   ],
+   "style": 0,
+   "nodes": 1957,
+   "ends": 720,
+   "best": 0,
+   "cache": 63,
+   "play": [
+    0,
+    1,
+    3,
+    5,
+    2,
+    4
+   ],
+   "score": [
+    14,
+    14
+   ]
+  },
+  {
+   "name": "重月",
+   "values": [
+    6,
+    6,
+    3,
+    5,
+    3,
+    5
+   ],
+   "style": 1,
+   "nodes": 535,
+   "ends": 144,
+   "best": 0,
+   "cache": 97,
+   "play": [
+    0,
+    5,
+    3,
+    1,
+    4,
+    2
+   ],
+   "score": [
+    14,
+    14
+   ]
+  },
+  {
+   "name": "重月",
+   "values": [
+    6,
+    6,
+    3,
+    5,
+    3,
+    5
+   ],
+   "style": 2,
+   "nodes": 535,
+   "ends": 144,
+   "best": 0,
+   "cache": 97,
+   "play": [
+    0,
+    2,
+    3,
+    1,
+    4,
+    5
+   ],
+   "score": [
+    14,
+    14
+   ]
+  },
+  {
+   "name": "重月",
+   "values": [
+    6,
+    6,
+    3,
+    5,
+    3,
+    5
+   ],
+   "style": 3,
+   "nodes": 535,
+   "ends": 144,
+   "best": 2,
+   "cache": 97,
+   "play": [
+    1,
+    3,
+    0,
+    2,
+    4,
+    5
+   ],
+   "score": [
+    15,
+    13
+   ]
+  }
+ ],
+ "sizes": {
+  "total": 120,
+  "greedyFailed": 58,
+  "greedyLost": 48,
+  "firstLoses": 0,
+  "onlyOne": 74
+ },
+ "rows": [
+  {
+   "values": [
+    8,
+    1,
+    7,
+    6,
+    4,
+    5
+   ],
+   "result": [
+    -3,
+    -7,
+    3,
+    -1,
+    -5,
+    -3
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    7,
+    6,
+    5,
+    4
+   ],
+   "result": [
+    -3,
+    -9,
+    3,
+    -1,
+    -3,
+    -5
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    7,
+    4,
+    6,
+    5
+   ],
+   "result": [
+    -1,
+    -7,
+    1,
+    -5,
+    -1,
+    -3
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    7,
+    4,
+    5,
+    6
+   ],
+   "result": [
+    -1,
+    -7,
+    1,
+    -5,
+    -3,
+    -1
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    7,
+    5,
+    6,
+    4
+   ],
+   "result": [
+    -1,
+    -9,
+    1,
+    -3,
+    -1,
+    -5
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    7,
+    5,
+    4,
+    6
+   ],
+   "result": [
+    -1,
+    -7,
+    1,
+    -3,
+    -5,
+    -1
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    6,
+    7,
+    4,
+    5
+   ],
+   "result": [
+    -3,
+    -7,
+    3,
+    1,
+    -5,
+    -3
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    6,
+    7,
+    5,
+    4
+   ],
+   "result": [
+    -3,
+    -7,
+    3,
+    1,
+    -3,
+    -5
+   ],
+   "best": [
+    "C"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    6,
+    4,
+    7,
+    5
+   ],
+   "result": [
+    1,
+    -5,
+    -1,
+    -5,
+    1,
+    -3
+   ],
+   "best": [
+    "A",
+    "E"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    6,
+    4,
+    5,
+    7
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -5,
+    -3,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    6,
+    5,
+    7,
+    4
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -3,
+    1,
+    -5
+   ],
+   "best": [
+    "A",
+    "E"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    6,
+    5,
+    4,
+    7
+   ],
+   "result": [
+    1,
+    -9,
+    -1,
+    -3,
+    -5,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    4,
+    7,
+    6,
+    5
+   ],
+   "result": [
+    -1,
+    -5,
+    1,
+    1,
+    -1,
+    -3
+   ],
+   "best": [
+    "C",
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    4,
+    7,
+    5,
+    6
+   ],
+   "result": [
+    -1,
+    -5,
+    1,
+    1,
+    -3,
+    -1
+   ],
+   "best": [
+    "C",
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    4,
+    6,
+    7,
+    5
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -1,
+    1,
+    -3
+   ],
+   "best": [
+    "A",
+    "E"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    4,
+    6,
+    5,
+    7
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -1,
+    -3,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    4,
+    5,
+    7,
+    6
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -3,
+    1,
+    -1
+   ],
+   "best": [
+    "A",
+    "E"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -3,
+    -1,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    5,
+    7,
+    6,
+    4
+   ],
+   "result": [
+    -1,
+    -7,
+    1,
+    1,
+    -1,
+    -5
+   ],
+   "best": [
+    "C",
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    5,
+    7,
+    4,
+    6
+   ],
+   "result": [
+    -1,
+    -7,
+    1,
+    1,
+    -5,
+    -1
+   ],
+   "best": [
+    "C",
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    1,
+    5,
+    6,
+    7,
+    4
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -1,
+    1,
+    -5
+   ],
+   "best": [
+    "A",
+    "E"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    5,
+    6,
+    4,
+    7
+   ],
+   "result": [
+    1,
+    -9,
+    -1,
+    -1,
+    -5,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    5,
+    4,
+    7,
+    6
+   ],
+   "result": [
+    1,
+    -5,
+    -1,
+    -5,
+    1,
+    -1
+   ],
+   "best": [
+    "A",
+    "E"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    1,
+    5,
+    4,
+    6,
+    7
+   ],
+   "result": [
+    1,
+    -7,
+    -1,
+    -5,
+    -1,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    1,
+    6,
+    4,
+    5
+   ],
+   "result": [
+    1,
+    1,
+    -7,
+    -1,
+    -5,
+    -3
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    1,
+    6,
+    5,
+    4
+   ],
+   "result": [
+    1,
+    1,
+    -9,
+    -1,
+    -3,
+    -5
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    1,
+    4,
+    6,
+    5
+   ],
+   "result": [
+    1,
+    1,
+    -7,
+    -1,
+    -1,
+    -3
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    1,
+    4,
+    5,
+    6
+   ],
+   "result": [
+    1,
+    1,
+    -7,
+    -1,
+    -3,
+    -1
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    1,
+    5,
+    6,
+    4
+   ],
+   "result": [
+    1,
+    1,
+    -9,
+    -1,
+    -1,
+    -5
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    1,
+    5,
+    4,
+    6
+   ],
+   "result": [
+    1,
+    1,
+    -7,
+    -1,
+    -5,
+    -1
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    6,
+    1,
+    4,
+    5
+   ],
+   "result": [
+    1,
+    1,
+    -1,
+    -7,
+    -1,
+    -5
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    6,
+    1,
+    5,
+    4
+   ],
+   "result": [
+    1,
+    1,
+    -1,
+    -9,
+    -1,
+    -7
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    6,
+    4,
+    1,
+    5
+   ],
+   "result": [
+    -1,
+    -3,
+    -3,
+    -7,
+    -7,
+    1
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    7,
+    6,
+    4,
+    5,
+    1
+   ],
+   "result": [
+    7,
+    -5,
+    -7,
+    -9,
+    -7,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 7,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    6,
+    5,
+    1,
+    4
+   ],
+   "result": [
+    -1,
+    -3,
+    -3,
+    -5,
+    -9,
+    1
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    7,
+    6,
+    5,
+    4,
+    1
+   ],
+   "result": [
+    5,
+    -5,
+    -7,
+    -7,
+    -9,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    4,
+    1,
+    6,
+    5
+   ],
+   "result": [
+    1,
+    1,
+    -5,
+    -7,
+    -1,
+    -5
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    4,
+    1,
+    5,
+    6
+   ],
+   "result": [
+    1,
+    1,
+    -5,
+    -7,
+    -1,
+    -3
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    4,
+    6,
+    1,
+    5
+   ],
+   "result": [
+    -1,
+    -3,
+    -7,
+    -3,
+    -7,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    7,
+    4,
+    6,
+    5,
+    1
+   ],
+   "result": [
+    7,
+    -3,
+    -9,
+    -7,
+    -7,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 7,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    4,
+    5,
+    1,
+    6
+   ],
+   "result": [
+    -3,
+    -5,
+    -7,
+    -5,
+    -7,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    7,
+    4,
+    5,
+    6,
+    1
+   ],
+   "result": [
+    7,
+    -3,
+    -9,
+    -7,
+    -7,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 7,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    5,
+    1,
+    6,
+    4
+   ],
+   "result": [
+    1,
+    1,
+    -3,
+    -9,
+    -1,
+    -7
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    5,
+    1,
+    4,
+    6
+   ],
+   "result": [
+    1,
+    1,
+    -3,
+    -7,
+    -1,
+    -3
+   ],
+   "best": [
+    "A",
+    "B"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    5,
+    6,
+    1,
+    4
+   ],
+   "result": [
+    -1,
+    -3,
+    -5,
+    -3,
+    -9,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    7,
+    5,
+    6,
+    4,
+    1
+   ],
+   "result": [
+    5,
+    -3,
+    -7,
+    -7,
+    -9,
+    -3
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    7,
+    5,
+    4,
+    1,
+    6
+   ],
+   "result": [
+    -3,
+    -5,
+    -5,
+    -7,
+    -7,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    7,
+    5,
+    4,
+    6,
+    1
+   ],
+   "result": [
+    7,
+    -3,
+    -7,
+    -9,
+    -7,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 7,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    1,
+    7,
+    4,
+    5
+   ],
+   "result": [
+    -1,
+    -1,
+    -7,
+    1,
+    -5,
+    -3
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    1,
+    7,
+    5,
+    4
+   ],
+   "result": [
+    -1,
+    -1,
+    -7,
+    1,
+    -3,
+    -5
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    1,
+    4,
+    7,
+    5
+   ],
+   "result": [
+    -1,
+    -1,
+    -5,
+    1,
+    1,
+    -3
+   ],
+   "best": [
+    "D",
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    1,
+    4,
+    5,
+    7
+   ],
+   "result": [
+    1,
+    -1,
+    -7,
+    -1,
+    -3,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    1,
+    5,
+    7,
+    4
+   ],
+   "result": [
+    -1,
+    -1,
+    -7,
+    1,
+    1,
+    -5
+   ],
+   "best": [
+    "D",
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    1,
+    5,
+    4,
+    7
+   ],
+   "result": [
+    1,
+    -1,
+    -9,
+    -1,
+    -5,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    7,
+    1,
+    4,
+    5
+   ],
+   "result": [
+    1,
+    -1,
+    1,
+    -7,
+    -1,
+    -5
+   ],
+   "best": [
+    "A",
+    "C"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    7,
+    1,
+    5,
+    4
+   ],
+   "result": [
+    1,
+    -1,
+    1,
+    -7,
+    -1,
+    -7
+   ],
+   "best": [
+    "A",
+    "C"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    7,
+    4,
+    1,
+    5
+   ],
+   "result": [
+    1,
+    -3,
+    -3,
+    -7,
+    -7,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    7,
+    4,
+    5,
+    1
+   ],
+   "result": [
+    5,
+    -7,
+    -5,
+    -7,
+    -5,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    7,
+    5,
+    1,
+    4
+   ],
+   "result": [
+    1,
+    -3,
+    -3,
+    -5,
+    -7,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    7,
+    5,
+    4,
+    1
+   ],
+   "result": [
+    5,
+    -7,
+    -5,
+    -5,
+    -7,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    4,
+    1,
+    7,
+    5
+   ],
+   "result": [
+    -1,
+    -1,
+    -5,
+    -5,
+    1,
+    -7
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    4,
+    1,
+    5,
+    7
+   ],
+   "result": [
+    -1,
+    -1,
+    -5,
+    -7,
+    1,
+    -3
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    4,
+    7,
+    1,
+    5
+   ],
+   "result": [
+    1,
+    -3,
+    -7,
+    -3,
+    -5,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    4,
+    7,
+    5,
+    1
+   ],
+   "result": [
+    5,
+    -3,
+    -7,
+    -5,
+    -5,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    4,
+    5,
+    1,
+    7
+   ],
+   "result": [
+    -3,
+    -7,
+    -9,
+    -7,
+    -7,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    4,
+    5,
+    7,
+    1
+   ],
+   "result": [
+    5,
+    -3,
+    -7,
+    -5,
+    -5,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    5,
+    1,
+    7,
+    4
+   ],
+   "result": [
+    -1,
+    -1,
+    -3,
+    -7,
+    1,
+    -9
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    5,
+    1,
+    4,
+    7
+   ],
+   "result": [
+    -1,
+    -1,
+    -3,
+    -9,
+    1,
+    -3
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    5,
+    7,
+    1,
+    4
+   ],
+   "result": [
+    1,
+    -3,
+    -5,
+    -3,
+    -7,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    5,
+    7,
+    4,
+    1
+   ],
+   "result": [
+    5,
+    -3,
+    -5,
+    -5,
+    -7,
+    -3
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    6,
+    5,
+    4,
+    1,
+    7
+   ],
+   "result": [
+    -3,
+    -7,
+    -7,
+    -9,
+    -5,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    6,
+    5,
+    4,
+    7,
+    1
+   ],
+   "result": [
+    5,
+    -3,
+    -5,
+    -7,
+    -5,
+    -9
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    1,
+    7,
+    6,
+    5
+   ],
+   "result": [
+    -3,
+    -5,
+    -5,
+    3,
+    -1,
+    -3
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    1,
+    7,
+    5,
+    6
+   ],
+   "result": [
+    -1,
+    -5,
+    -5,
+    1,
+    -3,
+    -1
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    1,
+    6,
+    7,
+    5
+   ],
+   "result": [
+    -3,
+    -5,
+    -7,
+    3,
+    1,
+    -3
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    1,
+    6,
+    5,
+    7
+   ],
+   "result": [
+    1,
+    -5,
+    -7,
+    -1,
+    -3,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    1,
+    5,
+    7,
+    6
+   ],
+   "result": [
+    -1,
+    -5,
+    -7,
+    1,
+    1,
+    -1
+   ],
+   "best": [
+    "D",
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    1,
+    5,
+    6,
+    7
+   ],
+   "result": [
+    1,
+    -5,
+    -7,
+    -1,
+    -1,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    7,
+    1,
+    6,
+    5
+   ],
+   "result": [
+    1,
+    -5,
+    1,
+    -5,
+    -1,
+    -5
+   ],
+   "best": [
+    "A",
+    "C"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    7,
+    1,
+    5,
+    6
+   ],
+   "result": [
+    1,
+    -5,
+    1,
+    -5,
+    -1,
+    -3
+   ],
+   "best": [
+    "A",
+    "C"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    7,
+    6,
+    1,
+    5
+   ],
+   "result": [
+    1,
+    -7,
+    -3,
+    -3,
+    -5,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    7,
+    6,
+    5,
+    1
+   ],
+   "result": [
+    3,
+    -9,
+    -3,
+    -3,
+    -5,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    7,
+    5,
+    1,
+    6
+   ],
+   "result": [
+    1,
+    -7,
+    -5,
+    -5,
+    -5,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    7,
+    5,
+    6,
+    1
+   ],
+   "result": [
+    3,
+    -9,
+    -3,
+    -5,
+    -3,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    6,
+    1,
+    7,
+    5
+   ],
+   "result": [
+    -1,
+    -5,
+    -1,
+    -7,
+    1,
+    -7
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    6,
+    1,
+    5,
+    7
+   ],
+   "result": [
+    -1,
+    -5,
+    -1,
+    -7,
+    1,
+    -3
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    6,
+    7,
+    1,
+    5
+   ],
+   "result": [
+    1,
+    -7,
+    -3,
+    -3,
+    -7,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    6,
+    7,
+    5,
+    1
+   ],
+   "result": [
+    3,
+    -7,
+    -3,
+    -3,
+    -5,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    6,
+    5,
+    1,
+    7
+   ],
+   "result": [
+    -1,
+    -9,
+    -7,
+    -7,
+    -7,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    6,
+    5,
+    7,
+    1
+   ],
+   "result": [
+    3,
+    -7,
+    -3,
+    -5,
+    -3,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    5,
+    1,
+    7,
+    6
+   ],
+   "result": [
+    -3,
+    -5,
+    -3,
+    -7,
+    3,
+    -7
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    5,
+    1,
+    6,
+    7
+   ],
+   "result": [
+    -3,
+    -5,
+    -3,
+    -7,
+    3,
+    -5
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    5,
+    7,
+    1,
+    6
+   ],
+   "result": [
+    1,
+    -7,
+    -5,
+    -5,
+    -7,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    5,
+    7,
+    6,
+    1
+   ],
+   "result": [
+    3,
+    -7,
+    -5,
+    -3,
+    -3,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    4,
+    5,
+    6,
+    1,
+    7
+   ],
+   "result": [
+    -1,
+    -9,
+    -7,
+    -7,
+    -7,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "result": [
+    3,
+    -7,
+    -5,
+    -3,
+    -3,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    1,
+    7,
+    6,
+    4
+   ],
+   "result": [
+    -3,
+    -3,
+    -7,
+    3,
+    -1,
+    -5
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    1,
+    7,
+    4,
+    6
+   ],
+   "result": [
+    -1,
+    -3,
+    -7,
+    1,
+    -5,
+    -1
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    1,
+    6,
+    7,
+    4
+   ],
+   "result": [
+    -3,
+    -3,
+    -7,
+    3,
+    1,
+    -5
+   ],
+   "best": [
+    "D"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    1,
+    6,
+    4,
+    7
+   ],
+   "result": [
+    1,
+    -3,
+    -9,
+    -1,
+    -5,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    1,
+    4,
+    7,
+    6
+   ],
+   "result": [
+    -1,
+    -3,
+    -5,
+    1,
+    1,
+    -1
+   ],
+   "best": [
+    "D",
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    1,
+    4,
+    6,
+    7
+   ],
+   "result": [
+    1,
+    -3,
+    -7,
+    -1,
+    -1,
+    1
+   ],
+   "best": [
+    "A",
+    "F"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    7,
+    1,
+    6,
+    4
+   ],
+   "result": [
+    1,
+    -3,
+    1,
+    -7,
+    -1,
+    -7
+   ],
+   "best": [
+    "A",
+    "C"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    7,
+    1,
+    4,
+    6
+   ],
+   "result": [
+    1,
+    -3,
+    1,
+    -7,
+    -1,
+    -3
+   ],
+   "best": [
+    "A",
+    "C"
+   ],
+   "max": 1,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    7,
+    6,
+    1,
+    4
+   ],
+   "result": [
+    1,
+    -5,
+    -3,
+    -3,
+    -7,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    7,
+    6,
+    4,
+    1
+   ],
+   "result": [
+    3,
+    -7,
+    -3,
+    -3,
+    -7,
+    -3
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    7,
+    4,
+    1,
+    6
+   ],
+   "result": [
+    1,
+    -5,
+    -5,
+    -7,
+    -7,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    7,
+    4,
+    6,
+    1
+   ],
+   "result": [
+    3,
+    -7,
+    -3,
+    -7,
+    -3,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    6,
+    1,
+    7,
+    4
+   ],
+   "result": [
+    -1,
+    -3,
+    -1,
+    -7,
+    1,
+    -9
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    6,
+    1,
+    4,
+    7
+   ],
+   "result": [
+    -1,
+    -3,
+    -1,
+    -9,
+    1,
+    -3
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 1,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    6,
+    7,
+    1,
+    4
+   ],
+   "result": [
+    1,
+    -5,
+    -3,
+    -3,
+    -7,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    6,
+    7,
+    4,
+    1
+   ],
+   "result": [
+    3,
+    -5,
+    -3,
+    -3,
+    -7,
+    -3
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    6,
+    4,
+    1,
+    7
+   ],
+   "result": [
+    -1,
+    -7,
+    -7,
+    -9,
+    -5,
+    3
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    6,
+    4,
+    7,
+    1
+   ],
+   "result": [
+    3,
+    -5,
+    -3,
+    -7,
+    -3,
+    -9
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    4,
+    1,
+    7,
+    6
+   ],
+   "result": [
+    -3,
+    -3,
+    -5,
+    -5,
+    3,
+    -7
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    4,
+    1,
+    6,
+    7
+   ],
+   "result": [
+    -3,
+    -3,
+    -5,
+    -7,
+    3,
+    -5
+   ],
+   "best": [
+    "E"
+   ],
+   "max": 3,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    4,
+    7,
+    1,
+    6
+   ],
+   "result": [
+    1,
+    -5,
+    -7,
+    -5,
+    -5,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": false,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    4,
+    7,
+    6,
+    1
+   ],
+   "result": [
+    3,
+    -5,
+    -7,
+    -3,
+    -3,
+    -5
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  },
+  {
+   "values": [
+    8,
+    5,
+    4,
+    6,
+    1,
+    7
+   ],
+   "result": [
+    -1,
+    -7,
+    -9,
+    -7,
+    -7,
+    5
+   ],
+   "best": [
+    "F"
+   ],
+   "max": 5,
+   "lost": true,
+   "greedy": false
+  },
+  {
+   "values": [
+    8,
+    5,
+    4,
+    6,
+    7,
+    1
+   ],
+   "result": [
+    3,
+    -5,
+    -7,
+    -3,
+    -3,
+    -7
+   ],
+   "best": [
+    "A"
+   ],
+   "max": 3,
+   "lost": false,
+   "greedy": true
+  }
+ ]
+}

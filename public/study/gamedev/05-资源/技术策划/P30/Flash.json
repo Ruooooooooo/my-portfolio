@@ -1,0 +1,865 @@
+{
+  "schema": "bell-play/2",
+  "desk": {
+    "schema": "bell-desk/2",
+    "id": "clock",
+    "rev": 3,
+    "room": {
+      "schema": "lunar/1",
+      "id": "spring",
+      "rev": 3,
+      "width": 9,
+      "height": 7,
+      "need": 1,
+      "sources": [
+        {
+          "x": 0,
+          "y": 5,
+          "dir": 0
+        }
+      ],
+      "eyes": [
+        {
+          "id": "east",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "mirrors": [
+        {
+          "id": "a",
+          "x": 3,
+          "y": 5,
+          "face": 1,
+          "link": "a"
+        },
+        {
+          "id": "b",
+          "x": 3,
+          "y": 1,
+          "face": 1,
+          "link": "b"
+        }
+      ],
+      "walls": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 6
+        }
+      ]
+    },
+    "bell": 48,
+    "cooldown": 3,
+    "power": 24,
+    "quest": {
+      "schema": "bell-link/2",
+      "nodes": [
+        {
+          "id": "door",
+          "op": "start",
+          "x": 17,
+          "y": 82
+        },
+        {
+          "id": "post",
+          "op": "delay",
+          "x": 214,
+          "y": 82,
+          "arg": 1
+        },
+        {
+          "id": "feather",
+          "op": "give",
+          "x": 411,
+          "y": 82
+        },
+        {
+          "id": "mail",
+          "op": "say",
+          "x": 606,
+          "y": 82,
+          "arg": "铜羽已至。起招后第二拍，需接连两拍有光。"
+        },
+        {
+          "id": "end",
+          "op": "stop",
+          "x": 805,
+          "y": 82
+        }
+      ],
+      "wires": [
+        [
+          "door",
+          "go",
+          "post",
+          "in"
+        ],
+        [
+          "post",
+          "go",
+          "feather",
+          "in"
+        ],
+        [
+          "feather",
+          "go",
+          "mail",
+          "in"
+        ],
+        [
+          "mail",
+          "go",
+          "end",
+          "in"
+        ]
+      ]
+    },
+    "skill": {
+      "schema": "bell-link/2",
+      "nodes": [
+        {
+          "id": "call",
+          "op": "start",
+          "x": 15,
+          "y": 33
+        },
+        {
+          "id": "wind",
+          "op": "delay",
+          "x": 205,
+          "y": 33,
+          "arg": 2
+        },
+        {
+          "id": "look",
+          "op": "branch",
+          "x": 395,
+          "y": 33
+        },
+        {
+          "id": "hit",
+          "op": "strike",
+          "x": 598,
+          "y": 33
+        },
+        {
+          "id": "echo",
+          "op": "say",
+          "x": 598,
+          "y": 205,
+          "arg": "还需连续两拍月光"
+        },
+        {
+          "id": "end",
+          "op": "stop",
+          "x": 813,
+          "y": 33
+        },
+        {
+          "id": "power",
+          "op": "value",
+          "x": 397,
+          "y": 220,
+          "arg": "impact"
+        },
+        {
+          "id": "gate",
+          "op": "ge",
+          "x": 202,
+          "y": 250
+        },
+        {
+          "id": "tally",
+          "op": "value",
+          "x": 14,
+          "y": 168,
+          "arg": "streak"
+        },
+        {
+          "id": "two",
+          "op": "literal",
+          "x": 14,
+          "y": 313,
+          "arg": 2
+        }
+      ],
+      "wires": [
+        [
+          "call",
+          "go",
+          "wind",
+          "in"
+        ],
+        [
+          "wind",
+          "go",
+          "look",
+          "in"
+        ],
+        [
+          "look",
+          "yes",
+          "hit",
+          "in"
+        ],
+        [
+          "look",
+          "no",
+          "echo",
+          "in"
+        ],
+        [
+          "hit",
+          "go",
+          "end",
+          "in"
+        ],
+        [
+          "echo",
+          "go",
+          "end",
+          "in"
+        ],
+        [
+          "gate",
+          "v",
+          "look",
+          "test"
+        ],
+        [
+          "power",
+          "v",
+          "hit",
+          "n"
+        ],
+        [
+          "tally",
+          "v",
+          "gate",
+          "a"
+        ],
+        [
+          "two",
+          "v",
+          "gate",
+          "b"
+        ]
+      ]
+    }
+  },
+  "seq": "ab!aa",
+  "rows": [
+    {
+      "t": 1,
+      "hp": 48,
+      "open": false,
+      "n": 0,
+      "streak": 0,
+      "mask": 2,
+      "lit": false,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "a",
+      "finish": 0
+    },
+    {
+      "t": 2,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "feather@3",
+        "-"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "b",
+      "finish": 0
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 3,
+      "jobs": [
+        "-",
+        "look@5"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "!",
+      "finish": 0
+    },
+    {
+      "t": 4,
+      "hp": 48,
+      "open": true,
+      "n": 0,
+      "streak": 0,
+      "mask": 1,
+      "lit": false,
+      "permit": true,
+      "cd": 2,
+      "jobs": [
+        "-",
+        "look@5"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "a",
+      "finish": 0
+    },
+    {
+      "t": 5,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 1,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "a",
+      "finish": 0
+    }
+  ],
+  "events": [
+    {
+      "t": 1,
+      "hp": 48,
+      "open": false,
+      "n": 0,
+      "streak": 0,
+      "mask": 2,
+      "lit": false,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "房间",
+      "msg": "a　未照齐",
+      "raised": false
+    },
+    {
+      "t": 1,
+      "hp": 48,
+      "open": false,
+      "n": 0,
+      "streak": 0,
+      "mask": 2,
+      "lit": false,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "a",
+      "finish": 0
+    },
+    {
+      "t": 2,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "房间",
+      "msg": "b　刚开门",
+      "raised": true
+    },
+    {
+      "t": 2,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "door@2",
+        "-"
+      ],
+      "phase": "派发",
+      "msg": "任务 #1　首开",
+      "token": 1,
+      "role": "quest"
+    },
+    {
+      "t": 2,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "post@2",
+        "-"
+      ],
+      "phase": "任务",
+      "msg": "收到事件",
+      "id": "door",
+      "role": "quest",
+      "op": "start",
+      "token": 1,
+      "origin": 2,
+      "read": {},
+      "pin": "go",
+      "to": "post"
+    },
+    {
+      "t": 2,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "feather@3",
+        "-"
+      ],
+      "phase": "任务",
+      "msg": "到第 3 拍再继续",
+      "id": "post",
+      "role": "quest",
+      "op": "delay",
+      "token": 1,
+      "origin": 2,
+      "read": {},
+      "pin": "go",
+      "to": "feather"
+    },
+    {
+      "t": 2,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "feather@3",
+        "-"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "b",
+      "finish": 0
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": false,
+      "cd": 0,
+      "jobs": [
+        "feather@3",
+        "-"
+      ],
+      "phase": "房间",
+      "msg": "!　全亮",
+      "raised": false
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 0,
+      "jobs": [
+        "mail@3",
+        "-"
+      ],
+      "phase": "任务",
+      "msg": "授予铜羽",
+      "id": "feather",
+      "role": "quest",
+      "op": "give",
+      "token": 1,
+      "origin": 2,
+      "read": {},
+      "pin": "go",
+      "to": "mail"
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 0,
+      "jobs": [
+        "end@3",
+        "-"
+      ],
+      "phase": "任务",
+      "msg": "铜羽已至。起招后第二拍，需接连两拍有光。",
+      "id": "mail",
+      "role": "quest",
+      "op": "say",
+      "token": 1,
+      "origin": 2,
+      "read": {},
+      "pin": "go",
+      "to": "end"
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 0,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "任务",
+      "msg": "结束",
+      "id": "end",
+      "role": "quest",
+      "op": "stop",
+      "token": 1,
+      "origin": 2,
+      "read": {},
+      "pin": "",
+      "to": ""
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 3,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "受理",
+      "msg": "鸣钟，冷却至 6",
+      "admitted": true
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 3,
+      "jobs": [
+        "-",
+        "call@3"
+      ],
+      "phase": "派发",
+      "msg": "技能 #2　鸣钟",
+      "token": 2,
+      "role": "skill"
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 3,
+      "jobs": [
+        "-",
+        "wind@3"
+      ],
+      "phase": "技能",
+      "msg": "收到事件",
+      "id": "call",
+      "role": "skill",
+      "op": "start",
+      "token": 2,
+      "origin": 3,
+      "read": {},
+      "pin": "go",
+      "to": "wind"
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 3,
+      "jobs": [
+        "-",
+        "look@5"
+      ],
+      "phase": "技能",
+      "msg": "到第 5 拍再继续",
+      "id": "wind",
+      "role": "skill",
+      "op": "delay",
+      "token": 2,
+      "origin": 3,
+      "read": {},
+      "pin": "go",
+      "to": "look"
+    },
+    {
+      "t": 3,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 2,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 3,
+      "jobs": [
+        "-",
+        "look@5"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "!",
+      "finish": 0
+    },
+    {
+      "t": 4,
+      "hp": 48,
+      "open": true,
+      "n": 0,
+      "streak": 0,
+      "mask": 1,
+      "lit": false,
+      "permit": true,
+      "cd": 2,
+      "jobs": [
+        "-",
+        "look@5"
+      ],
+      "phase": "房间",
+      "msg": "a　未照齐",
+      "raised": false
+    },
+    {
+      "t": 4,
+      "hp": 48,
+      "open": true,
+      "n": 0,
+      "streak": 0,
+      "mask": 1,
+      "lit": false,
+      "permit": true,
+      "cd": 2,
+      "jobs": [
+        "-",
+        "look@5"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "a",
+      "finish": 0
+    },
+    {
+      "t": 5,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 1,
+      "jobs": [
+        "-",
+        "look@5"
+      ],
+      "phase": "房间",
+      "msg": "a　全亮",
+      "raised": false
+    },
+    {
+      "t": 5,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 1,
+      "jobs": [
+        "-",
+        "echo@5"
+      ],
+      "phase": "技能",
+      "msg": "判断 → 否",
+      "id": "look",
+      "role": "skill",
+      "op": "branch",
+      "token": 2,
+      "origin": 3,
+      "read": {
+        "tally": 1,
+        "two": 2,
+        "gate": false
+      },
+      "pin": "no",
+      "to": "echo"
+    },
+    {
+      "t": 5,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 1,
+      "jobs": [
+        "-",
+        "end@5"
+      ],
+      "phase": "技能",
+      "msg": "还需连续两拍月光",
+      "id": "echo",
+      "role": "skill",
+      "op": "say",
+      "token": 2,
+      "origin": 3,
+      "read": {},
+      "pin": "go",
+      "to": "end"
+    },
+    {
+      "t": 5,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 1,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "技能",
+      "msg": "结束",
+      "id": "end",
+      "role": "skill",
+      "op": "stop",
+      "token": 2,
+      "origin": 3,
+      "read": {},
+      "pin": "",
+      "to": ""
+    },
+    {
+      "t": 5,
+      "hp": 48,
+      "open": true,
+      "n": 1,
+      "streak": 1,
+      "mask": 0,
+      "lit": true,
+      "permit": true,
+      "cd": 1,
+      "jobs": [
+        "-",
+        "-"
+      ],
+      "phase": "拍末",
+      "msg": "钟封 48",
+      "c": "a",
+      "finish": 0
+    }
+  ]
+}

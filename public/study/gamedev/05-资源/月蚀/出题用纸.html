@@ -1,0 +1,540 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>虫笺　出题用纸</title><style>
+
+:root{--ink:#233944;--pin:#b03928;--rule:#c0bda8;--low:#636961;--paper:#f7f3e8;--fine:#14665d;--warm:#a3681d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;color:var(--ink);background:var(--paper);font:16px/1.6 'Microsoft Yahei UI','PingFang SC',sans-serif;max-width:1510px;padding:0 5.4vw 12px}
+button,input,select{font:inherit;accent-color:var(--pin);color:inherit;cursor:pointer;background:none;border:0;border-radius:0;padding:0}
+button:enabled:hover,summary:hover{color:var(--pin);text-decoration:underline;text-underline-offset:5px}
+button:disabled{opacity:.45;cursor:auto}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pin);outline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{font:600 28px/1.4 SimSun,serif}
+h1{font-size:36px;letter-spacing:.17em}
+h1 span{font:15px SimSun,serif;letter-spacing:.31em;color:var(--pin);vertical-align:middle;margin-left:1.8em}
+header,nav,.tools,footer,.rule,.param,#choices button{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{border-bottom:1.5px solid var(--ink);min-height:87px}nav{gap:2.2em}
+.send{color:var(--paper);background:var(--pin);padding:.56em 1.35em}
+.send:hover:enabled{color:white}
+main{display:grid;grid-template-columns:minmax(340px,1.25fr) minmax(405px,1fr);gap:4.6vw;align-items:center;min-height:calc(100svh - 164px);padding:32px 0 30px}
+article{display:grid;justify-items:center}
+#desk{position:relative;width:min(100%,83vh);aspect-ratio:720/632}
+#seal{display:block;width:100%;height:auto}
+#values input{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border:1.5px solid var(--warm);border-radius:50%;display:block;text-align:center;width:12%;aspect-ratio:1;font:500 clamp(28px,3.1vw,49px)/1 Georgia,serif;caret-color:var(--pin)}
+#values input:focus,#values input:hover{color:var(--pin);border-color:var(--pin);outline:2px solid var(--pin);outline-offset:4px}
+.tools{padding-top:23px;font-size:15px;gap:28px}
+.tools span{color:var(--low)}.tools b{font:16px Georgia,serif}
+.param{gap:1.3em;justify-content:start;flex-wrap:wrap}
+.param label{font-size:14px;color:var(--low)}
+.param select{display:block;color:var(--ink);font-size:17px;padding:.45em 1px;border-bottom:1px solid var(--rule);min-width:3em}
+aside section{margin-top:35px}
+.rule button,summary,#apply,.draft b{color:var(--pin)}
+.rule{margin-bottom:8px}
+p{color:var(--low);font-size:15px;line-height:1.75}
+#bars{position:relative;margin-top:20px}
+.gain{display:grid;grid-template-columns:22px 1fr 54px;align-items:center;gap:10px;height:clamp(29px,4.3vh,43px);font:18px Georgia,serif}
+.gain strong{text-align:right;font-weight:500}
+.gain span{height:100%;position:relative}
+.gain span:after{content:"";position:absolute;width:1px;background:var(--rule);top:0;bottom:0;left:50%}
+.gain i{position:absolute;height:9px;top:calc(50% - 4px);background:currentColor;display:block}
+.neg{color:var(--pin)}.pos{color:var(--fine)}
+#out{border-top:1px solid var(--rule);padding-top:19px}
+#counting{font-size:23px;letter-spacing:.03em;margin-bottom:.35em}
+summary{margin-top:.85em;cursor:pointer;font-size:15px}
+details p{font-family:Georgia,SimSun,serif;margin-top:.3em;color:var(--ink);font-size:17px}
+footer{border-top:1px solid var(--ink);padding-top:12px;color:var(--low);font-size:14px}
+#id{font:16px Georgia,serif;letter-spacing:.13em}
+dialog{color:var(--ink);border:0;background:var(--paper);width:min(92%,595px);max-height:88svh;padding:35px}
+dialog::backdrop{background:#122037a8}
+dialog .rule{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+dialog p{padding:.7em 0}
+#choices button{padding:15px 0;width:100%;border-top:1px solid var(--rule)}
+#choices b{font:17px Georgia,serif}
+#notes p{color:var(--ink);border-top:1px solid var(--rule)}
+#apply{margin-top:10px}
+#list{margin-top:1em}
+.entry{display:grid;width:100%;grid-template-columns:1.5fr 1fr 1fr 1fr;align-items:center;text-align:center;gap:6px;border-top:1px solid var(--rule);padding:9px 0}
+.entry:nth-child(1){font-size:14px;color:var(--low)}
+@media(max-width:975px){body{padding-inline:4vw}main{grid-template-columns:minmax(300px,1fr) minmax(310px,1fr);gap:2.5vw}.param{gap:14px}.param select{font-size:15px}aside section{margin-top:25px}}
+@media(max-width:740px){header{min-height:59px}h1{font-size:25px}h1 span{display:none}nav{font-size:14px;gap:16px}.send{padding:.5em .8em}main{display:block;padding:18px 0 25px;min-height:0}#desk{width:min(100%,440px)}#values input{font-size:24px}aside{margin:26px auto 0;max-width:480px}.param{padding-top:18px;border-top:1px solid var(--rule);justify-content:space-between}.tools{padding-top:12px;font-size:14px}dialog{padding:20px}.gain{height:30px}h2{font-size:23px}footer{display:block}#id{display:block;margin-top:8px}}
+@media(max-width:360px){h1{font-size:22px}nav{font-size:13px;gap:10px}.param{gap:8px}.param select{min-width:2em;font-size:14px}.tools{gap:14px}.entry{font-size:14px}}
+
+</style></head><body>
+
+<header>
+<h1>虫笺<span>出题用纸</span></h1><nav><button id="preset">取样</button><button id="load">读回信</button><input id="file" type="file" accept=".json" hidden><button id="export" class="send">保存挑战页　↓</button></nav>
+</header>
+<main>
+<article>
+<div id="desk">
+<canvas id="seal" width="1440" height="1264" aria-label="编辑月盘"></canvas>
+<div id="values"></div>
+</div>
+<div class="tools"><span>点数字改分 <b>1—9</b></span><button id="undo">撤回</button><button id="redo">重做</button></div>
+</article>
+<aside>
+<div class="section">
+<div class="param"><label>月数<select id="count"><option>4</option><option>6</option><option>8</option></select></label>
+<label>露珠<select id="dew"></select></label>
+<label>投影<select id="wind"><option value="1">都顺时针</option><option value="2">金顺青逆</option><option value="3">都逆时针</option></select></label>
+<label>青蛾<select id="ai"><option value="1">算到最后</option><option value="0">只取最亮</option></select></label></div>
+</div>
+<section>
+<div class="rule"><h2>第一口</h2><button id="swap">试换两枚 ↗</button></div>
+<p>先取这一枚，往后尽力走，最后能领先几分？</p>
+<div id="bars"></div>
+</section>
+<section id="out">
+<h2 id="counting"></h2>
+<p id="phrase"></p>
+<details id="detail"><summary>核对两条棋谱</summary><p id="one"></p><p id="two"></p></details>
+</section>
+</aside></main>
+<footer><span id="feedback" role="status"></span><span id="id"></span></footer>
+<dialog id="page">
+<div class="rule"><h2 id="title"></h2><button id="hide">关闭　×</button></div>
+<section id="samples" hidden>
+<p>取样会保留撤回记录。</p>
+<div id="choices"></div></section>
+<section id="receive" hidden><p id="same"></p><p id="message"></p><div id="notes"></div><button id="apply">把这封信的盘拿来改</button></section>
+<section id="swaps" hidden>
+<p>试换两枚不同分的月，其他条件不动。选一行印回盘上。</p>
+<div class="filters"><label><input id="strict" type="checkbox"> 只看唯一胜路且抢大必输的盘</label></div>
+<div id="list"></div>
+</section>
+</dialog>
+<script>
+// JSON.parse 先核语法；核对原文中每个对象的键，拒收重复与转义别名。
+// 此接口只给本册定长整数配置。遇有小数、指数或超出安全范围的数拒收。
+function plainTable(s,cap=35000,depth=24) {
+ if(typeof s!=='string'||s.length>cap)throw Error('需 '+cap+' 字符以内的 JSON')
+ s=s.replace(/^\uFEFF/,'')
+ const tree=JSON.parse(s)
+ let stack=[]
+ let tokens=/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?|[{}[\]]/g,m
+ while((m=tokens.exec(s))){
+  let t=m[0],offset=m.index
+  if(t==='{'||t==='['){
+   stack.push(t==='{'?new Set():null)
+   if(stack.length>depth)throw Error('层级超过 '+depth)
+  }else if(t==='}'||t===']')stack.pop()
+  else if(t.startsWith('"')){
+    if(!/^\s*:/.test(s.slice(tokens.lastIndex)))continue
+    const key=JSON.parse(t),scope=stack[stack.length-1]
+    if(scope.has(key))throw Error('重复字段 '+key.slice(0,42)+'，偏移 '+offset)
+    scope.add(key)
+  }else if(!/^-?\d+$/.test(t)||!Number.isSafeInteger(Number(t)))throw Error('请用安全的十进制整数，偏移 '+offset)
+ }
+ return tree
+}
+function exactFields(v,fields,at){
+ if(!v||Array.isArray(v)||typeof v!=='object')throw Error(at+' 需要对象')
+ const names=fields.split(' ')
+ for(let k of names)if(!Object.prototype.hasOwnProperty.call(v,k))throw Error(at+' 缺少字段 '+k)
+ for(let k of Object.keys(v))if(!names.includes(k))throw Error(at+' 未知字段 '+k.slice(0,40))
+}
+
+const NightGarden=(()=>{
+ const guard=(x,t)=>{if(!x)throw Error(t)}
+ const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
+ const letter=i=>i<0?'—':'ABCDEFGH'[i]
+ const explain=(s,i)=>i<0?'不遮':letter(i)+'·'+s.ring[i]
+ const order=q=>{
+   exactFields(q,'v ring way dew brain','花盘')
+   guard(q.v==='garden-dish/1'&&[1,2,3].includes(q.way)&&[0,1].includes(q.brain),'规则标记错误')
+   guard(Array.isArray(q.ring)&&[4,6,8].includes(q.ring.length)&&q.ring.every(t=>int(t,1,9)),'用 4、6、8 枚 1 至 9 的月亮')
+   guard(int(q.dew,0,q.ring.length-2),'露珠要少于月亮数减一')
+   return {v:q.v,ring:q.ring.slice(),way:q.way,dew:q.dew,brain:q.brain}
+ }
+ const pack=(ring,dew=0,way=1,brain=1)=>order({v:'garden-dish/1',ring,way,dew,brain})
+ const dir=(s,q)=>q.way===1?1:q.way===2?(s.p?-1:1):-1
+ const sum=r=>r.reduce((a,b)=>a+b,0)
+ const live=s=>s.ring.flatMap((t,i)=>t?[i]:[])
+ const vacant=(s,i)=>s.ring[i]>0&&i!==s.shade
+ function table(blueprint){
+   const q=order(blueprint),start={ring:q.ring.slice(),shade:-1,dew:q.dew,p:0},memo=new Map()
+   function actions(s){
+     let a=live(s),r=dir(s,q)
+     return a.filter(i=>vacant(s,i)).map(i=>{
+        let j=a.length>2?a[(a.indexOf(i)+r+a.length)%a.length]:-1
+        let ring=s.ring.slice(),gain=ring[i],dust=j>=0&&s.dew>0?1:0
+        ring[i]=0;if(dust)ring[j]+=2
+        return {s:{ring,shade:j,dew:s.dew-dust,p:1-s.p},i,gain,dust}
+     })
+   }
+   function move(s,i){
+     let t=actions(s).find(t=>t.i===i)
+     guard(!!t,'不可取 '+String(i))
+     return t
+   }
+   const stable=(a,b)=>b.gain-a.gain||a.i-b.i
+   function greedy(s){return actions(s).sort(stable)[0]}
+   // mode 0 只约束青蛾取最高。mode 1 假设双方都最大化最终净分。
+   function value(s,mode=1){
+     const key=[mode,s.p,s.shade,s.dew,...s.ring].join()
+     if(memo.has(key))return memo.get(key)
+     let set=actions(s)
+     if(!set.length)return 0
+     if(!mode&&s.p)set=[set.sort(stable)[0]]
+     let best=-Infinity
+     for(let a of set)best=Math.max(best,a.gain-value(a.s,mode))
+     memo.set(key,best);return best
+   }
+   function rank(s,mode=1){
+      let a=actions(s)
+      if(!mode&&s.p&&a.length)a=[a.sort(stable)[0]]
+      return a.map(t=>({...t,net:t.gain-value(t.s,mode)})).sort((a,b)=>b.net-a.net||stable(a,b))
+   }
+   const top=(s,mode=q.brain)=>rank(s,mode)[0]
+   function line(s=start,mode=q.brain){
+      let walk=[]
+      while(s.ring.some(Boolean)){
+         let a=top(s,mode);walk.push(a.i);s=a.s
+      }
+      return walk
+   }
+   function replay(moves=[],ai=true){
+     guard(Array.isArray(moves)&&moves.length<=q.ring.length,'局长不对')
+     let s=start,score=[0,0],log=[]
+     for(let i of moves){
+       let t=move(s,i)
+       if(ai&&s.p)guard(i===top(s).i,'对手走法不符')
+       score[s.p]+=t.gain
+       guard(sum(s.ring)===sum(t.s.ring)+t.gain-2*t.dust,'盘面分数有误')
+       log.push({...t,before:s,score:score.slice()})
+       s=t.s
+     }
+     return {s,score,log,delta:score[0]-score[1],done:!s.ring.some(Boolean),moves:moves.slice()}
+   }
+   const suggest=(z,mode=q.brain)=>rank(z.s,mode).map(a=>({...a,margin:(z.s.p?-1:1)*z.delta+a.net}))
+   return {q,start,actions,move,greedy,value,rank,top,line,replay,suggest,memo}
+ }
+ function stats(q){
+   const g=table(q),s=g.start
+   let rows=g.rank(s,q.brain),score=g.replay(g.line()).score
+   let wins=0,even=0,games=0
+   function visit(s,d){
+     let a=g.actions(s)
+     if(!a.length){games++;if(d>0)wins++;if(d===0)even++;return}
+     if(s.p){
+       let best=g.top(s)
+       visit(best.s,d-best.gain)
+     }else for(let k of a)visit(k.s,d+k.gain)
+   }
+   visit(s,0)
+   let greedy=[],r=s
+   while(r.ring.some(Boolean)){
+      let k=r.p?g.top(r):g.greedy(r)
+      greedy.push(k.i);r=k.s
+   }
+   let delta=g.replay(greedy).delta
+   return {q,max:rows[0].net,score,line:g.line(),start:g.actions(s).map(t=>rows.find(a=>a.i===t.i).net),games,wins,even,greedy,delta,cache:g.memo.size}
+ }
+ return {guard,int,letter,explain,order,pack,dir,sum,live,vacant,table,stats}
+})()
+
+const MothPress=(()=>{
+ const N=NightGarden,{order,pack,table,guard,letter,stats}=N
+ const first=()=>pack([9,8,2,6,2,9],2)
+ const dated=()=>pack([6,4,1,8,7,5,2,3],4,2)
+ const pretty=q=>order(q).ring.join('')+'·'+q.dew+['','S','D','N'][q.way]+(q.brain?'2':'1')
+ const sign=q=>JSON.stringify(order(q))
+ const encode=h=>h.map(letter).join('')
+ const dirs=['','都顺时针','金顺青逆','都逆时针']
+ const note=q=>dirs[q.way]+'，'+q.dew+' 滴露。青蛾'+(q.brain?'算到最后':'只取最亮')+'。'
+ const combos=q=>{
+   let a=order(q)
+   let set=[]
+   for(let i=0;i<a.ring.length-1;i++)for(let j=i+1;j<a.ring.length;j++){
+     let b=order(a),v=b.ring
+     if(v[i]===v[j])continue
+     ;[v[i],v[j]]=[v[j],v[i]]
+     set.push({i,j,id:letter(i)+' '+letter(j),r:stats(b)})
+   }
+   return set
+ }
+ function round(q,log,i){
+    let g=table(q),z=g.replay(log)
+    guard(log.length%2===0&&!z.done,'应在金蛾之前接手')
+    let t=g.move(z.s,i),next=g.top(t.s)
+    return g.replay([...log,t.i,next.i])
+ }
+ function read(x){
+    exactFields(x,'v q moves','回函')
+    guard(x.v==='moth-post/1','回函版本错误')
+    let q=order(x.q),g=table(q),z
+    try{z=g.replay(x.moves)}catch(error){
+       if(/^不可取 /.test(error.message))throw Error('该位置已吃掉、被挡住或不在盘上。')
+       throw error
+    }
+    guard(z.done,'请打完这盘再回信')
+    let cost=0,issues=[]
+    for(let k=0;k<z.moves.length;k+=2){
+       let w=g.replay(z.moves.slice(0,k))
+       let a=g.suggest(w),b=a.find(c=>c.i===z.moves[k]),diff=a[0].margin-b.margin
+       if(diff)issues.push({k,was:b.i,best:a[0].i,diff})
+       cost+=diff
+    }
+    guard(g.top(g.start).net-z.delta===cost,'再核一遍计分')
+    return {q,z,issues,cost,receipt:{v:x.v,q,moves:z.moves}}
+ }
+ function letterBox(q,moves){return read({v:'moth-post/1',q,moves}).receipt}
+ function playHTML(q,source){
+   q=order(q)
+   const g=table(q);guard(g.top(g.start).net>0,'此盘没有胜路')
+   let token='__INSERT_PLATE_DATA__'
+   guard(source.split(token).length===2,'印版标记错误')
+   return source.replace(token,JSON.stringify(q))
+ }
+ return {first,dated,combos,pretty,sign,note,encode,round,read,letterBox,playHTML,dirs,N}
+})()
+if(typeof module!=='undefined')module.exports=MothPress
+
+
+const NightPlate=(()=>{
+ const tau=2*Math.PI,ink='#101830',edge='#33415a',pearl='#fff0c7',teal='#8bdbd5',gold='#ffc662',vermilion='#fa946a'
+ const colors=[gold,teal]
+ function at(i,n,r=226){let a=tau*i/n;return [360+r*Math.sin(a),316-r*Math.cos(a)]}
+ function tools(c){
+   const disk=(x,y,r,col,stroke=null,w=1)=>{c.beginPath();c.arc(x,y,r,0,tau);finish(col,stroke,w)}
+   function finish(f,s,w){if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+   const line=(x,y,X,Y,s,w=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);finish(null,s,w)}
+   const path=(p,f,s,w=1)=>{let a=new Path2D(p);if(f){c.fillStyle=f;c.fill(a)}if(s){c.lineWidth=w;c.strokeStyle=s;c.stroke(a)}}
+   const star=(x,y,r,f,k=1)=>{c.beginPath();for(let j=0;j<8;j++){let a=j*tau/8,b=r*(j%2?.24:1);c.lineTo(x+b*Math.sin(a),y+b*Math.cos(a)*k)}c.closePath();finish(f)}
+   const arc=(x,y,r,a,b,s,w=1)=>{c.beginPath();c.arc(x,y,r,a,b);finish(null,s,w)}
+   const halo=(x,y,r,col)=>{let grad=c.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(1,col.slice(0,7)+'00');disk(x,y,r,grad)}
+   return {disk,line,path,arc,star,halo}
+ }
+ function moth(c,player=0,scale=1,flap=0){
+   const {disk,path,line,arc,star}=tools(c)
+   const [pale,light,mid,tone,red]=player?['#ebfff1','#91e0ca','#599ba1','#355371','#ffab6d']:['#fff1bd','#ffc65a','#da824a','#733c49','#76bdb2']
+   const black='#15172d'
+   c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round'
+   for(let side of [-1,1]){
+     c.save();c.scale(side,1)
+     c.save();c.rotate(-.12*flap);c.scale(1-.23*flap,1)
+     path('M 1 14 C 18 75 55 90 59 130 C 70 117 69 97 64 77 C 88 74 98 60 102 41 Q 109 33 106 19 L 84 -12 L 32 -16 Z',tone,light,1.2)
+     path('M 53 76 Q 77 124 42 154 Q 52 130 39 107 L 8 38 Z',mid,light,1)
+     path('M 19 25 Q 54 106 50 131 Q 65 99 39 44 Z',black)
+     path('M 14 36 Q 40 62 57 65 L 74 47 L 87 56 Q 97 47 98 36 L 112 10 L 70 -10 L 2 0 Z',light)
+     path('M 5 18 Q 44 47 53 68 Q 80 53 83 29 L 114 -8 L 48 -16 Z',mid)
+     for(let j=0;j<7;j++){let a=.19+j*.15;line(7,4,8+Math.cos(a)*79,3+Math.sin(a)*58,tone,.9)}
+     disk(54,43,18,black,pale,2.6);disk(54,43,13,red);disk(50,40,10,black)
+     star(52,42,6,pale,1.3);disk(59,35,2,pale)
+     path('M 13 28 C 12 -4 105 -40 157 -70 L 151 -50 Q 145 -7 134 -2 Q 134 8 123 11 Q 119 22 107 23 Q 103 35 87 27 Q 53 8 13 28Z',light,pale,1.3)
+     path('M 8 9 Q 89 -5 157 -70 L 150 -45 Q 108 9 86 2 Q 75 1 61 8 L 22 20 Z',tone)
+     path('M 8 11 Q 102 -21 151 -61 Q 148 -35 127 -30 Q 120 -16 109 -19 Q 93 -3 91 0 L 48 9 L 14 23 Z',mid)
+     path('M 9 -3 Q 35 -49 97 -64 Q 140 -73 157 -70 C 141 -34 105 -21 85 -2 Q 37 -2 8 21 Z',pale,tone,.8)
+     path('M 10 0 C 45 -35 79 -61 145 -68 Q 121 -43 85 -32 L 70 -12 L 9 14 Z',light)
+     path('M 12 10 Q 71 -41 138 -63 L 89 -33 L 53 -5 Z',mid)
+     path('M 17 13 Q 74 -36 114 -50 L 65 -14 Z',tone)
+     for(let j=0;j<8;j++){
+       let t=j/7,x=146-61*t,y=-50+79*t
+       path('M 9 11 Q 64 '+(j*4-20)+' '+x+' '+y,null,tone,1.15)
+       if(j>2){disk(x-6,y-8,3.5,tone);disk(x-6,y-8,1.3,light)}
+     }
+     path('M 7 1 Q 33 -61 84 -62 Q 145 -71 161 -75 Q 152 -43 114 -35 Q 121 -41 120 -47 Q 90 -46 68 -33 Q 56 -28 43 -18 Z',tone,pale,1.1)
+     path('M 10 -2 Q 31 -52 82 -57 L 149 -71 Q 60 -43 10 -2 Z',light)
+     path('M 12 -1 Q 44 -47 88 -53 Q 112 -55 131 -61 Q 82 -41 44 -18 Z',red)
+     for(let i=0;i<4;i++)star(108+i*11,-55-(i*i*.9),2.6-i*.26,black)
+     disk(76,-26,22,black,pale,1.7)
+     disk(76,-26,17,mid,light,1)
+     disk(76,-26,13,pale)
+     disk(80,-30,11,black)
+     star(78,-29,5,light,1.38);star(86,-26,2,pale)
+     path('M 13 -4 Q 41 -40 66 -43 Q 40 -24 50 -12 Q 25 -6 16 8 Z',black)
+     path('M 11 1 Q 30 -29 45 -32 Q 29 -18 34 -10 Z',light)
+     for(let j=0;j<4;j++)star(28+j*7,1-j*1.6,2.7,pale,1.3)
+     c.restore()
+     path('M 5 -20 Q 20 -69 41 -80 Q 37 -56 16 -46 L 6 -19 Z',light)
+     for(let j=0;j<10;j++)line(15+j*2.4,-45-j*3.34,15+j*2.5,-37-j*3.55,tone,1.4)
+     path('M 5 -25 Q 23 -80 43 -82',null,pale,1.1)
+     star(43,-82,3,light);path('M 3 28 Q 18 50 18 60',null,light,1.4)
+     c.restore()
+   }
+   path('M -11 6 Q -11 32 0 55 Q 11 32 11 6 Z',mid,black,2)
+   for(let y=12;y<45;y+=6){let d=(46-y)*.23;line(-d,y,d,y,black,2)}
+   disk(0,-25,10,pale,tone,2)
+   for(let dx of [-10,10])disk(dx,-24,4,black,light)
+   path('M -15 -12 L 0 -21 L 15 -12 L 12 8 L 0 21 L -12 8 Z',black,pale,1.2)
+   star(0,-1,8,red,1.6)
+   c.restore()
+ }
+ return {colors,ink,edge,pearl,teal,gold,at,moth,tools}
+})()
+
+function deliver(text,type,name){
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}))
+ a.href=u;a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(u),3000)
+}
+const $=id=>document.getElementById(id),P=MothPress,N=P.N
+
+
+function engraving(canvas,q){
+ let c=canvas.getContext('2d'),{moth,at,tools}=NightPlate,{disk,star,line,arc,path}=tools(c)
+ let a='#896336',g='#c2a16a',r='#b52d16',j='#516f68',d=Math.PI/180
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,720,632)
+ for(let k of [121,152,153,169,213,226,245,251,274])disk(360,316,k,null,k===153||k===251?a:g,k===153?2:.9)
+ for(let i=0;i<360;i++){
+   let u=i%5?270:i%15?264:254
+   line(...at(i,360,274),...at(i,360,u),i%5?g:a,1)
+   if(i%5===0){
+      line(...at(i+.5,360,153),...at(i+.6,360,164),a,1.1)
+      if(!(i%15))star(...at(i,360,184),6,j,1.33)
+      else disk(...at(i,360,184),1.5,a)
+   }
+ }
+ let n=q.ring.length
+ for(let i=0;i<n;i++){
+   let [x,y]=at(i,n)
+   disk(x,y,51,'#f7f3e8',g,1.5)
+   c.fillStyle=a;c.font='500 25px Georgia,serif';c.textAlign='center';c.textBaseline='middle'
+   c.fillText(N.letter(i),...at(i,n,299))
+   for(let s of q.way===2?[1,-1]:q.way===1?[1]:[-1]){
+      c.save();c.translate(...at(i+.5,n,226+(q.way===2?s*10:0)));c.rotate(i*2*Math.PI/n+Math.PI/n+(s<0?Math.PI:0))
+      path('M -12 -7 L 14 0 L -12 7 L -5 0 Z',s>0?r:j)
+      c.restore()
+   }
+ }
+ c.save();c.translate(360,310);moth(c,1,1);c.restore()
+ for(let i=0;i<q.dew;i++){
+   c.save();c.translate(360+(i-(q.dew-1)/2)*24,435)
+   path('M 0 -13 C -2 -6 -11 2 -7 7 Q -1 14 6 8 Q 13 3 0 -13',j)
+   disk(-3,5,2,'#ebeacf')
+   c.restore()
+ }
+}
+const source="\u003c!doctype html>\u003chtml lang=\"zh-CN\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>虫笺　·　食月蛾\u003c/title>\u003cstyle>\n\n:root{color-scheme:dark;--text:#fff0ce;--bright:#ffc969;--cold:#96e2d5;--ink:#122139;--wire:#bccec34a;--dull:#c0cbd2}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nbody{color:var(--text);margin:0;font:16px/1.65 \"Microsoft YaHei UI\",\"PingFang SC\",sans-serif;background:var(--ink)}\nbutton,input{accent-color:var(--bright);font:inherit;background:none;color:inherit;border:0;cursor:pointer;padding:6px 2px}\nbutton:enabled:hover{text-decoration:underline;text-underline-offset:.35em;color:white}\nbutton:disabled{cursor:auto;color:#b4beca88}\nbutton:focus-visible,input:focus-visible{outline:2px solid var(--bright);outline-offset:4px}\nh1,h2,p{margin:0}\n#night{position:fixed;inset:0;width:100%;height:100%;z-index:-1}\n#world{min-height:100vh;max-width:1540px;padding:0 4.5vw 20px;margin:auto}\nheader,nav,.bookhead,#heading>div,#play,#extra,.actions{display:flex;align-items:center;gap:1.7em}\nheader,.bookhead{justify-content:space-between}\nheader{height:68px;border-bottom:1px solid var(--wire)}\nh1{font:600 27px SimSun,serif;letter-spacing:.16em}\nh1 span{font:14px SimSun,serif;letter-spacing:.3em;margin-left:.7em;color:var(--bright)}\nmain{min-height:calc(100vh - 104px);display:flex;flex-direction:column;justify-content:center}\n#heading{display:flex;justify-content:center;align-items:center;gap:28px;margin:10px 0 0}\n#heading>div{gap:12px}#serial{color:var(--bright);font:italic 21px Georgia,serif}\n#heading h2{font:500 27px SimSun,serif;letter-spacing:.12em}\n#cue{font-size:15px;color:var(--text)}\n#game{display:grid;grid-template-columns:1fr minmax(440px,min(60vw,calc((100vh - 267px)*1.11),798px)) 1fr;justify-items:center;align-items:center;grid-template-areas:\"yes dial no\";margin:2px auto 0;width:100%}\n#dial{width:100%;position:relative;aspect-ratio:720/632;grid-area:dial}\n#moon,#leaf,#moviePlate{display:block;width:100%;height:auto}\n#hits button,#levels button{position:absolute;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent;text-shadow:0 1px 3px var(--ink)}\n#hits button{border-radius:100%;width:13%;aspect-ratio:1}\n#hits button:hover:enabled,#hits button:focus-visible{box-shadow:inset 0 0 0 2px var(--text);outline:0}\n#hits button:disabled{pointer-events:none}\naside{text-shadow:0 1px 7px #0b1a2f;align-self:center;padding-bottom:8vh;min-width:120px}\naside span{font:500 20px SimSun,serif;letter-spacing:.1em}\n.mine{grid-area:yes;color:var(--bright)}.foe{grid-area:no;text-align:right;color:var(--cold)}\naside b{font:500 clamp(68px,6vw,105px)/1.3 Georgia,serif;display:block}\naside p{font-size:16px;color:var(--text)}\naside small{display:block;min-height:24px;color:var(--text);font-size:14px;line-height:1.8}\nfooter{text-align:center;line-height:1.55;max-width:850px;margin:0 auto;width:100%}\n#line{font:600 20px/1.55 SimSun,serif;text-shadow:0 1px 6px var(--ink);min-height:35px}\n#play,#extra{justify-content:center;gap:2.5em}\n#play{margin:5px 0 4px}\n.primary{background:var(--bright);color:#1e2031;font-weight:600;padding:.62em 1.6em;border-radius:2px;min-width:150px}\n.primary:enabled:hover{color:#321b07}\n.primary:disabled{background:#344153;color:#e6dfce}\n#extra{font-size:14px;color:#deebea}\n#message{text-align:center;color:var(--bright);font-size:14px}\n#cue{font-size:17px}#extra{font:16px Georgia,serif;letter-spacing:.13em}#folio{max-width:1010px;margin:3vh auto 10px}\n#folio h2,.bookhead h2{font:600 27px SimSun,serif;letter-spacing:.12em}\n#folio p{line-height:1.7;margin:.7em 0}\n#path{position:relative;max-width:min(100%,124vh);margin:auto}\n#levels button{width:16%;height:30%;border-radius:50%}\n#levels button:hover{box-shadow:inset 0 0 0 1px var(--bright)}\n#levels span{display:none}\ndialog{border:1px solid #94a4aa73;width:min(92vw,640px);background:#14253c;color:var(--text);padding:32px;max-height:92vh}\ndialog:has(#movie:not([hidden])){width:min(92vw,930px)}\ndialog::backdrop{background:#030611cc;backdrop-filter:blur(5px)}\n.bookhead{padding-bottom:1em;border-bottom:1px solid var(--wire)}\ndialog p{margin:1em auto}\n.actions{flex-wrap:wrap;margin:.6em 0}\n.actions button{color:var(--bright);text-decoration:underline;text-underline-offset:.33em}\n.actions button[aria-pressed=true]{font-weight:bold;color:white}\n#reviewLayout{display:grid;grid-template-columns:minmax(200px,1fr) minmax(210px,.8fr);align-items:center;gap:20px}\n#history,#reviewDelta{color:var(--dull);font-size:15px}#cursor{display:block;width:100%}\n@media(max-width:880px){\n #game{grid-template-columns:1fr min(58vw,64vh) 1fr}\n #world{padding:0 3vw 24px}aside{min-width:0}\n aside p{font-size:14px}aside small{font-size:13px}\n #cue{max-width:55vw;font-size:14px}\n}\n@media(max-width:680px){\n header{height:54px;font-size:14px}nav{gap:.8em}h1{font-size:21px}\n h1 span{display:none}#world{padding:0 4vw 18px}\n main{justify-content:start;min-height:auto}\n #heading{gap:5px;display:block;text-align:center;margin:16px auto 6px;max-width:445px}\n #heading>div{justify-content:center}#heading h2{font-size:22px}#cue{max-width:100%;line-height:1.5;margin-top:5px;min-height:42px}\n #game{grid-template-columns:1fr 1fr;grid-template-areas:\"yes no\" \"dial dial\";margin-top:0}\n #dial{width:min(100%,60vh)}\n aside{padding-bottom:0;display:grid;grid-template-columns:1fr 45px;align-items:center;width:94%;max-width:190px}aside b{grid-row:1/3;grid-column:2;font-size:37px}\n .foe{grid-template-columns:45px 1fr}.foe b{grid-column:1}\n aside p,aside small{font-size:12px}aside span{font-size:15px}aside small{grid-column:1/3;min-height:16px}\n footer{margin-top:6px}#line{font-size:17px;min-height:49px;line-height:1.45}#play,#extra{gap:1.5em}\n .primary{min-width:112px;padding:.6em 1em}\n dialog{padding:18px}dialog p{margin:.6em 0}#reviewLayout{display:block}#moviePlate{max-width:min(100%,40vh);margin:auto}\n #leaf{display:none}\n #levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin:1.4em 0;gap:16px 2px}\n #levels button{position:relative;transform:none;inset:auto!important;width:100%;height:auto;display:block}\n #levels span{display:block;font-size:15px}\n #levels canvas{width:70px;max-width:100%;display:block;margin:auto}\n #levels button[data-gold=\"1\"]{color:var(--bright)}\n}\n@media(min-width:681px){#levels canvas{display:none}}\n@media(max-width:365px){nav{gap:.5em}header{gap:4px;font-size:13px}#world{padding-inline:3vw}\n aside span{font-size:14px}aside p,aside small{font-size:11px}}\n@media(max-height:715px) and (min-width:900px){\n header{height:51px}#game{grid-template-columns:1fr min(54vw,calc((100vh - 219px)*1.1)) 1fr}\n #heading{margin-top:7px}#heading h2{font-size:24px}#play{margin:0}#line{min-height:30px;font-size:18px}\n #world{padding-bottom:6px}#extra{font-size:13px}\n}\n\n\u003c/style>\u003c/head>\u003cbody>\n\n\u003ccanvas id=\"night\">\u003c/canvas>\n\u003cdiv id=\"world\">\n\u003cheader>\u003ch1>虫　笺 \u003cspan>食月蛾\u003c/span>\u003c/h1>\u003cnav>\u003cbutton id=\"how\">玩法\u003c/button>\u003cbutton id=\"restart\">重摆\u003c/button>\u003c/nav>\u003c/header>\n\u003cmain>\n\u003csection id=\"heading\">\u003cp id=\"cue\">\u003c/p>\u003c/section>\n\u003cdiv id=\"game\">\n\u003caside class=\"mine\">\u003cspan>金蛾　你\u003c/span>\u003cb id=\"mine\">\u003c/b>\u003cp id=\"dew\">\u003c/p>\u003c/aside>\n\u003carticle id=\"dial\">\u003ccanvas id=\"moon\" width=\"1440\" height=\"1264\" aria-label=\"月盘\">\u003c/canvas>\u003cdiv id=\"hits\">\u003c/div>\u003c/article>\n\u003caside class=\"foe\">\u003cspan>青蛾\u003c/span>\u003cb id=\"foe\">\u003c/b>\u003cp id=\"last\">\u003c/p>\u003c/aside>\n\u003c/div>\n\u003cfooter>\n\u003cp id=\"line\" aria-live=\"polite\">\u003c/p>\n\u003cdiv id=\"play\">\u003cbutton id=\"clear\">取消\u003c/button>\u003cbutton class=\"primary\" id=\"choose\">取月\u003c/button>\u003cbutton id=\"back\" disabled>存回信\u003c/button>\u003c/div>\n\u003cdiv id=\"extra\">\u003cspan id=\"stamp\">\u003c/span>\u003cspan id=\"moves\">\u003c/span>\u003c/div>\n\u003c/footer>\u003c/main>\u003c/div>\n\u003cdialog id=\"rules\">\u003cdiv class=\"bookhead\">\u003ch2>一封月下的挑战\u003c/h2>\u003cbutton id=\"hide\">关闭 ×\u003c/button>\u003c/div>\n\u003cp>金蛾先手，拿走月上的分。顺着你这一方的方向，遮住下一枚还在的月。青蛾这次不能拿它。青蛾拿完以后，旧影消失，换它来遮。只剩一枚的时候不遮。吃完，你的分数更高就赢。\u003c/p>\n\u003cp>若有露，每次遮月耗一滴，把那枚月的数字加 2。这个变化一直保留，月面写着你实际能拿的分。\u003c/p>\n\u003cp id=\"thisRule\">\u003c/p>\u003cp>点月亮两次，或用字母键预选，再按回车。打完可把回信保存在自己的设备上，里面只有题面和走法。这一页不会发出文件，也不会替你保留棋局。\u003c/p>\u003c/dialog>\n\u003cscript>\n// JSON.parse 先核语法；核对原文中每个对象的键，拒收重复与转义别名。\n// 此接口只给本册定长整数配置。遇有小数、指数或超出安全范围的数拒收。\nfunction plainTable(s,cap=35000,depth=24) {\n if(typeof s!=='string'||s.length>cap)throw Error('需 '+cap+' 字符以内的 JSON')\n s=s.replace(/^\\uFEFF/,'')\n const tree=JSON.parse(s)\n let stack=[]\n let tokens=/\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?(?:[eE][+\\-]?\\d+)?|[{}[\\]]/g,m\n while((m=tokens.exec(s))){\n  let t=m[0],offset=m.index\n  if(t==='{'||t==='['){\n   stack.push(t==='{'?new Set():null)\n   if(stack.length>depth)throw Error('层级超过 '+depth)\n  }else if(t==='}'||t===']')stack.pop()\n  else if(t.startsWith('\"')){\n    if(!/^\\s*:/.test(s.slice(tokens.lastIndex)))continue\n    const key=JSON.parse(t),scope=stack[stack.length-1]\n    if(scope.has(key))throw Error('重复字段 '+key.slice(0,42)+'，偏移 '+offset)\n    scope.add(key)\n  }else if(!/^-?\\d+$/.test(t)||!Number.isSafeInteger(Number(t)))throw Error('请用安全的十进制整数，偏移 '+offset)\n }\n return tree\n}\nfunction exactFields(v,fields,at){\n if(!v||Array.isArray(v)||typeof v!=='object')throw Error(at+' 需要对象')\n const names=fields.split(' ')\n for(let k of names)if(!Object.prototype.hasOwnProperty.call(v,k))throw Error(at+' 缺少字段 '+k)\n for(let k of Object.keys(v))if(!names.includes(k))throw Error(at+' 未知字段 '+k.slice(0,40))\n}\n\nconst NightGarden=(()=>{\n const guard=(x,t)=>{if(!x)throw Error(t)}\n const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x\u003c=b\n const letter=i=>i\u003c0?'—':'ABCDEFGH'[i]\n const explain=(s,i)=>i\u003c0?'不遮':letter(i)+'·'+s.ring[i]\n const order=q=>{\n   exactFields(q,'v ring way dew brain','花盘')\n   guard(q.v==='garden-dish/1'&&[1,2,3].includes(q.way)&&[0,1].includes(q.brain),'规则标记错误')\n   guard(Array.isArray(q.ring)&&[4,6,8].includes(q.ring.length)&&q.ring.every(t=>int(t,1,9)),'用 4、6、8 枚 1 至 9 的月亮')\n   guard(int(q.dew,0,q.ring.length-2),'露珠要少于月亮数减一')\n   return {v:q.v,ring:q.ring.slice(),way:q.way,dew:q.dew,brain:q.brain}\n }\n const pack=(ring,dew=0,way=1,brain=1)=>order({v:'garden-dish/1',ring,way,dew,brain})\n const dir=(s,q)=>q.way===1?1:q.way===2?(s.p?-1:1):-1\n const sum=r=>r.reduce((a,b)=>a+b,0)\n const live=s=>s.ring.flatMap((t,i)=>t?[i]:[])\n const vacant=(s,i)=>s.ring[i]>0&&i!==s.shade\n function table(blueprint){\n   const q=order(blueprint),start={ring:q.ring.slice(),shade:-1,dew:q.dew,p:0},memo=new Map()\n   function actions(s){\n     let a=live(s),r=dir(s,q)\n     return a.filter(i=>vacant(s,i)).map(i=>{\n        let j=a.length>2?a[(a.indexOf(i)+r+a.length)%a.length]:-1\n        let ring=s.ring.slice(),gain=ring[i],dust=j>=0&&s.dew>0?1:0\n        ring[i]=0;if(dust)ring[j]+=2\n        return {s:{ring,shade:j,dew:s.dew-dust,p:1-s.p},i,gain,dust}\n     })\n   }\n   function move(s,i){\n     let t=actions(s).find(t=>t.i===i)\n     guard(!!t,'不可取 '+String(i))\n     return t\n   }\n   const stable=(a,b)=>b.gain-a.gain||a.i-b.i\n   function greedy(s){return actions(s).sort(stable)[0]}\n   // mode 0 只约束青蛾取最高。mode 1 假设双方都最大化最终净分。\n   function value(s,mode=1){\n     const key=[mode,s.p,s.shade,s.dew,...s.ring].join()\n     if(memo.has(key))return memo.get(key)\n     let set=actions(s)\n     if(!set.length)return 0\n     if(!mode&&s.p)set=[set.sort(stable)[0]]\n     let best=-Infinity\n     for(let a of set)best=Math.max(best,a.gain-value(a.s,mode))\n     memo.set(key,best);return best\n   }\n   function rank(s,mode=1){\n      let a=actions(s)\n      if(!mode&&s.p&&a.length)a=[a.sort(stable)[0]]\n      return a.map(t=>({...t,net:t.gain-value(t.s,mode)})).sort((a,b)=>b.net-a.net||stable(a,b))\n   }\n   const top=(s,mode=q.brain)=>rank(s,mode)[0]\n   function line(s=start,mode=q.brain){\n      let walk=[]\n      while(s.ring.some(Boolean)){\n         let a=top(s,mode);walk.push(a.i);s=a.s\n      }\n      return walk\n   }\n   function replay(moves=[],ai=true){\n     guard(Array.isArray(moves)&&moves.length\u003c=q.ring.length,'局长不对')\n     let s=start,score=[0,0],log=[]\n     for(let i of moves){\n       let t=move(s,i)\n       if(ai&&s.p)guard(i===top(s).i,'对手走法不符')\n       score[s.p]+=t.gain\n       guard(sum(s.ring)===sum(t.s.ring)+t.gain-2*t.dust,'盘面分数有误')\n       log.push({...t,before:s,score:score.slice()})\n       s=t.s\n     }\n     return {s,score,log,delta:score[0]-score[1],done:!s.ring.some(Boolean),moves:moves.slice()}\n   }\n   const suggest=(z,mode=q.brain)=>rank(z.s,mode).map(a=>({...a,margin:(z.s.p?-1:1)*z.delta+a.net}))\n   return {q,start,actions,move,greedy,value,rank,top,line,replay,suggest,memo}\n }\n function stats(q){\n   const g=table(q),s=g.start\n   let rows=g.rank(s,q.brain),score=g.replay(g.line()).score\n   let wins=0,even=0,games=0\n   function visit(s,d){\n     let a=g.actions(s)\n     if(!a.length){games++;if(d>0)wins++;if(d===0)even++;return}\n     if(s.p){\n       let best=g.top(s)\n       visit(best.s,d-best.gain)\n     }else for(let k of a)visit(k.s,d+k.gain)\n   }\n   visit(s,0)\n   let greedy=[],r=s\n   while(r.ring.some(Boolean)){\n      let k=r.p?g.top(r):g.greedy(r)\n      greedy.push(k.i);r=k.s\n   }\n   let delta=g.replay(greedy).delta\n   return {q,max:rows[0].net,score,line:g.line(),start:g.actions(s).map(t=>rows.find(a=>a.i===t.i).net),games,wins,even,greedy,delta,cache:g.memo.size}\n }\n return {guard,int,letter,explain,order,pack,dir,sum,live,vacant,table,stats}\n})()\n\nconst MothPress=(()=>{\n const N=NightGarden,{order,pack,table,guard,letter,stats}=N\n const first=()=>pack([9,8,2,6,2,9],2)\n const dated=()=>pack([6,4,1,8,7,5,2,3],4,2)\n const pretty=q=>order(q).ring.join('')+'·'+q.dew+['','S','D','N'][q.way]+(q.brain?'2':'1')\n const sign=q=>JSON.stringify(order(q))\n const encode=h=>h.map(letter).join('')\n const dirs=['','都顺时针','金顺青逆','都逆时针']\n const note=q=>dirs[q.way]+'，'+q.dew+' 滴露。青蛾'+(q.brain?'算到最后':'只取最亮')+'。'\n const combos=q=>{\n   let a=order(q)\n   let set=[]\n   for(let i=0;i\u003ca.ring.length-1;i++)for(let j=i+1;j\u003ca.ring.length;j++){\n     let b=order(a),v=b.ring\n     if(v[i]===v[j])continue\n     ;[v[i],v[j]]=[v[j],v[i]]\n     set.push({i,j,id:letter(i)+' '+letter(j),r:stats(b)})\n   }\n   return set\n }\n function round(q,log,i){\n    let g=table(q),z=g.replay(log)\n    guard(log.length%2===0&&!z.done,'应在金蛾之前接手')\n    let t=g.move(z.s,i),next=g.top(t.s)\n    return g.replay([...log,t.i,next.i])\n }\n function read(x){\n    exactFields(x,'v q moves','回函')\n    guard(x.v==='moth-post/1','回函版本错误')\n    let q=order(x.q),g=table(q),z\n    try{z=g.replay(x.moves)}catch(error){\n       if(/^不可取 /.test(error.message))throw Error('该位置已吃掉、被挡住或不在盘上。')\n       throw error\n    }\n    guard(z.done,'请打完这盘再回信')\n    let cost=0,issues=[]\n    for(let k=0;k\u003cz.moves.length;k+=2){\n       let w=g.replay(z.moves.slice(0,k))\n       let a=g.suggest(w),b=a.find(c=>c.i===z.moves[k]),diff=a[0].margin-b.margin\n       if(diff)issues.push({k,was:b.i,best:a[0].i,diff})\n       cost+=diff\n    }\n    guard(g.top(g.start).net-z.delta===cost,'再核一遍计分')\n    return {q,z,issues,cost,receipt:{v:x.v,q,moves:z.moves}}\n }\n function letterBox(q,moves){return read({v:'moth-post/1',q,moves}).receipt}\n\n return {note,pretty,encode,round,read,letterBox,N}\n})()\n\nconst NightPlate=(()=>{\n const tau=2*Math.PI,ink='#101830',edge='#33415a',pearl='#fff0c7',teal='#8bdbd5',gold='#ffc662',vermilion='#fa946a'\n const colors=[gold,teal]\n function at(i,n,r=226){let a=tau*i/n;return [360+r*Math.sin(a),316-r*Math.cos(a)]}\n function tools(c){\n   const disk=(x,y,r,col,stroke=null,w=1)=>{c.beginPath();c.arc(x,y,r,0,tau);finish(col,stroke,w)}\n   function finish(f,s,w){if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}\n   const line=(x,y,X,Y,s,w=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);finish(null,s,w)}\n   const path=(p,f,s,w=1)=>{let a=new Path2D(p);if(f){c.fillStyle=f;c.fill(a)}if(s){c.lineWidth=w;c.strokeStyle=s;c.stroke(a)}}\n   const star=(x,y,r,f,k=1)=>{c.beginPath();for(let j=0;j\u003c8;j++){let a=j*tau/8,b=r*(j%2?.24:1);c.lineTo(x+b*Math.sin(a),y+b*Math.cos(a)*k)}c.closePath();finish(f)}\n   const arc=(x,y,r,a,b,s,w=1)=>{c.beginPath();c.arc(x,y,r,a,b);finish(null,s,w)}\n   const halo=(x,y,r,col)=>{let grad=c.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(1,col.slice(0,7)+'00');disk(x,y,r,grad)}\n   return {disk,line,path,arc,star,halo}\n }\n function moth(c,player=0,scale=1,flap=0){\n   const {disk,path,line,arc,star}=tools(c)\n   const [pale,light,mid,tone,red]=player?['#ebfff1','#91e0ca','#599ba1','#355371','#ffab6d']:['#fff1bd','#ffc65a','#da824a','#733c49','#76bdb2']\n   const black='#15172d'\n   c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round'\n   for(let side of [-1,1]){\n     c.save();c.scale(side,1)\n     c.save();c.rotate(-.12*flap);c.scale(1-.23*flap,1)\n     path('M 1 14 C 18 75 55 90 59 130 C 70 117 69 97 64 77 C 88 74 98 60 102 41 Q 109 33 106 19 L 84 -12 L 32 -16 Z',tone,light,1.2)\n     path('M 53 76 Q 77 124 42 154 Q 52 130 39 107 L 8 38 Z',mid,light,1)\n     path('M 19 25 Q 54 106 50 131 Q 65 99 39 44 Z',black)\n     path('M 14 36 Q 40 62 57 65 L 74 47 L 87 56 Q 97 47 98 36 L 112 10 L 70 -10 L 2 0 Z',light)\n     path('M 5 18 Q 44 47 53 68 Q 80 53 83 29 L 114 -8 L 48 -16 Z',mid)\n     for(let j=0;j\u003c7;j++){let a=.19+j*.15;line(7,4,8+Math.cos(a)*79,3+Math.sin(a)*58,tone,.9)}\n     disk(54,43,18,black,pale,2.6);disk(54,43,13,red);disk(50,40,10,black)\n     star(52,42,6,pale,1.3);disk(59,35,2,pale)\n     path('M 13 28 C 12 -4 105 -40 157 -70 L 151 -50 Q 145 -7 134 -2 Q 134 8 123 11 Q 119 22 107 23 Q 103 35 87 27 Q 53 8 13 28Z',light,pale,1.3)\n     path('M 8 9 Q 89 -5 157 -70 L 150 -45 Q 108 9 86 2 Q 75 1 61 8 L 22 20 Z',tone)\n     path('M 8 11 Q 102 -21 151 -61 Q 148 -35 127 -30 Q 120 -16 109 -19 Q 93 -3 91 0 L 48 9 L 14 23 Z',mid)\n     path('M 9 -3 Q 35 -49 97 -64 Q 140 -73 157 -70 C 141 -34 105 -21 85 -2 Q 37 -2 8 21 Z',pale,tone,.8)\n     path('M 10 0 C 45 -35 79 -61 145 -68 Q 121 -43 85 -32 L 70 -12 L 9 14 Z',light)\n     path('M 12 10 Q 71 -41 138 -63 L 89 -33 L 53 -5 Z',mid)\n     path('M 17 13 Q 74 -36 114 -50 L 65 -14 Z',tone)\n     for(let j=0;j\u003c8;j++){\n       let t=j/7,x=146-61*t,y=-50+79*t\n       path('M 9 11 Q 64 '+(j*4-20)+' '+x+' '+y,null,tone,1.15)\n       if(j>2){disk(x-6,y-8,3.5,tone);disk(x-6,y-8,1.3,light)}\n     }\n     path('M 7 1 Q 33 -61 84 -62 Q 145 -71 161 -75 Q 152 -43 114 -35 Q 121 -41 120 -47 Q 90 -46 68 -33 Q 56 -28 43 -18 Z',tone,pale,1.1)\n     path('M 10 -2 Q 31 -52 82 -57 L 149 -71 Q 60 -43 10 -2 Z',light)\n     path('M 12 -1 Q 44 -47 88 -53 Q 112 -55 131 -61 Q 82 -41 44 -18 Z',red)\n     for(let i=0;i\u003c4;i++)star(108+i*11,-55-(i*i*.9),2.6-i*.26,black)\n     disk(76,-26,22,black,pale,1.7)\n     disk(76,-26,17,mid,light,1)\n     disk(76,-26,13,pale)\n     disk(80,-30,11,black)\n     star(78,-29,5,light,1.38);star(86,-26,2,pale)\n     path('M 13 -4 Q 41 -40 66 -43 Q 40 -24 50 -12 Q 25 -6 16 8 Z',black)\n     path('M 11 1 Q 30 -29 45 -32 Q 29 -18 34 -10 Z',light)\n     for(let j=0;j\u003c4;j++)star(28+j*7,1-j*1.6,2.7,pale,1.3)\n     c.restore()\n     path('M 5 -20 Q 20 -69 41 -80 Q 37 -56 16 -46 L 6 -19 Z',light)\n     for(let j=0;j\u003c10;j++)line(15+j*2.4,-45-j*3.34,15+j*2.5,-37-j*3.55,tone,1.4)\n     path('M 5 -25 Q 23 -80 43 -82',null,pale,1.1)\n     star(43,-82,3,light);path('M 3 28 Q 18 50 18 60',null,light,1.4)\n     c.restore()\n   }\n   path('M -11 6 Q -11 32 0 55 Q 11 32 11 6 Z',mid,black,2)\n   for(let y=12;y\u003c45;y+=6){let d=(46-y)*.23;line(-d,y,d,y,black,2)}\n   disk(0,-25,10,pale,tone,2)\n   for(let dx of [-10,10])disk(dx,-24,4,black,light)\n   path('M -15 -12 L 0 -21 L 15 -12 L 12 8 L 0 21 L -12 8 Z',black,pale,1.2)\n   star(0,-1,8,red,1.6)\n   c.restore()\n }\n return {colors,ink,edge,pearl,teal,gold,at,moth,tools}\n})()\n\nconst NightScenery=(()=>{\n const {moth,tools,pearl,gold,teal,colors}=NightPlate\n const tau=2*Math.PI\n const palettes=[\n  ['#11162d','#43385d','#f39e79','#a44a55','#ffada0','#233452','#1b263e','#101b2f'],\n  ['#0d2036','#175567','#87c9ae','#607436','#ffd485','#1a5560','#123743','#0e222c'],\n  ['#171337','#453956','#eb8761','#a33244','#ff9250','#3e414d','#2b293e','#161728'],\n  ['#10192e','#364b67','#efb778','#8a564c','#f6c892','#354458','#202943','#111b2e']\n ]\n function random(s){return ()=>{s=s*48271%2147483647;return s/2147483647}}\n function drawFlower(c,x,y,size,id,sun=true,angle=0){\n   const {disk,arc,star,line,path}=tools(c),r=random(710+id),k=id%4\n   const [deep,sky,high,carmine,pink,lake,ridge,low]=palettes[Math.floor(id/3)%4]\n   let a=sun?pink:'#74888c',b=sun?carmine:'#394957',d=sun?pearl:'#a1a992'\n   c.save();c.translate(x,y);c.rotate(angle+id*.19);c.scale(size,size)\n   let n=[5,8,13,6][k],offset=k===2?8:0\n   for(let i=0;i\u003cn;i++){\n      c.save();c.rotate(tau*i/n+.08*r())\n      let len=.85+.2*r()\n      c.scale(len,len)\n      let shape=[\n        'M 0 -2 C -13 -5 -40 -24 -27 -47 Q -21 -56 -6 -53 L 0 -45 L 7 -54 Q 33 -57 30 -29 Q 26 -15 0 -2 Z',\n        'M 0 -7 C -15 -19 -30 -31 -9 -53 L 0 -68 Q 26 -38 14 -24 Q 11 -17 0 -7 Z',\n        'M 0 -14 C -10 -37 -5 -54 -17 -57 Q 2 -68 6 -46 Q 8 -23 0 -14 Z',\n        'M 0 -5 C -10 -28 -28 -35 -35 -22 Q -49 -52 -5 -59 L 10 -64 L 3 -45 Q 23 -17 0 -5 Z'\n      ][k]\n      path(shape,a,b,1.6)\n      path('M 0 -8 Q -7 -16 -4 -37 Q 0 -24 4 -20 Z',b)\n      for(let j=-1;j\u003c=1;j++)line(0,-13,j*4,-28-r()*14,b,.74)\n      c.restore()\n   }\n   disk(0,0,12+offset,b,low,1.2)\n   disk(0,0,7+offset,d)\n   for(let i=0;i\u003cn*2;i++){\n     let x=Math.cos(i*Math.PI/n),y=Math.sin(i*Math.PI/n),len=15+offset+5*r()\n     line(x*7,y*7,x*len,y*len,b,1.1);disk(x*len,y*len,1.7,d)\n   }\n   disk(0,0,4,b)\n   for(let i=0;i\u003coffset*2;i++)disk((r()-.5)*17,(r()-.5)*17,1.2,b)\n   c.restore()\n }\n function paintSky(canvas,id){\n   let rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height\n   if(w\u003c=0||h\u003c=0)return\n   let scale=Math.min(devicePixelRatio||1.5,2,3240/w)\n   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)\n   let c=canvas.getContext('2d')\n   let X=w*900/h\n   c.setTransform(canvas.width/X,0,0,canvas.height/900,0,0)\n   const r=random(2763+id*141),{arc,disk,star,halo,line,path}=tools(c)\n   const [deep,sky,high,carmine,pink,lake,ridge,low]=palettes[Math.floor(id/3)]\n   let grad=c.createLinearGradient(0,0,0,900)\n   for(let [p,col] of [[0,deep],[.45,sky],[.7,high],[.705,lake],[1,deep]])grad.addColorStop(p,col)\n   c.fillStyle=grad;c.fillRect(0,0,X,900)\n   let sunX=X*(id%2?.14:.85),y=604\n   halo(sunX,y,289,high+'ae')\n   disk(sunX,y,44,pearl);arc(sunX,y,50,0,tau,pink,1.1)\n   for(let j=0;j\u003c64;j++){\n      let yy=438+193*r(),x=X*r()\n      line(x,yy,x+14+r()*118,yy,pink+'38',r()*2)\n   }\n   for(let i=0;i\u003cX*.88;i++){\n      let x=r()*X,y=r()*530,a=r()\n      c.globalAlpha=.18+.56*r()\n      if(a\u003c.016)star(x,y,2+4*r(),pearl,1.6)\n      else disk(x,y,.26+.85*r(),i%3?pearl:teal)\n   }\n   c.globalAlpha=1\n   for(let i=0;i\u003c4;i++){\n      c.beginPath();c.moveTo(-10,639)\n      let u=r()*99\n      for(let x=-20;x\u003cX+30;x+=7){\n        let v=537+i*25+Math.sin(u+x*.015)*24+Math.sin(u+x*.036)*16+r()*8+Math.sin(x*.094)*5\n        v-=Math.max(0,1-5*Math.min(x,X-x)/X)*i*32\n        c.lineTo(x,v)\n      }\n      c.lineTo(X+20,640);c.closePath();c.fillStyle=[sky+'66',lake+'a9',ridge+'d8',low][i];c.fill()\n   }\n   for(let j=0;j\u003c420;j++){\n      let x=r()*X,y=639+r()*211,dx=Math.abs(x-sunX)\n      line(x,y,x+r()*47+4,y,dx\u003c80*r()?pink+'ac':teal+'34',.75+r()*1.1)\n   }\n   function vine(x,y,size,color,angle){\n     c.save();c.translate(x,y);c.rotate(angle);c.scale(size,size)\n     path('M 0 10 Q 25 -70 -12 -230',null,color,5.5)\n     for(let j=0;j\u003c8;j++){\n       let side=j%2?1:-1\n       c.save();c.translate(5-Math.pow(j-3,2)*.87,-35-j*23)\n       let len=(1-j*.055)*(.6+.57*r())\n       c.scale(side*len,len)\n       path('M 0 0 Q 15 -77 115 -56 Q 77 -52 59 -24 Q 47 -1 0 0 Z',color)\n       path('M 6 -7 Q 25 -37 93 -53',null,teal+'4b',1.35)\n       c.restore()\n     }\n     c.restore()\n   }\n   let fx=Math.min(X*.19,314)\n   for(let side of [-1,1]){\n     c.save();if(side===1){c.translate(X,0);c.scale(-1,1)}\n     for(let i=0;i\u003c19;i++){\n        let t=i/19\n        vine(t*fx*1.72,930,(1.6-t*1.36)*(.5+.7*r()),i%2?ridge:low,r()-.43)\n     }\n     for(let j=0;j\u003c4;j++){\n        let x=fx*(j*.29-.03),y=620+114*r()+47*j\n        path('M '+(x-61)+' 935 Q '+(x+26)+' '+(y+102)+' '+x+' '+y,null,low,6)\n        drawFlower(c,x,y,(1.28-j*.2)*(X\u003c900?.72:1),(id+j%2)%12,true,r()*.5)\n     }\n     for(let i=0;i\u003c7;i++)vine(fx*r(),953,.5+r()*.77,deep,r()*.9-.43)\n     c.restore()\n   }\n   let sh=c.createRadialGradient(X/2,393,136,X/2,393,Math.max(850,X*.69))\n   sh.addColorStop(0,deep+'d9');sh.addColorStop(.39,deep+'d2');sh.addColorStop(.76,deep+'52');sh.addColorStop(1,deep+'39')\n   c.fillStyle=sh;c.fillRect(0,0,X,900)\n   let yshade=c.createLinearGradient(0,0,0,900)\n   for(let [p,col] of [[0,deep+'a4'],[.13,deep+'16'],[.63,deep+'00'],[.91,low+'63'],[1,deep+'d4']])yshade.addColorStop(p,col)\n   c.fillStyle=yshade;c.fillRect(0,0,X,900)\n   for(let j=0;j\u003c6200;j++){\n     let x=r()*X,y=r()*900\n     c.fillStyle=j%2?'#eff9d813':'#00000017';c.fillRect(x,y,r()+.6,1.5)\n   }\n }\n return {palettes,paintSky,drawFlower,random}\n})()\n\nconst MoonDial=(()=>{\n const {moth,tools,pearl,gold,teal,colors,at}=NightPlate,N=NightGarden\n const tau=Math.PI*2\n function draw(canvas,q,z,pick=-1,guide=true,flight=null){\n    let c=canvas.getContext('2d'),{s,done,score,moves}=z,v=s.ring,n=v.length\n    c.setTransform(canvas.width/720,0,0,canvas.height/632,0,0);c.clearRect(0,0,720,632)\n    let {disk,line,star,arc,path,halo}=tools(c)\n    let ink='#11213b',rand=NightScenery.random(8),col=colors[s.p]\n    let left=N.live(s),can=N.vacant(s,pick),d=N.dir(s,q)\n    let shade=can&&guide&&left.length>2?left[(left.indexOf(pick)+d+left.length)%left.length]:-1\n    function txt(t,x,y,size,dye,serif=true){\n       c.font='600 '+size+'px '+(serif?'Georgia, SimSun,serif':'\"Microsoft YaHei UI\",sans-serif')\n       c.textAlign='center';c.textBaseline='middle';c.fillStyle=dye;c.fillText(t,x,y)\n    }\n    disk(360,316,266,ink+'64')\n    for(let k=0;k\u003c240;k++){let x=rand()*610+55,y=rand()*600+16;if(Math.hypot(x-360,y-316)\u003c255)disk(x,y,.55+rand()*.91,'#d3e9f066')}\n    for(let b of [150,157,218,234,274])disk(360,316,b,null,b===157?'#afa18f88':'#93afbc55',1.3)\n    let grad=c.createRadialGradient(360,280,24,360,310,169);grad.addColorStop(0,'#ae829b61');grad.addColorStop(1,'#4b619a00');disk(360,315,166,grad)\n    for(let k=0;k\u003c192;k++)line(...at(k,192,220),...at(k,192,k%4?225:234),k%4?'#e5dabc77':'#f5dc9f',1.3)\n    for(let j=0;j\u003cn;j++){\n       let a=tau*(j+.5)/n\n       c.save();c.translate(...at(j+.5,n,226));c.rotate(a+(d\u003c0?Math.PI:0))\n       path('M -14 -7 L 7 0 L -14 7 L -6 0 Z',col)\n       c.restore()\n       star(...at(j+.5,n,157),7,'#eee7c9')\n    }\n    if(shade>=0){\n       c.beginPath();c.arc(360,316,173,pick*tau/n-Math.PI/2,shade*tau/n-Math.PI/2,d===-1)\n       c.strokeStyle=col;c.lineWidth=3.6;c.stroke()\n       c.save();c.translate(...at(shade,n,173));c.rotate(shade*tau/n)\n       path('M -8 4 L 0 -10 L 8 4 Z',col);c.restore()\n    }\n    for(let j=0;j\u003cn;j++){\n       let [x,y]=at(j,n),h=moves.indexOf(j),r=34+Math.min(v[j],10)*1.04,shadow=j===s.shade\n       if(!v[j]){\n         disk(x,y,25,ink,colors[h%2]+'cc')\n         star(x,y,9,colors[h%2],1.27);continue\n       }\n       if(!shadow)halo(x,y,76,j===pick?col+'b2':'#fbd37138')\n       let tint=c.createRadialGradient(x-15,y-17,4,x+2,y+6,r*1.09)\n       tint.addColorStop(0,'#fff6da');tint.addColorStop(.58,j===pick?col:'#ffe5a4');tint.addColorStop(1,'#cf8855')\n       disk(x,y,r,shadow?ink:tint,shadow?'#bbbbc6':pearl,2)\n       if(shadow){\n          c.save();c.beginPath();c.arc(x,y,r-4,0,tau);c.clip()\n          for(let k=-88;k\u003c94;k+=7)line(x+k-45,y-45,x+k+45,y+45,'#667185',1.75)\n          disk(x,y,r*.65,ink)\n          c.restore();txt('影',x,y+18,16,pearl,false)\n       }else{\n          arc(x,y,r-4,.44,2.25,'#93574381',1.2)\n          for(let k=0;k\u003c9;k++){\n             let a=k*.82+j,b=(.7+.12*rand())*r\n             disk(x+b*Math.sin(a),y+b*Math.cos(a),1.3+3*rand(),'#a6563524')\n          }\n       }\n       txt(v[j],x,shadow?y-7:y-1,shadow?29:43,shadow?'#ecf2ee':ink)\n       if(v[j]>q.ring[j]){\n          disk(x+r*.77,y-r*.74,14,teal,ink,1.75)\n          txt('+'+(v[j]-q.ring[j]),x+r*.77,y-r*.74,16,ink)\n       }\n       if(j===pick||j===shade){disk(x,y,r+7,null,col,3);star(x+.66*r,y+.83*r,j===pick?8:5,col,1.2)}\n       txt(N.letter(j),...at(j,n,296),23,j===pick||j===shade?col:pearl)\n    }\n    let which=done?+(z.delta\u003c0):s.p\n    c.save();c.translate(360,305)\n    if(flight){\n       let [x,y]=at(flight.i,n),t=flight.t,f=Math.sin(t*Math.PI)**2\n       c.translate((x-360)*f,(y-305)*f)\n       c.rotate((flight.i>n/2?flight.i-n:flight.i)*tau/n*f)\n       c.scale(1-f*.54,1-f*.54);which=t\u003c.47?flight.p:which\n    }\n    if(done&&!z.delta&&!flight){\n       for(let p of [0,1]){c.save();c.translate(p?68:-68,p?26:-26);moth(c,p,.42);c.restore()}\n    }else if(done&&z.delta>0&&!flight){\n       let k=canvas.dataset.blossom?+canvas.dataset.blossom:0\n       NightScenery.drawFlower(c,0,3,1.82,k,true)\n       c.save();c.translate(87,-55);c.rotate(.47);moth(c,0,.45);c.restore()\n    }else moth(c,which,.87,flight?Math.sin(flight.t*6*Math.PI):0)\n    c.restore()\n    if(!done&&!flight&&s.dew){\n       for(let t=0;t\u003cs.dew;t++){\n          let x=360+(t-(s.dew-1)/2)*23\n          c.save();c.translate(x,421)\n          path('M 0 -13 C -2 -8 -13 2 -6 8 C -1 14 9 10 8 2 Z',teal,ink,1.1)\n          disk(-3,3,2,pearl);c.restore()\n       }\n    }\n }\n return {draw}\n})()\n\nfunction deliver(text,type,name){\n const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}))\n a.href=u;a.download=name;a.click()\n setTimeout(()=>URL.revokeObjectURL(u),3000)\n}\nconst $=id=>document.getElementById(id),P=MothPress,N=P.N\n\n\nconst q=__INSERT_PLATE_DATA__,g=N.table(q),color=(q.dew+N.sum(q.ring)+q.way)%12\nlet z=g.replay(),pick=-1\nfunction select(i){\n if(!N.vacant(z.s,i))return\n if(pick===i){go();return}\n pick=i;update()\n}\nfunction go(){\n if(z.done){z=g.replay();pick=-1;update();return}\n if(pick\u003c0)return\n z=P.round(q,z.moves,pick);pick=-1;update()\n}\nfor(let i=0;i\u003cq.ring.length;i++){\n let a=document.createElement('button'),[x,y]=NightPlate.at(i,q.ring.length)\n a.style.left=x/7.2+'%';a.style.top=y/6.32+'%'\n a.onclick=()=>select(i);$('hits').append(a)\n}\n$('moon').dataset.blossom=color\n$('cue').textContent=$('thisRule').textContent=P.note(q)\n$('stamp').textContent=P.pretty(q)\nfunction update(){\n let t=z.log.at(-1)\n $('mine').textContent=z.score[0];$('foe').textContent=z.score[1]\n $('moves').textContent=z.moves.length?P.encode(z.moves):'金蛾先取'\n $('dew').textContent=q.dew?'余露 '+z.s.dew:'无露珠'\n $('last').textContent=t?'取 '+N.letter(t.i)+'　+'+t.gain:'青蛾后取'\n $('clear').disabled=pick\u003c0;$('choose').disabled=!z.done&&pick\u003c0\n $('choose').textContent=z.done?'再来一次':pick>=0?'取 '+N.letter(pick)+'　+'+z.s.ring[pick]:'取月'\n $('back').disabled=!z.done\n let j=z.s.shade,txt=j>=0?'青蛾遮住了 '+N.letter(j)+'。':'取一枚月。吃完高过青蛾就赢。'\n if(z.done)txt=z.delta===0?'平分月光。':z.delta>0?'花开了。金蛾多 '+z.delta+' 分。':'青蛾多 '+(-z.delta)+' 分。'\n else if(pick>=0){\n    let next=g.move(z.s,pick),k=next.s.shade\n    txt='取 '+N.explain(z.s,pick)+(k>=0?'，遮 '+N.letter(k)+(next.dust?'，它涨到 '+next.s.ring[k]:''):'，最后一枚不遮')\n }\n $('line').textContent=txt\n for(let [i,b] of Array.from($('hits').children).entries()){\n   b.disabled=!N.vacant(z.s,i)\n   b.setAttribute('aria-label',N.explain(z.s,i)+(i===j?' 被遮':''))\n   b.setAttribute('aria-pressed',String(pick===i))\n }\n MoonDial.draw($('moon'),q,z,pick)\n}\n$('restart').onclick=()=>{z=g.replay();pick=-1;update()}\n$('how').onclick=()=>$('rules').showModal()\n$('hide').onclick=()=>$('rules').close()\n$('clear').onclick=()=>{pick=-1;update()}\n$('choose').onclick=go\n$('back').onclick=()=>deliver(JSON.stringify(P.letterBox(q,z.moves),null,1),'application/json','月下回信-'+P.pretty(q)+'.json')\ndocument.addEventListener('keydown',e=>{\n if($('rules').open||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return\n if(/^[a-h]$/i.test(e.key)){\n  let i=e.key.toUpperCase().charCodeAt(0)-65\n  $('hits').children[i]?.focus({preventScroll:true});select(i);e.preventDefault()\n }else if(e.key==='Escape'){pick=-1;update()}\n else if(e.key==='Enter'&&pick>=0&&e.target.closest('#hits')){e.preventDefault();go()}\n})\nwindow.onresize=()=>NightScenery.paintSky($('night'),color)\nwindow.onresize();update()\n\n\u003c/script>\u003c/body>\u003c/html>"
+
+let q=P.first(),past=[],future=[],r=null,letter=null
+const make=(tag,t='')=>{const a=document.createElement(tag);a.textContent=t;return a}
+const signed=k=>k>0?'+'+k:String(k).replace('-','−')
+function commit(v,tip=''){
+ v=N.order(v)
+ if(P.sign(q)!==P.sign(v)){
+   past.push(q);if(past.length>100)past.shift();future=[]
+   q=v
+ }
+ draw(tip)
+}
+function draw(tip=''){
+ r=N.stats(q)
+ $('feedback').textContent=tip||'同分先取字母靠前的月。每滴露给影子底下的月加 2 分。'
+ $('count').value=q.ring.length
+ $('wind').value=q.way;$('ai').value=q.brain
+ $('dew').replaceChildren()
+ for(let k=0;k<=q.ring.length-2;k++)$('dew').append(new Option(k,k))
+ $('dew').value=q.dew
+ $('undo').disabled=!past.length;$('redo').disabled=!future.length
+ $('id').textContent=P.pretty(q)
+ engraving($('seal'),q)
+ let area=$('values')
+ if(area.children.length!==q.ring.length){
+   area.replaceChildren()
+   for(let i=0;i<q.ring.length;i++){
+      let a=make('input'),[x,y]=NightPlate.at(i,q.ring.length)
+      a.style.left=x/7.2+'%';a.style.top=y/6.32+'%';a.inputMode='numeric'
+      a.setAttribute('aria-label',N.letter(i)+' 的分数，输入 1 至 9')
+      a.onfocus=a.onclick=()=>a.select()
+      const edit=num=>{let v=N.order(q);v.ring[i]=num;commit(v);a.select()}
+      a.oninput=()=>{
+        let valid=a.value.match(/[1-9]/g)
+        if(valid)edit(+valid.at(-1))
+        else {a.value=q.ring[i];a.select()}
+      }
+      a.onkeydown=e=>{
+        if(e.altKey||e.metaKey||e.ctrlKey)return
+        if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+           edit(Math.max(1,Math.min(9,q.ring[i]+(e.key==='ArrowUp'?1:-1))))
+           e.preventDefault()
+        }else if(e.key==='Enter')area.children[(i+1)%q.ring.length].focus()
+      }
+      area.append(a)
+   }
+ }
+ for(let [i,v] of q.ring.entries())area.children[i].value=v
+ $('bars').replaceChildren()
+ let size=Math.max(4,...r.start.map(Math.abs))
+ for(let [i,v] of r.start.entries()){
+   let row=make('div'),s=make('span'),bar=make('i')
+   row.className='gain '+(v<0?'neg':v>0?'pos':'')
+   let pc=50*v/size
+   bar.style.width=Math.abs(pc)+'%';bar.style.left=(50+Math.min(pc,0))+'%'
+   s.append(bar);row.append(make('b',N.letter(i)),s,make('strong',signed(v)))
+   $('bars').append(row)
+ }
+ $('counting').textContent=r.wins?r.games+' 条走法，'+r.wins+' 条赢'+(r.even?'，'+r.even+' 条平':''):'没有胜路，换个数试试'
+ $('phrase').textContent=r.wins?'总取最亮，'+(r.delta===0?'打成平手。':(r.delta>0?'赢 ':'输 ')+Math.abs(r.delta)+' 分。')+'最好的走法能赢 '+r.max+' 分。':'先手最好也只能'+(r.max<0?'输 '+(-r.max)+' 分。':'平分。')+'先改到能赢，再保存挑战。'
+ $('export').disabled=!r.wins
+ const words=(name,line)=>name+'　 '+P.encode(line)+'　 '+N.table(q).replay(line).score.join(' 比 ')
+ $('one').textContent=words('尽力',r.line)
+ $('two').textContent=words('抢大',r.greedy)
+}
+$('count').onchange=e=>{
+ let k=+e.target.value,x=N.order(q)
+ x.ring=[...q.ring,1,2,3,4].slice(0,k);x.dew=Math.min(x.dew,k-2);commit(x,'尾部补足或裁短，所有位置重新等分。撤回可回到上一盘。')
+}
+for(let [id,key] of [['wind','way'],['dew','dew'],['ai','brain']])$(id).onchange=e=>commit({...q,[key]:+e.target.value})
+$('undo').onclick=()=>{if(past.length){future.push(q);q=past.pop();draw()}}
+$('redo').onclick=()=>{if(future.length){past.push(q);q=future.pop();draw()}}
+function show(title,id){
+ $('title').textContent=title
+ for(let n of ['swaps','samples','receive'])$(n).hidden=n!==id
+ $('page').showModal();$('page').scrollTop=0
+}
+$('preset').onclick=()=>{
+ let deck=[['双九',P.first()],['杏初',N.pack([1,2,9,4],0,1,0)],['莲房',N.pack([3,6,7,2,6,5],3)],['破晓旧盘',P.dated()],['空纸',N.pack([1,1,1,1])]]
+ $('choices').replaceChildren()
+ for(let [name,v] of deck){
+    let a=make('button',name);a.append(make('b',P.pretty(v)))
+    a.onclick=()=>{commit(v);$('page').close()}
+    $('choices').append(a)
+ }
+ show('取一张底稿','samples')
+}
+$('hide').onclick=()=>$('page').close()
+$('swap').onclick=()=>{
+ let list=P.combos(q).sort((a,b)=>a.r.wins-b.r.wins||a.r.delta-b.r.delta)
+ let paint=()=>{
+    let div=$('list');div.replaceChildren()
+    let head=make('div')
+    head.className='entry';for(let t of ['交换','胜路','抢大','最佳'])head.append(make('span',t))
+    div.append(head)
+    for(let {i,j,id,r:v} of list){
+       if($('strict').checked&&(v.wins!==1||v.delta>=0))continue
+       let a=make('button');a.className='entry';a.dataset.code=''+i+j
+       for(let t of [id,v.wins,signed(v.delta),signed(v.max)])a.append(make('span',t))
+       a.onclick=()=>{commit(v.q,'对调了 '+id+'。可以撤回。');$('page').close()}
+       div.append(a)
+    }
+    if(div.children.length===1)div.append(make('p',list.length?'没有同时满足两个要求的交换。':'全盘同分。先让其中两枚不同。'))
+ }
+ $('strict').checked=false;$('strict').onchange=paint;paint()
+ show('同一把月光','swaps')
+}
+$('export').onclick=()=>{
+ deliver(P.playHTML(q,source),'text/html','虫笺-'+P.pretty(q)+'.html')
+ $('feedback').textContent='已请求浏览器保存。题面与程序都在这份文件里，用浏览器打开就能走一盘。'
+}
+$('load').onclick=()=>$('file').click()
+let stamp=0
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ const mark=++stamp
+ try{
+   if(file.size>3000)throw Error('回信超过 3 KB')
+   let t=P.read(plainTable(await file.text(),3000))
+   if(mark!==stamp)return
+   letter=t
+   $('same').textContent=(P.sign(t.q)===P.sign(q)?'与当前题面相同。':'另一张题，尚未替换。')+'　'+P.pretty(t.q)
+   $('message').textContent=P.encode(t.z.moves)+'　金 '+t.z.score[0]+' 比 青 '+t.z.score[1]+'。比最优少 '+t.cost+' 分净分。'
+   $('notes').replaceChildren()
+   for(let a of t.issues)$('notes').append(make('p','第 '+(a.k+1)+' 手选了 '+N.letter(a.was)+'。改成 '+N.letter(a.best)+'，这一手可多保住 '+a.diff+' 分。'))
+   if(!t.issues.length)$('notes').append(make('p','这局没有丢掉能保住的分。'))
+   show('收到的棋谱','receive')
+ }catch(err){$('feedback').textContent='回信未读入。'+err.message}
+}
+$('apply').onclick=()=>{if(letter)commit(letter.q);$('page').close()}
+draw()
+</script></body></html>

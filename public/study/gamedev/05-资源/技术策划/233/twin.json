@@ -1,0 +1,26 @@
+{
+  "schema": "lunar/1",
+  "id": "twin",
+  "rev": 1,
+  "width": 9,
+  "height": 7,
+  "need": 4,
+  "mirrors": [
+    {"id":"a","link":"a","face":1,"x":2,"y":2},
+    {"id":"b","link":"b","face":1,"x":6,"y":4}
+  ],
+  "sources": [
+    {"x":0,"y":2,"dir":0},
+    {"x":8,"y":4,"dir":2}
+  ],
+  "eyes": [
+    {"id":"north","x":2,"y":0},
+    {"id":"south","x":6,"y":6}
+  ],
+  "walls": [
+    {"x":4,"y":1},
+    {"x":4,"y":2},
+    {"x":4,"y":4},
+    {"x":4,"y":5}
+  ]
+}

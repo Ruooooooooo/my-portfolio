@@ -1,0 +1,266 @@
+[
+  {
+    "gate": 0,
+    "mode": 0,
+    "args": [
+      6,
+      304,
+      0,
+      0,
+      6,
+      189,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2958,
+      "triangles": 986,
+      "vs": 2958,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 0,
+    "mode": 3,
+    "args": [
+      6,
+      264,
+      0,
+      0,
+      6,
+      165,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2574,
+      "triangles": 858,
+      "vs": 2574,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 0,
+    "mode": 1,
+    "args": [
+      6,
+      79,
+      0,
+      0,
+      6,
+      146,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 1350,
+      "triangles": 450,
+      "vs": 1350,
+      "ps": 27560
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 0,
+    "mode": 2,
+    "args": [
+      6,
+      51,
+      0,
+      0,
+      6,
+      125,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 1056,
+      "triangles": 352,
+      "vs": 1056,
+      "ps": 20572
+    },
+    "total": 493,
+    "depthErrors": 1446
+  },
+  {
+    "gate": 1,
+    "mode": 0,
+    "args": [
+      6,
+      304,
+      0,
+      0,
+      6,
+      189,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2958,
+      "triangles": 986,
+      "vs": 2958,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 1,
+    "mode": 3,
+    "args": [
+      6,
+      264,
+      0,
+      0,
+      6,
+      165,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2574,
+      "triangles": 858,
+      "vs": 2574,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 1,
+    "mode": 1,
+    "args": [
+      6,
+      18,
+      0,
+      0,
+      6,
+      146,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 984,
+      "triangles": 328,
+      "vs": 984,
+      "ps": 15848
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 1,
+    "mode": 2,
+    "args": [
+      6,
+      11,
+      0,
+      0,
+      6,
+      125,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 816,
+      "triangles": 272,
+      "vs": 816,
+      "ps": 12892
+    },
+    "total": 493,
+    "depthErrors": 726
+  },
+  {
+    "gate": 2,
+    "mode": 0,
+    "args": [
+      6,
+      304,
+      0,
+      0,
+      6,
+      189,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2958,
+      "triangles": 986,
+      "vs": 2958,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 2,
+    "mode": 3,
+    "args": [
+      6,
+      264,
+      0,
+      0,
+      6,
+      165,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2574,
+      "triangles": 858,
+      "vs": 2574,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 2,
+    "mode": 1,
+    "args": [
+      6,
+      264,
+      0,
+      0,
+      6,
+      165,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2574,
+      "triangles": 858,
+      "vs": 2574,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  },
+  {
+    "gate": 2,
+    "mode": 2,
+    "args": [
+      6,
+      264,
+      0,
+      0,
+      6,
+      165,
+      0,
+      0
+    ],
+    "stats": {
+      "vertices": 2574,
+      "triangles": 858,
+      "vs": 2574,
+      "ps": 63708
+    },
+    "total": 493,
+    "depthErrors": 0
+  }
+]

@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),lab=require('./119-Stats.cjs')()
+for(let i=0;i<4;i++){
+ const a=lab.demo(i)
+ assert.deepEqual(lab.read(lab.csv(a)),a)
+ let s=lab.stats(a)
+ console.log(i,['ms','fps','p50','p95','p99','worst','when','over','peak','begin','excess','slowShare'].map(k=>s[k]?.toFixed(3)).join(' '))
+ if(process.argv[2])fs.writeFileSync(path.join(process.argv[2],'119-'+i+'.csv'),lab.csv(a))
+}
+for(let s of ['frame,ms\n0,NaN','frame,ms\n0,-1','frame,ms\n1,2','frame,ms\n0,0','f,t\n0,1','frame,ms\n0,16\n0,13'])
+   assert.throws(()=>lab.read(s))
+let a=Array(99).fill(15).concat(170),s=lab.stats(a)
+assert.equal(s.p99,15);assert.equal(s.over,1);assert.equal(s.worst,170)
+assert.equal(lab.stats([50,50],20).over,0)
+assert.equal(lab.stats([10,30]).fps,50)
+assert.equal(lab.stats([10,21,22,2],60,1,3).begin,1)

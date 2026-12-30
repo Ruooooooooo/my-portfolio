@@ -1,0 +1,344 @@
+{
+  "schema": "bell-kit/2",
+  "desk": {
+    "schema": "bell-desk/2",
+    "id": "clock",
+    "rev": 3,
+    "room": {
+      "schema": "lunar/1",
+      "id": "spring",
+      "rev": 3,
+      "width": 9,
+      "height": 7,
+      "need": 1,
+      "sources": [
+        {
+          "x": 0,
+          "y": 5,
+          "dir": 0
+        }
+      ],
+      "eyes": [
+        {
+          "id": "east",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "mirrors": [
+        {
+          "id": "a",
+          "x": 3,
+          "y": 5,
+          "face": 1,
+          "link": "a"
+        },
+        {
+          "id": "b",
+          "x": 3,
+          "y": 1,
+          "face": 1,
+          "link": "b"
+        }
+      ],
+      "walls": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 6
+        }
+      ]
+    },
+    "bell": 48,
+    "cooldown": 3,
+    "power": 24,
+    "quest": {
+      "schema": "bell-link/2",
+      "nodes": [
+        {
+          "id": "door",
+          "op": "start",
+          "x": 17,
+          "y": 82
+        },
+        {
+          "id": "post",
+          "op": "delay",
+          "x": 214,
+          "y": 82,
+          "arg": 1
+        },
+        {
+          "id": "feather",
+          "op": "give",
+          "x": 411,
+          "y": 82
+        },
+        {
+          "id": "mail",
+          "op": "say",
+          "x": 606,
+          "y": 82,
+          "arg": "铜羽已至。起招后第二拍，需接连两拍有光。"
+        },
+        {
+          "id": "end",
+          "op": "stop",
+          "x": 805,
+          "y": 82
+        }
+      ],
+      "wires": [
+        [
+          "door",
+          "go",
+          "post",
+          "in"
+        ],
+        [
+          "post",
+          "go",
+          "feather",
+          "in"
+        ],
+        [
+          "feather",
+          "go",
+          "mail",
+          "in"
+        ],
+        [
+          "mail",
+          "go",
+          "end",
+          "in"
+        ]
+      ]
+    },
+    "skill": {
+      "schema": "bell-link/2",
+      "nodes": [
+        {
+          "id": "call",
+          "op": "start",
+          "x": 15,
+          "y": 33
+        },
+        {
+          "id": "wind",
+          "op": "delay",
+          "x": 205,
+          "y": 33,
+          "arg": 2
+        },
+        {
+          "id": "look",
+          "op": "branch",
+          "x": 395,
+          "y": 33
+        },
+        {
+          "id": "hit",
+          "op": "strike",
+          "x": 598,
+          "y": 33
+        },
+        {
+          "id": "echo",
+          "op": "say",
+          "x": 598,
+          "y": 205,
+          "arg": "还需连续两拍月光"
+        },
+        {
+          "id": "end",
+          "op": "stop",
+          "x": 813,
+          "y": 33
+        },
+        {
+          "id": "power",
+          "op": "value",
+          "x": 397,
+          "y": 220,
+          "arg": "impact"
+        },
+        {
+          "id": "gate",
+          "op": "ge",
+          "x": 202,
+          "y": 250
+        },
+        {
+          "id": "tally",
+          "op": "value",
+          "x": 14,
+          "y": 168,
+          "arg": "streak"
+        },
+        {
+          "id": "two",
+          "op": "literal",
+          "x": 14,
+          "y": 313,
+          "arg": 2
+        }
+      ],
+      "wires": [
+        [
+          "call",
+          "go",
+          "wind",
+          "in"
+        ],
+        [
+          "wind",
+          "go",
+          "look",
+          "in"
+        ],
+        [
+          "look",
+          "yes",
+          "hit",
+          "in"
+        ],
+        [
+          "look",
+          "no",
+          "echo",
+          "in"
+        ],
+        [
+          "hit",
+          "go",
+          "end",
+          "in"
+        ],
+        [
+          "echo",
+          "go",
+          "end",
+          "in"
+        ],
+        [
+          "gate",
+          "v",
+          "look",
+          "test"
+        ],
+        [
+          "power",
+          "v",
+          "hit",
+          "n"
+        ],
+        [
+          "tally",
+          "v",
+          "gate",
+          "a"
+        ],
+        [
+          "two",
+          "v",
+          "gate",
+          "b"
+        ]
+      ]
+    }
+  },
+  "tests": [
+    {
+      "id": "first",
+      "seq": "ab",
+      "expect": {
+        "first": 2,
+        "gifts": 0,
+        "casts": 0,
+        "hp": 48
+      }
+    },
+    {
+      "id": "mail",
+      "seq": "ab!",
+      "expect": {
+        "first": 2,
+        "gifts": 1,
+        "casts": 1,
+        "hp": 48
+      }
+    },
+    {
+      "id": "clean",
+      "seq": "ab!..!..",
+      "expect": {
+        "hp": 0,
+        "gifts": 1,
+        "casts": 2,
+        "hit": 2,
+        "finish": 8,
+        "first": 2
+      }
+    },
+    {
+      "id": "miss",
+      "seq": "ab!.a",
+      "expect": {
+        "casts": 1,
+        "hp": 48,
+        "hit": 0,
+        "gifts": 1
+      }
+    },
+    {
+      "id": "flash",
+      "seq": "ab!aa",
+      "expect": {
+        "casts": 1,
+        "hp": 48,
+        "hit": 0,
+        "gifts": 1
+      }
+    },
+    {
+      "id": "recover",
+      "seq": "aba!a.",
+      "expect": {
+        "casts": 1,
+        "hit": 1,
+        "hp": 24
+      }
+    },
+    {
+      "id": "rush",
+      "seq": "ab!!!!..",
+      "expect": {
+        "hp": 0,
+        "hit": 2,
+        "gifts": 1,
+        "casts": 2,
+        "finish": 8
+      }
+    }
+  ]
+}

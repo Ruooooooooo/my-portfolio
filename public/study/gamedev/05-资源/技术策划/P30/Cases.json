@@ -1,0 +1,74 @@
+[
+  {
+    "id": "first",
+    "seq": "ab",
+    "expect": {
+      "first": 2,
+      "gifts": 0,
+      "casts": 0,
+      "hp": 48
+    }
+  },
+  {
+    "id": "mail",
+    "seq": "ab!",
+    "expect": {
+      "first": 2,
+      "gifts": 1,
+      "casts": 1,
+      "hp": 48
+    }
+  },
+  {
+    "id": "clean",
+    "seq": "ab!..!..",
+    "expect": {
+      "hp": 0,
+      "gifts": 1,
+      "casts": 2,
+      "hit": 2,
+      "finish": 8,
+      "first": 2
+    }
+  },
+  {
+    "id": "miss",
+    "seq": "ab!.a",
+    "expect": {
+      "casts": 1,
+      "hp": 48,
+      "hit": 0,
+      "gifts": 1
+    }
+  },
+  {
+    "id": "flash",
+    "seq": "ab!aa",
+    "expect": {
+      "casts": 1,
+      "hp": 48,
+      "hit": 0,
+      "gifts": 1
+    }
+  },
+  {
+    "id": "recover",
+    "seq": "aba!a.",
+    "expect": {
+      "casts": 1,
+      "hit": 1,
+      "hp": 24
+    }
+  },
+  {
+    "id": "rush",
+    "seq": "ab!!!!..",
+    "expect": {
+      "hp": 0,
+      "hit": 2,
+      "gifts": 1,
+      "casts": 2,
+      "finish": 8
+    }
+  }
+]

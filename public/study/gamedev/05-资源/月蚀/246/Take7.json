@@ -1,0 +1,23 @@
+{
+ "format": "eclipse/1",
+ "board": {
+  "format": "moth/1",
+  "values": [
+   8,
+   1,
+   7,
+   6,
+   4,
+   5
+  ],
+  "style": 1
+ },
+ "steps": [
+  2,
+  0,
+  3,
+  5,
+  4,
+  1
+ ]
+}

@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读帧　·　两段记录放在一起看</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;padding:6px;border-bottom:1px solid #e0ddcd}th:first-child,td:first-child{text-align:left}th:nth-child(2){color:#057367}th:nth-child(3),#msg{color:#b34c2e}input[type=file]{max-width:100%}article{min-width:0}canvas{cursor:crosshair}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">119</em><span class="title">读帧</span><span class="note">两段记录放在一起看</span></h1>
+<main><article>
+<canvas id="chart" width="1240" height="590"></canvas>
+<div id="stats"></div>
+<label>从样本<output id="sv"></output><input type="range" id="s" min="0" max="599" value="0"></label>
+<label>到样本（含）<output id="ev"></output><input type="range" id="e" min="0" max="599" value="599"></label>
+<nav><button id="all">完整区间</button><button id="slow" class="primary">看甲的最慢帧</button><button id="dump">导出比较表</button></nav>
+<div style="overflow:auto"><table><thead><tr><th>样本口径</th><th id="ac">甲</th><th id="bc">乙</th></tr></thead><tbody id="rows"></tbody></table></div>
+</article><aside>
+<label>目标帧率<select id="fps"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option></select></label>
+<div id="choices"></div>
+<p role="alert" id="msg"></p>
+<small>仅在本页计算。表头须为 frame,ms，帧号从 0 开始连续，数值是正的毫秒。原始日志间隔含等待。只对比共同的索引范围，请自行保证路线事件对齐。点击曲线读数。超过图宽时每列保留最高样本。</small>
+<p>内置四组均为教学模拟。蓝绿为甲，橙红为乙。P95、P99 采用向上取整的最近秩，慢帧按严格大于预算判定。</p>
+</aside></main>
+<script>
+// Exact numeric sample format. No hidden filtering or winsorizing.
+function Harbor119(){
+ const rank=(x,p)=>x[Math.min(x.length-1,Math.max(0,Math.ceil(x.length*p)-1))]
+ function read(s){
+   const lines=s.replace(/^\uFEFF/,'').trim().split(/\r?\n/)
+   if(lines.shift()?.trim()!=='frame,ms')throw Error('第一行必须是 frame,ms')
+   if(!lines.length||lines.length>200000)throw Error('需要 1 到 200000 个时间间隔')
+   return lines.map((line,i)=>{
+      const v=line.trim().split(',')
+      if(v.length!==2||!/^\d+$/.test(v[0])||Number(v[0])!==i)throw Error('第 '+(i+2)+' 行的帧号不连续，应为 '+i)
+      if(!/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v[1])||!(Number(v[1])>0)||!Number.isFinite(Number(v[1]))||Number(v[1])>1e8)throw Error('第 '+(i+2)+' 行毫秒无效')
+      return Number(v[1])
+   })
+ }
+ function csv(a){return 'frame,ms\n'+a.map((v,i)=>i+','+v).join('\n')}
+ function demo(k=0){
+    // Three passes over the same 600-frame scripted route.
+    const a=Array.from({length:600},(_,i)=>{
+       let dock=i>=180&&i<390
+       let t=(dock?15.3:12.2)+.45*Math.sin(i*.41)+.35*Math.cos(i*.1)+.19*Math.sin(i*14.3)
+       if(k===2||k===3)t-=dock?2.8:1
+       if((k===1||k===3)&&i>=269&&i<284)t+=9/(1+(i-269)%3)
+       else if(k!==1&&k!==3&&i>=270&&i<273)t+=40
+       if(k!==1&&k!==3&&(i===73||i===160||i===322||i===443||i===559))t+=23
+       if(k===1||k===3)t+=.18
+       return Number(t.toFixed(4))
+    })
+    return a
+ }
+ function stats(a,target=60,start=0,end=a.length){
+    if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>a.length||end<=start||!(target>0))throw Error('区间错误')
+    const t=1000/target,s=a.slice(start,end).sort((x,y)=>x-y)
+    let n=end-start,z=0,over=0,run=0,peak=0,sum=0,slow=0,when=start,begin=0
+    for(let i=start;i<end;i++){
+       z+=a[i]
+       if(a[i]>a[when])when=i
+       if(a[i]>t){
+          sum+=a[i]-t;over++;run++;slow+=a[i]
+          if(run>peak){peak=run;begin=i-run+1}
+       }else run=0
+    }
+    return {n,ms:z/n,fps:n*1000/z,p50:rank(s,.5),p95:rank(s,.95),p99:rank(s,.99),peak,begin:peak?begin:null,
+      worst:s[n-1],when,over,overRatio:over/n,excess:sum,slowShare:slow/z}
+ }
+ return {read,csv,stats,demo,rank}
+}
+if(typeof module!=='undefined')module.exports=Harbor119
+const $=id=>document.getElementById(id),lab=Harbor119(),labels=['原版','拆分耗时任务','减轻持续负担','合并两项改动']
+const store=[lab.demo(0),lab.demo(1)],names=['模拟原版','模拟拆分耗时任务'],custom=[null,null]
+let selected=270,first=0,last=599,n=600,results=[]
+const columns={n:'区间样本数',ms:'平均 ms',fps:'等效 FPS',p50:'P50 ms',p95:'P95 ms',p99:'P99 ms',worst:'最慢 ms',when:'最慢帧号',over:'超预算帧数',overRatio:'超预算帧数占比',peak:'最长连续超预算帧',begin:'最长段首帧',excess:'超预算量合计 ms',slowShare:'超预算帧时间占比'}
+function display(k,v){return v==null?'无':k==='slowShare'||k==='overRatio'?(v*100).toFixed(2)+'%':['n','over','peak','when','begin'].includes(k)?v:v.toFixed(3)}
+function chart(){
+ const ctx=$('chart').getContext('2d'),max=1.1*Math.max(1000/+$('fps').value,...results.map(x=>x.worst))
+ ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle='#f9f4e8';ctx.fillRect(0,0,620,295)
+ const count=last-first+1,cols=Math.min(count,550),X=i=>50+550*(i+.5)/cols,Y=v=>255-v/max*230
+ const line=(x,y,u,v,c,w=1,d=[])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(d);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
+ ctx.font='13px system-ui';ctx.fillStyle='#31555d'
+ for(let i=0;i<=4;i++){
+    let v=max*i/4;line(50,Y(v),600,Y(v),'#d2dad3');ctx.fillText(v.toFixed(1),4,Y(v)+4)
+    let x=50+i*137.5;ctx.textAlign='center';ctx.fillText(String(Math.round(first+i*(count-1)/4)),x,278);ctx.textAlign='left'
+ }
+ for(let j=0;j<2;j++){
+    let data=store[j],prev=null,col=j?'#b34c2e':'#057367'
+    for(let i=0;i<cols;i++){
+       let m=0,l=first+Math.floor(i*count/cols),r=first+Math.floor((i+1)*count/cols)
+       for(let k=l;k<r;k++)m=Math.max(m,data[k])
+       if(i)line(X(i-1),Y(prev),X(i),Y(m),col,j?1.35:2.4)
+       else if(cols===1)line(X(i)-5,Y(m),X(i)+5,Y(m),col,3)
+       prev=m
+    }
+ }
+ const B=1000/+$('fps').value,x=50+550*(selected-first+.5)/count
+ line(50,Y(B),600,Y(B),'#734f15',1.4,[6,3]);line(x,15,x,255,'#1d2639',1,[3,4])
+ $('stats').textContent='预算 '+B.toFixed(2)+' ms　样本 '+selected+'　甲 '+store[0][selected].toFixed(3)+' ms　乙 '+store[1][selected].toFixed(3)+' ms'
+}
+function run(){
+ first=+$('s').value;last=+$('e').value;selected=Math.min(last,Math.max(first,selected))
+ $('sv').value=first;$('ev').value=last
+ results=store.map(a=>lab.stats(a,+$('fps').value,first,last+1))
+ $('ac').textContent='甲 · '+names[0];$('bc').textContent='乙 · '+names[1]
+ $('rows').innerHTML=Object.entries(columns).map(([k,t])=>'<tr><td>'+t+'</td>'+results.map(q=>'<td>'+display(k,q[k])+'</td>').join('')+'</tr>').join('')
+ chart()
+}
+function all(){
+  n=Math.min(store[0].length,store[1].length)
+  $('s').max=$('e').max=n-1;$('s').value=0;$('e').value=n-1;run()
+}
+for(let j=0;j<2;j++){
+ let div=document.createElement('div')
+ div.innerHTML='<label>记录'+(j?'乙':'甲')+'<select id="m'+j+'">'+labels.map((l,i)=>'<option '+(j===i?'selected':'')+'>'+l+'</option>').join('')+'<option disabled>自选 CSV</option></select></label><input aria-label="导入'+(j?'乙':'甲')+'" id="upl'+j+'" type="file" accept=".csv,text/csv">'
+ $('choices').append(div)
+ $('m'+j).onchange=()=>{
+   let i=$('m'+j).selectedIndex;store[j]=i===4?custom[j]:lab.demo(i);names[j]=i===4?'本地 CSV':'模拟'+labels[i];all()
+ }
+ $('upl'+j).onchange=async e=>{
+    const file=e.target.files[0];if(!file)return
+    try{
+      if(file.size>8*1024*1024)throw Error('文件上限 8 MiB')
+      custom[j]=lab.read(await file.text());$('m'+j).options[4].disabled=false;$('m'+j).selectedIndex=4;$('m'+j).onchange()
+      $('msg').textContent='载入 '+custom[j].length+' 个间隔。甲乙共同范围 '+n
+    }catch(error){$('msg').textContent='原记录未改动。'+error.message}
+    e.target.value=''
+ }
+}
+$('chart').onclick=e=>{let r=e.target.getBoundingClientRect();selected=first+Math.floor(((e.clientX-r.left)*620/r.width-50)*(last-first+1)/550);run()}
+$('all').onclick=all;$('slow').onclick=()=>{selected=results[0].when;$('s').value=Math.max(0,selected-25);$('e').value=Math.min(n-1,selected+25);run()}
+$('s').oninput=()=>{if(+$('s').value>+$('e').value)$('e').value=$('s').value;run()}
+$('e').oninput=()=>{if(+$('e').value<+$('s').value)$('s').value=$('e').value;run()}
+$('fps').onchange=run
+$('dump').onclick=()=>{
+ let head=Object.keys(columns)
+ let csv=['set,targetFPS,first,last,'+head.join(','),...results.map((row,i)=>[i?'B':'A',+$('fps').value,first,last,...head.map(k=>row[k])].join(','))].join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='frame-summary.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+all()
+</script></html>

@@ -1,0 +1,938 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>食月蛾　·　夜花十二帖</title><style>
+
+:root{color-scheme:dark;--text:#fff0ce;--bright:#ffc969;--cold:#96e2d5;--ink:#122139;--wire:#bccec34a;--dull:#c0cbd2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{color:var(--text);margin:0;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--ink)}
+button,input{accent-color:var(--bright);font:inherit;background:none;color:inherit;border:0;cursor:pointer;padding:6px 2px}
+button:enabled:hover{text-decoration:underline;text-underline-offset:.35em;color:white}
+button:disabled{cursor:auto;color:#b4beca88}
+button:focus-visible,input:focus-visible{outline:2px solid var(--bright);outline-offset:4px}
+h1,h2,p{margin:0}
+#night{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#world{min-height:100vh;max-width:1540px;padding:0 4.5vw 20px;margin:auto}
+header,nav,.bookhead,#heading>div,#play,#extra,.actions{display:flex;align-items:center;gap:1.7em}
+header,.bookhead{justify-content:space-between}
+header{height:68px;border-bottom:1px solid var(--wire)}
+h1{font:600 27px SimSun,serif;letter-spacing:.16em}
+h1 span{font:14px SimSun,serif;letter-spacing:.3em;margin-left:.7em;color:var(--bright)}
+main{min-height:calc(100vh - 104px);display:flex;flex-direction:column;justify-content:center}
+#heading{display:flex;justify-content:center;align-items:center;gap:28px;margin:10px 0 0}
+#heading>div{gap:12px}#serial{color:var(--bright);font:italic 21px Georgia,serif}
+#heading h2{font:500 27px SimSun,serif;letter-spacing:.12em}
+#cue{font-size:15px;color:var(--text)}
+#game{display:grid;grid-template-columns:1fr minmax(440px,min(60vw,calc((100vh - 267px)*1.11),798px)) 1fr;justify-items:center;align-items:center;grid-template-areas:"yes dial no";margin:2px auto 0;width:100%}
+#dial{width:100%;position:relative;aspect-ratio:720/632;grid-area:dial}
+#moon,#leaf,#moviePlate{display:block;width:100%;height:auto}
+#hits button,#levels button{position:absolute;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent;text-shadow:0 1px 3px var(--ink)}
+#hits button{border-radius:100%;width:13%;aspect-ratio:1}
+#hits button:hover:enabled,#hits button:focus-visible{box-shadow:inset 0 0 0 2px var(--text);outline:0}
+#hits button:disabled{pointer-events:none}
+aside{text-shadow:0 1px 7px #0b1a2f;align-self:center;padding-bottom:8vh;min-width:120px}
+aside span{font:500 20px SimSun,serif;letter-spacing:.1em}
+.mine{grid-area:yes;color:var(--bright)}.foe{grid-area:no;text-align:right;color:var(--cold)}
+aside b{font:500 clamp(68px,6vw,105px)/1.3 Georgia,serif;display:block}
+aside p{font-size:16px;color:var(--text)}
+aside small{display:block;min-height:24px;color:var(--text);font-size:14px;line-height:1.8}
+footer{text-align:center;line-height:1.55;max-width:850px;margin:0 auto;width:100%}
+#line{font:600 20px/1.55 SimSun,serif;text-shadow:0 1px 6px var(--ink);min-height:35px}
+#play,#extra{justify-content:center;gap:2.5em}
+#play{margin:5px 0 4px}
+.primary{background:var(--bright);color:#1e2031;font-weight:600;padding:.62em 1.6em;border-radius:2px;min-width:150px}
+.primary:enabled:hover{color:#321b07}
+.primary:disabled{background:#344153;color:#e6dfce}
+#extra{font-size:14px;color:#deebea}
+#message{text-align:center;color:var(--bright);font-size:14px}
+#folio{max-width:1010px;margin:3vh auto 10px}
+#folio h2,.bookhead h2{font:600 27px SimSun,serif;letter-spacing:.12em}
+#folio p{line-height:1.7;margin:.7em 0}
+#path{position:relative;max-width:min(100%,124vh);margin:auto}
+#levels button{width:16%;height:30%;border-radius:50%}
+#levels button:hover{box-shadow:inset 0 0 0 1px var(--bright)}
+#levels span{display:none}
+dialog{border:1px solid #94a4aa73;width:min(92vw,640px);background:#14253c;color:var(--text);padding:32px;max-height:92vh}
+dialog:has(#movie:not([hidden])){width:min(92vw,930px)}
+dialog::backdrop{background:#030611cc;backdrop-filter:blur(5px)}
+.bookhead{padding-bottom:1em;border-bottom:1px solid var(--wire)}
+dialog p{margin:1em auto}
+.actions{flex-wrap:wrap;margin:.6em 0}
+.actions button{color:var(--bright);text-decoration:underline;text-underline-offset:.33em}
+.actions button[aria-pressed=true]{font-weight:bold;color:white}
+#reviewLayout{display:grid;grid-template-columns:minmax(200px,1fr) minmax(210px,.8fr);align-items:center;gap:20px}
+#history,#reviewDelta{color:var(--dull);font-size:15px}#cursor{display:block;width:100%}
+@media(max-width:880px){
+ #game{grid-template-columns:1fr min(58vw,64vh) 1fr}
+ #world{padding:0 3vw 24px}aside{min-width:0}
+ aside p{font-size:14px}aside small{font-size:13px}
+ #cue{max-width:55vw;font-size:14px}
+}
+@media(max-width:680px){
+ header{height:54px;font-size:14px}nav{gap:.8em}h1{font-size:21px}
+ h1 span{display:none}#world{padding:0 4vw 18px}
+ main{justify-content:start;min-height:auto}
+ #heading{gap:5px;display:block;text-align:center;margin:16px auto 6px;max-width:445px}
+ #heading>div{justify-content:center}#heading h2{font-size:22px}#cue{max-width:100%;line-height:1.5;margin-top:5px;min-height:42px}
+ #game{grid-template-columns:1fr 1fr;grid-template-areas:"yes no" "dial dial";margin-top:0}
+ #dial{width:min(100%,60vh)}
+ aside{padding-bottom:0;display:grid;grid-template-columns:1fr 45px;align-items:center;width:94%;max-width:190px}aside b{grid-row:1/3;grid-column:2;font-size:37px}
+ .foe{grid-template-columns:45px 1fr}.foe b{grid-column:1}
+ aside p,aside small{font-size:12px}aside span{font-size:15px}aside small{grid-column:1/3;min-height:16px}
+ footer{margin-top:6px}#line{font-size:17px;min-height:49px;line-height:1.45}#play,#extra{gap:1.5em}
+ .primary{min-width:112px;padding:.6em 1em}
+ dialog{padding:18px}dialog p{margin:.6em 0}#reviewLayout{display:block}#moviePlate{max-width:min(100%,40vh);margin:auto}
+ #leaf{display:none}
+ #levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin:1.4em 0;gap:16px 2px}
+ #levels button{position:relative;transform:none;inset:auto!important;width:100%;height:auto;display:block}
+ #levels span{display:block;font-size:15px}
+ #levels canvas{width:70px;max-width:100%;display:block;margin:auto}
+ #levels button[data-gold="1"]{color:var(--bright)}
+}
+@media(min-width:681px){#levels canvas{display:none}}
+@media(max-width:365px){nav{gap:.5em}header{gap:4px;font-size:13px}#world{padding-inline:3vw}
+ aside span{font-size:14px}aside p,aside small{font-size:11px}}
+@media(max-height:715px) and (min-width:900px){
+ header{height:51px}#game{grid-template-columns:1fr min(54vw,calc((100vh - 219px)*1.1)) 1fr}
+ #heading{margin-top:7px}#heading h2{font-size:24px}#play{margin:0}#line{min-height:30px;font-size:18px}
+ #world{padding-bottom:6px}#extra{font-size:13px}
+}
+
+</style></head><body>
+
+<canvas id="night" aria-hidden="true"></canvas>
+<div id="world">
+<header><h1>食月蛾 <span>夜花十二帖</span></h1><nav><button id="atlas">花历</button><button id="how">玩法</button><button id="archive">存取</button></nav></header>
+<section id="folio" hidden>
+<div class="bookhead"><h2 id="folioTitle"></h2><button class="back">回到月盘　×</button></div>
+<p id="folioText"></p>
+<div id="path"><canvas id="leaf" width="2000" height="1044" aria-label="十二夜的花历"></canvas><div id="levels"></div></div>
+<p>花开过就会留下颜色。金星记下了没用指路和悔棋、拿到最高净分的那一次。</p>
+</section>
+<main>
+<section id="heading"><div><span id="serial"></span><h2 id="stageTitle"></h2></div><p id="cue"></p></section>
+<div id="game">
+<aside class="mine"><span>金蛾　你</span><b id="mine"></b><p id="wind"></p><small id="dew"></small></aside>
+<article id="dial"><canvas id="moon" width="1440" height="1264" aria-label="取月盘"></canvas><div id="hits"></div></article>
+<aside class="foe"><span>青蛾</span><b id="foe"></b><p id="brain"></p><small id="last"></small></aside>
+</div>
+<footer><div id="line" role="status"></div>
+<div id="play"><button id="undo">悔棋</button><button id="choose" class="primary">取月</button><button id="aid">指路</button></div>
+<div id="extra"><button id="restart">重摆</button><button id="guide" aria-pressed="true">弧线开</button><button id="trace">回看</button></div>
+</footer>
+</main>
+<p id="message" aria-live="polite"></p>
+</div>
+<dialog id="page" aria-labelledby="noteTitle">
+<div class="bookhead"><h2 id="noteTitle"></h2><button id="hide">关闭　×</button></div>
+<section id="rules" hidden>
+<p>你先取一枚，月上的分归你。顺着盘上的小箭头，下一枚还在的月亮会被你的翅膀遮住。青蛾这一手不能取它。</p>
+<p>青蛾选完，旧影解除，换它投影。空位跳过去，独剩最后一枚时不遮。两边取完比总分，你比它高就能开花。</p>
+<p>第五夜起，有些夜晚带着露珠。只要还能投影，每次用掉一滴，给被遮的月加 2 分，直到用完。风向也会变，先看当晚的说明。</p>
+<p>点月亮预选，再点同一枚或按“取月”。键盘用 A 至 H 和回车。指路只给一手建议。看弧线不影响金星。</p>
+<p>你可以按花历先去任何一晚。回看结束的局，拖到你要动手的地方，试试另一条路。</p>
+<label><input id="still" type="checkbox"> 省去飞行动画</label>
+</section>
+<section id="saves" hidden>
+<p id="status"></p>
+<div class="actions"><button id="save">保存花历</button><button id="read">读入花历</button><input type="file" accept=".json" id="file" hidden></div>
+<p>文件里有当前棋局和每晚保留的一份最佳胜局。先保存，再切到另一台机器。</p>
+<div id="pending" hidden><p id="incoming"></p><button id="accept" class="primary">换用这份</button></div>
+<p id="problem" role="status"></p>
+</section>
+<section id="movie" hidden>
+<div id="reviewPick" class="actions"></div>
+<div id="reviewLayout"><canvas id="moviePlate" width="1080" height="948"></canvas>
+<div><p id="reviewStep"></p><p id="reviewDelta"></p>
+<label>走到第 <output id="count"></output> 手 <input id="cursor" type="range" step="1" min="0"></label>
+<div class="actions"><button id="prev">上一手</button><button id="next">下一手</button></div>
+<button id="adopt" class="primary">从这里重走</button></div></div>
+<p id="history"></p></section>
+</dialog>
+<script>
+// JSON.parse 先核语法；核对原文中每个对象的键，拒收重复与转义别名。
+// 此接口只给本册定长整数配置。遇有小数、指数或超出安全范围的数拒收。
+function plainTable(s,cap=35000,depth=24) {
+ if(typeof s!=='string'||s.length>cap)throw Error('需 '+cap+' 字符以内的 JSON')
+ s=s.replace(/^\uFEFF/,'')
+ const tree=JSON.parse(s)
+ let stack=[]
+ let tokens=/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?|[{}[\]]/g,m
+ while((m=tokens.exec(s))){
+  let t=m[0],offset=m.index
+  if(t==='{'||t==='['){
+   stack.push(t==='{'?new Set():null)
+   if(stack.length>depth)throw Error('层级超过 '+depth)
+  }else if(t==='}'||t===']')stack.pop()
+  else if(t.startsWith('"')){
+    if(!/^\s*:/.test(s.slice(tokens.lastIndex)))continue
+    const key=JSON.parse(t),scope=stack[stack.length-1]
+    if(scope.has(key))throw Error('重复字段 '+key.slice(0,42)+'，偏移 '+offset)
+    scope.add(key)
+  }else if(!/^-?\d+$/.test(t)||!Number.isSafeInteger(Number(t)))throw Error('请用安全的十进制整数，偏移 '+offset)
+ }
+ return tree
+}
+function exactFields(v,fields,at){
+ if(!v||Array.isArray(v)||typeof v!=='object')throw Error(at+' 需要对象')
+ const names=fields.split(' ')
+ for(let k of names)if(!Object.prototype.hasOwnProperty.call(v,k))throw Error(at+' 缺少字段 '+k)
+ for(let k of Object.keys(v))if(!names.includes(k))throw Error(at+' 未知字段 '+k.slice(0,40))
+}
+
+const NightGarden=(()=>{
+ const guard=(x,t)=>{if(!x)throw Error(t)}
+ const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
+ const letter=i=>i<0?'—':'ABCDEFGH'[i]
+ const explain=(s,i)=>i<0?'不遮':letter(i)+'·'+s.ring[i]
+ const order=q=>{
+   exactFields(q,'v ring way dew brain','花盘')
+   guard(q.v==='garden-dish/1'&&[1,2,3].includes(q.way)&&[0,1].includes(q.brain),'规则标记错误')
+   guard(Array.isArray(q.ring)&&[4,6,8].includes(q.ring.length)&&q.ring.every(t=>int(t,1,9)),'用 4、6、8 枚 1 至 9 的月亮')
+   guard(int(q.dew,0,q.ring.length-2),'露珠要少于月亮数减一')
+   return {v:q.v,ring:q.ring.slice(),way:q.way,dew:q.dew,brain:q.brain}
+ }
+ const pack=(ring,dew=0,way=1,brain=1)=>order({v:'garden-dish/1',ring,way,dew,brain})
+ const dir=(s,q)=>q.way===1?1:q.way===2?(s.p?-1:1):-1
+ const sum=r=>r.reduce((a,b)=>a+b,0)
+ const live=s=>s.ring.flatMap((t,i)=>t?[i]:[])
+ const vacant=(s,i)=>s.ring[i]>0&&i!==s.shade
+ function table(blueprint){
+   const q=order(blueprint),start={ring:q.ring.slice(),shade:-1,dew:q.dew,p:0},memo=new Map()
+   function actions(s){
+     let a=live(s),r=dir(s,q)
+     return a.filter(i=>vacant(s,i)).map(i=>{
+        let j=a.length>2?a[(a.indexOf(i)+r+a.length)%a.length]:-1
+        let ring=s.ring.slice(),gain=ring[i],dust=j>=0&&s.dew>0?1:0
+        ring[i]=0;if(dust)ring[j]+=2
+        return {s:{ring,shade:j,dew:s.dew-dust,p:1-s.p},i,gain,dust}
+     })
+   }
+   function move(s,i){
+     let t=actions(s).find(t=>t.i===i)
+     guard(!!t,'不可取 '+String(i))
+     return t
+   }
+   const stable=(a,b)=>b.gain-a.gain||a.i-b.i
+   function greedy(s){return actions(s).sort(stable)[0]}
+   // mode 0 只约束青蛾取最高。mode 1 假设双方都最大化最终净分。
+   function value(s,mode=1){
+     const key=[mode,s.p,s.shade,s.dew,...s.ring].join()
+     if(memo.has(key))return memo.get(key)
+     let set=actions(s)
+     if(!set.length)return 0
+     if(!mode&&s.p)set=[set.sort(stable)[0]]
+     let best=-Infinity
+     for(let a of set)best=Math.max(best,a.gain-value(a.s,mode))
+     memo.set(key,best);return best
+   }
+   function rank(s,mode=1){
+      let a=actions(s)
+      if(!mode&&s.p&&a.length)a=[a.sort(stable)[0]]
+      return a.map(t=>({...t,net:t.gain-value(t.s,mode)})).sort((a,b)=>b.net-a.net||stable(a,b))
+   }
+   const top=(s,mode=q.brain)=>rank(s,mode)[0]
+   function line(s=start,mode=q.brain){
+      let walk=[]
+      while(s.ring.some(Boolean)){
+         let a=top(s,mode);walk.push(a.i);s=a.s
+      }
+      return walk
+   }
+   function replay(moves=[],ai=true){
+     guard(Array.isArray(moves)&&moves.length<=q.ring.length,'局长不对')
+     let s=start,score=[0,0],log=[]
+     for(let i of moves){
+       let t=move(s,i)
+       if(ai&&s.p)guard(i===top(s).i,'对手走法不符')
+       score[s.p]+=t.gain
+       guard(sum(s.ring)===sum(t.s.ring)+t.gain-2*t.dust,'盘面分数有误')
+       log.push({...t,before:s,score:score.slice()})
+       s=t.s
+     }
+     return {s,score,log,delta:score[0]-score[1],done:!s.ring.some(Boolean),moves:moves.slice()}
+   }
+   const suggest=(z,mode=q.brain)=>rank(z.s,mode).map(a=>({...a,margin:(z.s.p?-1:1)*z.delta+a.net}))
+   return {q,start,actions,move,greedy,value,rank,top,line,replay,suggest,memo}
+ }
+ function stats(q){
+   const g=table(q),s=g.start
+   let rows=g.rank(s,q.brain),score=g.replay(g.line()).score
+   let wins=0,even=0,games=0
+   function visit(s,d){
+     let a=g.actions(s)
+     if(!a.length){games++;if(d>0)wins++;if(d===0)even++;return}
+     if(s.p){
+       let best=g.top(s)
+       visit(best.s,d-best.gain)
+     }else for(let k of a)visit(k.s,d+k.gain)
+   }
+   visit(s,0)
+   let greedy=[],r=s
+   while(r.ring.some(Boolean)){
+      let k=r.p?g.top(r):g.greedy(r)
+      greedy.push(k.i);r=k.s
+   }
+   let delta=g.replay(greedy).delta
+   return {q,max:rows[0].net,score,line:g.line(),start:g.actions(s).map(t=>rows.find(a=>a.i===t.i).net),games,wins,even,greedy,delta,cache:g.memo.size}
+ }
+ return {guard,int,letter,explain,order,pack,dir,sum,live,vacant,table,stats}
+})()
+
+const BloomTrail=(()=>{
+ const N=NightGarden,{int,guard,pack}=N
+ const levels=[
+   ['杏初','第一盏灯照在旧篱笆上。','取月得分。顺时针遮住下一枚，挡对面一手。',[1,2,9,4],0,1,0],
+   ['紫藤','一串花把篱笆压弯了。','要不要把最亮的月留给青蛾？',[5,2,4,6],0,1,1],
+   ['小满','田坎上飞出了第二群蛾。','青蛾这夜爱吃亮的，同分从 A 往下找。',[1,1,7,8,5,2],0,1,0],
+   ['并蒂','水面上挂了两个月亮。','两枚同分。看看它们旁边是谁。',[9,7,2,4,6,9],0,1,1],
+   ['新露','露水从叶尖滑进了花心。','每次遮月，若有露珠就用一滴，给被遮的月加 2。',[2,1,9,2,1,1],2,1,1],
+   ['莲房','格窗映出一间绿色的屋。','加过的分一直留下。露用完了，影子还在。',[3,6,7,2,6,5],3,1,1],
+   ['逆风','风把花粉吹回了山顶。','风向倒转，两只蛾都向逆时针投影。',[6,9,9,1,8,6],3,3,1],
+   ['双翅','两只蛾在水面各画半个圈。','你顺时针，青蛾逆时针。',[3,8,1,6,7,2],2,2,1],
+   ['八月','花窗的八枚玻璃都亮了。','回到顺时针。青蛾这次只看眼前，没有露珠。',[5,9,8,7,8,8,5,1],0,1,0],
+   ['夜雨','雨丝绕过空枝。','两边都逆时针。越过空位找落点。',[8,4,7,5,9,5,4,8],3,3,1],
+   ['秋分','旧枝还记着春天的方向。','两枚 8 分的月，哪枚更值得护住？',[9,1,2,8,8,4,3,5],4,2,1],
+   ['破晓','天边留着一点金粉，像第一朵杏花。','最后一盘。你顺、它逆，四滴露。平分不能点亮最后一朵花。',[8,4,1,6,7,5,2,3],4,2,1]
+ ].map(([name,poem,cue,r,d,w,b],id)=>({name,poem,cue,id,q:pack(r,d,w,b)}))
+ const cache=new Map()
+ function table(i){
+    guard(int(i,0,levels.length-1),'花号不对')
+    if(!cache.has(i))cache.set(i,N.table(levels[i].q))
+    return cache.get(i)
+ }
+ const begin=()=>({v:'twelve-petals/2',index:0,moves:[],help:0,book:[]})
+ function checkRound(i,hist,help){
+   guard(int(help,0,1)&&Array.isArray(hist)&&hist.length%2===0,'需要一个完整回合')
+   let g=table(i),z=g.replay(hist),high=g.value(g.start,g.q.brain)
+   return {i,g,z,high,pass:z.done&&z.delta>0,pure:!help&&z.done&&z.delta===high&&high>0}
+ }
+ function read(file){
+   exactFields(file,'v index moves help book','花历')
+   guard(file.v==='twelve-petals/2','花历版本不同')
+   guard(Array.isArray(file.book)&&file.book.length<=levels.length,'收录数量错误')
+   let used=new Set(),clear=[]
+   let book=file.book.map(b=>{
+      exactFields(b,'level moves help','花页')
+      guard(!used.has(b.level),'重复花页')
+      used.add(b.level)
+      let t=checkRound(b.level,b.moves,b.help);guard(t.pass,'只有胜局能留下花')
+      clear.push(t)
+      return {level:b.level,help:b.help,moves:b.moves.slice()}
+   })
+   let r=checkRound(file.index,file.moves,file.help)
+   const save={v:file.v,index:file.index,help:file.help,moves:file.moves.slice(),book}
+   if(r.pass){
+     let f=clear.find(c=>c.i===r.i)
+     guard(!!f,'花历里缺少本局的胜利')
+     guard(f.z.delta>r.z.delta||f.z.delta===r.z.delta&&(f.pure||!r.pure),'还没有收下本局的最好成绩')
+   }
+   return {...r,save,clear}
+ }
+ function jump(save,i){
+    const s=read(save).save
+    s.index=i;s.moves=[];s.help=0
+    return read(s).save
+ }
+ function round(save,i){
+    let {g,z,save:s,i:idx}=read(save)
+    guard(!z.done,'本局已结束')
+    let a=g.move(z.s,i),b=g.top(a.s)
+    guard(!!b,'缺少应答')
+    s.moves.push(a.i,b.i)
+    let t=checkRound(idx,s.moves,s.help)
+    if(t.pass){
+       let j=s.book.findIndex(q=>q.level===idx),p={level:idx,help:s.help,moves:s.moves.slice()}
+       if(j<0)s.book.push(p)
+       else{
+         let h=checkRound(idx,s.book[j].moves,s.book[j].help)
+         if(t.z.delta>h.z.delta||t.z.delta===h.z.delta&&t.pure&&!h.pure)s.book[j]=p
+       }
+    }
+    return read(s).save
+ }
+ function guide(save){
+    let s=read(save).save;s.help=1;return s
+ }
+ function undo(save){
+    let s=read(save).save
+    guard(s.moves.length>0,'还没走')
+    s.moves.splice(-2);s.help=1;return s
+ }
+ function play(save,idx){
+    let s=read(save).save,t=s.book.find(a=>a.level===idx)
+    guard(!!t,'还没有留下这晚的棋谱')
+    s.index=idx;s.moves=t.moves.slice();s.help=t.help
+    return read(s).save
+ }
+ function next(s){
+    let finished=new Set(s.book.map(p=>p.level))
+    for(let k=1;k<=levels.length;k++){let i=(s.index+k)%levels.length;if(!finished.has(i))return i}
+    return -1
+ }
+ return {N,levels,table,begin,read,jump,round,guide,undo,play,next,checkRound}
+})()
+if(typeof module!=='undefined')module.exports=BloomTrail
+
+
+const NightPlate=(()=>{
+ const tau=2*Math.PI,ink='#101830',edge='#33415a',pearl='#fff0c7',teal='#8bdbd5',gold='#ffc662',vermilion='#fa946a'
+ const colors=[gold,teal]
+ function at(i,n,r=226){let a=tau*i/n;return [360+r*Math.sin(a),316-r*Math.cos(a)]}
+ function tools(c){
+   const disk=(x,y,r,col,stroke=null,w=1)=>{c.beginPath();c.arc(x,y,r,0,tau);finish(col,stroke,w)}
+   function finish(f,s,w){if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+   const line=(x,y,X,Y,s,w=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);finish(null,s,w)}
+   const path=(p,f,s,w=1)=>{let a=new Path2D(p);if(f){c.fillStyle=f;c.fill(a)}if(s){c.lineWidth=w;c.strokeStyle=s;c.stroke(a)}}
+   const star=(x,y,r,f,k=1)=>{c.beginPath();for(let j=0;j<8;j++){let a=j*tau/8,b=r*(j%2?.24:1);c.lineTo(x+b*Math.sin(a),y+b*Math.cos(a)*k)}c.closePath();finish(f)}
+   const arc=(x,y,r,a,b,s,w=1)=>{c.beginPath();c.arc(x,y,r,a,b);finish(null,s,w)}
+   const halo=(x,y,r,col)=>{let grad=c.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(1,col.slice(0,7)+'00');disk(x,y,r,grad)}
+   return {disk,line,path,arc,star,halo}
+ }
+ function moth(c,player=0,scale=1,flap=0){
+   const {disk,path,line,arc,star}=tools(c)
+   const [pale,light,mid,tone,red]=player?['#ebfff1','#91e0ca','#599ba1','#355371','#ffab6d']:['#fff1bd','#ffc65a','#da824a','#733c49','#76bdb2']
+   const black='#15172d'
+   c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round'
+   for(let side of [-1,1]){
+     c.save();c.scale(side,1)
+     c.save();c.rotate(-.12*flap);c.scale(1-.23*flap,1)
+     path('M 1 14 C 18 75 55 90 59 130 C 70 117 69 97 64 77 C 88 74 98 60 102 41 Q 109 33 106 19 L 84 -12 L 32 -16 Z',tone,light,1.2)
+     path('M 53 76 Q 77 124 42 154 Q 52 130 39 107 L 8 38 Z',mid,light,1)
+     path('M 19 25 Q 54 106 50 131 Q 65 99 39 44 Z',black)
+     path('M 14 36 Q 40 62 57 65 L 74 47 L 87 56 Q 97 47 98 36 L 112 10 L 70 -10 L 2 0 Z',light)
+     path('M 5 18 Q 44 47 53 68 Q 80 53 83 29 L 114 -8 L 48 -16 Z',mid)
+     for(let j=0;j<7;j++){let a=.19+j*.15;line(7,4,8+Math.cos(a)*79,3+Math.sin(a)*58,tone,.9)}
+     disk(54,43,18,black,pale,2.6);disk(54,43,13,red);disk(50,40,10,black)
+     star(52,42,6,pale,1.3);disk(59,35,2,pale)
+     path('M 13 28 C 12 -4 105 -40 157 -70 L 151 -50 Q 145 -7 134 -2 Q 134 8 123 11 Q 119 22 107 23 Q 103 35 87 27 Q 53 8 13 28Z',light,pale,1.3)
+     path('M 8 9 Q 89 -5 157 -70 L 150 -45 Q 108 9 86 2 Q 75 1 61 8 L 22 20 Z',tone)
+     path('M 8 11 Q 102 -21 151 -61 Q 148 -35 127 -30 Q 120 -16 109 -19 Q 93 -3 91 0 L 48 9 L 14 23 Z',mid)
+     path('M 9 -3 Q 35 -49 97 -64 Q 140 -73 157 -70 C 141 -34 105 -21 85 -2 Q 37 -2 8 21 Z',pale,tone,.8)
+     path('M 10 0 C 45 -35 79 -61 145 -68 Q 121 -43 85 -32 L 70 -12 L 9 14 Z',light)
+     path('M 12 10 Q 71 -41 138 -63 L 89 -33 L 53 -5 Z',mid)
+     path('M 17 13 Q 74 -36 114 -50 L 65 -14 Z',tone)
+     for(let j=0;j<8;j++){
+       let t=j/7,x=146-61*t,y=-50+79*t
+       path('M 9 11 Q 64 '+(j*4-20)+' '+x+' '+y,null,tone,1.15)
+       if(j>2){disk(x-6,y-8,3.5,tone);disk(x-6,y-8,1.3,light)}
+     }
+     path('M 7 1 Q 33 -61 84 -62 Q 145 -71 161 -75 Q 152 -43 114 -35 Q 121 -41 120 -47 Q 90 -46 68 -33 Q 56 -28 43 -18 Z',tone,pale,1.1)
+     path('M 10 -2 Q 31 -52 82 -57 L 149 -71 Q 60 -43 10 -2 Z',light)
+     path('M 12 -1 Q 44 -47 88 -53 Q 112 -55 131 -61 Q 82 -41 44 -18 Z',red)
+     for(let i=0;i<4;i++)star(108+i*11,-55-(i*i*.9),2.6-i*.26,black)
+     disk(76,-26,22,black,pale,1.7)
+     disk(76,-26,17,mid,light,1)
+     disk(76,-26,13,pale)
+     disk(80,-30,11,black)
+     star(78,-29,5,light,1.38);star(86,-26,2,pale)
+     path('M 13 -4 Q 41 -40 66 -43 Q 40 -24 50 -12 Q 25 -6 16 8 Z',black)
+     path('M 11 1 Q 30 -29 45 -32 Q 29 -18 34 -10 Z',light)
+     for(let j=0;j<4;j++)star(28+j*7,1-j*1.6,2.7,pale,1.3)
+     c.restore()
+     path('M 5 -20 Q 20 -69 41 -80 Q 37 -56 16 -46 L 6 -19 Z',light)
+     for(let j=0;j<10;j++)line(15+j*2.4,-45-j*3.34,15+j*2.5,-37-j*3.55,tone,1.4)
+     path('M 5 -25 Q 23 -80 43 -82',null,pale,1.1)
+     star(43,-82,3,light);path('M 3 28 Q 18 50 18 60',null,light,1.4)
+     c.restore()
+   }
+   path('M -11 6 Q -11 32 0 55 Q 11 32 11 6 Z',mid,black,2)
+   for(let y=12;y<45;y+=6){let d=(46-y)*.23;line(-d,y,d,y,black,2)}
+   disk(0,-25,10,pale,tone,2)
+   for(let dx of [-10,10])disk(dx,-24,4,black,light)
+   path('M -15 -12 L 0 -21 L 15 -12 L 12 8 L 0 21 L -12 8 Z',black,pale,1.2)
+   star(0,-1,8,red,1.6)
+   c.restore()
+ }
+ return {colors,ink,edge,pearl,teal,gold,at,moth,tools}
+})()
+
+const NightScenery=(()=>{
+ const {moth,tools,pearl,gold,teal,colors}=NightPlate
+ const tau=2*Math.PI
+ const palettes=[
+  ['#11162d','#43385d','#f39e79','#a44a55','#ffada0','#233452','#1b263e','#101b2f'],
+  ['#0d2036','#175567','#87c9ae','#607436','#ffd485','#1a5560','#123743','#0e222c'],
+  ['#171337','#453956','#eb8761','#a33244','#ff9250','#3e414d','#2b293e','#161728'],
+  ['#10192e','#364b67','#efb778','#8a564c','#f6c892','#354458','#202943','#111b2e']
+ ]
+ function random(s){return ()=>{s=s*48271%2147483647;return s/2147483647}}
+ function drawFlower(c,x,y,size,id,sun=true,angle=0){
+   const {disk,arc,star,line,path}=tools(c),r=random(710+id),k=id%4
+   const [deep,sky,high,carmine,pink,lake,ridge,low]=palettes[Math.floor(id/3)%4]
+   let a=sun?pink:'#74888c',b=sun?carmine:'#394957',d=sun?pearl:'#a1a992'
+   c.save();c.translate(x,y);c.rotate(angle+id*.19);c.scale(size,size)
+   let n=[5,8,13,6][k],offset=k===2?8:0
+   for(let i=0;i<n;i++){
+      c.save();c.rotate(tau*i/n+.08*r())
+      let len=.85+.2*r()
+      c.scale(len,len)
+      let shape=[
+        'M 0 -2 C -13 -5 -40 -24 -27 -47 Q -21 -56 -6 -53 L 0 -45 L 7 -54 Q 33 -57 30 -29 Q 26 -15 0 -2 Z',
+        'M 0 -7 C -15 -19 -30 -31 -9 -53 L 0 -68 Q 26 -38 14 -24 Q 11 -17 0 -7 Z',
+        'M 0 -14 C -10 -37 -5 -54 -17 -57 Q 2 -68 6 -46 Q 8 -23 0 -14 Z',
+        'M 0 -5 C -10 -28 -28 -35 -35 -22 Q -49 -52 -5 -59 L 10 -64 L 3 -45 Q 23 -17 0 -5 Z'
+      ][k]
+      path(shape,a,b,1.6)
+      path('M 0 -8 Q -7 -16 -4 -37 Q 0 -24 4 -20 Z',b)
+      for(let j=-1;j<=1;j++)line(0,-13,j*4,-28-r()*14,b,.74)
+      c.restore()
+   }
+   disk(0,0,12+offset,b,low,1.2)
+   disk(0,0,7+offset,d)
+   for(let i=0;i<n*2;i++){
+     let x=Math.cos(i*Math.PI/n),y=Math.sin(i*Math.PI/n),len=15+offset+5*r()
+     line(x*7,y*7,x*len,y*len,b,1.1);disk(x*len,y*len,1.7,d)
+   }
+   disk(0,0,4,b)
+   for(let i=0;i<offset*2;i++)disk((r()-.5)*17,(r()-.5)*17,1.2,b)
+   c.restore()
+ }
+ function paintSky(canvas,id){
+   let rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height
+   if(w<=0||h<=0)return
+   let scale=Math.min(devicePixelRatio||1.5,2,3240/w)
+   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
+   let c=canvas.getContext('2d')
+   let X=w*900/h
+   c.setTransform(canvas.width/X,0,0,canvas.height/900,0,0)
+   const r=random(2763+id*141),{arc,disk,star,halo,line,path}=tools(c)
+   const [deep,sky,high,carmine,pink,lake,ridge,low]=palettes[Math.floor(id/3)]
+   let grad=c.createLinearGradient(0,0,0,900)
+   for(let [p,col] of [[0,deep],[.45,sky],[.7,high],[.705,lake],[1,deep]])grad.addColorStop(p,col)
+   c.fillStyle=grad;c.fillRect(0,0,X,900)
+   let sunX=X*(id%2?.14:.85),y=604
+   halo(sunX,y,289,high+'ae')
+   disk(sunX,y,44,pearl);arc(sunX,y,50,0,tau,pink,1.1)
+   for(let j=0;j<64;j++){
+      let yy=438+193*r(),x=X*r()
+      line(x,yy,x+14+r()*118,yy,pink+'38',r()*2)
+   }
+   for(let i=0;i<X*.88;i++){
+      let x=r()*X,y=r()*530,a=r()
+      c.globalAlpha=.18+.56*r()
+      if(a<.016)star(x,y,2+4*r(),pearl,1.6)
+      else disk(x,y,.26+.85*r(),i%3?pearl:teal)
+   }
+   c.globalAlpha=1
+   for(let i=0;i<4;i++){
+      c.beginPath();c.moveTo(-10,639)
+      let u=r()*99
+      for(let x=-20;x<X+30;x+=7){
+        let v=537+i*25+Math.sin(u+x*.015)*24+Math.sin(u+x*.036)*16+r()*8+Math.sin(x*.094)*5
+        v-=Math.max(0,1-5*Math.min(x,X-x)/X)*i*32
+        c.lineTo(x,v)
+      }
+      c.lineTo(X+20,640);c.closePath();c.fillStyle=[sky+'66',lake+'a9',ridge+'d8',low][i];c.fill()
+   }
+   for(let j=0;j<420;j++){
+      let x=r()*X,y=639+r()*211,dx=Math.abs(x-sunX)
+      line(x,y,x+r()*47+4,y,dx<80*r()?pink+'ac':teal+'34',.75+r()*1.1)
+   }
+   function vine(x,y,size,color,angle){
+     c.save();c.translate(x,y);c.rotate(angle);c.scale(size,size)
+     path('M 0 10 Q 25 -70 -12 -230',null,color,5.5)
+     for(let j=0;j<8;j++){
+       let side=j%2?1:-1
+       c.save();c.translate(5-Math.pow(j-3,2)*.87,-35-j*23)
+       let len=(1-j*.055)*(.6+.57*r())
+       c.scale(side*len,len)
+       path('M 0 0 Q 15 -77 115 -56 Q 77 -52 59 -24 Q 47 -1 0 0 Z',color)
+       path('M 6 -7 Q 25 -37 93 -53',null,teal+'4b',1.35)
+       c.restore()
+     }
+     c.restore()
+   }
+   let fx=Math.min(X*.19,314)
+   for(let side of [-1,1]){
+     c.save();if(side===1){c.translate(X,0);c.scale(-1,1)}
+     for(let i=0;i<19;i++){
+        let t=i/19
+        vine(t*fx*1.72,930,(1.6-t*1.36)*(.5+.7*r()),i%2?ridge:low,r()-.43)
+     }
+     for(let j=0;j<4;j++){
+        let x=fx*(j*.29-.03),y=620+114*r()+47*j
+        path('M '+(x-61)+' 935 Q '+(x+26)+' '+(y+102)+' '+x+' '+y,null,low,6)
+        drawFlower(c,x,y,(1.28-j*.2)*(X<900?.72:1),(id+j%2)%12,true,r()*.5)
+     }
+     for(let i=0;i<7;i++)vine(fx*r(),953,.5+r()*.77,deep,r()*.9-.43)
+     c.restore()
+   }
+   let sh=c.createRadialGradient(X/2,393,136,X/2,393,Math.max(850,X*.69))
+   sh.addColorStop(0,deep+'d9');sh.addColorStop(.39,deep+'d2');sh.addColorStop(.76,deep+'52');sh.addColorStop(1,deep+'39')
+   c.fillStyle=sh;c.fillRect(0,0,X,900)
+   let yshade=c.createLinearGradient(0,0,0,900)
+   for(let [p,col] of [[0,deep+'a4'],[.13,deep+'16'],[.63,deep+'00'],[.91,low+'63'],[1,deep+'d4']])yshade.addColorStop(p,col)
+   c.fillStyle=yshade;c.fillRect(0,0,X,900)
+   for(let j=0;j<6200;j++){
+     let x=r()*X,y=r()*900
+     c.fillStyle=j%2?'#eff9d813':'#00000017';c.fillRect(x,y,r()+.6,1.5)
+   }
+ }
+ function atlas(canvas,book,active){
+    let c=canvas.getContext('2d'),{line,disk,arc,star,path}=tools(c)
+    c.setTransform(2,0,0,2,0,0)
+    c.clearRect(0,0,1000,522)
+    let xy=Array.from({length:12},(_,k)=>[120+(k<4||k>=8?k%4:3-k%4)*252,88+168*Math.floor(k/4)])
+    function name(t,x,y,size,col){
+       c.font='600 '+size+'px SimSun,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(t,x,y)
+    }
+    path('M 85 84 Q 240 13 370 80 Q 530 138 624 87 C 900 -40 1102 290 859 254 L 620 248 Q 430 210 371 260 C 250 302 -26 119 19 364 Q 39 425 121 421 C 466 354 487 495 858 426',null,'#b4c7a0',2)
+    for(let [k,[x,y]] of xy.entries()){
+      let t=book.find(v=>v.i===k)
+      disk(x,y,64,'#17243a',active===k?gold:'#677a82',active===k?3.5:1.2)
+      drawFlower(c,x,y,.81,k,!!t)
+      if(t?.pure)star(x+48,y-40,12,gold,1.35)
+      name(String(k+1).padStart(2,'0')+'　'+BloomTrail.levels[k].name,x,y+83,22,t?pearl:'#bdc9ca')
+    }
+ }
+ return {palettes,paintSky,drawFlower,atlas,random}
+})()
+
+const MoonDial=(()=>{
+ const {moth,tools,pearl,gold,teal,colors,at}=NightPlate,N=NightGarden
+ const tau=Math.PI*2
+ function draw(canvas,q,z,pick=-1,guide=true,flight=null){
+    let c=canvas.getContext('2d'),{s,done,score,moves}=z,v=s.ring,n=v.length
+    c.setTransform(canvas.width/720,0,0,canvas.height/632,0,0);c.clearRect(0,0,720,632)
+    let {disk,line,star,arc,path,halo}=tools(c)
+    let ink='#11213b',rand=NightScenery.random(8),col=colors[s.p]
+    let left=N.live(s),can=N.vacant(s,pick),d=N.dir(s,q)
+    let shade=can&&guide&&left.length>2?left[(left.indexOf(pick)+d+left.length)%left.length]:-1
+    function txt(t,x,y,size,dye,serif=true){
+       c.font='600 '+size+'px '+(serif?'Georgia, SimSun,serif':'"Microsoft YaHei UI",sans-serif')
+       c.textAlign='center';c.textBaseline='middle';c.fillStyle=dye;c.fillText(t,x,y)
+    }
+    disk(360,316,266,ink+'64')
+    for(let k=0;k<240;k++){let x=rand()*610+55,y=rand()*600+16;if(Math.hypot(x-360,y-316)<255)disk(x,y,.55+rand()*.91,'#d3e9f066')}
+    for(let b of [150,157,218,234,274])disk(360,316,b,null,b===157?'#afa18f88':'#93afbc55',1.3)
+    let grad=c.createRadialGradient(360,280,24,360,310,169);grad.addColorStop(0,'#ae829b61');grad.addColorStop(1,'#4b619a00');disk(360,315,166,grad)
+    for(let k=0;k<192;k++)line(...at(k,192,220),...at(k,192,k%4?225:234),k%4?'#e5dabc77':'#f5dc9f',1.3)
+    for(let j=0;j<n;j++){
+       let a=tau*(j+.5)/n
+       c.save();c.translate(...at(j+.5,n,226));c.rotate(a+(d<0?Math.PI:0))
+       path('M -14 -7 L 7 0 L -14 7 L -6 0 Z',col)
+       c.restore()
+       star(...at(j+.5,n,157),7,'#eee7c9')
+    }
+    if(shade>=0){
+       c.beginPath();c.arc(360,316,173,pick*tau/n-Math.PI/2,shade*tau/n-Math.PI/2,d===-1)
+       c.strokeStyle=col;c.lineWidth=3.6;c.stroke()
+       c.save();c.translate(...at(shade,n,173));c.rotate(shade*tau/n)
+       path('M -8 4 L 0 -10 L 8 4 Z',col);c.restore()
+    }
+    for(let j=0;j<n;j++){
+       let [x,y]=at(j,n),h=moves.indexOf(j),r=34+Math.min(v[j],10)*1.04,shadow=j===s.shade
+       if(!v[j]){
+         disk(x,y,25,ink,colors[h%2]+'cc')
+         star(x,y,9,colors[h%2],1.27);continue
+       }
+       if(!shadow)halo(x,y,76,j===pick?col+'b2':'#fbd37138')
+       let tint=c.createRadialGradient(x-15,y-17,4,x+2,y+6,r*1.09)
+       tint.addColorStop(0,'#fff6da');tint.addColorStop(.58,j===pick?col:'#ffe5a4');tint.addColorStop(1,'#cf8855')
+       disk(x,y,r,shadow?ink:tint,shadow?'#bbbbc6':pearl,2)
+       if(shadow){
+          c.save();c.beginPath();c.arc(x,y,r-4,0,tau);c.clip()
+          for(let k=-88;k<94;k+=7)line(x+k-45,y-45,x+k+45,y+45,'#667185',1.75)
+          disk(x,y,r*.65,ink)
+          c.restore();txt('影',x,y+18,16,pearl,false)
+       }else{
+          arc(x,y,r-4,.44,2.25,'#93574381',1.2)
+          for(let k=0;k<9;k++){
+             let a=k*.82+j,b=(.7+.12*rand())*r
+             disk(x+b*Math.sin(a),y+b*Math.cos(a),1.3+3*rand(),'#a6563524')
+          }
+       }
+       txt(v[j],x,shadow?y-7:y-1,shadow?29:43,shadow?'#ecf2ee':ink)
+       if(v[j]>q.ring[j]){
+          disk(x+r*.77,y-r*.74,14,teal,ink,1.75)
+          txt('+'+(v[j]-q.ring[j]),x+r*.77,y-r*.74,16,ink)
+       }
+       if(j===pick||j===shade){disk(x,y,r+7,null,col,3);star(x+.66*r,y+.83*r,j===pick?8:5,col,1.2)}
+       txt(N.letter(j),...at(j,n,296),23,j===pick||j===shade?col:pearl)
+    }
+    let which=done?+(z.delta<0):s.p
+    c.save();c.translate(360,305)
+    if(flight){
+       let [x,y]=at(flight.i,n),t=flight.t,f=Math.sin(t*Math.PI)**2
+       c.translate((x-360)*f,(y-305)*f)
+       c.rotate((flight.i>n/2?flight.i-n:flight.i)*tau/n*f)
+       c.scale(1-f*.54,1-f*.54);which=t<.47?flight.p:which
+    }
+    if(done&&!z.delta&&!flight){
+       for(let p of [0,1]){c.save();c.translate(p?68:-68,p?26:-26);moth(c,p,.42);c.restore()}
+    }else if(done&&z.delta>0&&!flight){
+       let k=canvas.dataset.blossom?+canvas.dataset.blossom:0
+       NightScenery.drawFlower(c,0,3,1.82,k,true)
+       c.save();c.translate(87,-55);c.rotate(.47);moth(c,0,.45);c.restore()
+    }else moth(c,which,.87,flight?Math.sin(flight.t*6*Math.PI):0)
+    c.restore()
+    if(!done&&!flight&&s.dew){
+       for(let t=0;t<s.dew;t++){
+          let x=360+(t-(s.dew-1)/2)*23
+          c.save();c.translate(x,421)
+          path('M 0 -13 C -2 -8 -13 2 -6 8 C -1 14 9 10 8 2 Z',teal,ink,1.1)
+          disk(-3,3,2,pearl);c.restore()
+       }
+    }
+ }
+ return {draw}
+})()
+
+const $=k=>document.getElementById(k),make=(tag,t)=>{let n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n}
+const N=NightGarden,B=BloomTrail,V=NightPlate,O=NightScenery,D=MoonDial
+const key='moth-garden-twelve-1'
+let game=B.begin(),state=null,g=null,z=null,pick=-1,active=-1,arc=true,busy=false,flight=0,sequence=0,pending=null,film=[],index=0,canStore=true
+const names=['金蛾','青蛾'],digit=k=>String(k+1).padStart(2,'0')
+$('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches
+function message(t){$('message').textContent=t}
+function storeBook(){
+ try{localStorage.setItem(key,JSON.stringify(game));canStore=true}catch{canStore=false;message('本机无法自动留存，请到“存取”保存花历。')}
+}
+function set(s,remember=true){
+ state=B.read(s);game=state.save;g=state.g;z=state.z;pick=-1
+ if(remember)storeBook()
+}
+function begin(){
+ try{
+   let old=localStorage.getItem(key)
+   set(old?plainTable(old):B.begin(),false)
+ }catch{set(B.begin(),false);message('未能读回旧花历。也可以从存档文件继续。')}
+ loadNight()
+}
+function dawn(){O.paintSky($('night'),game.index)}
+const mview=()=>document.querySelector('main')
+function loadNight(){
+ busy=false;cancelAnimationFrame(flight);sequence++
+ $('folio').hidden=true;mview().hidden=false
+ let l=B.levels[game.index]
+ $('serial').textContent=digit(game.index)
+ $('stageTitle').textContent=l.name
+ $('cue').textContent=l.cue
+ $('moon').dataset.blossom=game.index
+ if(active!==game.index){dawn();active=game.index}
+ let area=$('hits')
+ area.replaceChildren()
+ for(let i=0;i<g.q.ring.length;i++){
+    let a=make('button'),[x,y]=V.at(i,g.q.ring.length)
+    a.style.left=x/7.2+'%';a.style.top=y/6.32+'%';a.dataset.i=i
+    a.onclick=()=>select(i)
+    area.append(a)
+ }
+ sync()
+}
+function go(k){
+ if(busy)return
+ set(B.jump(game,k));message('');loadNight()
+}
+function recordText(z){
+ let j=z.log.at(-1)
+ if(!j)return '青蛾后取'
+ return names[j.before.p]+'取 '+N.letter(j.i)+'　+'+j.gain
+}
+function updateBars(w){
+ $('mine').textContent=w.score[0];$('foe').textContent=w.score[1]
+ $('wind').textContent=g.q.way===1?'都顺时针':g.q.way===2?'金顺 · 青逆':'都逆时针'
+ $('brain').textContent=g.q.brain?'青蛾算到最后':'青蛾只取最亮'
+ $('dew').textContent=g.q.dew?'余露 '+w.s.dew+'　每滴 +2':'无露珠'
+ $('last').textContent=recordText(w)
+}
+function info(){
+ if(z.done){
+    if(state.pass){
+       if(state.clear.length===B.levels.length)return '十二夜花齐，窗前天亮了。'
+       return B.levels[game.index].poem+(state.pure?'　金星。':'')
+    }
+    return z.delta?'青蛾多了 '+Math.abs(z.delta)+' 分。回看上一口，试试另一枚。':'平分月光。这一晚还没开花。'
+ }
+ if(pick>=0){
+    let t=g.move(z.s,pick)
+    return '取 '+N.explain(z.s,pick)+(arc?(t.s.shade<0?'，最后一枚不遮':'，遮 '+N.letter(t.s.shade)+(t.dust?'，它涨到 '+t.s.ring[t.s.shade]+' 分':'')):'，再点一次确认')
+ }
+ return z.moves.length?(z.s.shade<0?'轮到你。':'轮到你。'+N.letter(z.s.shade)+' 被遮住了。'):'选一枚月亮。吃完比分，高过青蛾就开花。'
+}
+function lock(flag){
+ busy=flag
+ for(let b of document.querySelectorAll('header button,footer button,#hits button'))b.disabled=flag
+}
+function sync(){
+ lock(false);updateBars(z)
+ $('atlas').textContent='花历 '+state.clear.length+' / 12'
+ for(let b of $('hits').children){
+   let i=+b.dataset.i
+   b.disabled=!N.vacant(z.s,i)
+   b.setAttribute('aria-label',N.explain(z.s,i)+(!z.s.ring[i]?' 已取':i===z.s.shade?' 被遮':''))
+   b.setAttribute('aria-pressed',String(i===pick))
+ }
+ $('line').textContent=info()
+ $('choose').textContent=z.done?(state.pass?(B.next(game)<0?'看花历':'下一夜'):'再试一次'):(pick<0?'取月':'取 '+N.letter(pick)+'　+'+z.s.ring[pick])
+ $('choose').disabled=pick<0&&!z.done
+ $('undo').disabled=!game.moves.length&&pick<0
+ $('aid').disabled=z.done
+ $('aid').textContent=game.help?'再指路':'指路'
+ $('guide').textContent=arc?'弧线开':'弧线关';$('guide').setAttribute('aria-pressed',String(arc))
+ $('trace').disabled=!z.moves.length&&!game.book.some(t=>t.level===game.index)
+ D.draw($('moon'),g.q,z,pick,arc)
+}
+function select(i){
+ if(busy||!N.vacant(z.s,i)||z.done)return
+ if(i===pick)return confirmTurn()
+ pick=i;sync()
+}
+function commit(next,cb){
+ let id=++sequence,show=state.z,newGame=B.read(next),list=newGame.z.moves
+ let phases=list.slice(show.moves.length)
+ lock(true)
+ let k=0
+ const step=()=>{
+   if(sequence!==id)return
+   if(k===phases.length){set(next);sync();if(cb)cb();return}
+   let who=show.s.p,i=phases[k++],before=show
+   show=g.replay([...before.moves,i])
+   let then=performance.now(),dt=$('still').checked?0:515
+   $('line').textContent=names[who]+'取 '+N.explain(before.s,i)+(show.s.shade<0?'':'，遮 '+N.letter(show.s.shade))
+   let tick=now=>{
+      if(sequence!==id)return
+      let t=dt?Math.max(0,Math.min(1,(now-then)/dt)):1
+      updateBars(t<.5?before:show)
+      if(t<1){D.draw($('moon'),g.q,t<.5?before:show,-1,false,{i,p:who,t});flight=requestAnimationFrame(tick)}
+      else{
+        D.draw($('moon'),g.q,show)
+        if($('still').checked||k===phases.length)step()
+        else setTimeout(step,160)
+      }
+   }
+   flight=requestAnimationFrame(tick)
+ }
+ step()
+}
+function confirmTurn(){
+ if(busy)return
+ if(z.done){
+    let idx=state.pass?B.next(game):game.index
+    if(idx<0)atlas()
+    else go(idx)
+ }else if(pick>=0)commit(B.round(game,pick))
+}
+$('choose').onclick=confirmTurn
+$('restart').onclick=()=>go(game.index)
+$('guide').onclick=()=>{arc=!arc;sync()}
+$('undo').onclick=()=>{if(pick<0)set(B.undo(game));pick=-1;sync()}
+$('aid').onclick=()=>{
+ set(B.guide(game));let q=g.suggest(z)[0];pick=q.i;sync()
+ $('line').textContent='建议 '+N.letter(q.i)+'。接下来应对得当，终局能领先 '+q.margin+' 分。'
+ if(q.margin<=0)$('line').textContent='选 '+N.letter(q.i)+' 仍会'+(q.margin?'落后 '+(-q.margin)+' 分。':'平分。')+' 可以悔棋。'
+}
+function atlas(){
+ if(busy)return
+ let book=state.clear,has=book.length===B.levels.length
+ $('folio').hidden=false;mview().hidden=true
+ $('folioTitle').textContent=has?'十二夜花齐':'今夜走哪一程'
+ $('folioText').textContent=(has?'天亮前，金蛾把最后一滴露还给了杏树。':'从第一夜开始，或选一朵花直接试。')+'　已开 '+book.length+' 朵，金星 '+book.filter(t=>t.pure).length+' 颗。'
+ let list=$('levels');list.replaceChildren()
+ O.atlas($('leaf'),book,game.index)
+ for(let [k,l] of B.levels.entries()){
+    let b=make('button'),name=digit(k)+' '+l.name,t=state.clear.find(r=>r.i===k)
+    b.title=name+' · '+(t?'最好领先 '+t.z.delta+' 分':'未开')
+    b.dataset.gold=t?.pure?'1':'0';b.setAttribute('aria-label',b.title)
+    b.style.left=(120+(k<4||k>=8?k%4:3-k%4)*252)/10+'%';b.style.top=(88+168*Math.floor(k/4))/5.22+'%'
+    let can=make('canvas');can.width=160;can.height=160
+    let c=can.getContext('2d')
+    O.drawFlower(c,80,80,1.2,k,!!t)
+    b.append(can,make('span',name+(t?.pure?' ✦':'')));b.onclick=()=>{go(k);window.scrollTo(0,0)}
+    list.append(b)
+ }
+}
+$('atlas').onclick=()=>{if(!$('folio').hidden)loadNight();else atlas()}
+document.querySelector('.back').onclick=loadNight
+function dialog(title,k){
+ $('noteTitle').textContent=title
+ for(let a of ['rules','saves','movie'])$(a).hidden=k!==a
+ $('page').showModal()
+}
+$('how').onclick=()=>dialog('先吃哪一枚','rules')
+$('hide').onclick=()=>$('page').close()
+$('archive').onclick=()=>{
+ pending=null;$('pending').hidden=true;$('problem').textContent=''
+ $('status').textContent=(canStore?'在本机保留当前进度。':'建议导出花历。')+'已开 '+state.clear.length+' 朵。'
+ dialog('花历与进度','saves')
+}
+$('save').onclick=()=>{
+ let a=make('a'),u=URL.createObjectURL(new Blob([JSON.stringify(game,null,1)],{type:'application/json'}))
+ a.href=u;a.download='夜花十二帖-'+state.clear.length+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2500)
+}
+$('read').onclick=()=>$('file').click()
+let epoch=0
+$('file').onchange=async e=>{
+ let f=e.target.files[0];e.target.value=''
+ if(!f)return
+ let stamp=++epoch
+ $('pending').hidden=true;pending=null
+ try{
+   if(f.size>25000)throw Error('文件超过 25 KB')
+   let r=B.read(plainTable(await f.text(),25000))
+   if(epoch!==stamp)return
+   pending=r.save;$('pending').hidden=false
+   $('problem').textContent='';$('incoming').textContent='文件停在“'+B.levels[r.i].name+'”，已开 '+r.clear.length+' 朵。换用会覆盖此页的进度。'
+ }catch(err){$('problem').textContent='旧进度未动。'+err.message}
+}
+$('page').onclose=()=>{epoch++;pending=null}
+$('accept').onclick=()=>{if(pending){set(pending);$('page').close();loadNight()}}
+function review(i){
+ index=Math.max(0,Math.min(film.length,i))
+ $('cursor').value=index;$('count').textContent=index
+ let w=g.replay(film.slice(0,index))
+ let now=film[index],t=w.log.at(-1)
+ $('moviePlate').dataset.blossom=game.index
+ D.draw($('moviePlate'),g.q,w,now??-1,true)
+ $('reviewStep').textContent='金 '+w.score[0]+'　青 '+w.score[1]+'　'+(t?recordText(w):'开局')
+ let line=''
+ if(w.done)line='终局净分 '+w.delta+'。可以退回到金蛾出手前。'
+ else if(now===undefined)line='走到当前进度了。关掉回看，可以接着取月。'
+ else if(w.s.p)line='青蛾将取 '+N.explain(w.s,now)+'。'+(g.q.brain?'它会算到最后。':'它只取当前最亮。')
+ else{
+   let list=g.suggest(w),best=list[0],mine=list.find(a=>a.i===now)
+   let diff=best.margin-mine.margin
+   line='原来取 '+N.letter(now)+'。'+(diff>0?'若改取 '+N.letter(best.i)+'，后续应对得当，最终净分最多能多 '+diff+'。':'这一手没丢掉能保住的净分。')
+ }
+ $('reviewDelta').textContent=line
+ $('prev').disabled=index===0;$('next').disabled=index===film.length
+ $('adopt').disabled=w.done||!!w.s.p
+ $('history').textContent='金蛾先手　'+film.map(N.letter).join(' → ')
+}
+$('trace').onclick=()=>{
+ let best=game.book.find(t=>t.level===game.index)
+ let host=$('reviewPick');host.replaceChildren()
+ let choices=[['刚才这一局',game.moves],['收下的胜局',best?.moves]].filter(t=>t[1]?.length)
+ for(let [title,list] of choices){
+    let b=make('button',title)
+    b.onclick=()=>{
+       for(let n of host.children)n.setAttribute('aria-pressed',String(n===b))
+       film=list.slice();$('cursor').max=film.length;review(film.length)
+    }
+    host.append(b)
+ }
+ host.firstChild.click()
+ dialog('重走这一夜','movie')
+}
+$('cursor').oninput=e=>review(+e.target.value)
+$('prev').onclick=()=>review(index-1)
+$('next').onclick=()=>review(index+1)
+$('adopt').onclick=()=>{
+ set({...game,moves:film.slice(0,index),help:1})
+ $('page').close();loadNight()
+}
+document.addEventListener('keydown',e=>{
+ if($('page').open||busy||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return
+ if(!$('folio').hidden){if(e.key==='Escape')loadNight();return}
+ if(/^[a-h]$/i.test(e.key)){
+    e.preventDefault()
+    let i=e.key.toUpperCase().charCodeAt(0)-65
+    $('hits').children[i]?.focus({preventScroll:true})
+    select(i)
+ }else if(e.key==='Enter'&&pick>=0&&e.target.closest('#hits')){e.preventDefault();confirmTurn()}
+ else if(e.key==='Escape'){pick=-1;sync()}
+})
+let jumpSky=0
+window.addEventListener('resize',()=>{cancelAnimationFrame(jumpSky);jumpSky=requestAnimationFrame(dawn)})
+begin()
+
+</script></body></html>

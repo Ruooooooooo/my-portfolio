@@ -1,0 +1,92 @@
+[
+ {
+  "name": "FRDGBuilder",
+  "header": "Source/Runtime/RenderCore/Public/RenderGraphBuilder.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RenderCore/FRDGBuilder"
+ },
+ {
+  "name": "QueueTextureExtraction",
+  "header": "Source/Runtime/RenderCore/Public/RenderGraphBuilder.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RenderCore/FRDGBuilder/QueueTextureExtraction"
+ },
+ {
+  "name": "ISceneViewExtension",
+  "header": "Source/Runtime/Engine/Public/SceneViewExtension.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/ISceneViewExtension"
+ },
+ {
+  "name": "SubscribeToPostProcessingPass",
+  "header": "Source/Runtime/Engine/Public/SceneViewExtension.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/ISceneViewExtension/SubscribeToPostProcessingPass"
+ },
+ {
+  "name": "FRHICommandList",
+  "header": "Source/Runtime/RHI/Public/RHICommandList.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RHI/FRHICommandList"
+ },
+ {
+  "name": "UPrimitiveComponent",
+  "header": "Source/Runtime/Engine/Classes/Components/PrimitiveComponent.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UPrimitiveComponent"
+ },
+ {
+  "name": "FPrimitiveSceneProxy",
+  "header": "Source/Runtime/Engine/Public/PrimitiveSceneProxy.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FPrimitiveSceneProxy"
+ },
+ {
+  "name": "FSceneView",
+  "header": "Source/Runtime/Engine/Public/SceneView.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FSceneView"
+ },
+ {
+  "name": "FVertexFactory",
+  "header": "Source/Runtime/RenderCore/Public/VertexFactory.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RenderCore/FVertexFactory"
+ },
+ {
+  "name": "FMeshPassProcessor",
+  "header": "Source/Runtime/Renderer/Public/MeshPassProcessor.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Renderer/FMeshPassProcessor"
+ },
+ {
+  "name": "FMeshDrawCommand",
+  "header": "Source/Runtime/Renderer/Public/MeshPassProcessor.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Renderer/FMeshDrawCommand"
+ },
+ {
+  "name": "ERDGPassFlags",
+  "header": "Source/Runtime/RenderCore/Public/RenderGraphDefinitions.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RenderCore/ERDGPassFlags"
+ },
+ {
+  "name": "FSceneViewFamily",
+  "header": "Source/Runtime/Engine/Public/SceneView.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FSceneViewFamily"
+ },
+ {
+  "name": "FGlobalShader",
+  "header": "Source/Runtime/RenderCore/Public/GlobalShader.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RenderCore/FGlobalShader"
+ },
+ {
+  "name": "FPostProcessMaterialInputs",
+  "header": "Source/Runtime/Renderer/Public/PostProcess/PostProcessMaterialInputs.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Renderer/FPostProcessMaterialInputs"
+ },
+ {
+  "name": "IRendererModule",
+  "header": "Source/Runtime/RenderCore/Public/RendererInterface.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RenderCore/IRendererModule"
+ },
+ {
+  "name": "EBlendableLocation",
+  "header": "Source/Runtime/Engine/Classes/Engine/BlendableInterface.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/EBlendableLocation"
+ },
+ {
+  "name": "ESceneTextureId",
+  "header": "Source/Runtime/Engine/Public/MaterialSceneTextureId.h",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/ESceneTextureId"
+ }
+]

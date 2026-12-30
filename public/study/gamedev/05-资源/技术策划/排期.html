@@ -1,0 +1,251 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>借月门　·　先钉规则，再算工期</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+h2{font:600 20px serif;color:#774231;margin:6px 0 14px}.choices{display:flex;flex-wrap:wrap;gap:16px}label{margin:10px 0}.bits{display:flex;gap:6px}#bits{width:185px}input[type=number],input[type=text],#bits{font:inherit;background:white;border:1px solid #799693;padding:6px}#trace{display:flex;flex-wrap:wrap;gap:5px}#trace span{display:grid;place-items:center;background:#dde6df;color:#26494d;min-width:40px;padding:5px;line-height:1.52}#trace span.on{background:#0d5d64;color:white}#trace b{font:600 23px serif;color:#b07d31}#trace span.on b{color:#ffcf7c}#stats,#notes,#list{white-space:pre-line}#list{padding:10px;background:#e9ece6}#jobs{display:grid;grid-template-columns:repeat(2,1fr);column-gap:16px}#jobs input{width:67px}#jobs label{font-size:14px;line-height:1.4}#reason{min-height:46px;color:#9b3519}aside p{font-size:14px}#chart{margin-top:8px}@media(max-width:550px){#jobs{grid-template-columns:1fr}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">231</em><span class="title">借月门</span><span class="note">先钉规则，再算工期</span></h1>
+<main><article>
+<h2>借月门 / 行为判例</h2>
+<nav><select aria-label="判例" id="case"></select><label class="bits">每拍亮暗 <input id="bits" value="01110" maxlength="24" spellcheck="false"></label></nav>
+<div class="choices"><label>中断<select id="gap"><option value="reset">重新算</option><option value="keep">接着算</option></select></label><label>一旦打开保持<input id="latch" type="checkbox" checked></label><label>漏存亮拍<input type="checkbox" id="miss"></label></div>
+<div id="trace"></div><p id="reason" role="status"></p>
+<h2>工序 / 手动估时</h2>
+<canvas id="chart" width="1360" height="764"></canvas>
+<div id="jobs"></div>
+</article>
+<aside>
+<label>展示方案<select id="version"></select></label>
+<div id="knobs"></div>
+<div id="stats"></div><p id="notes"></p>
+<h3>三案并看</h3><p id="list"></p>
+<nav><button id="reset">默认工时</button><button class="primary" id="save">导出估算和判例</button></nav>
+<p>手填工时只改当前图，以小时为单位。对比栏保留假设基线。换方案、房间数或返工估计会重新取工时。读档 0 表示不插入读档，其余表示运行完第几拍后读档。</p>
+</aside></main>
+<script>
+const BuildPlan=(()=>{
+ const name={scene:'逐间脚本',data:'读配置',graph:'图和预览'}
+ const who={P:'程序',Q:'技术策划',A:'美术'}
+ const cases=[
+   ['A','01110',[0,0,0,1,1],'满三拍后断光'],
+   ['B','11011',[0,0,0,0,0],'中间一拍暗'],
+   ['C','111',[0,0,1],'最短成功'],
+   ['D','110111',[0,0,0,0,0,1],'两拍后重来']
+ ]
+ function trace(bits,need=3,breaks='reset',latch=true,restore=-1,forget=false){
+   if(!/^[01]{1,24}$/.test(bits)||!Number.isInteger(need)||need<1||need>8)throw Error('用 1 和 0 写 1 至 24 拍，阈值 1 至 8')
+   let n=0,on=false
+   return [...bits].map((k,i)=>{
+    if(restore===i&&forget)n=0
+    n=k==='1'?Math.min(need,n+1):breaks==='reset'?0:n
+    on=(latch&&on)||n===need
+    return {i:i+1,n,on:+on}
+   })
+ }
+ function work(key='data',rooms=4,extra=0){
+  if(!Object.hasOwn(name,key)||!Number.isInteger(rooms)||rooms<1||rooms>30||!Number.isInteger(extra)||extra<0||extra>24)throw Error('条件超出试算范围')
+  let s=key==='scene',g=key==='graph',make=(id,title,who,hrs,prev='')=>({id,title,who,hrs,prev:[...prev]})
+  return [
+   make('A','验收样例','Q',2),
+   make('B','光路原型','P',4,'A'),
+   make('C','亮拍与存档','P',3,'B'),
+   make('D','镜门与灯效','A',6,'A'),
+   make('E',s?'单屋接线':g?'节点与预览':'读表与报错','P',(s?1:g?22:8)+extra,'A'),
+   make('F','逐间布置',s?'P':'Q',(s?5:g?1:2)*rooms,'BE'),
+   make('G','接总场景','P',3,'CDF'),
+   make('H','回归和交接','Q',2+rooms,'G')
+  ]
+ }
+ function check(jobs){
+  let ids=new Set(jobs.map(j=>j.id))
+  if(ids.size!==jobs.length||jobs.some(q=>!Object.hasOwn(who,q.who)||!Number.isInteger(q.hrs)||q.hrs<=0||!q.prev.every(k=>ids.has(k))))throw Error('工序标识、耗时或依赖有误')
+ }
+ function path(jobs){
+  check(jobs)
+  let rows=[],done={}
+  while(rows.length<jobs.length){
+   let r=jobs.find(q=>!done[q.id]&&q.prev.every(k=>done[k]))
+   if(!r)throw Error('依赖中有环')
+   let start=Math.max(0,...r.prev.map(k=>done[k].end)),p={...r,start,end:start+r.hrs}
+   rows.push(p);done[r.id]=p
+  }
+  let end=Math.max(...rows.map(r=>r.end))
+  for(let r of [...rows].reverse()){
+    let next=rows.filter(k=>k.prev.includes(r.id))
+    r.latest=Math.min(end,...next.map(k=>k.latest))-r.hrs
+    r.slack=r.latest-r.start
+  }
+  return {rows,end,work:rows.reduce((a,b)=>a+b.hrs,0)}
+ }
+ function fit(jobs,pc=1,reverse=false){
+   let best=null,count=0
+   if(![1,2].includes(pc))throw Error('只试算一或两名程序')
+   let q=path(jobs),seq=reverse?[...jobs].reverse():jobs
+   function walk(done,avail,out){
+     if(out.length===jobs.length){
+      count++
+      let end=Math.max(...out.map(v=>v.end))
+      if(!best||end<best.end)best={rows:out,end}
+      return
+     }
+     for(let job of seq){
+       if(done[job.id]||!job.prev.every(k=>done[k]))continue
+       let ready=Math.max(0,...job.prev.map(k=>done[k]))
+       let seats=job.who==='P'&&pc===2?['P1','P2']:[job.who+'1']
+       for(let [j,seat] of seats.entries()){
+        if(j===1&&(avail.P2||0)===(avail.P1||0))continue
+        let start=Math.max(ready,avail[seat]||0),end=start+job.hrs
+        walk({...done,[job.id]:end},{...avail,[seat]:end},[...out,{...job,seat,start,end}])
+       }
+     }
+   }
+   walk({},{},[])
+   return {...best,ideal:q.end,work:q.work,count,by:q.rows,pc}
+ }
+ function compare(n=4,pc=1,risk=0){
+  return Object.keys(name).map(k=>({...fit(work(k,n,k==='scene'?0:risk),pc),key:k}))
+ }
+ return {name,who,cases,trace,work,path,fit,compare}
+})()
+if(typeof module!=='undefined')module.exports=BuildPlan
+const Q=BuildPlan,$=k=>document.getElementById(k),C=$('chart'),who={P:'#2d6995',Q:'#26765e',A:'#ad4d2e'}
+let edited=[],report={},samples={}
+for(let [key,bits,arr,l] of Q.cases)$('case').add(new Option(key+'　'+l,bits))
+for(let [key,n] of Object.entries(Q.name))$('version').add(new Option(n,key))
+$('version').value='data'
+for(let [k,name,m,n,v] of [['need','连续几拍',1,8,3],['at','第几拍后读档',0,24,0],['rooms','房间数',1,30,4],['pc','程序人数',1,2,1],['risk','工具返工小时',0,24,0],['limit','可用工期小时',12,180,32]]){
+ let l=document.createElement('label'),i=document.createElement('input'),o=document.createElement('output')
+ l.textContent=name;i.id=k;i.type='range';i.min=m;i.max=n;i.value=v;o.textContent=v
+ i.oninput=()=>{o.textContent=i.value;if(k==='rooms'||k==='risk')base();else if(['pc','limit'].includes(k))draw();else simulate()}
+ l.append(o,i);$('knobs').append(l)
+}
+const v=k=>+$(k).value
+function simulate(){
+ $('trace').replaceChildren()
+ let bits=$('bits').value,n=v('need'),gap=$('gap').value,latch=$('latch').checked,at=v('at'),miss=$('miss').checked
+ try{
+  let r=Q.trace(bits,n,gap,latch,at||-1,miss),defaultTrace=Q.trace(bits)
+  let first=r.findIndex((x,i)=>x.on!==defaultTrace[i].on)
+  for(let p of r){
+   let e=document.createElement('span')
+   e.textContent=(p.i<10?'0':'')+p.i
+   e.className=p.on?'on':''
+   let b=document.createElement('b'),s=document.createElement('small'),t=document.createElement('strong')
+   b.textContent=bits[p.i-1]==='1'?'☀':'〇'
+   s.textContent=p.n+' 拍';s.style.color='inherit';t.textContent=p.on?'开':'闭';e.append(b,s,t)
+   if(at===p.i)e.style.borderRight='4px solid #df5828'
+   $('trace').append(e)
+  }
+  $('reason').textContent=(first<0?'本例门状态与“连续三拍、开后保持”一致。':'第 '+(first+1)+' 拍首次与基准分歧。')+(at>=r.length?'本例读档点之后没有观察拍。':'')
+  samples={bits,n,gap,latch,at,miss,r,defaultTrace}
+ }catch(e){samples=null;$('reason').textContent=e.message}
+}
+function base(){
+ let t=$('version').value
+ edited=Q.work(t,v('rooms'),t==='scene'?0:v('risk'))
+ $('jobs').replaceChildren()
+ for(let j of edited){
+   let l=document.createElement('label'),i=document.createElement('input')
+   i.id='work'+j.id;i.value=j.hrs;i.type='number';i.min=1;i.max=240
+   l.textContent=j.id+' '+j.title+' ← '+(j.prev.join('、')||'开始')
+   i.onchange=()=>{if(Number.isInteger(+i.value)&&v(i.id)>0&&v(i.id)<=240)j.hrs=+i.value;else i.value=j.hrs;draw()}
+   l.append(i);$('jobs').append(l)
+ }
+ draw()
+}
+function draw(){
+ let graph=Q.fit(edited,v('pc')),std=Q.compare(v('rooms'),v('pc'),v('risk')),key=$('version').value
+ let {rows,ideal,work,end,by}=graph,g=C.getContext('2d'),w=850,h=477.5
+ g.setTransform(1.6,0,0,1.6,0,0);g.fillStyle='#142f38';g.fillRect(0,0,w,h)
+ function text(s,x,y,col='#fff0c6',align='left',size=18){g.font='bold '+size+'px sans-serif';g.fillStyle=col;g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)}
+ function rect(x,y,x1,y1,col){g.fillStyle=col;g.fillRect(x,y,x1,y1)}
+ let lim=v('limit'),X=f=>181+f*595/end
+ text('同岗排队后',21,28);text('浅线　只看依赖',824,28,'#92b6b7','right')
+ for(let i=0;i<=6;i++){
+   let t=Math.round(end*i/6)
+   rect(X(t),72,1,357,'#43616b');text(t,X(t),58,'#b2cbc3','center',15)
+ }
+ by.forEach(({id,start,end:t},i)=>{
+   let p=rows.find(x=>x.id===id),y=90+i*45
+   text(id+' '+p.title,15,y+4,'#f7eed5','left',16)
+   rect(X(start),y-12,X(t)-X(start),3,'#b2d7c5')
+   rect(X(p.start),y-5,X(p.end)-X(p.start),24,who[p.who])
+   text(p.seat+'　'+p.start+'–'+p.end,X(p.start)+4,y+7,'#ffefbd','left',14)
+ })
+ if(lim<=end)rect(X(lim),72,2,363,'#ff9846')
+ text('P 程序　 Q 技术策划　 A 美术',21,455,'#b2d7c5','left',16)
+ text('共 '+end+' 小时',820,455,'#ffcf62','right')
+ let delta=lim-end
+ $('stats').textContent=Q.name[key]+'　'+v('rooms')+' 间\n总投入 '+work+' 人时\n只看依赖 '+ideal+' 小时\n同岗排队 '+end+' 小时\n'+(delta>=0?'余 '+delta:'超 '+(-delta))+' 小时'
+ $('notes').textContent='只看依赖，零余量工序 '+by.filter(r=>r.slack===0).map(r=>r.id).join('、')+'。实际分配点图下工时可改。时限超出图宽时不画橙线。'
+ $('list').textContent=std.map(a=>Q.name[a.key]+'　'+a.work+' 人时 / '+a.end+' 小时').join('\n')
+ report={key,rooms:v('rooms'),risk:v('risk'),pc:v('pc'),limit:lim,graph,baseline:std}
+}
+$('save').onclick=()=>{
+ if(!samples){$('reason').textContent='请先修复判例。';return}
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({demo:'小时为课堂假设',samples,report},null,2)],{type:'application/json'}))
+ a.download='Moon231.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('case').onchange=()=>{$('bits').value=$('case').value;simulate()}
+$('bits').oninput=simulate
+for(let k of ['gap','latch','miss'])$(k).onchange=simulate
+$('reset').onclick=$('version').onchange=base
+simulate();base()
+</script></html>

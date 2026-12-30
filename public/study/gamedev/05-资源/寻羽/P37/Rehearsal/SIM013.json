@@ -1,0 +1,170 @@
+{
+  "plan": "plume/1",
+  "key": "SIM013",
+  "kind": "sample",
+  "group": 0,
+  "width": 1024,
+  "height": 576,
+  "trials": [
+    {
+      "code": "q2",
+      "side": "A",
+      "event": "tap",
+      "x": 880,
+      "y": 228,
+      "ms": 1318
+    },
+    {
+      "code": "q4",
+      "side": "B",
+      "event": "tap",
+      "x": 508,
+      "y": 452,
+      "ms": 1385
+    },
+    {
+      "code": "q0",
+      "side": "A",
+      "event": "tap",
+      "x": 397,
+      "y": 230,
+      "ms": 1452
+    },
+    {
+      "code": "q9",
+      "side": "A",
+      "event": "tap",
+      "x": 792,
+      "y": 454,
+      "ms": 1519
+    },
+    {
+      "code": "q8",
+      "side": "B",
+      "event": "hidden",
+      "x": null,
+      "y": null,
+      "ms": null
+    },
+    {
+      "code": "q7",
+      "side": "B",
+      "event": "tap",
+      "x": 902,
+      "y": 335,
+      "ms": 1653
+    },
+    {
+      "code": "q3",
+      "side": "A",
+      "event": "tap",
+      "x": 349,
+      "y": 336,
+      "ms": 3020
+    },
+    {
+      "code": "q6",
+      "side": "B",
+      "event": "tap",
+      "x": 355,
+      "y": 458,
+      "ms": 1787
+    },
+    {
+      "code": "q1",
+      "side": "B",
+      "event": "tap",
+      "x": 942,
+      "y": 459,
+      "ms": 1854
+    },
+    {
+      "code": "q5",
+      "side": "A",
+      "event": "late",
+      "x": null,
+      "y": null,
+      "ms": 4000
+    },
+    {
+      "code": "q19",
+      "side": "B",
+      "event": "tap",
+      "x": 780,
+      "y": 461,
+      "ms": 839
+    },
+    {
+      "code": "q12",
+      "side": "B",
+      "event": "resize",
+      "x": null,
+      "y": null,
+      "ms": null
+    },
+    {
+      "code": "q17",
+      "side": "A",
+      "event": "tap",
+      "x": 654,
+      "y": 240,
+      "ms": 2273
+    },
+    {
+      "code": "q14",
+      "side": "A",
+      "event": "tap",
+      "x": 498,
+      "y": 464,
+      "ms": 2340
+    },
+    {
+      "code": "q13",
+      "side": "B",
+      "event": "tap",
+      "x": 367,
+      "y": 344,
+      "ms": 1107
+    },
+    {
+      "code": "q11",
+      "side": "A",
+      "event": "tap",
+      "x": 930,
+      "y": 466,
+      "ms": 2474
+    },
+    {
+      "code": "q15",
+      "side": "B",
+      "event": "late",
+      "x": null,
+      "y": null,
+      "ms": 4000
+    },
+    {
+      "code": "q18",
+      "side": "A",
+      "event": "late",
+      "x": null,
+      "y": null,
+      "ms": 4000
+    },
+    {
+      "code": "q16",
+      "side": "A",
+      "event": "tap",
+      "x": 798,
+      "y": 469,
+      "ms": 2675
+    },
+    {
+      "code": "q10",
+      "side": "B",
+      "event": "tap",
+      "x": 939,
+      "y": 470,
+      "ms": 2742
+    }
+  ]
+}

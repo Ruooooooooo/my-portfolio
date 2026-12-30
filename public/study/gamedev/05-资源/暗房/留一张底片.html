@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>留一张底片 · 渲染依赖图</title><style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#141e21;--text:#efeee5;--gray:#a7b7b5;--rule:#3b484b;--accent:#ffd78f;--num:ui-monospace,Consolas,monospace;--serif:"Songti SC","Noto Serif CJK SC",SimSun,serif}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif}main{width:min(1100px,91%);margin:6.5vh auto 3em}a,button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--accent)}a,button{padding:0;border:0;background:none;text-decoration:none}a:hover,button:enabled:hover{color:var(--accent)}button:disabled{color:var(--gray);cursor:auto}:focus-visible{outline:2px solid #e5ad66;outline-offset:3px}header,header div,figcaption,footer,.picker,.inspect{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin:0 0 1.8em;align-items:baseline}h1{font:400 clamp(31px,3.1vw,47px)/1.4 var(--serif);letter-spacing:.06em;margin:0}header div{gap:26px;color:var(--gray)}.grid{display:grid;grid-template-columns:minmax(315px,40%) minmax(459px,1fr);gap:clamp(32px,5vw,70px);align-items:start}figure{margin:0}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;outline:1px solid #485053}figcaption{font:14px/2 system-ui;padding-top:11px;color:var(--accent)}figcaption button{color:var(--text)}.picker{margin-bottom:17px;font-size:14px;color:var(--gray);gap:2.5%}label{display:flex;align-items:center;gap:10px;white-space:nowrap}select{background:var(--bg);border:0;border-radius:0;border-bottom:1px solid var(--gray);padding:.4em 11px .4em 2px;color:var(--text);font-size:16px}input{margin:0;width:15px;height:15px}.row{display:grid;grid-template-columns:5.3em repeat(8,1fr) 2.1em;width:100%;align-items:stretch;text-align:left;font-size:14px;min-height:clamp(33px,3.1vw,41px);color:var(--text)}.row span,.row i,.row b{display:flex;align-items:center;justify-content:center;font:14px var(--num)}.row i{justify-content:start;font:14px system-ui}.row span{position:relative;border-left:1px solid #2b383b}.row span:before{content:"";height:48%;width:101%;background:var(--r,transparent);position:absolute;left:0}.row span.w:after,.row span.r:after{content:"";width:6px;height:6px;border-radius:50%;background:#0f2325;z-index:1}.row span.w:after{height:46%;width:3px;border-radius:0}.row i small{min-width:21px;color:var(--gray);font:13px var(--num)}.row b{border-left:1px solid #2b383b;color:var(--gray)}.row.off{color:#899895}.off i small{color:inherit}.row[aria-pressed=true] i,.row[aria-pressed=true] i small,.row[aria-pressed=true] b{color:var(--accent)}.row.head,.row.tail{min-height:34px;color:var(--gray)}.row.head i,.row.head b,.row.head span:nth-last-child(-n+3),.row.tail i{font:13px system-ui}.row.head{border-bottom:1px solid var(--rule)}.row.tail{border-top:1px solid var(--rule)}.row.head span,.row.tail span{border-color:transparent}.row:enabled:hover{background:#223034}.row.tail span.busy{color:var(--accent)}.inspect{margin-top:16px;align-items:baseline;gap:24px;color:var(--gray);font-size:14px;line-height:1.75}.total{white-space:nowrap}.total b{color:var(--accent);font:24px var(--num)}.explain{margin:30px 0 16px;border-block:1px solid var(--rule);padding:22px 0 22px;font:18px/1.8 var(--serif);color:var(--accent)}details{margin:0;max-width:800px}details p,#key{color:var(--gray);line-height:1.9}summary{cursor:pointer;padding:8px 0}footer{border-top:1px solid var(--rule);margin-top:16px;padding-top:18px;color:var(--gray);font-size:13px}
+@media(max-width:990px){.grid{grid-template-columns:35% 1fr;gap:4vw}.picker label{gap:6px}.picker select{font-size:14px;padding-right:3px}.row{grid-template-columns:5em repeat(8,1fr) 1.9em}.inspect{gap:12px}.explain{margin-top:22px}}
+@media(max-width:815px){main{width:min(91%,630px);margin-top:24px}.grid{grid-template-columns:1fr;gap:18px}figure{display:flex;gap:25px;align-items:end}canvas{width:min(56vw,288px)}figcaption{display:block}figcaption button{display:block;margin-top:.6em}header{margin-bottom:18px}.picker{margin-bottom:10px}}
+@media(max-width:510px){header,figcaption{font-size:13px}h1{font-size:27px}header div{gap:15px}.picker{font-size:13px;flex-wrap:wrap;row-gap:10px}.picker label:not(.check){display:block}.picker select{display:block;padding-left:0;margin-top:2px}label.check{align-self:end;margin-bottom:7px}figure{gap:18px}.row{min-height:34px;grid-template-columns:4.7em repeat(8,1fr) 1.5em;font-size:12px}.row i,.row b,.row span,.row.head i,.row.head b,.row.head span:nth-last-child(-n+3),.row.tail i{font-size:12px}.row i small{min-width:15px;font-size:11px}.explain{font-size:16px;padding:15px 0}footer{font-size:11px}.total b{font-size:19px}.inspect{font-size:13px}.row.head span:nth-last-child(2),.row.head span:nth-last-child(3){font-size:11px}figcaption button{min-height:32px;text-align:left}}
+@media(max-width:355px){.row i small{display:none}.row{grid-template-columns:4.4em repeat(8,1fr) 1.3em}figure{gap:12px}.picker select{width:85px}.picker label.check{font-size:12px}footer{gap:3px;flex-wrap:wrap}}
+.row.head .muted{color:#82908f;text-decoration:line-through}#how{text-wrap:pretty}
+</style></head><body>
+<main>
+<header><h1>留一张底片</h1><div><a id="save" download="Lamp.png">存图 ↘</a><button id="again">还原</button></div></header>
+<div class="grid">
+<figure>
+<canvas id="shot" width="256" height="256" aria-label="第 114 章的提灯，软件绘图"></canvas>
+<figcaption><span id="show"></span><button disabled id="look">尚未留片</button></figcaption>
+</figure>
+<section>
+<div class="picker">
+<label>屏幕显示<select id="screen" aria-label="屏幕显示"></select></label>
+<label>另外保留<select id="keep" aria-label="另外保留"><option value="">无</option></select></label>
+<label class="check"><input id="force" type="checkbox">强制执行 F</label>
+</div>
+<div id="graph" aria-label="纹理的生存期，按行选择一张图查看用途"></div>
+<div class="inspect"><div id="how" aria-live="polite"></div><div class="total">峰值 <b id="mb"></b> MiB</div></div>
+</section>
+</div>
+<div class="explain" id="diff" aria-live="polite"></div>
+<details><summary>横着看一张图，竖着看一次操作</summary>
+<p>每行左边是图名，末尾是它占用的内存槽号。色条从生成那步起，延续到最后一次使用。圆点是读，左端短竖线是写。按一行看谁在读它。横轴只表示先后，空列表示这步已省去。</p><div id="key"></div>
+<p>先把屏幕切到「原色」，给「另外保留」选「检查图」。你会看到很多色条回来，但灯仍没金边。按图下「看留片」就知道新做的计算用到了哪里。再挑「成片」和「场景深度」，找一找哪两张图不能共用内存。</p>
+<p>金边用第 114 章的深度条件判定，光晕是另加的屏幕扩散，会越过轮廓。检查图以暖色和青色标出两件道具，用金色叠加可见边。它不再读取原图。横向光晕预览放大了四倍，场景深度用线性厘米数除以 900。</p>
+</details><details><summary>峰值怎么算</summary>
+<p>这里用 JavaScript 在内存中逐道绘制。每张工作图 256 × 256 像素，每像素统一分配四个 32 位浮点数，共 1 MiB。即使只用一通道也照此计。选中层在同一张图中存深度和编号。相同槽号才实际共用同一块数组，同一步的输入和输出不可占同一槽。每次从空闲槽中优先用编号小的一个。</p>
+<p>显示和留片是两个读者，留片把资源保留到图结束。屏幕流程结束后再看留片。选中同一张图时，无须再拷贝一份。强制执行 F 仅保证它会生成检查图，无法替代保留操作。</p>
+<p>峰值只数这组数组，不含模型、初始几何观测、画布、导出与浏览器自身开销。真实 UE 的格式、队列、对齐、复用限制、外部目标与屏障另查。这里未运行 UE。</p>
+</details>
+<footer><span>渲染依赖图 · 串行模型</span><span>256 × 256　 /　 RGBA32F</span></footer>
+</main>
+<script src="A10/Lamp.js"></script><script src="A10/Pier.js"></script><script src="A10/Graph.js"></script><script src="A10/Expose.js"></script>
+<script>
+const $=s=>document.getElementById(s)
+const g=ContactSheet(),lab=Expose10(Pier114(Lantern98()),{graph:g})
+const labels=[...g.passes.map(k=>k[0]),'显','留'],desc=[...g.passes.map(k=>k[3]),'屏幕','留片'],keys=Object.keys(g.caption)
+const ctx=$('shot').getContext('2d'),tag=x=>'「'+g.caption[x]+'」'
+let plan,photo,selected='S',flip=false
+for(let s of ['screen','keep'])for(let k of ['L','C','X','S','T','M','H'])$(s).add(new Option(g.caption[k],k))
+$('key').textContent=g.passes.map(([a,b,c,d])=>a+' '+d+' → '+[...c].map(k=>g.caption[k]).join('、')).join('　')
+function updateShot(){
+ const id=flip&&plan.hold?plan.hold:plan.screen
+ $('look').disabled=!plan.hold||plan.hold===plan.screen
+ $('look').textContent=!plan.hold?'尚未留片':plan.hold===plan.screen?'已留同一张':flip?'看屏幕 ↩':'看留片 →'
+ $('show').textContent=(flip?'留片':'屏幕')+' · '+g.caption[id]
+ ctx.putImageData(new ImageData(lab.show(id,photo.docs[id]),lab.w,lab.w),0,0)
+ $('shot').setAttribute('aria-label',$('show').textContent)
+ $('save').download='Lamp-'+photo.log+'-'+id+'.png'
+ $('save').href=$('shot').toDataURL()
+}
+function why(){
+ for(let r of document.querySelectorAll('#graph button'))r.setAttribute('aria-pressed',r.dataset.key===selected)
+ const d=plan.life[selected]
+ let reason=tag(selected)
+ if(!d){
+    let z=g.passes.find(p=>p[2].includes(selected))[0]
+    reason+='没有读者，已省去 '+z+'。要看这一步，可在「另外保留」中选它。'
+ }else{
+   reason+='由 '+labels[d.j]+' 生成，'+(d.uses.length?'在 '+d.uses.map(t=>t<6?labels[t]:desc[t]).join('、')+' 读取。':'与另一张图同时生成，本次没有读者。')
+   let others=keys.filter(k=>k!==selected&&plan.life[k]?.slot===d.slot)
+   reason+=others.length?'它和'+others.map(tag).join('、')+'先后用 '+(1+d.slot)+' 号槽。':'它独占 '+(1+d.slot)+' 号槽。'
+ }
+ $('how').textContent=reason
+}
+function explain(){
+ const {screen:s,hold:h,force:f,active:a}=plan
+ const off=g.passes.map((p,j)=>a.includes(j)?'':p[0]).join('')
+ const base=g.schedule(s,'',false),extra=a.filter(j=>!base.active.includes(j)).map(j=>labels[j]).join('、')
+ let note=''
+ if(!f&&!h){
+   note=s==='C'?'只看原色，A 就够了。再保留一张检查图，屏幕会变吗？':s==='L'?'成片没用到检查图，F 可以省掉。试着多留一张场景深度，观察 2 号槽。':s==='X'?'检查图要知道金边在哪里，得先画场景深度。横向和竖向光晕都用不到。':tag(s)+'只需要 '+photo.log.split('').join('、')+'。'+(off?' 其余操作没有输出去处，可以省掉。':'')
+ }else{
+   note=extra?'屏幕不变，额外做了 '+extra+'。':'与单看屏幕相比，执行的步骤没变。'
+   let inc=plan.peak-base.peak
+   note+=inc?'峰值从 '+base.peak+' 涨到 '+plan.peak+' MiB。':'峰值仍为 '+plan.peak+' MiB。'
+   if(f&&h!=='X'&&s!=='X')note+='F 虽执行，检查图仍会在这一步后失效。'
+   else if(s===h)note+='同一张图留一份就够。'
+ }
+ $('diff').textContent=note
+}
+function draw(){
+ const s=$('screen').value,h=$('keep').value
+ plan=g.schedule(s,h,$('force').checked)
+ photo=lab.run(plan)
+ flip=false
+ updateShot()
+ let html='<div class="row head"><i>工作图</i>'+labels.map((k,j)=>'<span class="'+(j<6&&!plan.active.includes(j)||j===7&&!h?'muted':'')+'" title="'+desc[j]+'">'+k+'</span>').join('')+'<b>槽</b></div>'
+ for(let k of keys){
+    const z=plan.life[k],c=['#d3a777','#85b0af','#d68b69','#bfc39b','#b6a3ce','#e3c67f'][z?.slot]
+    let alt=g.caption[k]+(z?'，'+desc[z.j]+'生成，到'+desc[z.end]+'结束，槽号 '+(1+z.slot):'，省去')
+    html+='<button data-key="'+k+'" aria-label="'+alt+'" class="row'+(z?'':' off')+'"><i>'+g.caption[k]+'</i>'+labels.map((_,j)=>!z||j<z.j||j>z.end?'<span></span>':'<span style="--r:'+c+'" class="'+(z.j===j?'w':z.uses.includes(j)?'r':'')+'"></span>').join('')+'<b>'+(z?z.slot+1:'·')+'</b></button>'
+ }
+ html+='<div class="row tail"><i>同时在用</i>'+plan.usage.map((n,j)=>'<span class="'+(n===plan.peak?'busy':'')+'">'+(j<6&&!plan.active.includes(j)||j===7&&!h?'·':n)+'</span>').join('')+'<b></b></div>'
+ $('graph').innerHTML=html
+ for(let r of document.querySelectorAll('#graph button'))r.onclick=()=>{selected=r.dataset.key;why()}
+ $('mb').textContent=photo.bytes/1048576
+ why();explain()
+}
+function reset(){
+ $('keep').value='';$('screen').value='L';$('force').checked=false;selected='S';draw()
+}
+$('again').onclick=reset
+$('look').onclick=()=>{flip=!flip;updateShot()}
+$('force').onchange=()=>{selected='X';draw()}
+$('screen').onchange=()=>{selected=$('screen').value;draw()}
+$('keep').onchange=()=>{selected=$('keep').value||'S';draw()}
+reset()
+</script></body></html>

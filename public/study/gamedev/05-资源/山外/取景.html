@@ -1,0 +1,363 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>山上来信　取景</title><style>
+*{box-sizing:border-box}html{font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;background:#171717;color:#f6f1e7;--hot:#ff865a;--fg:#f6f1e7;--dim:#b7b5ad;--hair:#474640;--mint:#91d2bf;--num:Consolas,"SFMono-Regular",monospace}
+body,h1,h2,h3,p,ol{margin:0}body{min-height:100vh;background:linear-gradient(123deg,#21211f,#141514 85%)}[hidden]{display:none!important}
+button,summary{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;min-height:36px}
+button:hover:not([aria-disabled=true]),[aria-pressed=true],summary:hover{color:var(--hot)}
+button:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #ffbe68;outline-offset:4px}
+button[aria-disabled=true]{color:#b2ada2;cursor:default}
+main{width:min(92%,1500px);margin:auto;padding:0 0 30px}header,.tools,.rolltop,.decide,.counter,#gear,h1,.kit,.moves,.trial,.export{display:flex;align-items:center;justify-content:space-between}
+header{height:clamp(68px,9vh,92px)}h1{gap:14px;font-size:20px;letter-spacing:.13em;font-weight:500}h2{font:normal clamp(29px,2.76vw,42px)/1.28 "Songti SC",SimSun,serif;letter-spacing:.035em}h3{font-size:15px;margin-bottom:6px}.tools{gap:28px;font-size:14px;color:#e9e5dd}.tools [aria-pressed=true],.tools [aria-expanded=true]{color:var(--hot);text-decoration:underline;text-underline-offset:6px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(258px,23vw,335px);gap:clamp(22px,2.2vw,36px) clamp(35px,4vw,76px);align-items:start}
+.plate{position:relative;isolation:isolate;box-shadow:0 16px 26px -21px #000;aspect-ratio:16/9;background:black}
+#live,#proof{display:block;width:100%;height:auto}#live{cursor:grab;touch-action:none}#live:active{cursor:grabbing}
+.finder{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;filter:drop-shadow(0 1px 1px #20232270);color:#fffef1}
+#badge,#pending{position:absolute;top:8.5%;left:5.4%;padding:.19em .69em .23em;background:#131810d6;pointer-events:none;color:white;font-size:clamp(12px,1.15vw,17px);font-variant-numeric:tabular-nums}
+#pending{left:50%;top:50%;transform:translate(-50%,-50%)}
+.plate.try .finder{color:#ffe08e}.plate.try #badge{background:#ffcf72;color:#271b10}.plate.try::after{position:absolute;content:'';inset:0;border:2px solid #ffcf72;pointer-events:none}
+.commission{border-top:1px solid #9d9b93;display:flex;flex-direction:column;align-self:stretch;padding:17px 0 0}
+#serial{color:var(--hot);font-size:15px;letter-spacing:.12em}#brief{margin:16px 0}#request{font-size:16px;color:#e6dfd4;line-height:1.85}.lower{margin-top:auto;padding-top:20px}
+#clue{min-height:3.5em;font-size:15px;line-height:1.76;margin:0 0 6px;color:var(--dim)}#clue.good{color:var(--mint)}
+.trial{padding:9px 0 12px;gap:8px}#mount{background:#f9d78a;color:#292216;padding:5px 15px;font-weight:600}#mount:hover{background:#ffeba8;color:black}#cancel{font-size:14px}#cancel:hover{color:#ffbd82}
+.moves{border-top:1px solid var(--hair);padding-top:8px;font-size:14px}
+.kit{padding-top:2px;gap:30px}#gear{flex:1;max-width:740px;gap:min(1.8vw,42px)}
+.gear{position:relative;text-align:center;font:16px/1.4 var(--num);min-width:0;flex:1}
+.gear small,#press{font:12px/1.6 "Microsoft YaHei",sans-serif;color:var(--dim);letter-spacing:.085em}.gear small{color:inherit;display:block;height:21px}
+.gear canvas{display:block;margin:0 auto 5px;width:min(93%,clamp(82px,7.2vw,122px));aspect-ratio:1;filter:drop-shadow(0 6px 5px #000c);pointer-events:none}
+.gear.is-in{color:var(--hot)}.gear.trying{color:#f7d28b}.gear.trying canvas{outline:1px dashed #fad99b;border-radius:50%;outline-offset:2px}
+#release{text-align:center;padding:0 15px;align-self:center}
+#shutter{padding:7px;width:clamp(72px,6.5vw,98px);aspect-ratio:1;border-radius:50%;display:block;background:linear-gradient(125deg,#6a645b,#c1bbad,#514f4a,#231f1a,#ada99a);box-shadow:0 5px 14px #000}
+#shutter span{display:block;border:4px solid #29211f;width:100%;height:100%;border-radius:50%;background:radial-gradient(ellipse at 39% 25%,#ff7754,#dc4420 70%,#8f230f);box-shadow:0 1px #eab57e,inset 0 1px 2px #ffbd8e}
+#shutter:not([aria-disabled=true]):hover span{filter:brightness(1.18)}#shutter:active:not([aria-disabled=true]) span{transform:scale(.95)}#shutter[aria-disabled=true] span{filter:grayscale(1);opacity:.65}
+#press{margin-top:8px;color:#f6f1e7;font-size:14px;white-space:nowrap}
+.photos{padding-top:4px;align-self:center}.counter{margin-bottom:14px;font-size:14px;color:var(--dim);min-height:36px}.counter button{color:var(--hot)}
+#strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#strip button{text-align:center;position:relative;display:block;aspect-ratio:16/10;background:#0f100f;color:#666661;outline-offset:2px}
+#strip button:disabled{cursor:default;box-shadow:inset 0 0 0 1px #464640;color:#97948a}
+#strip canvas{display:block;width:100%;height:100%;object-fit:contain}#strip i{position:absolute;font:14px/1 var(--num);background:#0f120e;padding:4px;right:0;bottom:0;color:var(--mint)}#strip i.miss{color:#ffac66}
+#status{color:#dfdace;min-height:3em;padding-top:8px;font-size:14px}details{border-top:1px solid var(--hair);padding-top:13px;font-size:14px;color:var(--dim)}summary{list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'＋';float:right}details[open] summary::after{content:'−'}
+.record,#manual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;line-height:1.85}#manual{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair);margin:0 0 24px;padding:20px 0 0;font-size:14px}#manual p{color:var(--dim)}
+#history{padding:0 0 0 26px;font-variant-numeric:tabular-nums}#state{color:var(--fg)}.export{gap:20px;margin:9px 0 12px;justify-content:flex-start;color:var(--fg);flex-wrap:wrap}.export button,.decide button,#dismiss{text-decoration:underline;text-underline-offset:6px}
+dialog{color:var(--fg);background:#252522;border:1px solid #4a4845;width:min(810px,94%,107vh);padding:22px 26px}dialog::backdrop{background:#0d0c0ce6}dialog h2{font-size:clamp(19px,3vw,26px)}dialog p{margin:15px 0}
+#restart{width:min(92%,470px)}#proof{margin-top:14px}#note{font-variant-numeric:tabular-nums}.decide{gap:19px}#return,#yes{color:#ffb297}
+@media(max-width:1160px){
+ main{width:94%}.desk{column-gap:29px}.commission{padding-top:10px}#brief{margin:9px 0 12px}#request,#clue{font-size:14px}#release{padding:0 4px}.kit{gap:18px}.lower{padding-top:12px}.gear{font-size:15px}
+}
+@media(min-width:901px) and (max-width:995px){#clue{min-height:0}.trial{padding:4px 0 9px}.commission{padding-top:5px}#request{line-height:1.7}.moves{padding-top:2px}#mount{font-size:14px}}
+@media(max-width:900px){
+ main{width:min(94%,760px)}.desk{grid-template-columns:1fr;gap:18px}header{height:67px}.commission{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;grid-template-rows:auto auto 1fr}.lower{grid-area:1/2/4/3;margin:auto 0;padding-top:0}.kit{border-bottom:1px solid var(--hair);padding:0 0 14px}.gear canvas{width:min(15vw,91px)}.gear{font-size:14px}#release{padding:0 20px 0 10px}
+ .photos{display:grid;grid-template-columns:1fr 60%;gap:20px;padding:0}.counter{margin:0;flex-wrap:wrap;align-content:center;gap:8px}#status{padding-top:14px}#strip{max-width:400px}#manual{grid-template-columns:1fr;gap:10px}.record{gap:18px;grid-template-columns:1fr}
+}
+@media(max-width:590px){
+ html{font-size:14px}main{width:calc(100% - 32px)}header{height:61px}h1{font-size:16px;gap:8px;letter-spacing:.06em}h1 svg{width:27px}.tools{gap:14px;font-size:13px}.desk{gap:12px}#badge{font-size:11px}.commission{display:block;border-top:0;padding-top:0}#brief{font-size:22px;display:inline;margin-left:12px}#serial{font-size:13px}#request{font-size:14px;margin:6px 0}#clue{min-height:0;font-size:14px}.moves{font-size:13px;padding:0}.trial{padding:4px 0 10px}
+ .kit{gap:11px}.gear{font-size:12px}.gear canvas{width:100%;margin-bottom:5px}.gear small{letter-spacing:0;font-size:11px}#release{padding:0 1px 0 3px}#shutter{margin:auto;padding:5px;width:clamp(48px,14vw,68px)}
+ #shutter span{border-width:2px}#press{font-size:12px}#gear{gap:3px}.photos{grid-template-columns:minmax(0,1fr) minmax(0,62%);gap:10px}#strip{gap:5px}#strip i{font-size:12px;padding:2px}#strip button{min-height:34px}.counter{font-size:13px;gap:0}
+ dialog{padding:15px}.rolltop{gap:12px}#dismiss{font-size:13px;white-space:nowrap}#status{font-size:13px}
+}
+@media(max-width:364px){h1{letter-spacing:0;font-size:15px}.tools{gap:8px;font-size:12px}#shutter{width:47px}#press{font-size:11px}.gear{font-size:11px}#brief{margin-left:8px}.counter{font-size:12px}}
+#letter{color:var(--hot);margin:4px 0 16px;display:block}button:disabled:not(#strip button){opacity:.55;cursor:default}.commission #center:disabled{display:none}#status:empty{padding-top:0;min-height:20px}
+#mount{width:9.8em;padding-inline:8px}.moves[hidden]{display:none}.counter span{white-space:nowrap}
+</style></head><body>
+<script src="A16/Studio.js"></script>
+<script src="A17/Roll.js"></script>
+<script src="A17/Lens.js"></script>
+<main>
+<header><h1><svg viewBox="0 0 42 32" width="36" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-width="2.5" d="M2 12V7h11l3-5h12l3 5h9v22H2ZM6 4H11"/><circle cx="22" cy="18" r="7.5" stroke="#ff6a44" stroke-width="3.5"/><path stroke-width="2" d="M6 11h5"/></svg>山上来信</h1>
+<div class="tools"><button id="guide" aria-pressed="false">构图框</button><button id="help" aria-expanded="false" aria-controls="manual">操作说明</button></div></header>
+<section id="manual" hidden>
+<div><h3>装镜头</h3><p>点镜头只会试用。试用时可以构图，装上后才生效。取消会恢复原来的镜头和位置。键盘用 Tab 换焦点，Enter 或空格操作，Esc 退出试用或关掉照片。</p></div>
+<div><h3>找角度</h3><p>拖画面，或点一下想移到中央的景物。也可以用取景器上的箭头键。按住 Shift 移得更快。用「对准主体」一步居中，「构图框」标出这一张要拍的范围。</p></div>
+<div><h3>退片与存图</h3><p>三张练习胶片可回收。点底片查看原图、存图或退片。下一次拍摄前可撤销最后一次退片。只认构图，不评审照片美感。本次练习留在当前页，刷新即重来。</p></div>
+</section>
+<section class="desk">
+<div class="plate" id="plate">
+<canvas width="1280" height="720" id="live" tabindex="0" aria-label="相机取景，可拖动，点击或用方向键调整构图"></canvas>
+<svg class="finder" viewBox="0 0 1280 720" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M35 94V35H94M1186 35H1245V94M35 626V685H94M1245 626V685H1186" stroke-width="3"/>
+<path d="M558 334V316H579M701 316H722V334M722 386V404H701M579 404H558V386M630 360H650M640 350V370" stroke-width="2"/></svg>
+<div id="badge"></div><div id="pending">装片中</div>
+</div>
+<section class="commission" aria-labelledby="brief"><span id="serial"></span>
+<h2 id="brief"></h2><p id="request"></p>
+<div class="lower"><p id="clue" role="status"></p>
+<div class="trial" id="trial" hidden><button id="mount"></button><button id="cancel">取消试用</button></div>
+<button id="letter" hidden>存底片样张 ↓</button><div class="moves"><button id="center">对准主体</button><button id="restore">恢复机位</button></div>
+</div></section>
+<section class="kit" aria-label="选择镜头"><div id="gear"></div>
+<div id="release"><button id="shutter" aria-label="按下快门"><span></span></button><div id="press">拍照</div></div></section>
+<aside class="photos"><div class="counter"><span id="left"></span><button id="undo" hidden>撤销退片 ↶</button></div><div id="strip" aria-label="三张底片"></div></aside>
+</section>
+<p id="status" role="status" aria-atomic="true"></p>
+<details id="logbox"><summary>这次操作留下了什么</summary>
+<div class="record"><div><p id="state"></p><div class="export"><button id="json">导出记录</button><button id="print">存底片样张</button><button id="again">重新练习</button></div><p>记录只含本页操作、顺序、相对时间和相机状态。拖动只记松手位置。切到别的应用可以中断拖动。下载前不写入磁盘。</p></div>
+<div><ol id="history"></ol></div></div>
+</details></main>
+<dialog id="review" aria-labelledby="shotTitle">
+<div class="rolltop"><h2 id="shotTitle"></h2><button id="dismiss" autofocus>返回取景 ↩</button></div>
+<canvas id="proof" width="1280" height="720" aria-label="已拍照片"></canvas>
+<p id="note"></p>
+<div class="decide"><button id="keep">存这张 ↓</button><button id="return">退回这张胶片</button></div>
+</dialog>
+<dialog id="restart" aria-labelledby="question"><h2 id="question">清空相机和三张底片？</h2><p>已存到电脑上的图片不会改变。这次的退片也不能再撤销。</p><div class="decide"><button id="no" autofocus>接着拍</button><button id="yes">清空重来</button></div></dialog>
+<script>
+'use strict'
+const el=id=>document.getElementById(id),D=Darkroom
+const variant=['A','B'].includes(location.hash.slice(1))?location.hash.slice(1):'book'
+const picture=Headway.layer()
+const clock=performance.now(),events=[]
+let book=D.init(),drag=null,showFrame=false,baseReady=false,homeFocus,returnId
+const live=el('live'),review=el('review')
+const rounds=['一','二','三']
+const labels={try:'试装',cancel:'取消',mount:'确认',aim:'构图',shoot:'快门',undo:'撤销退片',reset:'重置',close:'关照片',inspect:'看照片',refund:'退片'}
+const words={opened:'查看',closed:'回到取景',idle:'已在取景',already:'已装好',preview:'正在试用',mounted:'装好了',cancelled:'已复原',aimed:'调整',still:'位置未变',hit:'拍到',miss:'未达成',refunded:'胶片已退回',restored:'撤销完成',full:'没有空片',restart:'已重来','preview-first':'试用中未拍摄','same-preview':'正在试用',expired:'无法撤销',stale:'过期请求'}
+function speak(message){el('status').textContent=message}
+function fmt(state){
+  let x=state.installed.mm+' mm 已装'
+  if(state.preview)x+='，'+state.preview.mm+' mm 试用中'
+  return x+'。可拍 '+D.film(state)+' 张，已有 '+state.slots.filter(x=>x?.ok).length+' 张符合要求。'
+}
+function log(){
+ el('state').textContent=fmt(book)
+ const ol=el('history')
+ ol.replaceChildren()
+ for(let a of events.slice(-9).reverse()){
+    let item=document.createElement('li')
+    item.value=a.n
+    item.textContent=(a.ms/1000).toFixed(2)+' s　'+labels[a.event.op]+(a.event.mm?' '+a.event.mm:'')+'　'+(words[a.code]||a.code)
+    ol.append(item)
+ }
+}
+function draw(c,v,guide=-1){
+ const ctx=c.getContext('2d'),x=v.x-v.w/2,y=v.y-v.h/2
+ ctx.imageSmoothingQuality="high"
+ ctx.drawImage(picture,x,y,v.w,v.h,0,0,c.width,c.height)
+ if(guide<0)return
+ let [l,t,r,b]=D.briefs[guide].bounds
+ ctx.save()
+ ctx.scale(c.width/v.w,c.height/v.h)
+ ctx.translate(-x,-y)
+ let d=new Path2D()
+ d.rect(x,y,v.w,v.h);d.rect(l,t,r-l,b-t)
+ ctx.fillStyle='#1518166b';ctx.fill(d,'evenodd')
+ ctx.strokeStyle='#342100';ctx.lineWidth=v.w/260;ctx.strokeRect(l,t,r-l,b-t)
+ ctx.strokeStyle='#ffe690';ctx.lineWidth=v.w/520;ctx.strokeRect(l,t,r-l,b-t)
+ ctx.restore()
+}
+const feedback=(v,j)=>D.examine(v,j)
+function screen(){
+ const j=D.task(book),v=D.view(book),draft=!!book.preview,free=D.film(book)
+ let answer=feedback(v,j),ready=free>0&&!draft
+ draw(live,v,showFrame?j:-1)
+ el('plate').classList.toggle('try',draft)
+ el('badge').textContent=(draft?'试用中　':'')+v.mm+' mm'
+ el('serial').textContent=j<0?'已完成':'第'+rounds[j]+'张'
+ el('brief').textContent=j<0?'山上来信':D.briefs[j].name
+ el('request').textContent=j<0?'三张底片合在一起就是一封信。点「存底片样张」留下它。':D.briefs[j].text
+ el('clue').classList.toggle('good',j<0||answer.ok&&free>0)
+ el('clue').textContent=j<0?'缆车、旅客、山谷都在。':free===0?'胶片用完了。点有叉号的照片退片。':
+    (answer.ok?'构图合适。':answer.msg)+(draft?' 还装着 '+book.installed.mm+' mm。':'')
+ el('trial').hidden=!draft
+ if(draft)el('mount').textContent=variant==='A'?'确定':'装上 '+v.mm+' mm'
+ for(let [i,b] of [...el('gear').children].entries()){
+   const m=D.lenses[i],inUse=m===book.installed.mm,trying=draft&&v.mm===m
+   const lead=inUse?'已装':trying?'试用中':''
+   b.querySelector('small').textContent=lead
+   b.classList.toggle('is-in',inUse);b.classList.toggle('trying',trying)
+   b.setAttribute('aria-label',m+' 毫米，'+(lead||'试用'))
+   if(inUse)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')
+ }
+ el('left').textContent='余片 '+free+' / 3'
+ el('undo').hidden=!book.returned
+ el('shutter').setAttribute('aria-disabled',String(!ready))
+ el('shutter').setAttribute('aria-label',draft?'试用中，需先装上或取消':!free?'无空余胶片':'拍照，消耗一张胶片')
+ el('press').textContent=draft?'试用中':free?'拍照':'已满'
+ el('center').disabled=j<0
+ for(let [i,b] of [...el('strip').children].entries()){
+   const shot=book.slots[i]
+   if(b.dataset.key===(shot?String(shot.id):'empty'))continue
+   b.dataset.key=shot?String(shot.id):'empty'
+   b.replaceChildren();b.disabled=!shot
+   if(!shot){b.textContent='0'+(i+1);b.setAttribute('aria-label','空胶片 '+(i+1));continue}
+   let c=document.createElement('canvas'),flag=document.createElement('i')
+   c.width=224;c.height=126
+   draw(c,shot.camera);flag.textContent=shot.ok?'✓':'×';flag.className=shot.ok?'':'miss'
+   b.append(c,flag);b.setAttribute('aria-label','查看底片 '+(i+1)+'，'+D.briefs[shot.job].name+(shot.ok?'，符合要求':'，需要重拍'))
+ }
+ el('print').disabled=free===3
+ el('print').hidden=j<0
+ el('letter').hidden=j>=0
+ log()
+}
+function record(evt){
+  let res=D.step(book,evt)
+  book=res.state;D.test(book)
+  events.push({n:events.length+1,ms:Math.round(performance.now()-clock),event:evt,code:res.code,after:D.short(book)})
+  return res.code
+}
+function stopDrag(){
+ if(!drag)return
+ let id=drag.id
+ drag=null
+ if(live.hasPointerCapture(id))live.releasePointerCapture(id)
+ if(baseReady)screen()
+}
+function send(op,args={}){
+ if(!baseReady)return
+ if(drag)stopDrag()
+ let before=book
+ let k=record({op,...args})
+ screen()
+ const j=D.task(book)
+ if(op==='aim')speak(k==='still'?'机位已到边界或目标位置。':'')
+ if(op==='mount'||k==='cancelled'){
+    let m=book.installed.mm
+    document.querySelector('[data-mm="'+m+'"]').focus({preventScroll:true})
+    speak(k==='cancelled'?'已恢复 '+m+' mm 和原来的机位。':'已装上 '+m+' mm。')
+ }else if(op==='try'){
+    speak(k==='already'?'这支镜头已经装好。':'试用不消耗胶片。')
+ }else if(k==='preview-first')speak('没有扣片。先装上试用镜头，或取消试用。')
+ else if(k==='full')speak(j<0?'这组已经拍完。':'没有空片。可以点一张照片退回胶片。')
+ if(k==='restored'){speak('照片放回原位，收回一张空片。');el('strip').children[before.returned.index].focus()}
+ if(book.open!==null&&before.open===null){
+    homeFocus=op==='shoot'?el('shutter'):el('strip').children[book.open]
+    const p=book.slots[book.open]
+    returnId=p.id
+    el('shotTitle').textContent=D.briefs[p.job].name+(p.ok?'　✓':'　需重拍')
+    el('note').textContent=p.camera.mm+' mm　'+(p.ok?'这张可以用。':p.msg)+'　余片 '+D.film(book)+' 张。'
+    draw(el('proof'),p.camera)
+    review.showModal()
+    el('dismiss').focus()
+ }else if(book.open===null&&before.open!==null){
+   if(review.open)review.close()
+   if(k==='refunded'){speak('已退回一张练习胶片。拍下一张之前还能撤销。');el('undo').focus({preventScroll:true})}
+   else{
+     if(homeFocus&&!homeFocus.disabled)homeFocus.focus({preventScroll:true})
+     speak(j<0?'三张齐了。':D.film(book)===0?'点需要重拍的底片，选退回胶片。':'')
+   }
+ }else if(k==='restart'){
+    showFrame=false;el('guide').setAttribute('aria-pressed','false')
+    screen();speak('已换一卷练习胶片。保留这次页面的操作记录。')
+    live.focus()
+ }
+}
+function pointer(e){
+ if(!drag||e.pointerId!==drag.id)return
+ const v=drag.start,b=live.getBoundingClientRect(),dx=drag.x-e.clientX,dy=drag.y-e.clientY
+ if(Math.hypot(dx,dy)>5)drag.moved=true
+ if(drag.moved)return D.lens(v.mm,v.x+dx*v.w/b.width,v.y+dy*v.h/b.height)
+ return D.lens(v.mm,v.x+((e.clientX-b.left)/b.width-.5)*v.w,v.y+((e.clientY-b.top)/b.height-.5)*v.h)
+}
+live.onpointerdown=e=>{
+ if(!baseReady||drag||e.button!==0||!e.isPrimary)return
+ drag={id:e.pointerId,start:D.view(book),x:e.clientX,y:e.clientY,moved:false}
+ live.setPointerCapture(e.pointerId)
+}
+live.onpointermove=e=>{
+ let aim=pointer(e);if(aim&&drag.moved)draw(live,aim,showFrame?D.task(book):-1)
+}
+live.onpointerup=e=>{
+ let a=pointer(e);if(!a)return
+ drag=null
+ send('aim',{x:a.x,y:a.y})
+}
+live.onpointercancel=live.onlostpointercapture=e=>{if(e.pointerId===drag?.id)stopDrag()}
+window.addEventListener('blur',stopDrag)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDrag()})
+live.addEventListener('keydown',e=>{
+ const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+ if(!m||e.altKey||e.metaKey||e.ctrlKey)return
+ e.preventDefault()
+ let v=D.view(book),k=e.shiftKey?Math.max(8,v.w/10):Math.max(1,v.w/120)
+ send('aim',{x:v.x+m[0]*k,y:v.y+m[1]*k})
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&e.repeat){e.preventDefault();return}
+ if(e.repeat&&(e.key==='Enter'||e.key===' ')&&e.target.tagName==='BUTTON')e.preventDefault()
+ if(e.key!=='Escape'||review.open||el('restart').open)return
+ if(drag){e.preventDefault();stopDrag()}
+ else if(book.preview){e.preventDefault();send('cancel')}
+ else if(!el('manual').hidden){el('help').click();el('help').focus()}
+})
+for(let popup of [review,el('restart')]){
+ popup.addEventListener('keydown',event=>{
+   if(event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey)return
+   const options=[...popup.querySelectorAll('button:not(:disabled)')].filter(x=>x.getClientRects().length)
+   let first=options[0],last=options.at(-1)
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+ })
+}
+function save(data,name){
+ const blob=data instanceof Blob,url=blob?URL.createObjectURL(data):data
+ let a=document.createElement('a');a.href=url;a.download=name;a.click()
+ if(blob)setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function contact(){
+ const out=Headway.layer(2160,670),c=out.getContext('2d')
+ c.fillStyle='#eee8d6';c.fillRect(0,0,2160,670)
+ c.fillStyle='#222721';c.font='45px SimSun,serif'
+ c.fillText('山上来信',54,82)
+ c.fillStyle='#8f3d27';c.font='24px Consolas,monospace';c.textAlign='right'
+ c.fillText('16  /  '+(3-D.film(book))+'  FRAMES',2100,82)
+ let cells=book.slots.map((p,i)=>[p,i]).sort(([a,i],[b,j])=>(a?.job??99)-(b?.job??99)||i-j)
+ c.textAlign='left'
+ for(let [j,[p,i]] of cells.entries()){
+   c.fillStyle='#252925';c.fillRect(57+690*j,135,666,384)
+   if(!p)continue
+   let canvas=Headway.layer(656,369);draw(canvas,p.camera)
+   c.drawImage(canvas,62+690*j,142)
+   c.fillStyle='#222721';c.font='32px SimSun,serif'
+   c.fillText(D.briefs[p.job].name+(p.ok?'':'　试片'),57+690*j,585)
+   c.font='24px Consolas,monospace'
+   c.fillText('0'+(i+1)+'   /   '+p.camera.mm+' mm',57+690*j,630)
+ }
+ save(out.toDataURL(),'山上来信.png')
+}
+el('center').onclick=()=>{
+ const j=D.task(book);if(j<0)return
+ const [l,t,r,b]=D.briefs[j].bounds
+ send('aim',{x:(l+r)/2,y:(t+b)/2})
+}
+el('restore').onclick=()=>send('aim',{x:800,y:450})
+el('guide').onclick=()=>{
+ stopDrag();showFrame=!showFrame;el('guide').setAttribute('aria-pressed',String(showFrame));if(baseReady)screen()
+}
+el('help').onclick=()=>{
+ el('manual').hidden=!el('manual').hidden
+ el('help').setAttribute('aria-expanded',String(!el('manual').hidden))
+}
+for(let [i,mm] of D.lenses.entries()){
+ let b=document.createElement('button'),c=document.createElement('canvas'),mark=document.createElement('small')
+ b.className='gear';b.dataset.mm=mm
+ lensFront(c,i)
+ b.append(c,mm+' mm',mark)
+ b.onclick=e=>{send('try',{mm});if(e.detail===0&&book.preview)el('mount').focus()}
+ el('gear').append(b)
+}
+for(let i=0;i<3;i++){
+ let b=document.createElement('button');b.onclick=()=>send('inspect',{index:i});el('strip').append(b)
+}
+el('mount').onclick=()=>send('mount')
+el('cancel').onclick=()=>send('cancel')
+el('shutter').onclick=()=>send('shoot')
+el('undo').onclick=()=>send('undo')
+el('dismiss').onclick=()=>send('close')
+el('return').onclick=()=>send('refund',{id:returnId})
+review.oncancel=e=>{e.preventDefault();send('cancel')}
+el('keep').onclick=()=>{
+ const p=book.slots[book.open]
+ save(el('proof').toDataURL(),D.briefs[p.job].name+'-'+p.id+'.png')
+}
+el('again').onclick=()=>{stopDrag();el('restart').showModal();el('no').focus()}
+el('yes').onclick=()=>{el('restart').close();send('reset')}
+el('no').onclick=()=>el('restart').close()
+el('print').onclick=el('letter').onclick=contact
+el('json').onclick=()=>{
+ let log={schema:'letter/1',variant,events}
+ save(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}),'拍摄记录-'+variant+'.json')
+}
+setTimeout(()=>{
+ let f=Headway.create(0)
+ Headway.compose(picture,f,68)
+ baseReady=true;el('pending').hidden=true
+ screen()
+},24)
+</script></body></html>

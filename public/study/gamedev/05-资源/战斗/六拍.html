@@ -1,0 +1,277 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮门　·　六拍破甲</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#acts button{flex:1;font-weight:700;min-width:65px}button:disabled{opacity:.36;cursor:default}#beats{display:flex;gap:2px;margin-top:6px}#beats span{flex:1;padding:7px 0;background:#eee8d7;text-align:center}#beats .here{background:#b44726;color:white}#beats .done{background:#d5e7db}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{font-size:14px;text-align:center;padding:5px 0;border-bottom:1px solid #c8cbbd}.opts{display:flex;flex-wrap:wrap;gap:6px}.opts select{max-width:100%;padding:5px}#result,#solve{color:#a13c1a;font-weight:bold}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--text:#252329;--bg:#f4f2ef;--paper:#ebe7e2;--line:#d5d0ca;--hot:#a23822;--fill:#a23822}
+body{padding-top:0;max-width:1510px}
+body>h1{padding:12px 0 10px;margin-bottom:12px;border-bottom:1px solid #3d3934;font:800 24px var(--ui)}
+body>h1 .no{order:4;margin-left:auto}
+body>h1 .note{font:650 17px var(--book);color:#923420}
+main>article{position:relative}
+.buttons{margin:0!important;gap:1px!important;background:#2b2625}
+.buttons button{background:#342f31;color:#fff1d6;border:0;border-radius:0;letter-spacing:.05em}
+.buttons button:hover{background:#57433b}
+.buttons button.lit{background:#c45829;color:white}
+#stats{padding:10px 0;border-block:1px solid #d5c6bb;background:none;font-size:14px}
+nav{margin:11px 0}
+@media(min-width:1160px){main{grid-template-columns:minmax(0,1fr) clamp(300px,24vw,375px)}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="arena"><h1><em class="no">199</em><span class="title">潮门</span><span class="note">六拍破甲</span></h1>
+<main><article>
+<canvas id="bay" width="1500" height="690" aria-label="逆流客与守潮鳌交手"></canvas>
+<div id="beats"></div>
+<nav id="acts"></nav>
+<div id="stats" aria-live="polite"></div>
+<nav><button id="back">退一拍</button><button id="clear">新一局</button><button id="exam">验算余下选择</button><button id="log">导出谱</button></nav>
+<div id="solve"></div>
+</article><aside>
+<div class="opts"><select id="order" aria-label="敌序"><option value="HOSCHO">甲　钩收锚甲钩收</option><option value="COHSHO">乙　甲收钩锚钩收</option><option value="HSHOOH">丙　钩锚钩收收钩</option></select>
+<select id="role" aria-label="流派"><option value="counter">借力</option><option value="chase">抢攻</option></select>
+<select id="hull" aria-label="壳值"><option>12</option><option>10</option><option>14</option><option>16</option></select></div>
+<p id="brief"></p><small>每拍选一招，先算交换再看终局。同归算败。潮到前把壳打到零，切换条件会重开。</small>
+<table><thead><tr><th>拍</th><th>交换</th><th>对壳</th><th>失血</th><th>势</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="result"></p>
+<small>钩伤 2，架可回敬 1。锚伤 3 且破架。收链不攻，合甲会弹开挑。崩耗 2 势，伤 4，打合甲伤 6。闪避开两种攻击。势至多 3。溢出的势用括号标出。</small></aside></main>
+<script>
+const TideDuel=(()=>{
+ const names={J:'挑',K:'崩',L:'架',I:'闪',H:'回钩',O:'收链',S:'沉锚',C:'合甲'}
+ const deck='HOSCHO',keys='JKLI'
+ function start(order=deck,hull=12,role='counter'){
+  if(!/^[HOSC]{1,9}$/.test(order)||!Number.isInteger(hull)||hull<1||hull>40||!['counter','chase'].includes(role))throw Error('检查敌序、壳值与流派')
+  return {order,hull,role,hp:4,boss:hull,chi:0,k:0,end:'',log:[],code:''}
+ }
+ function moves(g){return g.end?[]:Array.from(keys).filter(x=>x!=='K'||g.chi>=2)}
+ function step(g,key){
+  if(!moves(g).includes(key))return g
+  let foe=g.order[g.k],loss=foe==='H'?2:foe==='S'?3:0,hit=0,delta=0,how=''
+  if(key==='J'){
+   if(foe==='C')how='弹刀'
+   else{hit=2;delta=g.role==='chase'?2:1;how='挑中'}
+  }
+  if(key==='K'){hit=foe==='C'?6:4;delta=-2;how=foe==='C'?'崩甲':'崩击'}
+  if(key==='I'){how=loss?'穿过':'空闪';loss=0}
+  if(key==='L'){
+   if(foe==='H'){loss=0;delta=g.role==='chase'?0:2;hit=1;how='架返'}
+   else how=loss?'破架':'空架'
+  }
+  const boss=Math.max(0,g.boss-hit),hp=Math.max(0,g.hp-loss),chi=Math.min(3,g.chi+delta),k=g.k+1
+  const end=hp===0?'倒下':boss===0?'破门':k===g.order.length?'涨潮':''
+  let event={k,key,foe,how,hit,loss,chi,spill:g.chi+delta-chi,boss,hp}
+  return {...g,k,boss,hp,chi,end,code:g.code+key,log:[...g.log,event]}
+ }
+ function run(code,...args){let q=start(...args);for(let key of code){let n=step(q,key);if(q===n)throw Error('不可执行 '+key+'，位于 '+q.code+' 之后');q=n}return q}
+ function all(g=start(),allowed=keys){
+  let done=[];function visit(s){let M=moves(s).filter(k=>allowed.includes(k));if(!M.length){done.push(s);return}for(let k of M)visit(step(s,k))}
+  visit(g)
+  return done
+ }
+ function rank(a,b){return (b.end==='破门')-(a.end==='破门')||b.hp-a.hp||a.boss-b.boss||a.k-b.k||b.chi-a.chi||a.code.localeCompare(b.code)}
+ return {names,deck,keys,start,moves,step,run,all,rank}
+})()
+if(typeof module!=='undefined')module.exports=TideDuel
+const SaltStage=(()=>{
+const ink='#132234',black='#0e1a2d',plum='#452739',paper='#ffefbd',red='#e34829',sun='#ffab46',mint='#99e9d2',sea='#296578',sky='#a2d0bf',brass='#cc8842',lemon='#ffdc75'
+const clamp=t=>Math.min(1,Math.max(t,0)),sin=Math.sin,cos=Math.cos,PI=Math.PI
+const hash=i=>{let u=sin(517*i+44231)*8192;return u-Math.floor(u)}
+function paint(canvas,z={}){
+const g=canvas.getContext('2d'),w=1000,h=460
+g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
+g.lineCap='round';g.lineJoin='round'
+function place(x,y,a,scale,fn){g.save();g.translate(x,y);g.rotate(a);g.scale(scale,scale);fn();g.restore()}
+function poly(arr,f,st,b=2){g.beginPath();for(let i=0;i<arr.length;i+=2)g[i?'lineTo':'moveTo'](arr[i],arr[i+1]);if(f){g.closePath();g.fillStyle=f;g.fill()}if(st){g.lineWidth=b;g.strokeStyle=st;g.stroke()}}
+const line=(a,c,b=2)=>poly(a,null,c,b)
+function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
+function ring(x,y,r,c,s,b=2,R=r){g.beginPath();g.ellipse(x,y,r,R,0,0,2*PI);if(c){g.fillStyle=c;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=b;g.stroke()}}
+function text(t,x,y,n,c=paper,al='center',mx=900){g.font='bold '+n+'px Georgia,"Microsoft YaHei UI",sans-serif';g.textAlign=al;g.textBaseline='middle';g.fillStyle=c;g.fillText(t,x,y,mx)}
+const grad=(a,b,cs)=>{let t=g.createLinearGradient(0,a,0,b);cs.forEach((c,i)=>t.addColorStop(i/(cs.length-1),c));return t}
+function tower(x,y,s,c){
+ place(x,y,0,s,()=>{rect(-21,-51,42,66,c);rect(-17,-90,34,42,c);rect(-10,-123,20,35,c);for(let j=0;j<3;j++){let v=-43-32*j,a=43-9*j;poly([-a,v-3,-a-7,v-10,-a+10,v-7,0,v-29,a-11,v-7,a+7,v-10,a,v-3,a-12,v+2,0,v-1,-a+14,v+2],c)}
+ line([0,-117,0,-153],c,4);for(let j=-1;j<=1;j++)rect(j*11-3,-32,5,16,sun);rect(-4,-88,8,13,lemon)})
+}
+const {t=0,p=256,q=737,key='',foe='H',av=0,bv=.38,mark='',spark=0,hurt=0,ex=0,ey=0}=z
+g.save();g.translate(ex,ey)
+rect(-40,-40,w+80,h+80,grad(0,311,['#56839b','#bbcbba','#ffc074','#ff8455']))
+ring(419,192,95,'#fff6bd')
+for(let i=0;i<49;i++)rect(hash(i)*1100-90,60+hash(i+503)*146,25+hash(i+74)*130,1+hash(i)*4,'#ffe8a570')
+for(let b=0;b<3;b++){let pts=[-40,310];for(let i=-1;i<34;i++){let x=i*33;pts.push(x,141+40*b-43*Math.cos(x*.012+b*.9)-hash(i+37*b)*36)}poly([...pts,1100,310],['#b7735c77','#84545c88','#4b405188'][b])}
+for(let i=-1;i<10;i++)tower(77+123*i,267,.25+hash(i)*.38,'#7a4541')
+tower(132,264,1.1,'#543a43');tower(624,257,.87,'#74413e')
+for(let i=0;i<9;i++){let x=349+27*i,y=101+sin(i*1.61)*17+hash(i)*11;line([x-8,y-4,x,y,x+4,y-4,x+10,y-6],plum,2)}
+rect(-40,260,1080,160,grad(260,388,['#bd6453','#71515d','#295967','#152f44']))
+for(let i=0;i<158;i++){let x=hash(i+32)*1110-60,y=260+hash(i*5)*107;rect(x,y,12+hash(i*23)*61,1+hash(i)*2,Math.abs(441-x)<85*hash(i*2)?'#ffe696':'#ffad675d')}
+for(let x of [52,948]){rect(x-22,-35,44,430,plum);rect(x-13,-35,15,430,ink);rect(x-25,166,50,10,ink);line([x,83,x,232],black,4);for(let i=0;i<3;i++){ring(x,103+i*51,20,red,plum,4,23);rect(x-14,80+i*51,28,5,ink);rect(x-14,123+i*51,28,4,ink);rect(x-6,84+i*51,4,35,'#ffad66')}}
+for(let side of [0,1]){g.save();if(side){g.translate(1000,0);g.scale(-1,1)}
+for(let i=0;i<19;i++)ring(-30+i*18,149-i*2-i*i*.316,11,null,plum,4,i%2?4:8)
+line([-20,302,358,313],plum,7);for(let i=0;i<5;i++){let x=i*87;rect(x-6,280+i*2,13,110,ink);rect(x-9,279+i*2,18,9,brass)}
+g.restore()}
+rect(-40,358,1080,140,grad(358,462,['#96554b','#3e2c40','#231f33']))
+for(let i=0;i<8;i++){let y=358+7*i+1.05*i*i;rect(-40,y,1080,2+i*.3,ink);rect(-40,y+3,1080,1,'#ffb97480');for(let j=0;j<9;j++)rect(hash(i*17+j)*1090-60,y+4+hash(i*j)*(3+i),hash(i*j+3)*93,1.6,'#29193099')}
+for(let i=-5;i<6;i++)line([500+i*110,358,500+i*163,475],ink,3)
+ring(p,373,82,'#16142791',null,1,12);ring(q,369,153,'#121a3299',null,1,19)
+// 守潮鳌　四足、铜壳和独眼
+place(q,362,0,1,()=>{
+ const cl=foe==='C',sp=foe==='S',hook=foe==='H',stretch=cl?0:bv
+ for(let s of [-1,1])for(let j=1;j>=0;j--){
+ g.save();g.scale(s,1)
+ const x=84+j*45,v=-86+j*20
+ line([27,-64,x,v,x+29,1],black,23)
+ poly([x-25,v-3,x-4,v-16,x+12,v-12,x+26,v+21,x+36,4,x+8,6,x+18,-7,x-4,v+22],sea,ink,5)
+ line([x-22,v-6,x,v-12,x+19,v+9],brass,6);ring(x,v,6,lemon);g.restore()
+ }
+ let rise=cl?19:sin(.067*t)*3-stretch*9
+ place(-8*stretch,rise,-.066*stretch,1,()=>{
+ poly([-103,-84,-98,-147,-73,-144,-52,-188,-24,-170,12,-199,27,-160,76,-186,81,-147,122,-150,101,-101,88,-55,48,-28,-37,-26],sea,ink,7)
+ for(let j=-2;j<=2;j++)place(j*41,-110+Math.abs(j)*4,j*.38,1,()=>{
+  poly([-23,1,-18,-40,-8,-49,18,-52,23,-16,15,12],j%2?sea:'#47817c',ink,5)
+  line([-12,-37,12,-44,17,-28],mint,3)
+ })
+ poly([-98,-99,-74,-131,-29,-142,38,-138,89,-106,79,-68,35,-32,-51,-36,-82,-54],plum,ink,8)
+ poly([-89,-78,-64,-117,-19,-134,44,-115,77,-82,36,-43,-40,-45],ink,brass,6)
+ for(let s of [-1,1]){g.save();g.scale(s,1)
+ poly([1,-91,34,-102,64,-122,93,-150,88,-111,70,-88,44,-78],sun,ink,4)
+ poly([7,-64,54,-75,76,-82,58,-54,40,-26,22,-47],brass,ink,4)
+ line([20,-69,52,-72],paper,3);g.restore()}
+ if(!cl){ring(-6,-88,28,red,black,6);ring(-10,-87,15,lemon);ring(-15,-87,5,plum,null,1,13)}
+ else{rect(-44,-103,85,34,sea);for(let i=-2;i<=2;i++)rect(i*16-5,-98,10,24,brass)}
+ line([-45,-52,-32,-43,-20,-53,-7,-43,6,-54,19,-43,31,-53],paper,4)
+ })
+ const ax=cl?-47:-131-stretch*(hook?236:124),ay=cl?-82:sp?-213+stretch*193:-93+13*stretch
+ for(let j=0;j<2;j++){
+ const u=j?ax:cl?43:137,v=j?ay:cl?-83:-74,a=j?sp?-1.65+2.95*stretch:.3-stretch*.39:3.47
+ if(j&&sp){line([-80,-123,u,v],ink,12);line([-80,-123,u,v],brass,4)}
+ if(j&&!sp){line([-87,-96,u,v],black,15);for(let k=0;k<Math.abs(u+87);k+=21)ring(-87-k,-96+(v+96)*k/Math.abs(u+87),10,null,brass,3,5)}
+ place(u,v,a,1,()=>{
+ poly([-29,32,-54,15,-72,-22,-78,-61,-56,-48,-20,-20,0,-31,25,-25,34,7,12,20],red,ink,7)
+ poly([-62,-40,-35,-23,-12,-10,4,-18,-6,-3,-30,0],sun)
+ poly([7,7,-10,9,-24,-15,-22,-46,-9,-35,9,-32,26,-12],brass,black,4)
+ ring(4,1,13,ink,lemon,3)
+ })
+ }
+})
+// 逆流客　绸带、笠帽与竹篙
+place(p,369,0,1,()=>{
+ let swing=(key==='K'||key==='J')?av:0,guard=key==='L'?av:0,ev=key==='I'?av:0,
+ lean=swing*33-guard*5+ev*7-hurt*20,up=ev*49+sin(t*.097)*2,waist=-47+up*.32
+ for(let s of [-1,1]){
+ let foot=s*(38+swing*14+ev*9),knee=foot*.67+13+ev*20
+ line([1,waist,knee,-32+ev*12,foot,-3,foot+13,-1],ink,15)
+ line([knee,-29+ev*12,foot,-7],s<0?sea:brass,6)
+ line([foot-5,2,foot+20,3],black,6)}
+ place(lean,up,0,1,()=>{
+ let tail=sin(t*.12)*6
+ poly([0,-101,-38,-94,-76,-111,-99,-115+tail,-142,-101+tail,-122,-102+tail,-110,-95+tail,-67,-91,-49,-82,-67,-66,-112,-73+tail,-81,-56,-64,-57,-6,-77],red,plum,3)
+ line([-9,-96,-43,-91,-85,-104+tail,-125,-103+tail],sun,2)
+ poly([12,-93,24,-70,15-lean,-51+up*.63,36-lean,-24+up*.54,3-lean,-32+up*.43,-48-lean,-20+up*.44,-67,-44,-43,-51,-21,-89],sea,ink,5)
+ poly([-16,-91,1,-83,-11,-54,-57,-37,-33,-59],mint)
+ line([7,-82,6-lean,-52+up*.64,28-lean,-30+up*.55],paper,4)
+ line([-20-lean,-54+up*.64,16-lean,-56+up*.64],red,8)
+ ring(1,-106,18,ink);poly([3,-119,21,-107,16,-95,11,-92,9,-101],paper);rect(9,-107,10,4,ink)
+ poly([-44,-109,-2,-142,41,-116,17,-111],sun,ink,4);line([-42,-111,6,-117,38,-117],paper,4)
+ line([-19,-97,11,-92,24,-96],red,8)
+ place(13+swing*28,-66+guard*2,(key==='K'?-1.21:-.39)+swing*(key==='K'?1.35:.4)-guard*.99+ev*.96,1,()=>{
+ let ext=120+swing*44;line([-114,0,ext+10,0],ink,9);line([-114,-1,ext,-1],brass,4)
+ for(let j=-110;j<ext;j+=26)rect(j,-4,5,8,ink)
+ poly([ext-5,0,ext+4,-10,ext+44,0,ext+4,9],paper,ink,3)
+ line([ext-14,-2,ext+8,0],red,6)
+ })
+ line([-9,-83,4,-63,26+swing*26,-73],ink,16)
+ line([-10,-84,6,-67,20+swing*24,-72],paper,7)
+ if(guard){g.globalAlpha=clamp(guard);line([38,-117,71,-84,53,-29],mint,5);g.globalAlpha=1}
+ })
+})
+if(spark>0){
+ const sx=z.sx??q-90,sy=z.sy??270
+ for(let i=0;i<21;i++){let u=i*2.4,v=hash(i)*111*(1.2-spark*.7)+13,r=(1-spark)*v;poly([sx+cos(u)*r,sy+sin(u)*r,sx+cos(u+.28)*(r+8),sy+sin(u+.28)*(r+8),sx+cos(u)*v,sy+sin(u)*v],i%3?lemon:paper)}
+}
+g.restore()
+if(mark)text(mark,486,103,34,ink,'center',481)
+return {g,place,poly,line,rect,ring,text,grad}
+}
+return {paint,ink,black,plum,paper,red,sun,mint,sea,sky,brass,lemon}
+})()
+const $=id=>document.getElementById(id),D=TideDuel,N=D.names
+let game,anim=0
+function redraw(event=null,age=1){
+ let s=game,last=event&&age<1?event:null,foe=last?.foe||s.order[s.k]||'O',u=last?Math.sin(age*Math.PI):0,duck=last?.key==='I',k=last?.key
+ let P=SaltStage,{rect,text,ring}=P.paint($('bay'),{foe,t:38*s.k+age*34,p:323+(duck?-93:21)*u,q:671+(last?.hit?12:0)*u,key:k,av:u,bv:last?u:foe==='S'?.05:foe==='C'?1:.18,hurt:last?.loss?u:0,spark:last?.hit&&age>.43&&age<.83?1-(age-.43)*2.5:0,sx:537,sy:289,mark:last?last.how:s.end})
+ rect(0,0,1000,55,P.black);text('逆流客',19,28,22,P.paper,'left')
+ for(let j=0;j<4;j++)rect(112+j*46,18,41,18,j<s.hp?P.mint:P.plum)
+ for(let j=0;j<3;j++)ring(334+j*26,27,9,j<s.chi?P.lemon:null,P.lemon,2)
+ text(s.end||'第 '+(s.k+1)+' 拍',500,29,24)
+ rect(602,18,242,17,P.plum);rect(844-242*s.boss/s.hull,18,242*s.boss/s.hull,17,P.red);text('守潮鳌 '+s.boss,975,28,22,P.paper,'right')
+ rect(0,404,1000,56,P.black);text(last?N[k]+'　对　'+N[foe]:s.end?'终谱　'+s.code:'看招　'+N[foe]+'　'+({H:'可架返',O:'无攻击',S:'不可架',C:'弹开挑'})[foe],500,432,26)
+}
+function refresh(last=null){
+ cancelAnimationFrame(anim)
+ let g=game
+ $('beats').innerHTML=Array.from(g.order,(v,i)=>'<span class="'+(i===g.k&&!g.end?'here':i<g.k?'done':'')+'">'+N[v]+'</span>').join('')
+ $('stats').textContent='体力 '+g.hp+'/4　壳 '+g.boss+'/'+g.hull+'　势 '+g.chi+'/3　'+(g.end||'当前 '+N[g.order[g.k]])+'　谱 '+(g.code||'—')
+ $('rows').innerHTML=g.log.map(v=>'<tr><td>'+v.k+'</td><td>'+N[v.key]+' · '+v.how+'</td><td>'+v.hit+'</td><td>'+v.loss+'</td><td>'+v.chi+(v.spill?' (+'+v.spill+')':'')+'</td></tr>').join('')
+ $('brief').textContent=g.role==='counter'?'借力　架返得 2 势，挑中得 1 势。':'抢攻　架返不得势，挑中得 2 势。'
+ $('result').textContent=last?last.how+'　净得势 '+(last.chi-(g.log[g.k-2]?.chi||0)):''
+ $('solve').textContent=''
+ for(let k of D.keys)$(k).disabled=!D.moves(g).includes(k)
+ $('back').disabled=!g.k
+ if(!last||matchMedia('(prefers-reduced-motion: reduce)').matches)return redraw()
+ const t0=performance.now()
+ function frame(t){let a=Math.max(0,Math.min(1,(t-t0)/490));redraw(last,a);if(a<1)anim=requestAnimationFrame(frame)}
+ anim=requestAnimationFrame(frame)
+}
+function init(code=''){game=D.run(code,$('order').value,+$('hull').value,$('role').value);refresh()}
+for(let k of D.keys){
+ let btn=document.createElement('button');btn.id=k;btn.textContent=k+' '+N[k];if(k==='K')btn.className='primary'
+ btn.onclick=()=>{let n=D.step(game,k);if(n===game)return;game=n;refresh(n.log.at(-1))}
+ $('acts').append(btn)
+}
+for(let id of ['order','role','hull'])$(id).onchange=()=>init()
+$('clear').onclick=()=>init();$('back').onclick=()=>init(game.code.slice(0,-1))
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;let k=e.key.toUpperCase();if(D.keys.includes(k)&&k.length===1)$(k).click()})
+$('exam').onclick=()=>{
+ let a=D.all(game).sort(D.rank),w=a.filter(v=>v.end==='破门')
+ $('solve').textContent='合法终局 '+a.length+' 条 · 可胜 '+w.length+' · 无伤 '+w.filter(v=>v.hp===4).length+(w.length?'　示例 '+w[0].code+'，余体力 '+w[0].hp:'　换一拍再查')
+}
+$('log').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(game,null,2)],{type:'application/json'}));a.download='六拍-'+(game.code||'start')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+init()
+</script></html>

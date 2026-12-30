@@ -1,0 +1,213 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>港区查询　·　哪几栋要送检</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+table{width:100%;font-size:14px;border-collapse:collapse} th,td{padding:3px;text-align:center}.pick{background:#f6da9d}canvas{cursor:crosshair}label{margin:10px 0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="" data-study="chart"><h1><em class="no">127</em><span class="title">港区查询</span><span class="note">哪几栋要送检</span></h1>
+<main><article><canvas id="port" width="960" height="600" aria-label="港区俯视图，可点击移动相机"></canvas>
+<p><b style="color:#147468">■ 范围内</b>　<b style="color:#b57624">■ 候选未命中</b>　<span>□ 未送入逐栋检测</span>　红线为查询范围</p>
+<nav><button id="reset">初始机位</button><button id="edge">只看桥头</button><button id="check">核验 906 组输入</button></nav>
+<div id="stats"></div><p id="status">点地图可移相机。对比按钮会用逐栋结果逐项核验另外四种结构。</p></article>
+<aside><nav><select id="mode"><option>逐栋</option><option>四叉树</option><option selected>空间哈希</option><option>KD 切分</option><option>BVH</option></select><span><input type="checkbox" checked id="show">画访问框</span></nav>
+<label>相机横坐标<output></output><input type="range" id="x" min="-80" max="80" value="-38"></label>
+<label>相机纵坐标（向下为正）<output></output><input type="range" id="y" min="-50" max="50" value="28"></label>
+<label>朝向角<output></output><input type="range" id="ang" min="-180" max="180" value="-51"></label>
+<label>最远距离<output></output><input type="range" id="reach" min="5" max="90" value="51"></label>
+<label>哈希格边长<output></output><input type="range" id="size" min="3" max="32" value="12"></label>
+<label>树叶容量上限（四叉树另限深度）<output></output><input type="range" id="cap" min="1" max="30" value="6"></label>
+<table><thead><tr><th>查询</th><th>框</th><th>引用</th><th>去重</th><th>命中</th></tr></thead><tbody></tbody></table><footer><small>框统计访问的单元或树节点，空哈希格也算。引用会重复，去重后才测建筑。此处只做平面相交，未算屋顶和前后遮挡。</small></footer></aside></main>
+<script>
+// World X and map Y are in metres. Map Y grows downwards.
+const names=['逐栋','四叉树','空间哈希','KD 切分','BVH'];
+const world=[-80,-50,80,50];
+const mid=(r,j)=>(r[j]+r[j+2])/2,half=(r,j)=>(r[j+2]-r[j])/2;
+function hull(rs){
+ return [0,1].map(j=>Math.min(...rs.map(r=>r[j]))).concat([2,3].map(j=>Math.max(...rs.map(r=>r[j]))))
+}
+function objects(long=true){
+ const rs=[];let seed=148;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ if(long)rs.push([-46,-1,46,1]);
+ for(let j=-7;j<7;j++)for(let i=-12;i<12;i++){
+   let x=6.4*i+3.2,y=6.7*j+3.35;
+   if(Math.abs(y)<7||rand()<.18||Math.abs(x+14)<4)continue;
+   let w=rand()*1.82+.7,h=rand()*1.6+.9;
+   rs.push([x-w,y-h,x+w,y+h])
+ }
+ return rs
+}
+function footprint(x,y,angle,reach){
+ let t=angle*Math.PI/180,u=Math.cos(t),v=Math.sin(t)
+ let fp=[[1,-1],[reach,-1],[reach,1],[1,1]].map(([s,k])=>[x+u*s-v*k*s*.56,y+v*s+u*k*s*.56])
+ let normals=[[1,0],[0,1],...fp.map(([px,py],i)=>[py-fp[(i+1)%4][1],fp[(i+1)%4][0]-px])]
+ let axes=normals.map(([a,b])=>{
+   let z=fp.map(([x,y])=>a*x+b*y)
+   return [a,b,Math.min(...z),Math.max(...z)]
+ })
+ const hit=r=>axes.every(([a,b,lo,hi])=>{
+   let c=a*mid(r,0)+b*mid(r,1),h=Math.abs(a)*half(r,0)+Math.abs(b)*half(r,1)
+   return c+h>=lo-1e-8&&c-h<=hi+1e-8
+ })
+ return {fp,hit,bounds:hull(fp.map(p=>[...p,...p]))}
+}
+function build(rs,cell=12,leaf=6){
+ const ids=rs.map((_,i)=>i),map=new Map,faces=new Map;
+ function visit(r,cb){
+  for(let i=Math.floor(r[0]/cell);i<=Math.floor(r[2]/cell);i++)
+   for(let j=Math.floor(r[1]/cell);j<=Math.floor(r[3]/cell);j++)cb(i+','+j,[i*cell,j*cell,(i+1)*cell,(j+1)*cell])
+ }
+ for(let id of ids)visit(rs[id],(key,r)=>{
+    if(!map.has(key))map.set(key,[]);map.get(key).push(id);faces.set(key,r)
+ })
+ function quad(r,items,depth){
+   let data={r,items:[],kids:[]}
+   if(items.length<=leaf||depth===6){data.items=items;return data}
+   let x=mid(r,0),y=mid(r,1),bins=[[],[],[],[]];
+   for(let k of items){
+     let a=rs[k],i=a[2]<=x?0:a[0]>=x?1:-1,j=a[3]<=y?0:a[1]>=y?1:-1;
+     if(i<0||j<0)data.items.push(k);else bins[i+2*j].push(k)
+   }
+   bins.forEach((q,i)=>{if(q.length)data.kids.push(quad([i&1?x:r[0],i&2?y:r[1],i&1?r[2]:x,i&2?r[3]:y],q,depth+1))})
+   return data
+ }
+ function bvh(items){
+   let r=hull(items.map(k=>rs[k]))
+   if(items.length<=leaf)return {r,items,kids:[]}
+   let j=half(r,1)>half(r,0)?1:0
+   let order=items.slice().sort((a,b)=>mid(rs[a],j)-mid(rs[b],j)),s=order.length>>1
+   return {r,items:[],kids:[bvh(order.slice(0,s)),bvh(order.slice(s))]}
+ }
+ // Children own centers. Split pruning must account for objects that extend over the split.
+ function kd(r,items,depth){
+   let pad=[0,1].map(j=>Math.max(...items.map(k=>half(rs[k],j))))
+   let data={r:[r[0]-pad[0],r[1]-pad[1],r[2]+pad[0],r[3]+pad[1]],items:[],kids:[]}
+   if(items.length<=leaf){data.items=items;return data}
+   let j=depth%2,order=items.slice().sort((a,b)=>mid(rs[a],j)-mid(rs[b],j)),s=order.length>>1
+   let plane=(mid(rs[order[s-1]],j)+mid(rs[order[s]],j))*.5
+   let first=r.slice(),second=r.slice();first[j+2]=plane;second[j]=plane
+   data.kids=[kd(first,order.slice(0,s),depth+1),kd(second,order.slice(s),depth+1)]
+   return data
+ }
+ let roots=[null,quad(world,ids,0),null,kd(world,ids,0),bvh(ids)]
+ function query(q,mode){
+   const seen=[],cand=new Set();let refs=0;
+   const add=items=>{for(let i of items){refs++;cand.add(i)}}
+   function walk(node){
+     let pass=q.hit(node.r);seen.push([node.r,pass])
+     if(pass){add(node.items);for(let k of node.kids)walk(k)}
+   }
+   if(mode===0)add(ids)
+   else if(mode===2)visit(q.bounds,(key,r)=>{
+     let pass=q.hit(r)
+     seen.push([r,pass]);if(pass)add(map.get(key)||[])
+   })
+   else walk(roots[mode])
+   const list=[...cand].filter(i=>q.hit(rs[i])).sort((a,b)=>a-b)
+   return {list,seen,cand,refs}
+ }
+ return query
+}
+function audit(){
+ let tests=0
+ for(let present of [false,true])for(let g of [4,12,28]){
+   let rs=objects(present),query=build(rs,g)
+   for(let i=0;i<151;i++){
+      let q=footprint(i*73%165-82,i*17%100-50,i*37%360,12+i*19%74)
+      let ref=query(q,0).list.join(',')
+      for(let k=1;k<5;k++){
+       if(query(q,k).list.join(',')!==ref)throw Error('Mismatch '+[present,g,i,k])
+       tests++
+      }
+   }
+ }
+ return tests
+}
+if(typeof module!=='undefined'){
+ module.exports={build,footprint,objects,audit}
+ if(require.main===module){
+   console.log('comparisons',audit())
+   const r=objects(),f=build(r),v=footprint(-38,28,-51,51)
+   console.log('objects',r.length)
+   console.table(names.map((name,i)=>{let s=f(v,i);return {name,nodes:s.seen.length,references:s.refs,objects:s.cand.size,hit:s.list.length}}))
+ }
+}
+const $=id=>document.getElementById(id),canvas=$('port'),c=canvas.getContext('2d');
+let rs=objects(),sliders=[...document.querySelectorAll('[type=range]')],lastKey='',gateway;
+function redraw(){
+ let [x,y,theta,depth,grid,cap]=sliders.map(s=>{s.previousElementSibling.value=s.value;return +s.value})
+ if(lastKey!==grid+':'+cap){gateway=build(rs,grid,cap);lastKey=grid+':'+cap}
+ let q=footprint(x,y,theta,depth),k=$('mode').selectedIndex,s=names.map((_,i)=>gateway(q,i)),result=s[k],match=s.every(v=>s[0].list.join()===v.list.join())
+ document.querySelector('tbody').innerHTML=s.map((v,i)=>'<tr'+(i===k?' class="pick"':'')+'><th>'+names[i]+'</th><td>'+[v.seen.length,v.refs,v.cand.size,v.list.length].join('</td><td>')+'</td></tr>').join('')
+ c.setTransform(6,0,0,6,480,300);c.fillStyle='#eee9d9';c.fillRect(-80,-50,160,100);c.fillStyle='#c6dedd';c.fillRect(-80,-7,160,14);c.fillRect(-18,-50,8,100)
+ c.fillStyle='#7ca3a6';c.font='2.3px Georgia';c.fillText('FERRY PASSAGE',51,4)
+ if($('show').checked)for(let [r,hit] of result.seen){c.strokeStyle=hit?'#30587ea0':'#a7a899a0';c.lineWidth=hit?.28:.15;c.strokeRect(r[0],r[1],r[2]-r[0],r[3]-r[1])}
+ for(let [i,r] of rs.entries()){
+   c.fillStyle=result.list.includes(i)?'#115e58':result.cand.has(i)?'#e6b560':'#cccbbb';c.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1])
+   if(!i){c.fillStyle='#fff';c.font='bold 1.7px Georgia';c.fillText('0  /  92 m',-4,.6)}
+ }
+ c.beginPath();q.fp.forEach(([u,v],i)=>i?c.lineTo(u,v):c.moveTo(u,v));c.closePath();c.fillStyle='#e075481c';c.fill();c.lineWidth=.44;c.strokeStyle='#bf4328';c.stroke();
+ c.beginPath();c.arc(x,y,1.14,0,2*Math.PI);c.fillStyle='#be4328';c.fill()
+ $('stats').textContent=(match?'五种结果一致':'有遗漏，请停下复查')+'　·　命中 '+result.list.length+' / '+rs.length+'　·　桥 '+(result.list.includes(0)?'在范围内':'在范围外')+'　·　本轮重复引用 '+(result.refs-result.cand.size)
+}
+function set(a){a.forEach((n,i)=>sliders[i].value=n);redraw()}
+canvas.onclick=e=>{let b=canvas.getBoundingClientRect();set([Math.round(160*(e.clientX-b.left)/b.width-80),Math.round(100*(e.clientY-b.top)/b.height-50)])}
+$('reset').onclick=()=>{$('mode').selectedIndex=2;$('show').checked=true;set([-38,28,-51,51,12,6])}
+$('edge').onclick=()=>set([43,12,-90,14])
+$('check').onclick=()=>{$('status').textContent=audit()+' 次逐项对照通过。含有桥和无桥两组，3 种格宽，每种 151 个机位。'}
+document.oninput=redraw;redraw()
+</script></html>

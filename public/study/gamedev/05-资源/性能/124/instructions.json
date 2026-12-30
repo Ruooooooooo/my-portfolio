@@ -1,0 +1,140 @@
+[
+  {
+    "index": 0,
+    "size": 3804,
+    "counts": {
+      "mul": 14,
+      "frc": 5,
+      "mad": 16,
+      "round_ni": 3,
+      "add": 16,
+      "dp3": 1,
+      "dp2": 2,
+      "sqrt": 2,
+      "mul_sat": 1,
+      "mad_sat": 3,
+      "mov_sat": 2,
+      "sample_l_indexable": 6,
+      "ge": 5,
+      "movc": 5,
+      "and": 2,
+      "lt": 1,
+      "mov": 1,
+      "ret": 1
+    }
+  },
+  {
+    "index": 1,
+    "size": 740,
+    "counts": {
+      "mov_sat": 1,
+      "sample_l_indexable": 1,
+      "mov": 2,
+      "ret": 1
+    }
+  },
+  {
+    "index": 2,
+    "size": 3848,
+    "counts": {
+      "add": 15,
+      "mul": 15,
+      "dp2": 2,
+      "sqrt": 2,
+      "ge": 5,
+      "movc": 5,
+      "and": 2,
+      "lt": 2,
+      "round_ni": 2,
+      "frc": 5,
+      "if_nz": 1,
+      "mad": 15,
+      "dp3": 1,
+      "mul_sat": 2,
+      "mov_sat": 2,
+      "sample_l_indexable": 6,
+      "mad_sat": 3,
+      "mov": 3,
+      "ret": 2,
+      "endif": 1
+    }
+  },
+  {
+    "index": 3,
+    "size": 3844,
+    "counts": {
+      "f32tof16": 1,
+      "f16tof32": 1,
+      "mul": 14,
+      "frc": 5,
+      "mad": 16,
+      "round_ni": 3,
+      "add": 16,
+      "dp3": 1,
+      "dp2": 2,
+      "sqrt": 2,
+      "mul_sat": 1,
+      "mad_sat": 3,
+      "mov_sat": 2,
+      "sample_l_indexable": 6,
+      "ge": 5,
+      "movc": 5,
+      "and": 2,
+      "lt": 1,
+      "mov": 1,
+      "ret": 1
+    }
+  },
+  {
+    "index": 4,
+    "size": 3844,
+    "counts": {
+      "mul": 14,
+      "frc": 5,
+      "f32tof16": 1,
+      "f16tof32": 1,
+      "mad": 16,
+      "round_ni": 3,
+      "add": 16,
+      "dp3": 1,
+      "dp2": 2,
+      "sqrt": 2,
+      "mul_sat": 1,
+      "mad_sat": 3,
+      "mov_sat": 2,
+      "sample_l_indexable": 6,
+      "ge": 5,
+      "movc": 5,
+      "and": 2,
+      "lt": 1,
+      "mov": 1,
+      "ret": 1
+    }
+  },
+  {
+    "index": 5,
+    "size": 3844,
+    "counts": {
+      "mul": 14,
+      "frc": 5,
+      "f32tof16": 1,
+      "f16tof32": 1,
+      "mad": 16,
+      "round_ni": 3,
+      "add": 16,
+      "dp3": 1,
+      "dp2": 2,
+      "sqrt": 2,
+      "mul_sat": 1,
+      "mad_sat": 3,
+      "mov_sat": 2,
+      "sample_l_indexable": 6,
+      "ge": 5,
+      "movc": 5,
+      "and": 2,
+      "lt": 1,
+      "mov": 1,
+      "ret": 1
+    }
+  }
+]

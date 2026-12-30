@@ -1,0 +1,23 @@
+{
+ "format": "tea-plate/1",
+ "order": {
+  "format": "treats/1",
+  "recipe": 2,
+  "ring": [
+   8,
+   1,
+   7,
+   6,
+   4,
+   5
+  ]
+ },
+ "moves": [
+  2,
+  0,
+  3,
+  1,
+  5,
+  4
+ ]
+}

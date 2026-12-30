@@ -1,0 +1,242 @@
+{
+  "schema": "bell-desk/1",
+  "id": "clock",
+  "rev": 1,
+  "room": {
+    "schema": "lunar/1",
+    "id": "spring",
+    "rev": 1,
+    "width": 9,
+    "height": 7,
+    "need": 1,
+    "sources": [
+      {
+        "x": 0,
+        "y": 5,
+        "dir": 0
+      }
+    ],
+    "eyes": [
+      {
+        "id": "east",
+        "x": 8,
+        "y": 1
+      }
+    ],
+    "mirrors": [
+      {
+        "id": "a",
+        "x": 3,
+        "y": 5,
+        "face": 1,
+        "link": "a"
+      },
+      {
+        "id": "b",
+        "x": 3,
+        "y": 1,
+        "face": 1,
+        "link": "b"
+      }
+    ],
+    "walls": [
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ]
+  },
+  "bell": 48,
+  "cooldown": 3,
+  "power": 24,
+  "quest": {
+    "schema": "bell-link/1",
+    "nodes": [
+      {
+        "id": "door",
+        "op": "start",
+        "x": 17,
+        "y": 82
+      },
+      {
+        "id": "post",
+        "op": "delay",
+        "x": 214,
+        "y": 82,
+        "arg": 1
+      },
+      {
+        "id": "feather",
+        "op": "give",
+        "x": 411,
+        "y": 82
+      },
+      {
+        "id": "mail",
+        "op": "say",
+        "x": 606,
+        "y": 82,
+        "arg": "门开了，获铜羽，试试鸣钟"
+      },
+      {
+        "id": "end",
+        "op": "stop",
+        "x": 805,
+        "y": 82
+      }
+    ],
+    "wires": [
+      [
+        "door",
+        "go",
+        "post",
+        "in"
+      ],
+      [
+        "post",
+        "go",
+        "feather",
+        "in"
+      ],
+      [
+        "feather",
+        "go",
+        "mail",
+        "in"
+      ],
+      [
+        "mail",
+        "go",
+        "end",
+        "in"
+      ]
+    ]
+  },
+  "skill": {
+    "schema": "bell-link/1",
+    "nodes": [
+      {
+        "id": "call",
+        "op": "start",
+        "x": 15,
+        "y": 33
+      },
+      {
+        "id": "wind",
+        "op": "delay",
+        "x": 205,
+        "y": 33,
+        "arg": 2
+      },
+      {
+        "id": "look",
+        "op": "branch",
+        "x": 395,
+        "y": 33
+      },
+      {
+        "id": "hit",
+        "op": "strike",
+        "x": 598,
+        "y": 33
+      },
+      {
+        "id": "echo",
+        "op": "say",
+        "x": 598,
+        "y": 205,
+        "arg": "月影已暗，钟声散去"
+      },
+      {
+        "id": "end",
+        "op": "stop",
+        "x": 813,
+        "y": 33
+      },
+      {
+        "id": "light",
+        "op": "flag",
+        "x": 195,
+        "y": 170,
+        "arg": "lit"
+      },
+      {
+        "id": "power",
+        "op": "value",
+        "x": 397,
+        "y": 220,
+        "arg": "impact"
+      }
+    ],
+    "wires": [
+      [
+        "call",
+        "go",
+        "wind",
+        "in"
+      ],
+      [
+        "wind",
+        "go",
+        "look",
+        "in"
+      ],
+      [
+        "look",
+        "yes",
+        "hit",
+        "in"
+      ],
+      [
+        "look",
+        "no",
+        "echo",
+        "in"
+      ],
+      [
+        "hit",
+        "go",
+        "end",
+        "in"
+      ],
+      [
+        "echo",
+        "go",
+        "end",
+        "in"
+      ],
+      [
+        "light",
+        "v",
+        "look",
+        "test"
+      ],
+      [
+        "power",
+        "v",
+        "hit",
+        "n"
+      ]
+    ]
+  }
+}

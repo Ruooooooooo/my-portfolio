@@ -1,0 +1,412 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>晒鱼天　屋顶与归途</title><style>
+*{box-sizing:border-box}
+html{font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif;--ink:#1e1d1a;--muted:#605b51;--paper:#f5f4ed;--blue:#1B365D;--hair:#c5bfb0;--red:#1B365D;--number:Consolas,monospace;--book:"STSong","Source Han Serif SC","Songti SC",SimSun,serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,dl,dd,p{margin:0}
+button,select,input,summary{font:inherit;color:inherit;cursor:pointer}button,summary{min-height:40px;border:0;padding:0;background:none}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled),summary:hover{color:var(--red)}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1B365D;outline-offset:4px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,28vw,430px);max-width:1940px;margin:auto;min-height:100vh;align-items:center}
+#island{position:relative;isolation:isolate;line-height:1;align-self:center}
+#town{display:block;aspect-ratio:1440/1060;width:100%}
+#pins{position:absolute;inset:0;pointer-events:none}
+#pins button{color:var(--ink);min-height:0;pointer-events:auto;position:absolute;border-radius:100%;transform:translate(-50%,-50%);width:4.9%;min-width:36px;max-width:66px;aspect-ratio:1;background:#fff8dd;border:2px solid #1d3d48;box-shadow:0 1px 0 2px #fff8dd,0 4px 4px 2px #06191a57;font:700 clamp(14px,1.55vw,26px)/1 var(--number);display:grid;place-content:center;transition:background .1s}
+#pins button:first-of-type{outline-offset:5px}
+#pins button:hover,#pins button[aria-pressed=true],#pins button.mark{background:#ffd04a;color:#182e3d;border-color:#182e3d}
+#pins button:focus-visible{outline:4px solid #ffec5d;outline-offset:4px}
+aside{margin:auto 0;min-width:0;padding:clamp(28px,5vh,68px) clamp(28px,3vw,56px);min-height:min(100vh,59vw);align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start}
+header{margin-bottom:clamp(30px,4.4vh,55px)}
+h1{font-size:clamp(39px,3.61vw,64px);font-family:"STSong","Source Han Serif SC","Songti SC",SimSun,serif;font-weight:900;line-height:1.24;letter-spacing:.09em;display:flex;align-items:center;gap:16px}
+h1 svg{width:1.15em;transform:rotate(-14deg);flex:none}
+nav,.line,.tools,footer,.field,#moves button,#proofButtons button,.score{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{margin-top:23px;border-bottom:1px solid var(--ink)}
+nav button{font-size:15px;color:var(--muted);padding-bottom:10px;position:relative;letter-spacing:.04em}
+nav [aria-pressed=true]{font-weight:700;color:var(--red)}nav [aria-pressed=true]::after{content:"";position:absolute;height:2px;bottom:-1px;left:0;right:0;background:var(--red)}
+h2{font:500 clamp(22px,1.79vw,31px)/1.46 var(--book);letter-spacing:.03em;margin-bottom:11px}
+h3,dt{font:inherit}
+p{line-height:1.85;overflow-wrap:anywhere}
+.line{color:var(--muted);margin:clamp(24px,4.5vh,55px) 0 11px;font-size:14px}
+.line output{font-family:var(--number)}
+#moves button,#proofButtons button{border-top:1px solid var(--hair);width:100%;min-height:54px}
+#moves button span{margin-right:auto}
+#moves button i{font:700 18px var(--number);min-width:25px;color:var(--red)}
+#moves button small,#proofButtons button small{font-size:14px;color:var(--muted)}
+#moves button:hover small,#moves button.mark,#moves button.mark small,[aria-pressed=true],#proofButtons button[aria-pressed=true],#proofButtons button[aria-pressed=true] small{color:var(--red)}
+#proofButtons button[aria-pressed=true]{font-weight:700}
+#moves,#proofButtons{border-bottom:1px solid var(--hair)}
+.tools{margin-top:13px;font-size:14px;color:var(--blue);flex-wrap:wrap;gap:5px 10px}
+.tools button:hover,.tools button:focus-visible{text-decoration:underline;text-underline-offset:.38em}
+.aside,.trace,#toast,details p{font-size:14px;color:var(--muted);margin-top:13px;line-height:1.8}
+#warning:empty,.trace:empty,.aside:empty{margin:0}
+#toast{color:var(--red);margin:12px 0 0}
+footer{margin-top:auto;font-size:13px;color:var(--muted);padding-top:18px;gap:8px}
+#pair{font-size:19px;border-bottom:1px solid var(--hair);padding:20px 0 9px;color:var(--red)}
+.field{border-bottom:1px solid var(--hair);padding:12px 0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+select{padding:7px;border:1px solid var(--hair);background:var(--paper)}
+.next{color:var(--red);font-size:16px}
+#stats{margin:20px 0}.score{font-size:14px;min-height:30px}.score dd{font:18px var(--number)}
+#proofButtons button{min-height:43px;font-size:15px}
+#walkway{color:var(--ink);letter-spacing:.01em}
+#walkway b{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+summary{list-style:none;font-size:14px}summary::after{content:'＋';float:right}details[open] summary::after{content:'−'}
+details{border-top:1px solid var(--hair);margin-top:19px;padding-top:8px}
+@media(min-width:951px){
+ #island{position:sticky;top:max(0px,calc((100vh - (100vw - clamp(310px,28vw,430px)) * .73611) / 2));align-self:start;margin-top:max(0px,calc((100vh - (100vw - clamp(310px,28vw,430px)) * .73611) / 2))}
+}
+@media(min-width:1940px){#island{position:static;margin:auto 0;width:100%}}
+@media(max-width:1180px){aside{padding:28px}header{margin-bottom:27px}.line{margin-top:24px}html{font-size:15px}.tools{gap:10px}#moves button{min-height:47px}}
+@media(max-width:950px){
+ main{display:flex;flex-direction:column;min-height:0;max-width:840px;margin:auto}#island{width:100%}
+ aside{padding:23px 5% 30px;display:grid;grid-template-columns:30% minmax(0,1fr);gap:2px 7%;align-content:start;min-height:0}
+ header{margin-bottom:14px}nav{display:grid;border-bottom:0;grid-template-columns:1fr;justify-items:start;gap:7px}
+ nav button{padding:0}h1{font-size:34px;gap:9px}h2{font-size:23px}
+ #toast{grid-column:2}footer{grid-column:1/-1;justify-content:flex-end;gap:24px}#moves button{min-height:44px}
+}
+@media(max-width:640px){
+ aside{display:block;padding:18px 5% 24px}
+ header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:6px}
+ #pins button{min-width:32px;font-size:15px}
+ h1{font-size:24px;letter-spacing:.02em;white-space:nowrap}h1 svg{width:27px}h2{font-size:21px;margin-bottom:6px}
+ nav{display:flex;gap:16px;margin:0}
+ nav button{font-size:14px;letter-spacing:0}
+ .line{margin-top:19px}footer{justify-content:space-between}
+}
+@media(max-width:390px){html{font-size:14px}h1{font-size:22px}h1 svg{width:22px}nav button{font-size:13px}nav{gap:10px}#pins button{min-width:29px}}
+@media(max-width:335px){h1 svg{display:none}nav{gap:14px}h1{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#walkway span,#walkway b{white-space:nowrap}h1{padding-right:6px}#toast:empty{margin-top:0}
+@media(max-width:640px){h1 svg{transform:none}}
+#moves:empty{border-bottom:0}#moves button i{text-align:left}
+
+@media print{body,html{background:white;color:#1e1d1a}#island{position:static;margin-top:0}footer,#toast{display:none}main{display:block}aside{display:block;min-height:0}}
+
+#pair small{display:block;font-size:14px;color:var(--muted);margin-top:5px}#pair{overflow-wrap:anywhere}
+
+</style></head><body>
+<script src="A19/Rules.js"></script><script src="A19/Port.js"></script>
+<main>
+<section id="island" aria-label="港口屋顶">
+<canvas width="1440" height="1060" id="town" aria-label="八座屋顶的海港，猫从左边灯塔下的草窝出发。"></canvas><div id="pins" aria-label="屋顶上的可选位置"></div>
+</section>
+<aside>
+<header><h1>晒鱼天<svg width="61" height="30" viewBox="0 0 100 50" aria-hidden="true"><path fill="#ce4b27" d="M0 1L26 18Q66 -10 99 25Q67 58 26 32L0 49L7 25Z"/><path d="M35 13L43 23L35 34M48 10L58 23L49 38" stroke="#fcf8e9" fill="none" stroke-width="4"/><circle r="4" cx="80" cy="22" fill="#fcf8e9"/></svg></h1>
+<nav aria-label="关卡与修改"><button aria-pressed="true" data-tab="play">走屋顶</button><button aria-pressed="false" data-tab="edit">搭跳板</button><button aria-pressed="false" data-tab="audit">验路线</button></nav>
+</header>
+<div id="play">
+<h2 id="aim"></h2><p id="task"></p>
+<div class="line"><h3 id="here"></h3><output id="amount"></output></div>
+<div id="moves" aria-label="可去的位置"></div>
+<p class="aside" id="warning"></p>
+<p class="trace" id="trace"></p>
+<div class="tools"><button id="undo">↶ 退一步</button><button id="fresh">重新走</button><button id="wire" aria-pressed="false">看全图</button></div>
+</div>
+<div id="edit" hidden><h2>只借你一块木板。</h2>
+<p>图上是叼鱼后的路。三道杠是墙，箭头指向下坡。点两个屋顶架板，两头都能走。</p>
+<div id="pair"></div><div class="tools"><button id="remove">拆掉跳板</button><button id="defaults">恢复原图</button></div>
+<label class="field">鱼放在<select id="market"></select></label>
+<label class="field">叼鱼也能爬高墙<input type="checkbox" id="strong"></label>
+<p class="aside">架新板会替掉旧板，猫回草窝。长板中途不能下。中心距按 1440 × 1060 图纸算，不计真实板长、碰撞或造价。</p>
+<div class="tools"><button class="next" id="test">按这张图试走 →</button></div>
+</div>
+<div id="audit" hidden><h2 id="headline"></h2><p id="info"></p>
+<dl id="stats"></dl>
+<div id="proofButtons"></div>
+<p id="walkway" class="trace"></p>
+<div class="tools" id="demo"><button id="last">← 上一步</button><button id="advance">下一步 →</button><button id="adopt">从这里走</button></div>
+<details><summary>判定在查什么</summary><p>一个位置有空嘴、叼鱼两种状态。先列出从草窝能到达的所有状态，再从叼鱼回家的终点顺着反向的路查回来。两批名单一对，来得了却回不去的地方就找到了。</p><p>最坏归途只算已叼鱼的可达状态，各自走最快回家的路，其中最长的一条。若有一处永远回不去，就标作无穷。退一步和重来只供调试，不算猫的本事。</p></details>
+</div>
+<p id="toast" role="status" aria-live="polite"></p>
+<footer><button id="keep">存图 ↓</button><button id="export">导出路线</button><button id="open">读入路线</button><input id="file" hidden type="file" accept=".json"></footer>
+</aside>
+</main>
+<script>
+'use strict'
+const R=Roofs,H=Harbour,$=id=>document.getElementById(id)
+const paper=document.createElement('canvas'),town=$('town'),{centers:P,W,H:height}=H
+paper.width=2160;paper.height=1590;H.paint(paper)
+const plate=document.createElement('canvas');plate.width=W;plate.height=height;plate.getContext('2d').drawImage(paper,0,0,W,height);paper.width=1;paper.height=1
+const {c,dot,stroke,poly,point,rect,at}=H.port(town)
+let config=R.config(),check=R.analyze(config),historyList=[0],mode='play',first=-1,hover=-1,wire=false,proof='',frames=[0],step=0,flight=null
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)')
+const notice=m=>$('toast').textContent=m
+const via={down:'往下跳',flat:'沿屋脊',high:'爬高墙',board:'走跳板'}
+const textPath=s=>R.names[R.at(s)]+(R.fed(s)?'·鱼':'')
+const current=()=>mode==='play'?historyList.at(-1):mode==='audit'?frames[step]:0
+const boardTitle=()=>config.board?config.board.map(x=>R.names[x]).join(' ↔ '):'还没搭板'
+const btn=(t,fn)=>{let b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}
+const label=(tag,t)=>{let a=document.createElement(tag);a.textContent=t;return a}
+function line(u,v,col,weight,head=true,dotted=false,spread=55){
+ let a=P[R.at(u)],b=P[R.at(v)],d=Math.hypot(b[0]-a[0],b[1]-a[1])
+ let p=point(a,b,spread/d),q=point(b,a,spread/d)
+ c.save();c.lineCap='round'
+ if(dotted)c.setLineDash([6,19])
+ stroke('#16313e99',weight+4,p,q);stroke(col,weight,p,q)
+ c.setLineDash([])
+ if(head){
+   let [x,y]=point(p,q,.73)
+   at(x,y,1,()=>{poly('#1c3643',[20,0],[-11,-17],[-9,17]);poly(col,[14,0],[-8,-11],[-7,11])},Math.atan2(b[1]-a[1],b[0]-a[0]))
+ }
+ c.restore()
+}
+function net(s){
+ const open=!R.fed(s)||config.climb
+ for(let [a,b,t] of R.lanes){
+    if(config.board&&config.board.includes(a)&&config.board.includes(b))continue
+    let one=t==='down'&&!open
+    line(a,b,one?'#fff1a8':'#fff9df',6,one,false,29)
+    if(t==='down'){
+     const [x,y]=point(P[a],P[b],.46)
+     at(x,y,1,()=>{
+       rect('#253a45',-13,-18,26,36)
+       for(let i=-10;i<=10;i+=10)rect('#f9db83',-9,i,18,3)
+     },Math.atan2(P[b][1]-P[a][1],P[b][0]-P[a][0])-Math.PI/2)
+    }
+ }
+}
+function draw(time=performance.now()){
+ H.port(town)
+ c.drawImage(plate,0,0)
+ let s=current(),idx=R.at(s),loaded=R.fed(s)
+ if(mode==='edit'||wire&&mode==='play'){
+    rect('#0b40555a',0,0,W,height)
+    net(mode==='edit'?8:s)
+ }
+ H.board(town,config.board)
+ if(mode==='play'&&!R.goal(s)){
+   for(let op of R.options(config,s)){
+     let target=op.n===hover
+     line(s,op.s,target?'#ffda57':'#fffde3',target?10:8,true,!target,67)
+   }
+ }
+ if(mode==='edit'&&first>=0&&hover>=0&&hover!==first)line(first,hover,'#ffe57a',10,false,true)
+ if(mode==='audit'){
+   rect('#15304947',0,0,W,height)
+   if(proof==='counter'||proof==='lost')for(let k of check.dead.filter(R.fed)){
+     let [x,y]=P[R.at(k)]
+     dot('#641d18c9',x,y,78,50)
+     stroke('#ffdbab',10,[x-16,y-16],[x+16,y+16]);stroke('#ffdbab',10,[x-16,y+16],[x+16,y-16])
+   }
+   for(let i=Math.max(1,step-48);i<Math.min(frames.length,step+49);i++){
+      let past=step>=i
+      line(frames[i-1],frames[i],past?'#ffd353':'#fff3d8',past?12:7,true,!past,28)
+   }
+   for(let st of frames.slice(Math.max(0,step-48),step+49))dot('#fff9dd',...P[R.at(st)],12)
+ }
+ let [x,y]=P[idx],dir=idx>=3&&idx!==6?-1:1,bounce=0
+ if(flight&&mode==='play'){
+   const t=Math.max(0,Math.min(1,(time-flight.time)/flight.len))
+   const a=P[R.at(flight.from)],b=P[idx]
+   dir=Math.sign(b[0]-a[0])||1
+   let mid=t*t*(3-2*t)
+   x=a[0]+(b[0]-a[0])*mid;y=a[1]+(b[1]-a[1])*mid
+   bounce=4*t*(1-t)*Math.min(157,Math.hypot(a[0]-b[0],a[1]-b[1])*.27)
+   if(t<.84)loaded=R.fed(flight.from)
+   if(t===1)flight=null
+ }
+ if(!loaded)H.sardine(town,...P[config.fish])
+ if(mode!=='edit')H.kitten(town,x,y,dir,loaded,motion.matches?0:time*.001,bounce,1.1)
+ if(flight&&mode==='play')requestAnimationFrame(animate)
+}
+function animate(now){if(flight)draw(now)}
+function updatePins(items){
+ $('pins').replaceChildren()
+ for(let {n,number,desc,fn,selected} of items){
+   let [x,y]=P[n]
+   if(n===config.fish&&mode!=='edit'&&!R.fed(current()))y+=61
+   if(mode==='edit'&&n===config.fish)y+=55
+   let b=btn(number,()=>fn(n))
+   b.dataset.to=n;b.style.left=(x/W*100)+'%';b.style.top=(y/height*100)+'%'
+   b.setAttribute('aria-label',number+' '+desc);b.title=desc
+   if(mode==='edit')b.setAttribute('aria-pressed',String(selected))
+   hoverPair(b,n);$('pins').append(b)
+ }
+}
+function hoverPair(b,n){
+ const on=()=>{
+    hover=n
+    document.querySelectorAll('[data-to]').forEach(q=>q.classList.toggle('mark',+q.dataset.to===n))
+    if(!flight)draw()
+ }
+ const off=()=>{
+   hover=-1
+   document.querySelectorAll('.mark').forEach(q=>q.classList.remove('mark'))
+   if(!flight)draw()
+ }
+ b.onmouseenter=on;b.onfocus=on;b.onmouseleave=off;b.onblur=off
+}
+function pinLabels(i){return R.names[i]+'　'+(i+1)}
+function changeMode(v){
+ mode=v;first=-1;hover=-1;flight=null;notice('')
+ for(let b of document.querySelectorAll('[data-tab]')){
+    let active=b.dataset.tab===mode;b.setAttribute('aria-pressed',String(active));$(b.dataset.tab).hidden=!active
+ }
+ if(mode==='audit')selectProof(check.route.length?'win':'lost')
+ else refresh()
+}
+function refresh(){
+ hover=-1
+ if(mode==='edit')editing()
+ else if(mode==='play')play()
+ else audit()
+ draw()
+}
+function keyboardFocus(){
+ const to=mode==='edit'?'pins':mode==='audit'?'proofButtons':'moves'
+ const el=$(to).querySelector('button')||$('undo')
+ el.focus({preventScroll:true})
+}
+function move(n){
+ let s=historyList.at(-1)
+ if(mode!=='play'||R.goal(s)||flight)return
+ if(historyList.length>10000)return notice('已达一万步。保存路线后请重走。')
+ let m=R.walk(config,s,n)
+ const wasKey=document.activeElement?.matches('#pins button,#moves button')&&document.activeElement.matches(':focus-visible')
+ historyList.push(m)
+ notice(R.goal(m)?'鱼带回来了。':R.fed(m)&&!R.fed(s)?'叼到鱼了。':'')
+ if(!motion.matches)flight={from:s,time:performance.now(),len:320+Math.min(200,Math.hypot(P[R.at(s)][0]-P[n][0],P[R.at(s)][1]-P[n][1])*.15)}
+ refresh()
+ if(wasKey)keyboardFocus()
+}
+function play(){
+ let s=current(),won=R.goal(s),loaded=R.fed(s),stuck=check.dead.includes(s)
+ $('aim').textContent=won?'屋顶开饭了。':loaded?'把鱼叼回草窝。':'叼条鱼，带回家。'
+ $('task').textContent=won?'再试一趟，看看有没有走错就回不了家的路。':loaded?(config.climb?'这次叼着鱼也能爬高墙。':'嘴里有鱼，不能再爬高墙。'):'鱼在'+R.names[config.fish]+'。'+(config.climb?'叼着鱼也能爬墙。':'叼着鱼爬不了高墙。')+'点屋顶上的数字走。'
+ $('here').textContent=R.names[R.at(s)]+'　'+(loaded?'叼着鱼':'空嘴')
+ $('amount').textContent=(historyList.length-1)+' 步'
+ $('moves').replaceChildren()
+ const list=R.options(config,s)
+ const items=list.map(o=>({n:o.n,number:o.n+1,desc:'去'+o.name+'，'+via[o.via],fn:move}))
+ for(let {n,number} of items){
+    let b=btn('',()=>move(n)),o=list.find(k=>k.n===n)
+    b.append(label('i',number),label('span',o.name),label('small',via[o.via]))
+    b.dataset.to=n;hoverPair(b,n);$('moves').append(b)
+ }
+ updatePins(items)
+ $('warning').textContent=stuck?(check.route.length?'回不去了。还能走动，但没有路能把鱼送回家。':'这张图没有完整的往返路线。'):(wire?'三条短线是高墙。箭头只通一头，普通路双向都能走。':'')
+ $('trace').textContent=(historyList.length>7?'… → ':'')+historyList.slice(-7).map(v=>R.names[R.at(v)]).join(' → ')
+ $('trace').hidden=historyList.length<2
+ $('undo').disabled=historyList.length<=1;$('fresh').disabled=historyList.length<=1
+ $('wire').setAttribute('aria-pressed',String(wire))
+}
+$('undo').onclick=()=>{flight=null;if(historyList.length>1)historyList.pop();notice('');refresh()}
+$('fresh').onclick=()=>{flight=null;historyList=[0];notice('');refresh()}
+$('wire').onclick=()=>{wire=!wire;flight=null;refresh()}
+
+function revise(next){
+ config=next;check=R.analyze(config);historyList=[0];first=-1;flight=null
+ refresh();notice('已更新，猫回到草窝。')
+}
+function choose(n){
+ if(mode!=='edit')return
+ let active=document.activeElement?.matches('#pins button:focus-visible')
+ if(first===n){first=-1;notice('取消了第一端。');refresh()}
+ else if(first<0){first=n;notice('再点另一个屋顶。');refresh()}
+ else revise(R.config(config.fish,[first,n],config.climb))
+ if(active)document.querySelector('#pins button[data-to="'+n+'"]')?.focus({preventScroll:true})
+}
+function editing(){
+ $('market').value=config.fish;$('strong').checked=config.climb
+ $('pair').textContent=first<0?boardTitle():R.names[first]+' ↔ 选另一端'
+ if(first<0&&config.board){
+   let [[x,y],[u,v]]=config.board.map(n=>P[n])
+   $('pair').append(label('small','图上中心距 '+Math.hypot(x-u,y-v).toFixed(1)+' px'))
+ }
+ $('remove').disabled=!config.board
+ updatePins(R.names.map((name,n)=>({n,number:n+1,desc:pinLabels(n),fn:choose,selected:first===n||first<0&&!!config.board?.includes(n)})))
+}
+for(let i=1;i<8;i++)$('market').append(new Option(pinLabels(i),i))
+$('market').onchange=()=>revise(R.config(+$('market').value,config.board,config.climb))
+$('strong').onchange=()=>revise(R.config(config.fish,config.board,$('strong').checked))
+$('remove').onclick=()=>revise(R.config(config.fish,null,config.climb))
+$('defaults').onclick=()=>revise(R.config())
+$('test').onclick=()=>changeMode('play')
+function selectProof(kind){
+ proof=kind;step=0
+ if(kind==='win')frames=check.route
+ if(kind==='counter')frames=check.counter
+ if(kind==='lost')frames=check.from.path(config.fish+8)
+ if(kind==='worst'){
+   let s=check.worst
+   frames=check.from.path(s).concat(check.back.path(s).reverse().slice(1))
+   step=check.from.path(s).length-1
+ }
+ if(kind==='run')frames=historyList.slice()
+ refresh()
+}
+function audit(){
+ updatePins([])
+ const ok=check.robust,any=check.route.length>0
+ $('headline').textContent=ok?'走错了也能回家。':any?'有解，走岔了会被困。':'这一趟回不了家。'
+ $('info').textContent=ok?'每个能走到的位置都有一种走法能收尾。猫仍然可以原地兜圈。':any?'看最短的受困路线，找到落地之前最后一次能回头的机会。':'开局就没有解。看看叼到鱼以后，还能去哪些地方。'
+ const stats=$('stats')
+ stats.replaceChildren()
+ for(let [name,v] of [['能到的状态',check.from.queue.length],['其中没有归路',check.dead.length],['最少总步数',any?check.best:'—'],['同样短的走法',check.ways],['叼鱼后最坏归途',Number.isFinite(check.recovery)?check.recovery+' 步':'∞']]){
+   let d=document.createElement('div');d.className='score'
+   d.append(label('dt',name),label('dd',v));stats.append(d)
+ }
+ const buttons=$('proofButtons')
+ let names=[]
+ if(any)names.push(['win','最快回家',check.best])
+ if(ok)names.push(['worst','最坏归途',check.recovery])
+ else if(any)names.push(['counter','最快受困',check.counter.length-1])
+ else names.push(['lost','叼到鱼以后',check.from.path(config.fish+8).length-1])
+ if(historyList.length>1)names.push(['run','我刚走的路',historyList.length-1])
+ const same=document.activeElement?.dataset.proof
+ buttons.replaceChildren()
+ for(let [k,title,n] of names){
+   let b=btn(title,()=>selectProof(k));b.dataset.proof=k
+   b.append(label('small',n+' 步'));b.setAttribute('aria-pressed',String(proof===k));buttons.append(b)
+   if(k===same)b.focus({preventScroll:true})
+ }
+ let trace=$('walkway')
+ trace.replaceChildren()
+ const start=frames.length<=9?0:Math.max(0,step-4),end=frames.length<=9?frames.length:Math.min(frames.length,Math.max(7,step+4))
+ if(frames.length>49)trace.append('长路线只画当前位置前后各 48 步。');if(proof==='worst')trace.append('最远处在'+R.names[R.at(check.worst)]+'。')
+ if(start>0)trace.append('… → ')
+ for(let i=start;i<end;i++){
+   if(i>start)trace.append(' → ')
+   trace.append(label(i===step?'b':'span',R.names[R.at(frames[i])]+(R.fed(frames[i])&&(i===0||!R.fed(frames[i-1]))?'·叼鱼':'')))
+ }
+ if(end<frames.length)trace.append(' → …')
+ $('last').disabled=step===0;$('advance').disabled=step===frames.length-1
+ $('last').title='回到证据里的前一步';$('advance').title='播放证据中的下一步'
+}
+$('last').onclick=()=>{step=Math.max(0,step-1);refresh()}
+$('advance').onclick=()=>{step=Math.min(frames.length-1,step+1);refresh()}
+$('adopt').onclick=()=>{historyList=frames.slice(0,step+1);changeMode('play')}
+for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>changeMode(b.dataset.tab)
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat||['INPUT','SELECT'].includes(e.target.tagName))return
+ if(e.key==='Escape'&&mode==='edit'&&first>=0){first=-1;refresh();notice('已取消。');return}
+ if(mode==='audit'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();$(e.key==='ArrowLeft'?'last':'advance').click();return}
+ let b=/^[1-8]$/.test(e.key)?document.querySelector('#pins [data-to="'+(Number(e.key)-1)+'"]'):null
+ if(b&&/^[1-8]$/.test(e.key)){e.preventDefault();b.click()}
+})
+function out(data,name){let url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),9000)}
+$('export').onclick=()=>{
+ let p=mode==='audit'?frames:historyList
+ out(new Blob([JSON.stringify({v:'fish/1',...config,moves:p.slice(1).map(R.at)},null,2)],{type:'application/json'}),'晒鱼天-路线.json')
+ notice(mode==='audit'?'已请求下载选中的完整证据路线。':'已请求下载当前图和走过的路线。')
+}
+$('keep').onclick=()=>{
+ flight=null;draw()
+ $('keep').disabled=true;notice('正在生成图片…')
+ town.toBlob(a=>{
+   $('keep').disabled=false
+   if(!a){notice('没能生成图片，请重试。');return}
+   out(a,'晒鱼天.png');notice('已请求存图。数字按钮不写入插画。')
+ })
+}
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ let file=$('file').files[0];$('file').value=''
+ if(!file)return
+ try{
+   if(file.size>128*1024)throw Error('文件超过 128 KiB。')
+   let {c,states}=R.transfer(JSON.parse(await file.text()))
+   config=c;check=R.analyze(c);historyList=states;changeMode('play');notice('已从草窝核对 '+(states.length-1)+' 步。')
+ }catch(e){notice(e instanceof SyntaxError?'读不到路线。请使用 JSON。':e.message)}
+}
+changeMode('play')
+</script></body></html>

@@ -1,0 +1,114 @@
+[
+ {
+  "m": 0,
+  "c": 0,
+  "name": "RPG",
+  "count": 19,
+  "passed": 3
+ },
+ {
+  "m": 0,
+  "c": 1,
+  "name": "RPG",
+  "count": 48,
+  "passed": 6
+ },
+ {
+  "m": 1,
+  "c": 0,
+  "name": "FPS",
+  "count": 44,
+  "passed": 3
+ },
+ {
+  "m": 1,
+  "c": 1,
+  "name": "FPS",
+  "count": 44,
+  "passed": 3
+ },
+ {
+  "m": 2,
+  "c": 0,
+  "name": "SLG",
+  "count": 12,
+  "passed": 2
+ },
+ {
+  "m": 2,
+  "c": 1,
+  "name": "SLG",
+  "count": 12,
+  "passed": 1
+ },
+ {
+  "m": 3,
+  "c": 0,
+  "name": "MOBA",
+  "count": 5,
+  "passed": 1
+ },
+ {
+  "m": 3,
+  "c": 1,
+  "name": "MOBA",
+  "count": 5,
+  "passed": 1
+ },
+ {
+  "m": 4,
+  "c": 0,
+  "name": "卡牌",
+  "count": 67,
+  "passed": 13
+ },
+ {
+  "m": 4,
+  "c": 1,
+  "name": "卡牌",
+  "count": 37,
+  "passed": 10
+ },
+ {
+  "m": 5,
+  "c": 0,
+  "name": "经营",
+  "count": 15,
+  "passed": 5
+ },
+ {
+  "m": 5,
+  "c": 1,
+  "name": "经营",
+  "count": 15,
+  "passed": 5
+ },
+ {
+  "m": 6,
+  "c": 0,
+  "name": "Roguelike",
+  "count": 12,
+  "passed": 7
+ },
+ {
+  "m": 6,
+  "c": 1,
+  "name": "Roguelike",
+  "count": 11,
+  "passed": 5
+ },
+ {
+  "m": 7,
+  "c": 0,
+  "name": "融合",
+  "count": 150,
+  "passed": 64
+ },
+ {
+  "m": 7,
+  "c": 1,
+  "name": "融合",
+  "count": 120,
+  "passed": 44
+ }
+]

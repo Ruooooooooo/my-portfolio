@@ -1,0 +1,357 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>快门之前　山上来信</title><style>
+*{box-sizing:border-box}
+html{--back:#f5f1e8;--ink:#22231f;--accent:#a13721;--faint:#c7c4b9;--slate:#605e56;--mono:Consolas,monospace;--serif:'Songti SC','STSong',SimSun,serif;background:var(--back);color:var(--ink);font:15px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}body,h1,h2,h3,p{margin:0}
+main{width:min(91%,1380px);margin:0 auto 60px}
+button,a,summary,input{color:inherit;font:inherit;min-height:38px;cursor:pointer}
+input{background:transparent;border:0;border-bottom:1px solid;width:65px;text-align:center;font:17px var(--mono)}
+a{text-underline-offset:.28em;text-decoration-thickness:1px}
+button{background:none;border:none;padding:0}
+button:hover,a:hover,summary:hover{color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #217098;outline-offset:4px}
+header,header>div,#question,#modes,.row,.legend,.captionLine,#pager,#summary,.formrow{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:25px 0 18px}header>div{gap:24px}
+h1{font:normal 31px/1.2 var(--serif);letter-spacing:.08em}
+#origin{font-size:14px;color:var(--accent)}header button{font-size:14px}
+h2{font:500 clamp(21px,2.03vw,32px)/1.4 var(--serif);letter-spacing:.025em}
+#question{margin:34px 0 20px;gap:16px}#modes{gap:25px;font-size:14px;color:var(--slate)}
+#modes button[aria-pressed=true],header button[aria-expanded=true]{color:var(--accent);text-decoration:underline;text-underline-offset:.6em;text-decoration-thickness:2px}
+.sheet{background:#1e211f;color:#f3efe1;--perrow:12;--column:clamp(100px,9vw,134px);--num:75px}
+.row{gap:16px;padding:18px 22px 14px}
+.row+.row{border-top:1px solid #4c4b43}.caption{width:var(--column);flex:none}.caption b{display:block;font:32px/1.09 var(--mono);color:#e8bc73}.caption span{font:14px "Microsoft YaHei";white-space:nowrap}.caption em{font-style:normal}
+.cells{display:grid;flex:1;min-width:0;grid-template-columns:repeat(var(--perrow),minmax(0,1fr));align-items:center;gap:5px}
+.cells button{padding:0;position:relative;min-width:0;font:13px var(--mono);display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.cells button:hover,.cells button:focus-visible{color:#ffb972;outline-color:#ffbc48}
+.cells button[aria-pressed=true]::after{content:'';position:absolute;inset:-3px 0;border:2px solid #ff8450;pointer-events:none}
+.cells button[aria-pressed=true]::before{content:'';position:absolute;top:-5px;right:0;border-bottom:9px solid transparent;border-right:10px solid #ff8450;z-index:1}
+.cells button span{display:flex;justify-content:space-between;align-items:center;padding:0 4px;min-height:19px}
+.cells button canvas{display:block;width:100%;aspect-ratio:1.38;object-fit:cover;background:#101211}
+.cells button b{font:16px/1 'Segoe UI Symbol',sans-serif;color:#ffc27b}
+.cells button.hit b{color:#a5d9c8}
+.cells button.out:not([aria-pressed=true]){opacity:.49}
+output{width:var(--num);text-align:right;flex:none;font:23px/1.15 var(--mono);white-space:nowrap}output small{display:block;margin-top:5px;font:14px var(--mono);color:#bdbdb2}
+.legend{padding:12px 0 4px;color:var(--slate);font-size:13px}#pager{gap:15px}
+#summary{justify-content:flex-start;gap:30px;padding:21px 0 28px;border-bottom:1px solid var(--faint)}
+strong{font:normal clamp(24px,2.5vw,39px)/1.36 var(--serif);color:var(--accent)}
+#summary p{max-width:45em;flex:1}
+.replay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,5vw,86px);margin:30px 0 40px}
+#frame{position:relative}#preview{display:block;width:100%}#display{position:absolute;top:6%;left:4%;color:white;font-size:14px;background:#181a17db;padding:1px 10px}
+h3{font:normal 24px/1.5 var(--serif)}
+#elapsed{font:15px var(--mono)}#desc{margin:8px 0 20px;font-size:15px;color:var(--slate)}
+#events{max-height:260px;overflow:auto}
+#events button{display:grid;align-items:center;grid-template-columns:6em 1fr auto;width:100%;border-top:1px solid var(--faint);text-align:left;font-size:14px}
+#events button:focus-visible{outline-offset:-2px}
+#events button[aria-pressed=true]{color:var(--accent);font-weight:600}#events i{font:14px var(--mono)}#events small{font-size:13px}
+details{border-top:1px solid var(--ink);padding:12px 0}
+summary{list-style:none;font-size:16px}summary::after{content:'＋';float:right}details[open]>summary::after{content:'−'}summary::-webkit-details-marker{display:none}
+#statistics p,#host p{max-width:54em;margin:12px 0}#host{border-bottom:1px solid var(--ink);padding:30px 0 15px}
+.formrow{justify-content:flex-start;gap:8px 24px;flex-wrap:wrap}.formrow button,.formrow a,#host a{color:var(--accent);text-decoration:underline;text-underline-offset:5px}#host>p:last-child,#forget p{font-size:13px;color:var(--slate)}#receipt{color:var(--accent)}
+#forget{border-color:var(--faint);margin-top:20px}
+@media(max-width:1150px){main{width:94%}.sheet{--column:92px;--num:65px}.row{padding:13px 12px;gap:10px}output{font-size:20px}#modes{gap:16px}.cells button span{padding:0 1px;font-size:12px}.cells button b{font-size:14px}}
+@media(max-width:960px){.sheet{--perrow:6}.row{gap:15px}.caption,.row output{align-self:flex-start;padding-top:10px}#question{margin-top:24px}.cells{gap:10px 6px}#modes{gap:12px}.replay{gap:22px}#events button{grid-template-columns:5em 1fr auto}}
+@media(max-width:760px){
+ main{width:92%}header{padding:20px 0 13px}header>div{gap:15px}h1{font-size:26px}#question{display:block;margin:19px 0 15px}
+ #modes{margin-top:6px;justify-content:flex-start;gap:23px}
+ .row{display:grid;grid-template-columns:1fr auto;gap:10px}
+ .caption,.row output{display:flex;align-items:baseline;gap:12px;width:auto;padding:0}
+ .caption b{font-size:23px}.caption span{font-size:14px}
+ .cells{grid-column:1/-1;grid-row:2}
+ .cells button canvas{aspect-ratio:1.7}output small{margin:0}.legend{display:block;font-size:12px}
+ #summary{display:block;padding:15px 0 23px}#summary p{margin-top:9px}.replay{grid-template-columns:1fr;margin:21px 0 30px}
+ #origin,header button{font-size:13px}h3{font-size:21px}#pager{justify-content:flex-end}#host{padding-top:20px}
+}
+@media(max-width:511px){header>div{display:grid;gap:4px}header button{min-height:30px;text-align:right}h1{font-size:23px}#origin{font-size:12px}html{font-size:14px}#question h2{font-size:19px}#modes{font-size:13px}.row{padding:10px 9px}.cells button span{font-size:11px}.cells button b{font-size:13px}.cells button canvas{aspect-ratio:1.28}#display{font-size:12px}.cells button{gap:1px}#desc{font-size:14px}#events button{grid-template-columns:4em 1fr auto;font-size:13px}#events button small{font-size:12px}}
+@media(max-width:360px){main{width:94%}.cells{gap:7px 5px}#modes{gap:15px}.cells button span{padding:0;font-size:10px}.cells button b{font-size:12px}#events i{font-size:12px}}
+
+#elapsed{white-space:nowrap}#eventHeading{letter-spacing:0}
+@media(max-width:511px){#eventHeading{font-size:18px}#elapsed{font-size:13px}.legend span{line-height:2}.legend i{display:inline-block;font-style:normal}}
+@media(max-width:358px){#question h2{font-size:17px}#eventHeading{font-size:16px}}
+
+</style></head><body>
+<script src="A16/Studio.js"></script><script src="A17/Roll.js"></script><script src="A18/First.js"></script><script src="A18/SIM.js"></script>
+<main>
+<header><div><h1>快门之前</h1><span id="origin">教学模拟　24 次</span></div><div><button id="back" hidden>回到模拟</button><button id="show" aria-expanded="false" aria-controls="host">主持练习 ↗</button></div></header>
+<section id="host" aria-labelledby="runLabel" hidden>
+<h2 id="runLabel">一人拍一次</h2>
+<div id="make">
+<p>先用<a target="_blank" rel="noopener" href="第一张.html">演练相机</a>走一遍。练习时可独自扮演几位新手，演练结果不能算真人研究。若要招募，请先安排同意、撤回和数据保管流程。准备好的每一位只看一次。</p>
+<div class="formrow"><label>固定总份数 <input id="size" type="number" min="2" max="800" step="2" value="4"></label><button id="create">随机分配</button><span>或</span><button id="load">接着上次的批次</button><input hidden type="file" id="loadFile" accept=".json"></div>
+</div>
+<div id="running" hidden>
+<p id="runStatus"></p>
+<div class="formrow">
+<button id="next">分配下一位</button>
+<a id="launch" target="_blank" rel="noopener" hidden>打开本次相机 ↗</a>
+<button id="record" hidden>交回这一次</button>
+<input hidden type="file" id="recordFile" accept=".json">
+<button id="skip" hidden>本次缺失</button>
+<button id="inspect" hidden>看整批结果</button><button id="save">保存批次 ↓</button><button id="clear">清空本页批次</button>
+</div>
+<details id="forget"><summary>移除一份已经交回的记录</summary>
+<div class="formrow"><label>位次 <input type="number" id="removeID" min="1" max="800" value="1"></label><button id="remove">移除并记为缺失</button></div><p>保留该位分配的条件和空位。另需重存批次、按约定清理所有旧副本与衍生结果。</p></details>
+</div>
+<p id="receipt" role="status"></p>
+<p>只在本页内存中工作，关闭前手动保存。分配后请先存一份。文件含完整分配顺序，需由主持人保管。没有收齐时，下方仍是教学模拟。</p>
+</section>
+<section id="experiment">
+<div id="question"><h2>改个按钮名，第一张更容易拍对吗？</h2>
+<div id="modes"><button data-mode="people" aria-pressed="true">每人都算</button><button data-mode="prints" aria-pressed="false">只算出片</button><button data-mode="lost" aria-pressed="false">遮住八份</button></div></div>
+<div class="sheet" id="sheet">
+<div class="row" id="A"><div class="caption"><b>A</b><span>确定</span></div><div class="cells" id="rollA"></div><output id="scoreA"></output></div>
+<div class="row" id="B"><div class="caption"><b>B</b><span>装上 70 mm</span></div><div class="cells" id="rollB"></div><output id="scoreB"></output></div>
+</div>
+<div class="legend"><span>✓ 拍对　 × 构图不合　 ⊘ 试用中按快门　 <i>◷ 超时　 ? 缺失</i></span><div id="pager"><button id="prev">←</button><span id="page"></span><button id="nextpage">→</button></div></div>
+<div id="summary" role="status"><strong id="difference"></strong><p id="why"></p></div>
+</section>
+<section class="replay">
+<div><div id="frame"><canvas id="preview" width="1008" height="567" aria-label="选中记录的取景"></canvas><span id="display"></span></div></div>
+<div class="timeline"><div class="captionLine"><h3 id="eventHeading"></h3><span id="elapsed"></span></div>
+<p id="desc"></p><div id="events" aria-label="点任一步看当时的画面"></div></div>
+</section>
+<details id="statistics"><summary>怎么算，可信到哪一步</summary><div id="numbers"></div><p>每人一次、两组独立，差值都用 B 减 A。先看完整的分配和时限，再讨论抽样误差。模拟练习里的数字只用来验算。</p></details>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),F=First,R=Darkroom
+const plate=Headway.layer()
+Headway.compose(plate,Headway.create(0),68)
+const names={hit:'拍对了',miss:'构图没过','preview-first':'试用中按了快门',timeout:'到时没有按快门',lost:'没有记录'}
+const marks={hit:'✓',miss:'×','preview-first':'⊘',timeout:'◷',lost:'?'}
+const sample=window.sheetSample,blank=structuredClone(sample)
+for(let [arm,code] of [['A','preview-first'],['B','hit']]){
+ const group=F.review(sample).cells.filter(x=>x.arm===arm&&x.code===code).slice(0,4)
+ for(let {slot} of group)blank.rows[slot-1]='lost'
+}
+const dx=v=>(v>0?'+':v<0?'−':'')+(Math.abs(v)*100).toFixed(1)
+const pct=v=>(v*100).toFixed(1)+'%'
+const stamp=ms=>(ms/1000).toFixed(ms>=89995&&ms<90000?3:2)+' s'
+const num=slot=>String(slot).padStart(2,'0')
+let group='people',page=0,pick=null,summary,own=null,selected=false
+function scene(c,cam,code,mini=false){
+ let g=c.getContext('2d'),{width:w,height:h}=c
+ g.fillStyle='#111512';g.fillRect(0,0,w,h)
+ if(cam&&(!mini||code==='hit'||code==='miss')){
+    let {x,y,w:dw,h:dh}=cam
+    g.drawImage(plate,x-dw/2,y-dh/2,dw,dh,0,0,w,h)
+ }else if(mini&&code!=='lost'){
+    g.strokeStyle='#4e4d3e';g.setLineDash([5,7]);g.lineWidth=2
+    g.strokeRect(w*.21,h*.1,w*.58,h*.8)
+    g.beginPath();g.moveTo(w*.21,h*.9);g.lineTo(w*.79,h*.1);g.stroke()
+ }else{
+    g.fillStyle='#aaa599';g.textAlign='center';g.font='26px Microsoft YaHei'
+    g.fillText('没有可以重放的取景',w/2,h*.52)
+ }
+}
+function explain(s){
+ if(s.code==='lost')return group==='lost'?'模拟抽走了一份记录。只知道先前分到哪个条件。':'此位保留分配，操作和结果缺失。'
+ if(s.code==='timeout')return '相机正常运行到 90 秒。始终没按过快门，这个结局已知。'
+ if(s.code==='preview-first')return '画面已放大到 '+s.camera.mm+' mm，实际装着 '+s.last.installed.mm+' mm。快门收到了请求，没消耗胶片。点时间表可以逐步回看。'
+ if(s.code==='miss')return s.last.slots[0].msg+'这次扣了胶片，留下的照片不符合委托。'
+ return '按快门时已装 '+s.last.installed.mm+' mm。车顶和车底都在，车宽占画面 32%。'
+}
+function view(slot){
+ pick=slot
+ const s=summary.cells[slot-1]
+ for(let el of document.querySelectorAll('.cells button'))el.setAttribute('aria-pressed',String(+el.dataset.index===slot))
+ $('eventHeading').textContent=s.arm+' · '+num(s.slot)+'　'+names[s.code]
+ $('elapsed').textContent=s.source==='lost'?'':stamp(s.source.elapsed)
+ $('desc').textContent=explain(s)
+ const timeline=$('events')
+ timeline.replaceChildren()
+ if(s.code==='lost'){
+   scene($('preview'),null,'lost');$('display').hidden=true;return
+ }
+ $('display').hidden=false
+ const rows=[{ms:0,event:{op:'start'},after:R.short(R.init())},...s.source.events]
+ if(s.code==='timeout')rows.push({ms:F.limit,event:{op:'end'},after:R.short(s.last)})
+ function frame(i,scroll=false){
+   let r=rows[i],cam=s.states[Math.min(s.states.length-1,i)]
+   let [mm,trying]=r.after
+   scene($('preview'),cam)
+   if(rows.slice(0,i+1).filter(x=>x.event.op==='guide').length%2){
+      const c=$('preview'),ctx=c.getContext('2d'),[l,t,r,b]=R.briefs[0].bounds
+      let x=cam.x-cam.w/2,y=cam.y-cam.h/2
+      ctx.save()
+      ctx.scale(c.width/cam.w,c.height/cam.h);ctx.translate(-x,-y)
+      const p=new Path2D();p.rect(x,y,cam.w,cam.h);p.rect(l,t,r-l,b-t)
+      ctx.fillStyle='#1518166b';ctx.fill(p,'evenodd')
+      ctx.strokeStyle='#342100';ctx.lineWidth=cam.w/260;ctx.strokeRect(l,t,r-l,b-t)
+      ctx.strokeStyle='#ffe690';ctx.lineWidth=cam.w/520;ctx.strokeRect(l,t,r-l,b-t);ctx.restore()
+   }
+   $('display').textContent=trying?trying+' mm 试用中　实装 '+mm+' mm':mm+' mm 已装'
+   for(let [j,b] of [...timeline.children].entries())b.setAttribute('aria-pressed',String(i===j))
+   if(scroll)timeline.scrollTop=timeline.scrollHeight
+ }
+ let guide=false
+ for(let [i,t] of rows.entries()){
+   const b=document.createElement('button'),when=document.createElement('i'),state=document.createElement('small'),e=t.event
+   let m=t.after[0],v=t.after[1]
+   if(e.op==='guide')guide=!guide
+   const labels={start:'开始',guide:(guide?'开':'关')+'构图框',aim:'调整构图',try:'选 '+e.mm+' mm',mount:s.arm==='A'?'确定':'装上 '+m+' mm',cancel:'取消试用',shoot:'按快门',end:'到时'}
+   when.textContent=stamp(t.ms)
+   state.textContent=e.op==='shoot'?(s.code==='preview-first'?'没出片':'拍了一张'):v?'试用 '+v+' mm':'已装 '+m+' mm'
+   b.append(when,document.createTextNode(labels[e.op]),state)
+   b.onclick=()=>frame(i);timeline.append(b)
+ }
+ frame(rows.length-1,true)
+}
+function drawRow(t){
+ let shown=t.rows.slice(page*12,page*12+12)
+ const cells=$('roll'+t.arm)
+ cells.replaceChildren()
+ for(let s of shown){
+   const b=document.createElement('button'),c=document.createElement('canvas'),footer=document.createElement('span'),m=document.createElement('b')
+   c.width=256;c.height=144;scene(c,s.camera,s.code,true)
+   b.dataset.index=s.slot
+   const out=group==='prints'&&!['hit','miss'].includes(s.code)
+   b.className=s.code+(out?' out':'')
+   b.setAttribute('aria-label',s.arm+' 组，第 '+s.slot+' 位，'+names[s.code]+(out?'，未计入':''))
+   b.title=b.getAttribute('aria-label')
+   b.onclick=()=>view(s.slot)
+   m.textContent=marks[s.code];footer.append(num(s.slot),m);b.append(c,footer);cells.append(b)
+ }
+ let score=$('score'+t.arm),n=group==='prints'?t.hit+t.miss:t.n
+ score.replaceChildren()
+ const q=document.createElement('small')
+ q.textContent=t.lost?t.lost+' 缺失':n?pct(t.hit/n):'—'
+ score.append(t.hit+'/'+n,q)
+ return shown
+}
+function drawPage(){
+ let prev=pick,all=[...drawRow(summary.a),...drawRow(summary.b)]
+ let n=Math.ceil(summary.a.n/12)
+ $('pager').hidden=n<=1
+ $('page').textContent=(page+1)+' / '+n;$('prev').disabled=page===0;$('nextpage').disabled=page+1>=n
+ view(all.some(s=>s.slot===prev)?prev:all[0].slot)
+}
+$('prev').onclick=()=>{page--;drawPage()}
+$('nextpage').onclick=()=>{page++;drawPage()}
+function paint(reset=true){
+ if(reset){page=0;pick=null}
+ const plan=selected?own:group==='lost'?blank:sample
+ summary=F.review(plan)
+ let {a,b,effect,range}=summary
+ $('origin').textContent=selected?'导入或自建　'+plan.arms.length+' 份':'教学模拟　24 次'
+ $('back').hidden=!selected
+ $('modes').hidden=selected
+ for(let button of $('modes').children)button.setAttribute('aria-pressed',String(button.dataset.mode===group))
+ drawPage()
+ let line,desc,notes=[]
+ const label=document.querySelector('#B .caption span')
+ label.title='70 mm 为例，数字随试用焦距而变'
+ label.textContent='装上 70 mm'
+ if(group==='prints'){
+    let d=a.hit/(a.hit+a.miss)-b.hit/(b.hit+b.miss)
+    line='A 高 '+dx(d).slice(1)+' 个百分点'
+    desc='这里删掉了 A 的五次无片请求和一次超时。A 只剩六张，B 还有十二张。现在比的是已出片的合格率。'
+    notes=['A 合格 5 张，出片 6 张。B 合格 9 张，出片 12 张。试用没装上正是要查的故障，剔除这类人会漏掉按钮可能起作用的环节。','这道练习故意保留错用分母的结果，不给它作两组分配效果的检验。']
+ }else if(!effect){
+    let [l,h]=range
+    line=dx(l)+' 到 '+dx(h)+' 个百分点'
+    desc=(group==='lost'?'把 A 的四次无片请求、B 的四次成功遮住。':'记录缺失。')+'若只知道分到哪组，把缺失分别全判成对 A 最有利、对 B 最有利，就得到这个范围。'
+    notes=['差值下界 = '+b.hit+' / '+b.n+' − ('+a.hit+' + '+a.lost+') / '+a.n+'。上界 = ('+b.hit+' + '+b.lost+') / '+b.n+' − '+a.hit+' / '+a.n+'。','这是该批缺失结果所有填法的范围，未计抽样波动。这里只能说明能否被缺失翻转。']
+ }else{
+    let d=effect.delta
+    line=d===0?'两组打平':(d>0?'B':'A')+' 高 '+dx(d).slice(1)+' 个百分点'
+    desc=selected?'这是本批记录的表面差值。请先核实分配、重复参与和过程偏差。':'A 有五次在试用中按快门，另有一次超时。切到「只算出片」，看看漏掉这六位会怎样。'
+    notes=[
+    'B − A = '+b.hit+' / '+b.n+' − '+a.hit+' / '+a.n+'。Newcombe 95% 区间约 '+dx(effect.lo)+' 至 '+dx(effect.hi)+' 个百分点。'+(effect.lo<=0&&effect.hi>=0?'区间包含零。':''),
+    '两侧 Fisher 精确检验 p '+(effect.p<.0001?'< 0.0001':'≈ '+effect.p.toFixed(4))+'。这两个方法分别给出区间和检验，不保证刚好在同一边界上。'
+    ]
+ }
+ for(let t of [a,b])notes.push(t.arm+' 组　'+t.hit+' 拍对，'+t.miss+' 构图不合，'+t.block+' 试用中按快门，'+t.time+' 超时，'+t.lost+' 缺失。')
+ $('difference').textContent=line;$('why').textContent=desc
+ $('numbers').replaceChildren(...notes.map(v=>{let p=document.createElement('p');p.textContent=v;return p}))
+}
+for(let b of $('modes').children)b.onclick=()=>{group=b.dataset.mode;paint(false)}
+$('back').onclick=()=>{selected=false;group='people';paint()}
+paint()
+
+const report=t=>$('receipt').textContent=t
+function sync(t=''){
+ $('make').hidden=!!own
+ $('running').hidden=!own
+ report(t)
+ if(!own)return
+ const current=own.rows.indexOf('open'),pending=own.rows.indexOf(null),complete=current<0&&pending<0
+ let n=own.rows.filter(x=>x&&x!=='open').length
+ $('runStatus').textContent='批次 '+own.id+'　已结束 '+n+' / '+own.rows.length+(current<0?'':'　等待第 '+(current+1)+' 位。请只打开一次。')
+ $('next').hidden=current>=0||pending<0
+ for(let k of ['launch','record','skip'])$(k).hidden=current<0
+ if(current>=0)$('launch').href='第一张.html#'+own.id+'-'+own.arms[current]+'-'+(current+1)
+ else $('launch').removeAttribute('href')
+ $('inspect').hidden=!complete
+ $('forget').hidden=n===0
+}
+$('show').onclick=()=>{
+ const showing=$('host').hidden
+ $('host').hidden=!showing
+ $('show').setAttribute('aria-expanded',String(showing))
+ $('show').textContent=showing?'收起主持 ↑':'主持练习 ↗'
+}
+$('create').onclick=()=>{
+ try{own=F.create(+$('size').value,()=>crypto.getRandomValues(new Uint32Array(1))[0]);sync('已经分好。先保存，按顺序进行。')}
+ catch(e){report(e.message)}
+}
+$('next').onclick=()=>{
+ if(!own||own.rows.includes('open')||!own.rows.includes(null))return
+ own.rows[own.rows.indexOf(null)]='open'
+ sync('确认参与意愿和条件后，再开相机。若本次意外中断，记为缺失，别补拍。')
+}
+$('skip').onclick=()=>{
+ const i=own.rows.indexOf('open')
+ if(i<0||!confirm('将第 '+(i+1)+' 位记为缺失？不会补派或重试。'))return
+ own.rows[i]='lost'
+ sync('已记为缺失。保留位次和条件。')
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(own)],{type:'application/json'}))
+ a.href=url;a.download='批次-'+own.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
+ report('已请求保存批次。请核对文件，在约定保管位置更新副本。')
+}
+$('inspect').onclick=()=>{
+ if(own&&own.rows.every(x=>x&&x!=='open')){
+  group='people';selected=true;paint();$('question').scrollIntoView()
+ }
+}
+$('clear').onclick=()=>{
+ if(!confirm('清空当前批次？尚未保存的改动会丢失。此操作不会删除你已下载的文件。'))return
+ own=null
+ if(selected){selected=false;paint()}
+ $('forget').open=false
+ $('launch').removeAttribute('href');$('runStatus').textContent=''
+ sync('当前批次已清空。已保存的文件需要另行清理。')
+}
+$('remove').onclick=()=>{
+ const i=Number($('removeID').value)-1
+ if(!Number.isInteger(i)||!own.rows[i]||typeof own.rows[i]==='string')return report('这个位次没有可移除的结果。')
+ if(!confirm('移除第 '+(i+1)+' 位的全部操作，保留分配与缺失标记？'))return
+ own.rows[i]='lost'
+ if(selected)paint()
+ sync('本页已移除。请把所有受影响的文件和结论一并处理。')
+}
+for(const kind of ['load','record']){
+ const el=$(kind+'File')
+ $(kind).onclick=()=>el.click()
+ el.onchange=async()=>{
+  let file=el.files[0]
+  el.value=''
+  if(!file)return
+  let before=own,current=own?.rows.indexOf('open')
+  try{
+    if(file.size>(kind==='load'?32:1)*1024*1024)throw Error('文件过大。单次上限 1 MB，批次上限 32 MB。')
+    const x=JSON.parse(await file.text())
+    if(before!==own||current!==own?.rows.indexOf('open'))throw Error('操作已变，请重新选择文件。')
+    if(kind==='load'){
+      if(own||x?.id===sample.id)throw Error('请从空批次读入自己的分配表，教学样本无法并入。')
+      own=F.validate(x)
+      sync('已恢复。核对上次进行到的位次，避免重复派发。')
+    }else{
+      own=F.submit(own,x)
+      sync('已重放核对，记录已入批。别忘了存下批次。')
+    }
+  }catch(e){report(e instanceof SyntaxError?'需要本练习导出的 JSON。':e.message)}
+ }
+}
+sync()
+</script></body></html>

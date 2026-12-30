@@ -1,0 +1,58 @@
+{
+  "schema": "lunar/1",
+  "id": "loop",
+  "rev": 1,
+  "width": 9,
+  "height": 7,
+  "need": 3,
+  "sources": [
+    {
+      "x": 3,
+      "y": 1,
+      "dir": 0
+    }
+  ],
+  "eyes": [
+    {
+      "id": "east",
+      "x": 8,
+      "y": 3
+    }
+  ],
+  "mirrors": [
+    {
+      "x": 1,
+      "y": 1,
+      "id": "a",
+      "face": 0,
+      "link": "a"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "id": "b",
+      "face": 1,
+      "link": "b"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "id": "c",
+      "face": 0,
+      "link": "c"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "id": "d",
+      "face": 1,
+      "link": "d"
+    }
+  ],
+  "walls": [
+    {
+      "x": 4,
+      "y": 3
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lunar/1 room",
+  "description": "结构近似。另须在实际地图上查坐标、ID、重叠、可解性。原文只收十进制整数，禁止重复键。",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "lunar/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 12
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 10
+    },
+    "need": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "dir": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "dir"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "eyes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mirrors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]$"
+          },
+          "link": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "face": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "id",
+          "link",
+          "face"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "walls": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "rev",
+    "width",
+    "height",
+    "need",
+    "sources",
+    "eyes",
+    "mirrors",
+    "walls"
+  ],
+  "additionalProperties": false
+}
