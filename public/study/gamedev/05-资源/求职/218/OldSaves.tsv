@@ -1,0 +1,178 @@
+id	wins	boards	items	coins	pins	mail	prior	fresh	credit	help
+0/0/0/4	0	0	0	10	4	0		WPPR	WPPR	WPPR
+0/1/0/0	0	1	0	5	0	0	plank	WWPPR	WPR	WWPPR
+1/0/0/8	1	0	0	16	8	2	win	WPPR	WPPR	WPPR
+1/1/0/6	1	1	0	11	6	0	plank win	WPPR	WPR	WPPR
+1/1/0/4	1	1	0	11	4	2	win plank	WPPR	WPR	WPPR
+1/0/1/4	1	0	1	11	4	2	win vest	WPPR	WPPR	WPPR
+2/0/0/8	2	0	0	22	8	8	win win	WPPR	WPPR	WPPR
+1/2/0/2	1	2	0	6	2	0	plank win plank	-	WR	WPHR
+1/1/1/2	1	1	1	6	2	0	plank win vest	WPPR	WPR	WPPR
+2/1/0/8	2	1	0	17	8	4	plank win win	WPPR	WPR	WPPR
+1/2/0/0	1	2	0	6	0	2	win plank plank	-	WR	WCPHR
+1/1/1/0	1	1	1	6	0	2	win plank vest	WCPPR	WPR	WCPPR
+1/0/1/6	1	0	1	11	6	0	win vest collect	WPPR	WPPR	WPPR
+1/0/2/0	1	0	2	6	0	2	win vest rod	WCPPR	WCPPR	WCPPR
+2/0/1/8	2	0	1	17	8	4	win vest win	WPPR	WPPR	WPPR
+2/1/0/4	2	1	0	17	4	8	win win plank	WPPR	WPR	WPPR
+2/0/1/4	2	0	1	17	4	8	win win vest	WPPR	WPPR	WPPR
+3/0/0/8	3	0	0	28	8	14	win win win	WPPR	WPPR	WPPR
+2/2/0/8	2	2	0	12	8	0	plank win plank win	-	WR	WPHR
+2/1/1/8	2	1	1	12	8	0	plank win vest win	WPPR	WPR	WPPR
+2/2/0/4	2	2	0	12	4	4	plank win win plank	-	WR	WPHR
+2/1/1/4	2	1	1	12	4	4	plank win win vest	WPPR	WPR	WPPR
+3/1/0/8	3	1	0	23	8	10	plank win win win	WPPR	WPR	WPPR
+2/2/0/6	2	2	0	12	6	2	win plank plank win	-	WR	WPHR
+2/1/1/6	2	1	1	12	6	2	win plank vest win	WPPR	WPR	WPPR
+1/0/2/2	1	0	2	6	2	0	win vest collect rod	WPPR	WPPR	WPPR
+2/0/2/6	2	0	2	12	6	2	win vest rod win	WPPR	WPPR	WPPR
+2/0/2/4	2	0	2	12	4	4	win vest win rod	WPPR	WPPR	WPPR
+3/0/1/8	3	0	1	23	8	10	win vest win win	WPPR	WPPR	WPPR
+2/2/0/0	2	2	0	12	0	8	win win plank plank	-	WR	WCPHR
+2/1/1/0	2	1	1	12	0	8	win win plank vest	WCPPR	WPR	WCPPR
+2/0/2/0	2	0	2	12	0	8	win win vest rod	WCPPR	WCPPR	WCPPR
+3/1/0/4	3	1	0	23	4	14	win win win plank	WPPR	WPR	WPPR
+3/0/1/4	3	0	1	23	4	14	win win win vest	WPPR	WPPR	WPPR
+4/0/0/8	4	0	0	34	8	20	win win win win	WPPR	WPPR	WPPR
+2/3/0/4	2	3	0	7	4	0	plank win plank win plank	-	WR	WHHR
+2/2/1/4	2	2	1	7	4	0	plank win plank win vest	-	WR	WPHR
+3/2/0/8	3	2	0	18	8	6	plank win plank win win	-	WR	WPHR
+2/1/2/4	2	1	2	7	4	0	plank win vest win rod	WPPR	WPR	WPPR
+3/1/1/8	3	1	1	18	8	6	plank win vest win win	WPPR	WPR	WPPR
+2/3/0/0	2	3	0	7	0	4	plank win win plank plank	-	WR	WCHHR
+2/2/1/0	2	2	1	7	0	4	plank win win plank vest	-	WR	WCPHR
+2/1/2/0	2	1	2	7	0	4	plank win win vest rod	WCPPR	WPR	WCPPR
+3/2/0/4	3	2	0	18	4	10	plank win win win plank	-	WR	WPHR
+3/1/1/4	3	1	1	18	4	10	plank win win win vest	WPPR	WPR	WPPR
+4/1/0/8	4	1	0	29	8	16	plank win win win win	WPPR	WPR	WPPR
+2/3/0/2	2	3	0	7	2	2	win plank plank win plank	-	WR	WHHR
+2/2/1/2	2	2	1	7	2	2	win plank plank win vest	-	WR	WPHR
+2/1/2/2	2	1	2	7	2	2	win plank vest win rod	WPPR	WPR	WPPR
+2/0/2/8	2	0	2	12	8	0	win vest collect rod win	WPPR	WPPR	WPPR
+3/0/2/8	3	0	2	18	8	6	win vest rod win win	WPPR	WPPR	WPPR
+3/0/2/4	3	0	2	18	4	10	win vest win win rod	WPPR	WPPR	WPPR
+4/0/1/8	4	0	1	29	8	16	win vest win win win	WPPR	WPPR	WPPR
+3/2/0/6	3	2	0	18	6	8	win win plank plank win	-	WR	WPHR
+3/1/1/6	3	1	1	18	6	8	win win plank vest win	WPPR	WPR	WPPR
+3/0/2/6	3	0	2	18	6	8	win win vest rod win	WPPR	WPPR	WPPR
+3/2/0/0	3	2	0	18	0	14	win win win plank plank	-	WR	WCPHR
+3/1/1/0	3	1	1	18	0	14	win win win plank vest	WCPPR	WPR	WCPPR
+3/0/2/0	3	0	2	18	0	14	win win win vest rod	WCPPR	WCPPR	WCPPR
+4/1/0/4	4	1	0	29	4	20	win win win win plank	WPPR	WPR	WPPR
+4/0/1/4	4	0	1	29	4	20	win win win win vest	WPPR	WPPR	WPPR
+5/0/0/8	5	0	0	40	8	26	win win win win win	WPPR	WPPR	WPPR
+2/3/1/0	2	3	1	2	0	0	plank win plank win plank vest	-	WR	WWHHR
+3/3/0/8	3	3	0	13	8	2	plank win plank win plank win	-	WR	WHHR
+2/2/2/0	2	2	2	2	0	0	plank win plank win vest rod	-	WR	WWPHR
+3/2/1/8	3	2	1	13	8	2	plank win plank win vest win	-	WR	WPHR
+3/3/0/4	3	3	0	13	4	6	plank win plank win win plank	-	WR	WHHR
+3/2/1/4	3	2	1	13	4	6	plank win plank win win vest	-	WR	WPHR
+4/2/0/8	4	2	0	24	8	12	plank win plank win win win	-	WR	WPHR
+3/1/2/8	3	1	2	13	8	2	plank win vest win rod win	WPPR	WPR	WPPR
+3/1/2/4	3	1	2	13	4	6	plank win vest win win rod	WPPR	WPR	WPPR
+4/1/1/8	4	1	1	24	8	12	plank win vest win win win	WPPR	WPR	WPPR
+3/3/0/6	3	3	0	13	6	4	plank win win plank plank win	-	WR	WHHR
+3/2/1/6	3	2	1	13	6	4	plank win win plank vest win	-	WR	WPHR
+3/1/2/6	3	1	2	13	6	4	plank win win vest rod win	WPPR	WPR	WPPR
+3/3/0/0	3	3	0	13	0	10	plank win win win plank plank	-	WR	WCHHR
+3/2/1/0	3	2	1	13	0	10	plank win win win plank vest	-	WR	WCPHR
+3/1/2/0	3	1	2	13	0	10	plank win win win vest rod	WCPPR	WPR	WCPPR
+4/2/0/4	4	2	0	24	4	16	plank win win win win plank	-	WR	WPHR
+4/1/1/4	4	1	1	24	4	16	plank win win win win vest	WPPR	WPR	WPPR
+5/1/0/8	5	1	0	35	8	22	plank win win win win win	WPPR	WPR	WPPR
+4/0/2/8	4	0	2	24	8	12	win vest rod win win win	WPPR	WPPR	WPPR
+4/0/2/4	4	0	2	24	4	16	win vest win win win rod	WPPR	WPPR	WPPR
+5/0/1/8	5	0	1	35	8	22	win vest win win win win	WPPR	WPPR	WPPR
+3/3/0/2	3	3	0	13	2	8	win win plank plank win plank	-	WR	WHHR
+3/2/1/2	3	2	1	13	2	8	win win plank plank win vest	-	WR	WPHR
+3/1/2/2	3	1	2	13	2	8	win win plank vest win rod	WPPR	WPR	WPPR
+4/2/0/6	4	2	0	24	6	14	win win win plank plank win	-	WR	WPHR
+4/1/1/6	4	1	1	24	6	14	win win win plank vest win	WPPR	WPR	WPPR
+4/0/2/6	4	0	2	24	6	14	win win win vest rod win	WPPR	WPPR	WPPR
+4/2/0/0	4	2	0	24	0	20	win win win win plank plank	-	WR	WCPHR
+4/1/1/0	4	1	1	24	0	20	win win win win plank vest	WCPPR	WPR	WCPPR
+4/0/2/0	4	0	2	24	0	20	win win win win vest rod	WCPPR	WCPPR	WCPPR
+5/1/0/4	5	1	0	35	4	26	win win win win win plank	WPPR	WPR	WPPR
+5/0/1/4	5	0	1	35	4	26	win win win win win vest	WPPR	WPPR	WPPR
+3/3/1/6	3	3	1	8	6	0	plank win plank win plank vest win	-	WR	WHHR
+3/3/1/4	3	3	1	8	4	2	plank win plank win plank win vest	-	WR	WHHR
+4/3/0/8	4	3	0	19	8	8	plank win plank win plank win win	-	WR	WHHR
+3/2/2/6	3	2	2	8	6	0	plank win plank win vest rod win	-	WR	WPHR
+3/2/2/4	3	2	2	8	4	2	plank win plank win vest win rod	-	WR	WPHR
+4/2/1/8	4	2	1	19	8	8	plank win plank win vest win win	-	WR	WPHR
+3/3/1/0	3	3	1	8	0	6	plank win plank win win plank vest	-	WR	WCHHR
+3/2/2/0	3	2	2	8	0	6	plank win plank win win vest rod	-	WR	WCPHR
+4/3/0/4	4	3	0	19	4	12	plank win plank win win win plank	-	WR	WHHR
+4/2/1/4	4	2	1	19	4	12	plank win plank win win win vest	-	WR	WPHR
+5/2/0/8	5	2	0	30	8	18	plank win plank win win win win	-	WR	WPHR
+4/1/2/8	4	1	2	19	8	8	plank win vest win rod win win	WPPR	WPR	WPPR
+4/1/2/4	4	1	2	19	4	12	plank win vest win win win rod	WPPR	WPR	WPPR
+5/1/1/8	5	1	1	30	8	18	plank win vest win win win win	WPPR	WPR	WPPR
+3/3/1/2	3	3	1	8	2	4	plank win win plank plank win vest	-	WR	WHHR
+3/2/2/2	3	2	2	8	2	4	plank win win plank vest win rod	-	WR	WPHR
+4/3/0/6	4	3	0	19	6	10	plank win win win plank plank win	-	WR	WHHR
+4/2/1/6	4	2	1	19	6	10	plank win win win plank vest win	-	WR	WPHR
+4/1/2/6	4	1	2	19	6	10	plank win win win vest rod win	WPPR	WPR	WPPR
+4/3/0/0	4	3	0	19	0	16	plank win win win win plank plank	-	WR	WCHHR
+4/2/1/0	4	2	1	19	0	16	plank win win win win plank vest	-	WR	WCPHR
+4/1/2/0	4	1	2	19	0	16	plank win win win win vest rod	WCPPR	WPR	WCPPR
+5/2/0/4	5	2	0	30	4	22	plank win win win win win plank	-	WR	WPHR
+5/1/1/4	5	1	1	30	4	22	plank win win win win win vest	WPPR	WPR	WPPR
+5/0/2/8	5	0	2	30	8	18	win vest rod win win win win	WPPR	WPPR	WPPR
+5/0/2/4	5	0	2	30	4	22	win vest win win win win rod	WPPR	WPPR	WPPR
+4/3/0/2	4	3	0	19	2	14	win win win plank plank win plank	-	WR	WHHR
+4/2/1/2	4	2	1	19	2	14	win win win plank plank win vest	-	WR	WPHR
+4/1/2/2	4	1	2	19	2	14	win win win plank vest win rod	WPPR	WPR	WPPR
+5/2/0/6	5	2	0	30	6	20	win win win win plank plank win	-	WR	WPHR
+5/1/1/6	5	1	1	30	6	20	win win win win plank vest win	WPPR	WPR	WPPR
+5/0/2/6	5	0	2	30	6	20	win win win win vest rod win	WPPR	WPPR	WPPR
+5/2/0/0	5	2	0	30	0	26	win win win win win plank plank	-	WR	WCPHR
+5/1/1/0	5	1	1	30	0	26	win win win win win plank vest	WCPPR	WPR	WCPPR
+5/0/2/0	5	0	2	30	0	26	win win win win win vest rod	WCPPR	WCPPR	WCPPR
+3/3/2/2	3	3	2	3	2	0	plank win plank win plank vest win rod	-	WR	WWHHR
+4/3/1/8	4	3	1	14	8	4	plank win plank win plank vest win win	-	WR	WHHR
+3/3/2/0	3	3	2	3	0	2	plank win plank win plank win vest rod	-	WR	WWHHR
+4/3/1/4	4	3	1	14	4	8	plank win plank win plank win win vest	-	WR	WHHR
+5/3/0/8	5	3	0	25	8	14	plank win plank win plank win win win	-	WR	WHHR
+4/2/2/8	4	2	2	14	8	4	plank win plank win vest rod win win	-	WR	WPHR
+4/2/2/4	4	2	2	14	4	8	plank win plank win vest win win rod	-	WR	WPHR
+5/2/1/8	5	2	1	25	8	14	plank win plank win vest win win win	-	WR	WPHR
+4/3/1/6	4	3	1	14	6	6	plank win plank win win plank vest win	-	WR	WHHR
+4/2/2/6	4	2	2	14	6	6	plank win plank win win vest rod win	-	WR	WPHR
+4/3/1/0	4	3	1	14	0	12	plank win plank win win win plank vest	-	WR	WCHHR
+4/2/2/0	4	2	2	14	0	12	plank win plank win win win vest rod	-	WR	WCPHR
+5/3/0/4	5	3	0	25	4	18	plank win plank win win win win plank	-	WR	WHHR
+5/2/1/4	5	2	1	25	4	18	plank win plank win win win win vest	-	WR	WPHR
+5/1/2/8	5	1	2	25	8	14	plank win vest win rod win win win	WPPR	WPR	WPPR
+5/1/2/4	5	1	2	25	4	18	plank win vest win win win win rod	WPPR	WPR	WPPR
+4/3/1/2	4	3	1	14	2	10	plank win win win plank plank win vest	-	WR	WHHR
+4/2/2/2	4	2	2	14	2	10	plank win win win plank vest win rod	-	WR	WPHR
+5/3/0/6	5	3	0	25	6	16	plank win win win win plank plank win	-	WR	WHHR
+5/2/1/6	5	2	1	25	6	16	plank win win win win plank vest win	-	WR	WPHR
+5/1/2/6	5	1	2	25	6	16	plank win win win win vest rod win	WPPR	WPR	WPPR
+5/3/0/0	5	3	0	25	0	22	plank win win win win win plank plank	-	WR	WCHHR
+5/2/1/0	5	2	1	25	0	22	plank win win win win win plank vest	-	WR	WCPHR
+5/1/2/0	5	1	2	25	0	22	plank win win win win win vest rod	WCPPR	WPR	WCPPR
+5/3/0/2	5	3	0	25	2	20	win win win win plank plank win plank	-	WR	WHHR
+5/2/1/2	5	2	1	25	2	20	win win win win plank plank win vest	-	WR	WPHR
+5/1/2/2	5	1	2	25	2	20	win win win win plank vest win rod	WPPR	WPR	WPPR
+4/3/2/8	4	3	2	9	8	0	plank win plank win plank vest win rod win	-	WR	WHHR
+4/3/2/4	4	3	2	9	4	4	plank win plank win plank vest win win rod	-	WR	WHHR
+5/3/1/8	5	3	1	20	8	10	plank win plank win plank vest win win win	-	WR	WHHR
+4/3/2/6	4	3	2	9	6	2	plank win plank win plank win vest rod win	-	WR	WHHR
+4/3/2/0	4	3	2	9	0	8	plank win plank win plank win win vest rod	-	WR	WCHHR
+5/3/1/4	5	3	1	20	4	14	plank win plank win plank win win win vest	-	WR	WHHR
+5/2/2/8	5	2	2	20	8	10	plank win plank win vest rod win win win	-	WR	WPHR
+5/2/2/4	5	2	2	20	4	14	plank win plank win vest win win win rod	-	WR	WPHR
+4/3/2/2	4	3	2	9	2	6	plank win plank win win plank vest win rod	-	WR	WHHR
+5/3/1/6	5	3	1	20	6	12	plank win plank win win win plank vest win	-	WR	WHHR
+5/2/2/6	5	2	2	20	6	12	plank win plank win win win vest rod win	-	WR	WPHR
+5/3/1/0	5	3	1	20	0	18	plank win plank win win win win plank vest	-	WR	WCHHR
+5/2/2/0	5	2	2	20	0	18	plank win plank win win win win vest rod	-	WR	WCPHR
+5/3/1/2	5	3	1	20	2	16	plank win win win win plank plank win vest	-	WR	WHHR
+5/2/2/2	5	2	2	20	2	16	plank win win win win plank vest win rod	-	WR	WPHR
+5/3/2/8	5	3	2	15	8	6	plank win plank win plank vest win rod win win	-	WR	WHHR
+5/3/2/4	5	3	2	15	4	10	plank win plank win plank vest win win win rod	-	WR	WHHR
+5/3/2/6	5	3	2	15	6	8	plank win plank win plank win win vest rod win	-	WR	WHHR
+5/3/2/0	5	3	2	15	0	14	plank win plank win plank win win win vest rod	-	WR	WCHHR
+5/3/2/2	5	3	2	15	2	12	plank win plank win win win plank vest win rod	-	WR	WHHR

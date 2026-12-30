@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "event": "TIDE-01",
+  "mode": "help",
+  "target": 2,
+  "min": 1,
+  "budget": 2,
+  "fee": 5,
+  "nails": 4
+}

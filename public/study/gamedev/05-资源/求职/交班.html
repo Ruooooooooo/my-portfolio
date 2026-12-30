@@ -1,0 +1,366 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交班　·　断线以后</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+[hidden]{display:none!important}#cover{position:relative;overflow:hidden}#paint{max-height:220px;object-fit:cover}#paper{padding:9px 16px 4px}#test.solo{display:block;max-width:740px;margin:auto}#test article{border-radius:6px;overflow:hidden;align-self:start;padding:0}#task{color:#6b4c32;border-bottom:1px solid #d6d7c5;padding:4px 0 12px;font-size:16px}h2{font:600 23px serif;margin:16px 0}#state{font-size:18px;min-height:60px;color:#163845}#buttons button{min-height:46px;min-width:96px}#bar{border-top:1px solid #ccd6cf;padding-top:12px}#bar button:not(:first-child){font-size:14px;border:none;text-decoration:underline}#trace{font-size:13px}#finish input{padding:9px;width:85px}#finish{padding-bottom:16px}.over{position:absolute;color:#ffce96;top:15px;left:20px;font:500 16px serif}button:focus-visible,input:focus-visible{outline:3px solid #bc4913;outline-offset:2px}#result{white-space:pre-line}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">210</em><span class="title">交班</span><span class="note">断线以后</span></h1>
+<main id="test">
+<article>
+<section id="cover"><canvas width="1120" height="420" id="paint" aria-label="悬着灯笼的夜渡"></canvas><div class="over">汐灯渡　/　北岸船务</div></section>
+<section id="paper"><p id="task">先收下刚赢的夜航奖励，再给栈桥铺一段。交接时告诉下一班，寄存处还有几枚钉。</p>
+<h2 id="heading" tabindex="-1">交班前的最后一桩事</h2>
+<div id="state" role="status"></div><nav id="buttons"></nav>
+<form id="finish" hidden><label for="estimate">寄存着几枚钉？</label><input id="estimate" type="number" min="0" max="20" step="1" required>　<button class="primary">确认交接</button> <button type="button" id="cancel">回去看看</button></form>
+<nav id="bar" hidden><button id="done">填写交接</button><button id="stop">放弃本次</button><button id="help">记录已受提示</button></nav>
+<small id="tip"></small></section></article>
+<aside id="host"><h2>走查设置</h2>
+<label>信息结构<select id="ver"><option>A</option><option selected>B</option><option>C</option></select></label>
+<label>首个领奖包<select id="fault"><option value="after">入账后掉线</option><option value="before">发出前掉线</option><option value="ok">正常</option></select></label>
+<label>来源<select id="origin"><option>作者走查</option><option>已获同意的匿名观察</option></select></label>
+<p>开始后设置会收起。读完任务再操作。收下、铺路有先后要求。测试期间若有主持人帮助，点一次「记录已受提示」。</p>
+<p>仅记方案、命令、状态、相对毫秒、协助与答题，不记姓名和原始按键。由你决定是否导出，离开即丢弃。随时可停止。</p>
+<button id="start" class="primary">开始本次</button>
+</aside>
+<aside id="review" hidden><h2>交接回放</h2><div id="result"></div><nav><button id="export">导出本次 JSON</button><button id="again">回到设置</button></nav>
+<div id="trace"></div></aside>
+</main>
+<script>
+const PierBook=(()=>{
+ const tables={first:{coins:6,pins:6,xp:40},new:{coins:4,pins:3,xp:40}}
+ const labels={claim:'领战利',plank:'铺栈板',collect:'取寄存',retry:'重试',read:'同步'}
+ const copy=x=>JSON.parse(JSON.stringify(x))
+ function open(opt={}){return {rev:0,coins:opt.coins??10,pins:opt.pins??4,cap:opt.cap??8,xp:0,mail:0,boards:0,jobs:{},seen:{},audit:[],epoch:'first'}}
+ const bag=v=>({rev:v.rev,coins:v.coins,pins:v.pins,cap:v.cap,xp:v.xp,mail:v.mail,boards:v.boards})
+ function id(x){return typeof x==='string'&&/^[A-Za-z][A-Za-z0-9-]{0,31}$/.test(x)&&x!=='constructor'&&!Object.hasOwn(Object.prototype,x)}
+ function earn(v,round,win=true){
+  if(!id(round))throw Error('无效场次')
+  if(Object.hasOwn(v.jobs,round))return copy(v.jobs[round])
+  let epoch=v.epoch
+  if(!tables[epoch])throw Error('未知批次')
+  let record={round,win,epoch,gift:win?copy(tables[epoch]):null,receipt:null}
+  v.jobs[round]=record
+  return copy(record)
+ }
+ function put(v,n){let inside=Math.min(n,v.cap-v.pins);v.pins+=inside;v.mail+=n-inside;return inside}
+ function apply(v,q){
+  const err=code=>({ok:false,code,now:bag(v)})
+  if(!q||!id(q.token)||!Number.isSafeInteger(q.base)||q.base<0||!['claim','collect','plank'].includes(q.kind))return err('格式错误')
+  if(q.kind==='claim'&&!id(q.round))return err('场次无效')
+  const sig=JSON.stringify([q.kind,q.kind==='claim'?q.round:''])
+  const previous=v.seen[q.token]
+  if(previous)return previous.sig===sig?{ok:true,code:'原回执',receipt:copy(previous.receipt),now:bag(v)}:err('请求号冲突')
+  const job=q.kind==='claim'?v.jobs[q.round]:null
+  if(q.kind==='claim'){
+   if(!job||!job.win)return err('未取得资格')
+   if(job.receipt){v.seen[q.token]={sig,receipt:copy(job.receipt)};return {ok:true,code:'已领该场',receipt:copy(job.receipt),now:bag(v)}}
+  }
+  if(q.base!==v.rev)return err('版本落后')
+  let next=bag(v),detail=''
+  if(job){
+   next.coins+=job.gift.coins;next.xp+=job.gift.xp
+   let n=put(next,job.gift.pins)
+   detail='入袋 '+n+'、寄存 '+(job.gift.pins-n)+'，按 '+job.epoch
+  }
+  if(q.kind==='collect'){
+   if(!next.mail)return err('寄存为空')
+   if(next.pins===next.cap)return err('袋满')
+   let n=Math.min(next.mail,next.cap-next.pins);next.mail-=n;next.pins+=n;detail='取回 '+n
+  }
+  if(q.kind==='plank'){
+   if(next.boards>=3)return err('栈桥已修好')
+   if(next.coins<5||next.pins<4)return err('材料不足')
+   next.coins-=5;next.pins-=4;next.boards++;detail='铺好第 '+next.boards+' 段'
+  }
+  next.rev++
+  const receipt={token:q.token,kind:q.kind,round:job?.round??'',before:bag(v),after:next,detail}
+  Object.assign(v,next)
+  if(job)job.receipt=copy(receipt)
+  v.seen[q.token]={sig,receipt:copy(receipt)}
+  v.audit.push(copy(receipt))
+  return {ok:true,code:'提交',receipt:copy(receipt),now:bag(v)}
+ }
+ function init(){
+  let v=open();earn(v,'G01');earn(v,'G00',false)
+  const client=()=>({view:bag(v),last:null,status:'空闲'})
+  return {v,round:'G01',seq:0,u:{A:client(),B:client()},history:[],lines:[]}
+ }
+ function act(g,who,k,net='ok'){
+  if(!['A','B'].includes(who)||!Object.keys(labels).includes(k)&&!['switch','next'].includes(k)||!['ok','before','after'].includes(net))throw Error('命令格式')
+  const v=g.v,u=g.u[who];let text='',reply=null,q=null
+  if(k==='switch'){v.epoch=v.epoch==='first'?'new':'first';text='后续结算采用 '+v.epoch}
+  else if(k==='next'){
+   g.round='G'+String(Object.keys(v.jobs).length).padStart(2,'0');earn(v,g.round);text='新增胜场 '+g.round
+  }
+  else if(k==='read'){u.view=bag(v);text=u.status='同步 r'+v.rev}
+  else{
+   q=k==='retry'?u.last:{kind:k,token:'R'+(++g.seq),base:u.view.rev,round:g.round}
+   if(!q){text='尚无请求'}
+   else{
+    u.last=q
+    if(net!=='before')reply=apply(v,q)
+    if(net!=='ok'){text=u.status='结果未知';reply=null}
+    else{
+     text=u.status=reply.code
+     if(reply.ok){u.view=reply.now;text+=' '+reply.receipt.detail+' · 回执 r'+reply.receipt.after.rev}
+    }
+   }
+  }
+  g.history.push([who,k,net]);let line={who,k,net,token:q?.token??'',text,rev:v.rev,seen:u.view.rev}
+  g.lines.push(line);return line
+ }
+ function replay(events){let g=init();if(!Array.isArray(events)||events.length>3000)throw Error('操作列表太长或格式错误');for(let e of events){if(!Array.isArray(e)||e.length!==3)throw Error('缺命令');act(g,...e)}return g}
+ function balance(v,first={coins:10,pins:4,xp:0}){
+  let awards=Object.values(v.jobs).filter(x=>x.receipt)
+  const sum=k=>awards.reduce((a,x)=>a+x.gift[k],0)
+  return {coins:first.coins+sum('coins')-5*v.boards-v.coins,pins:first.pins+sum('pins')-4*v.boards-v.pins-v.mail,xp:first.xp+sum('xp')-v.xp}
+ }
+ return {tables,labels,copy,id,open,bag,earn,put,apply,init,act,replay,balance}
+})()
+if(typeof module!=='undefined')module.exports=PierBook
+const FerryDesk=(()=>{
+ const versions={A:'分散入口',B:'结算单',C:'原位核对'},tests={after:'已扣留回执',before:'首包未送到',ok:'正常连接'}
+ const actions={claim:'收下',check:'核对去向',home:'回到埠头',works:'修理铺',repair:'铺一段',bag:'行囊',inbox:'寄存处',bill:'本场小票',reload:'重连',done:'交接',back:'返回'}
+ function begin(version='B',fault='after'){
+  if(!Object.hasOwn(versions,version)||!Object.hasOwn(tests,fault))throw Error('条件不存在')
+  let v=PierBook.open();PierBook.earn(v,'G01')
+  return {version,fault,view:PierBook.bag(v),v,screen:'gift',mark:'ready',seenMail:false,steps:[],report:null,tries:0,n:0,stack:[],help:false,receipt:null}
+ }
+ function choices(g){
+  let c=g.version==='C',a=g.version==='A',pending=g.mark==='pending'
+  let back=g.stack.length?['back']:[]
+  switch(g.screen){
+    case 'gift':return g.mark==='sent'?[...(a?[]:['bill']),...(c?['works']:[]),'home']:pending?(a?['claim','home']:['check','home']):['claim','home']
+    case 'home':return ['works','bag',a?'reload':'bill','gift']
+    case 'bag':return ['inbox',...back]
+    case 'bill':return pending?['check',...back]:g.mark==='sent'?['works',...back]:['gift',...back]
+    case 'works':return g.view.boards?(a?['home','bag']:['bill','home']):pending&&!a?['check',...back]:['repair',...back]
+    case 'inbox':return back
+    default:return []
+  }
+ }
+ function reveal(g){
+  if(g.screen==='inbox'&&g.view.rev===g.v.rev||g.mark==='sent'&&(g.screen==='bill'||g.version!=='A'&&['works','gift'].includes(g.screen)))g.seenMail=true
+ }
+ function event(g,key,ms,answer=null){
+  if(g.report||!Number.isFinite(ms)||ms<(g.steps.at(-1)?.ms??0)||!['help','stop','done',...choices(g)].includes(key))throw Error('不能这样操作 '+key)
+  let entry={from:g.screen,key,ms,old:g.mark}
+  let go=(page)=>{if(page==='home'||page==='gift')g.stack=[]
+     else {let i=g.stack.indexOf(page);if(i!==-1)g.stack.length=i;else g.stack.push(g.screen)}
+     g.screen=page}
+  function examine(){
+    g.view=PierBook.bag(g.v);g.receipt=PierBook.copy(g.v.jobs.G01.receipt)
+    g.mark=g.receipt?'sent':'ready'
+  }
+  g.message=''
+  switch(key){
+   case 'claim':{
+    let net=g.tries++?'ok':g.fault,reply=net==='before'?null:PierBook.apply(g.v,{token:'NIGHT1',kind:'claim',round:'G01',base:g.view.rev})
+    if(net!=='ok'){g.mark='pending'}
+    else {examine();entry.out=reply.code}break
+   }
+   case 'check':case 'reload':examine();if(key==='check'&&g.mark==='ready')go('gift');else if(key==='reload')g.message='已重新连接。';break
+   case 'repair':{
+    let r=PierBook.apply(g.v,{kind:'plank',token:'P'+(++g.n),base:g.view.rev})
+    g.view=PierBook.bag(g.v);entry.out=r.code
+    if(!r.ok)g.message=r.code==='版本落后'?'材料有变，已刷新。请核对再铺。':r.code
+    break
+   }
+   case 'back':g.screen=g.stack.pop();break
+   case 'help':g.help=true;break
+   case 'stop':case 'done':{
+    if(key==='done'&&(!Number.isInteger(answer)||answer<0||answer>20))throw Error('须填 0 至 20 的整数')
+    let field=g.v.audit[0]?.kind==='claim'&&g.v.boards===1,knows=key==='done'&&answer===g.v.mail
+    let full=key==='done'&&field&&knows
+    g.report={field,answer:key==='stop'?null:answer,actual:g.v.mail,knows,seen:g.seenMail,help:g.help,full,independent:full&&!g.help,stop:key==='stop',ms,extra:Math.max(0,g.tries-1),blind:g.steps.filter(x=>x.key==='claim'&&x.old==='pending').length,n:g.steps.filter(x=>x.key!=='help').length,received:g.v.audit.filter(x=>x.kind==='claim').length};break
+   }
+   default:go(key)
+  }
+  reveal(g)
+  g.steps.push({...entry,to:g.screen,mark:g.mark,shown:g.view.rev,rev:g.v.rev,mailVisible:g.seenMail})
+  return g
+ }
+ function replay({version,fault,steps,report}){
+   let g=begin(version,fault)
+   for(let step of steps)event(g,step.key,step.ms,report?.answer)
+   return g
+ }
+ function data(g,source='作者走查'){
+   return {source,version:g.version,fault:g.fault,steps:g.steps,report:g.report}
+ }
+ return {versions,tests,actions:{...actions,gift:'夜航战报'},begin,event,choices,replay,data}
+})()
+if(typeof module!=='undefined')module.exports=FerryDesk
+function river(canvas,scheme=0,accent=1){
+ const g=canvas.getContext('2d'),pi=Math.PI
+ const hash=n=>((Math.sin(n*18.147)*24349.735)%1+1)%1
+ g.save();g.setTransform(canvas.width/800,0,0,canvas.height/300,0,0)
+ function paint(c,p){if(c){g.fillStyle=c;g.fill()}if(p){g.lineWidth=p[1];g.strokeStyle=p[0];g.stroke()}}
+ function shape(a,c,p){g.beginPath();for(let i=0;i<a.length;i+=2)if(!i)g.moveTo(a[i],a[i+1]);else g.lineTo(a[i],a[i+1]);g.closePath();paint(c,p)}
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function dot(x,y,r,c,k=1){g.beginPath();g.ellipse(x,y,r,r*k,0,0,2*pi);paint(c)}
+ function line(x,y,a,b,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);paint(null,[c,w])}
+ function halo(x,y,d,c){let h=g.createRadialGradient(x,y,0,x,y,d);h.addColorStop(0,c);h.addColorStop(1,c.slice(0,7)+'00');rect(x-d,y-d,d*2,d*2,h)}
+ let ink=scheme?'#392d36':'#0c2632',deep=scheme?'#4e3d46':'#124458',day=scheme?'#fdb373':'#72aab1',leaf=scheme?'#ebae6a':'#6bb2a7',lit='#ffda9d'
+ const sky=g.createLinearGradient(0,0,0,235);sky.addColorStop(0,scheme?'#684c69':'#123451');sky.addColorStop(1,day)
+ rect(0,0,800,300,sky);halo(578,95,156,'#ffcb8c91');dot(578,95,52,'#ffdda6')
+ for(let i=0;i<190;i++){
+  let x=hash(i*79)*825,y=3+hash(i+87)*176
+  if(x<507||x>641)dot(x,y,hash(i+120)*1.4,'#ffebb57c')
+ }
+ for(let j=0;j<3;j++){
+   let path=[-12,211];for(let x=-12;x<=815;x+=13){let y=135+j*28+18*Math.cos(x*.02-j*.79)+8*Math.sin(x*.05+j)+7*hash(x+j*811)-56*Math.pow(Math.max(0,Math.sin(x*.017-j*1.62)),6)
+   path.push(x,y)}
+   path.push(816,211);shape(path,[scheme?'#bd8071':'#437d8c',scheme?'#86595b':'#295968',deep][j])
+ }
+ for(let x=18;x<810;x+=44){
+  let h=13+hash(x)*24,y=199-h
+  rect(x-20,y,41,h,ink);shape([x-25,y-3,x-16,y-2,x,y-12,x+16,y-2,x+25,y-3,x+19,y+2,x-19,y+2],ink)
+  for(let k=-2;k<=2;k++)if(hash(k*72+x)<.56)rect(x+k*6,y+6,3,5,lit)
+ }
+ function tower(x,y,k){
+  g.save();g.translate(x,y);g.scale(k,k);rect(-12,-99,24,102,ink)
+  for(let i=0;i<5;i++){
+   let y=-38-i*17,w=29-2*i
+   rect(-w*.52,y,w*1.04,14,ink)
+   for(let j=-2;j<=2;j++)rect(j*4-1,y+3,2,6,'#f6bc7f')
+   shape([-w,y-2,-w*.46,y-6,0,y-14,w*.46,y-6,w,y-2,w+2,y-6,w-1,y+1,-w,y+1,-w-2,y-6],ink)
+  }
+  line(0,-118,0,-140,ink,2.3);dot(0,-132,2.4,ink);g.restore()
+ }
+ tower(702,201,1.18);tower(245,201,.66)
+ let water=g.createLinearGradient(0,198,0,300);water.addColorStop(0,day);water.addColorStop(1,deep);rect(0,198,800,105,water)
+ for(let i=0;i<367;i++){
+   let x=hash(i+3435)*820-5,y=198+104*hash(i+353)
+   let c=Math.abs(x-562)<(y-190)*.64+18?lit:i%3===0?ink:leaf
+   line(x-16,y,x+hash(i+1484)*29,y,c+(i%2?'59':'9e'),hash(i)+.8)
+ }
+ for(let i=0;i<8;i++){
+  let x=399+18*i,y=64+Math.sin(i*.894)*15
+  line(x-6,y-2,x,y+2,ink,1.5);line(x,y+2,x+4,y-3,ink,1.5)
+ }
+ function boat(x,y,s){
+  g.save();g.translate(x,y);g.scale(s,s)
+  dot(2,6,96,ink+'83',.08)
+  shape([-112,-21,-72,-14,72,-14,118,-28,93,-2,81,2,-86,2],ink)
+  shape([-42,-15,-33,-49,28,-49,41,-15],deep)
+  rect(-43,-44,83,29,lit)
+  for(let j=-42;j<=40;j+=7)rect(j,-46,2.7,34,ink)
+  rect(-47,-25,95,3,ink);rect(-48,-16,98,4,ink)
+  shape([-61,-51,-48,-50,-24,-59,0,-66,24,-59,49,-50,61,-51,47,-41,-48,-41],ink)
+  line(-86,-9,-86,-55,ink,3);line(-87,-55,-66,-55,ink,2);line(-70,-55,-70,-41,ink,2)
+  if(accent){dot(-70,-37,5,'#f98e4e',1.45);halo(-70,-37,19,'#ffc8778e');dot(-70,-37,2,lit,2.8)}
+  shape([69,-15,76,-39,66,-47,72,-57,80,-53,78,-38,84,-15],ink);line(64,-42,98,15,ink,2.7)
+  for(let j=0;j<12;j++)line(-38+64*hash(j+5),8+2*j,29+22*hash(44+j),8+2*j,lit+'7a',1.3)
+  g.restore()
+ }
+ boat(506,248,.86);boat(86,222,.37)
+ for(let x of [27,198,761]){rect(x,254,11,46,ink);rect(x-2,248,15,8,ink);rect(x,262,11,5,'#b97843')}
+ line(0,268,242,282,ink,5);line(760,277,810,265,ink,4)
+ g.restore()
+}
+const $=id=>document.getElementById(id),F=FerryDesk,h=$('heading')
+river($('paint'),0,1)
+let g,t0,source
+function toggle(id,on){$(id).hidden=!on}
+function redraw(){
+ let {version:v,screen:s,view:z,mark:m,report:r}=g,a=v==='A',pending=m==='pending'
+ let title={gift:'夜航战报',home:'北岸埠头',works:'修理铺',bag:'行囊',bill:'本场小票',inbox:'寄存处'}
+ $('test').classList.toggle('solo',!r)
+ h.textContent=r?(r.stop?'已停下':'已交班'):title[s]
+ const count='<span style="display:inline-block">铺好 '+z.boards+' / 3 段　</span><span style="display:inline-block">'+z.coins+' 船票　</span><span style="display:inline-block">袋中钉 '+z.pins+' / '+z.cap+'</span>'
+ let msg=m==='ready'?(g.tries?'本场未收下，仍可领取。':'胜场 G01　·　6 船票　6 钉　40 修习')
+ :pending?(a?'连接中断。':'连接中断。奖励是否入账待核对。核对不会再次发奖。'):a?'本场已收下。':'已收到 6 票、6 钉、40 修习。<br>'+(g.receipt.after.pins-g.receipt.before.pins)+' 钉入袋，另 '+(g.receipt.after.mail-g.receipt.before.mail)+' 钉已寄存。'
+ let content={gift:msg,home:count,works:'一段耗 5 票、4 钉。<br>'+count+(!a&&m==='sent'?'<br>寄存 '+z.mail+' 钉。':!a&&pending?'<br>先核对本场奖励。':''),bag:count,inbox:'上次同步时，寄存 '+z.mail+' 钉。',bill:msg}
+ $('state').innerHTML=r?'本次记录仅留在当前页面。':content[s]+(g.message?'<br>'+g.message:'')
+ $('buttons').replaceChildren()
+ toggle('finish',false);toggle('bar',!r);toggle('review',!!r)
+ $('tip').textContent=g.help?'已标记主持人提示。':''
+ $('help').disabled=g.help
+ if(!r)F.choices(g).forEach((k,i)=>{
+  let b=document.createElement('button');b.type='button';b.dataset.key=k
+  b.textContent=({claim:pending?'再收一次':'收下',works:s==='gift'?'去修理铺':'修理铺'})[k]||F.actions[k]
+  if(!i)b.className='primary'
+  b.onclick=()=>act(k);$('buttons').append(b)
+ })
+ else{
+  $('result').innerText=[source+' · '+v+'　'+F.tests[g.fault],r.stop?'中止':r.independent?'独立完成':r.full?'协助完成':'未达全部条件',
+   '入账后再铺一段　'+(r.field?'是':'否'),'回答 '+(r.answer??'未填')+'　实存 '+r.actual+'　曾展示寄存量 '+(r.seen?'是':'否'),
+   r.n+' 次业务操作　'+r.ms+' 毫秒','再次收下 '+r.extra+' 次　未知时再收 '+r.blind+' 次　实际发放 '+r.received+' 次'].join('\n')
+  $('trace').replaceChildren()
+  for(let q of g.steps){
+   let x=document.createElement('p')
+   x.textContent=q.ms+'　'+title[q.from]+' → '+(F.actions[q.key]||{stop:'停止',help:'获提示'}[q.key])+'　'+({sent:'已收',pending:'未知',ready:'可收'}[q.mark])+'　前端 / 账本 '+q.shown+' / '+q.rev+(q.out?'　'+q.out:'')
+   $('trace').append(x)
+  }
+ }
+ h.focus({preventScroll:true})
+}
+function act(k,a){F.event(g,k,Math.round(performance.now()-t0),a);redraw()}
+$('start').onclick=()=>{g=F.begin($('ver').value,$('fault').value);source=$('origin').value;toggle('host',false);$('estimate').value='';redraw();t0=performance.now()}
+$('stop').onclick=()=>act('stop')
+$('help').onclick=()=>act('help')
+$('done').onclick=()=>{toggle('finish',true);toggle('bar',false);toggle('buttons',false);$('estimate').focus()}
+$('cancel').onclick=()=>{toggle('finish',false);toggle('bar',true);toggle('buttons',true);$('done').focus()}
+$('finish').onsubmit=e=>{e.preventDefault();toggle('buttons',true);act('done',$('estimate').valueAsNumber)}
+$('export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(F.data(g,source),null,2)],{type:'application/json'}));a.download='交接-'+g.version+'-'+g.fault+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('again').onclick=()=>location.reload()
+</script></html>

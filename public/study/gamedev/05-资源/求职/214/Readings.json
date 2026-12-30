@@ -1,0 +1,3192 @@
+[
+ {
+  "name": "work",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 125.63980000000001,
+    "p10": 95.8408,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 114.8252,
+    "p10": 88.77420000000001,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 151.6838,
+    "p10": 138.22580000000002,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 10.814600000000013
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "work",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 106.33019999999999,
+    "p10": 78.39079999999998,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 93.8464,
+    "p10": 71.4384,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 147.9606,
+    "p10": 142.105,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.483799999999988
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "work",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 86.52720000000001,
+    "p10": 60.949999999999996,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 62.7364,
+    "p10": 52.677400000000006,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 142.0288,
+    "p10": 140.2414,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 23.790800000000004
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "work",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 103.4024,
+    "p10": 86.6676,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 92.77420000000001,
+    "p10": 62.7324,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 151.8242,
+    "p10": 139.1576,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 10.628199999999993
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "work",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 22161,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 72.38560000000001,
+    "p10": 62.31219999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 54.605199999999996,
+    "p10": 51.81779999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 147.1548,
+    "p10": 131.5106,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 17.780400000000014
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "even",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 70,
+    "shop": 1.48,
+    "bounce": 0.11,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.052,
+    "ev": 0.3,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 2518,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 89.47099999999999,
+    "p10": 78.0878,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 81.8794,
+    "p10": 74.8926,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 241.74739999999997,
+    "p10": 131.6698,
+    "hi": 2518,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 7.5915999999999855
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "even",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 70,
+    "shop": 1.48,
+    "bounce": 0.11,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.052,
+    "ev": 0.3,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 2910,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 73.08,
+    "p10": 58.5118,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 60.349399999999996,
+    "p10": 55.6434,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 242.81959999999998,
+    "p10": 124.2406,
+    "hi": 2910,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.730600000000003
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "even",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 70,
+    "shop": 1.48,
+    "bounce": 0.11,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.052,
+    "ev": 0.3,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 5309,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 61.563,
+    "p10": 42.80579999999999,
+    "hi": 0,
+    "low": 2990,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 45.598800000000004,
+    "p10": 42.028,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 129.0068,
+    "p10": 116.8928,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 15.964199999999998
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "even",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 70,
+    "shop": 1.48,
+    "bounce": 0.11,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.052,
+    "ev": 0.3,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 1049,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 79.0892,
+    "p10": 65.3622,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 66.268,
+    "p10": 56.983200000000004,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 139.7208,
+    "p10": 127.24459999999999,
+    "hi": 1049,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.821200000000005
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "even",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 70,
+    "shop": 1.48,
+    "bounce": 0.11,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.052,
+    "ev": 0.3,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 647,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 79.73219999999999,
+    "p10": 69.5708,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 71.7574,
+    "p10": 67.366,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 242.7474,
+    "p10": 241.95999999999998,
+    "hi": 647,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 7.974799999999988
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "late",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 2.36,
+    "bounce": 0.045,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 2536,
+    "low": 15889,
+    "clip": 2518
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 67.4872,
+    "p10": 40.312599999999996,
+    "hi": 0,
+    "low": 31,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 43.042399999999994,
+    "p10": 36.331199999999995,
+    "hi": 0,
+    "low": 5,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 250.8396,
+    "p10": 115.78139999999999,
+    "hi": 2518,
+    "low": 0,
+    "clip": 2518
+   },
+   "gap": 24.444800000000008
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "late",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 2.36,
+    "bounce": 0.045,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 2910,
+    "low": 60084,
+    "clip": 2910
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 65.963,
+    "p10": 34.7142,
+    "hi": 0,
+    "low": 944,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 40.5318,
+    "p10": 33.4676,
+    "hi": 0,
+    "low": 1655,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 251.69919999999996,
+    "p10": 113.4926,
+    "hi": 2910,
+    "low": 0,
+    "clip": 2910
+   },
+   "gap": 25.431199999999997
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "late",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 2.36,
+    "bounce": 0.045,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 152730,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 64.8006,
+    "p10": 29.087999999999997,
+    "hi": 0,
+    "low": 6577,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 39.3152,
+    "p10": 31.4636,
+    "hi": 0,
+    "low": 1690,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 134.248,
+    "p10": 110.91899999999998,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 25.485400000000006
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "late",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 2.36,
+    "bounce": 0.045,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 1049,
+    "low": 26164,
+    "clip": 1049
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 66.67739999999999,
+    "p10": 36.249599999999994,
+    "hi": 0,
+    "low": 385,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 39.970200000000006,
+    "p10": 27.7524,
+    "hi": 0,
+    "low": 2842,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 141.3242,
+    "p10": 113.4966,
+    "hi": 1049,
+    "low": 0,
+    "clip": 1049
+   },
+   "gap": 26.707199999999986
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "late",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 2.36,
+    "bounce": 0.045,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 647,
+    "low": 33052,
+    "clip": 647
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 68.5278,
+    "p10": 46.001599999999996,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 53.4464,
+    "p10": 40.391400000000004,
+    "hi": 0,
+    "low": 102,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 251.62699999999995,
+    "p10": 251.62699999999995,
+    "hi": 647,
+    "low": 0,
+    "clip": 647
+   },
+   "gap": 15.081400000000002
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "out",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 62906,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 33.9728,
+    "p10": 31.059399999999997,
+    "hi": 0,
+    "low": 410,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 30.619999999999997,
+    "p10": 25.964999999999996,
+    "hi": 0,
+    "low": 1871,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 53.4172,
+    "p10": 39.004,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 3.352800000000002
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "out",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 261074,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 30.1,
+    "p10": 25.9832,
+    "hi": 0,
+    "low": 3233,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 26.615999999999996,
+    "p10": 25.7564,
+    "hi": 0,
+    "low": 10274,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 54.489399999999996,
+    "p10": 38.9358,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 3.4840000000000053
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "out",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 478049,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 26.7298,
+    "p10": 22.250799999999998,
+    "hi": 0,
+    "low": 46105,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 23.612,
+    "p10": 22.8246,
+    "hi": 0,
+    "low": 128555,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 63.56,
+    "p10": 61.84479999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 3.1178000000000026
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "out",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 132068,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 31.8874,
+    "p10": 28.1184,
+    "hi": 0,
+    "low": 918,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 27.6882,
+    "p10": 22.101399999999998,
+    "hi": 0,
+    "low": 5578,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 61.64419999999999,
+    "p10": 37.353,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 4.199200000000001
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "out",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 92166,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 30.321800000000003,
+    "p10": 28.0462,
+    "hi": 0,
+    "low": 45,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 27.616,
+    "p10": 22.101399999999998,
+    "hi": 0,
+    "low": 943,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 52.4252,
+    "p10": 39.867599999999996,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 2.7058000000000035
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "expose",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 3.8,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 133.5758,
+    "p10": 125.8974,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 121.6534,
+    "p10": 106.4854,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 180.6418,
+    "p10": 150.36499999999998,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 11.922399999999982
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "expose",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 3.8,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 118.74360000000001,
+    "p10": 107.56259999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 108.1548,
+    "p10": 105.2952,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 181.91060000000002,
+    "p10": 150.2246,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 10.58880000000002
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "expose",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 3.8,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 104.4874,
+    "p10": 90.46,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 96.6522,
+    "p10": 94.0774,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 194.195,
+    "p10": 192.91019999999997,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 7.8352
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "expose",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 3.8,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 125.48519999999999,
+    "p10": 115.1414,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 112.79779999999998,
+    "p10": 92.54839999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 192.28719999999998,
+    "p10": 146.9186,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.687400000000011
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "expose",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 3.8,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 63999,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 120.0508,
+    "p10": 114.28179999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 111.0826,
+    "p10": 90.761,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 179.6378,
+    "p10": 152.5266,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 8.968199999999996
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "rescue",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 792,
+    "low": 32556,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 80.432,
+    "p10": 34.441199999999995,
+    "hi": 0,
+    "low": 99,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 63.0854,
+    "p10": 37.8074,
+    "hi": 0,
+    "low": 155,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 82.7004,
+    "p10": 52.357,
+    "hi": 786,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 17.346600000000002
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "rescue",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 2550,
+    "low": 112455,
+    "clip": 33
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 77.7914,
+    "p10": 29.602600000000002,
+    "hi": 0,
+    "low": 883,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 65.63380000000001,
+    "p10": 39.459599999999995,
+    "hi": 0,
+    "low": 834,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 122.35719999999998,
+    "p10": 39.07619999999999,
+    "hi": 2497,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.157599999999988
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "rescue",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 12774,
+    "low": 120907,
+    "clip": 911
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 76.576,
+    "p10": 28.014599999999998,
+    "hi": 0,
+    "low": 10176,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 60.6482,
+    "p10": 41.9542,
+    "hi": 0,
+    "low": 3281,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 242.0254,
+    "p10": 242.0254,
+    "hi": 12719,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 15.92779999999999
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "rescue",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 1108,
+    "low": 68887,
+    "clip": 6
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 63.511599999999994,
+    "p10": 29.2588,
+    "hi": 0,
+    "low": 493,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 61.2796,
+    "p10": 26.828599999999994,
+    "hi": 0,
+    "low": 2787,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 239.9492,
+    "p10": 92.4626,
+    "hi": 1089,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 2.231999999999992
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "rescue",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 66144,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 72.5238,
+    "p10": 32.873,
+    "hi": 0,
+    "low": 14,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 42.1066,
+    "p10": 26.7352,
+    "hi": 0,
+    "low": 458,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 53.2126,
+    "p10": 39.867599999999996,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 30.417199999999994
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "offaxis",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": -0.35,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 1026,
+    "low": 27637,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 78.0882,
+    "p10": 37.6014,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17713,
+    "median": 50.324400000000004,
+    "p10": 40.1146,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3536,
+    "median": 90.791,
+    "p10": 53.144400000000005,
+    "hi": 1018,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 27.763799999999996
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "offaxis",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": -0.35,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 3981,
+    "low": 56982,
+    "clip": 68
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 77.787,
+    "p10": 35.705,
+    "hi": 0,
+    "low": 656,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 49.316399999999994,
+    "p10": 38.038399999999996,
+    "hi": 0,
+    "low": 336,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 6864,
+    "median": 241.881,
+    "p10": 64.51559999999999,
+    "hi": 3954,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 28.47060000000001
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "offaxis",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": -0.35,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 87027,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 76.52860000000001,
+    "p10": 29.155,
+    "hi": 0,
+    "low": 7744,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 48.452799999999996,
+    "p10": 37.0344,
+    "hi": 0,
+    "low": 176,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 0,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 28.075800000000015
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "offaxis",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": -0.35,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 2535,
+    "low": 43602,
+    "clip": 68
+   },
+   "wheel": {
+    "n": 17796,
+    "median": 80.134,
+    "p10": 47.5712,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 28040,
+    "median": 48.252199999999995,
+    "p10": 29.0882,
+    "hi": 0,
+    "low": 1897,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3566,
+    "median": 241.881,
+    "p10": 71.9224,
+    "hi": 2517,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 31.881800000000005
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "offaxis",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": -0.35,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 2898,
+    "low": 54702,
+    "clip": 21
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 93.90140000000001,
+    "p10": 30.747,
+    "hi": 0,
+    "low": 14,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 130.6986,
+    "p10": 80.2058,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3496,
+    "median": 241.09359999999998,
+    "p10": 84.2346,
+    "hi": 2849,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": -36.79719999999999
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "aim",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 0.1,
+    "height": 1.16,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 958,
+    "low": 31143,
+    "clip": 7
+   },
+   "wheel": {
+    "n": 10562,
+    "median": 89.91739999999999,
+    "p10": 43.8442,
+    "hi": 0,
+    "low": 6,
+    "clip": 0
+   },
+   "plate": {
+    "n": 16507,
+    "median": 59.24419999999999,
+    "p10": 44.685399999999994,
+    "hi": 0,
+    "low": 153,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3472,
+    "median": 75.19800000000001,
+    "p10": 52.782199999999996,
+    "hi": 954,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 30.673199999999994
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "aim",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 0.1,
+    "height": 1.16,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 3520,
+    "low": 49258,
+    "clip": 156
+   },
+   "wheel": {
+    "n": 30518,
+    "median": 89.5524,
+    "p10": 41.6722,
+    "hi": 0,
+    "low": 155,
+    "clip": 0
+   },
+   "plate": {
+    "n": 41482,
+    "median": 58.883199999999995,
+    "p10": 42.821799999999996,
+    "hi": 0,
+    "low": 327,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 6409,
+    "median": 241.881,
+    "p10": 57.7086,
+    "hi": 3499,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 30.66920000000001
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "aim",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 0.1,
+    "height": 1.16,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 33751,
+    "low": 65955,
+    "clip": 3957
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 90.9616,
+    "p10": 41.110200000000006,
+    "hi": 0,
+    "low": 1153,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 64.0062,
+    "p10": 43.6012,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 33627,
+    "median": 242.81279999999998,
+    "p10": 242.81279999999998,
+    "hi": 33627,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 26.955399999999997
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "aim",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 0.1,
+    "height": 1.16,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 1992,
+    "low": 52944,
+    "clip": 145
+   },
+   "wheel": {
+    "n": 17429,
+    "median": 91.3306,
+    "p10": 44.212799999999994,
+    "hi": 0,
+    "low": 54,
+    "clip": 0
+   },
+   "plate": {
+    "n": 30551,
+    "median": 56.6364,
+    "p10": 28.4716,
+    "hi": 0,
+    "low": 2188,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3021,
+    "median": 241.09359999999998,
+    "p10": 70.782,
+    "hi": 1972,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 34.6942
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "aim",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0,
+    "oil": 2.65,
+    "pos": 0.1,
+    "height": 1.16,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 4156,
+    "low": 55814,
+    "clip": 136
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 111.98759999999999,
+    "p10": 79.9896,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 141.05280000000002,
+    "p10": 85.2018,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 4782,
+    "median": 241.09359999999998,
+    "p10": 73.5602,
+    "hi": 4135,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": -29.065200000000033
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "old",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0.16,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 0,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 50945,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 41.003,
+    "p10": 38.4518,
+    "hi": 0,
+    "low": 406,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 32.5478,
+    "p10": 26.177599999999998,
+    "hi": 0,
+    "low": 9,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 56.8332,
+    "p10": 46.3294,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 8.455199999999998
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "old",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0.16,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 1,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 136433,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 37.767999999999994,
+    "p10": 35.2076,
+    "hi": 0,
+    "low": 1350,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 28.7564,
+    "p10": 27.6842,
+    "hi": 0,
+    "low": 3830,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 58.117999999999995,
+    "p10": 46.8268,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 9.011599999999994
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "old",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0.16,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 2,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 314711,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 35.035599999999995,
+    "p10": 32.6196,
+    "hi": 0,
+    "low": 5692,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 26.467599999999997,
+    "p10": 25.6802,
+    "hi": 0,
+    "low": 58893,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 79.863,
+    "p10": 77.93520000000001,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 8.567999999999998
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "old",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0.16,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 3,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 74740,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 39.26540000000001,
+    "p10": 36.148599999999995,
+    "hi": 0,
+    "low": 886,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 30.331199999999995,
+    "p10": 22.526600000000002,
+    "hi": 0,
+    "low": 4950,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 75.4538,
+    "p10": 45.6102,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 8.934200000000011
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "old",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 100,
+    "shop": 0,
+    "bounce": 0.16,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.045,
+    "ev": 0.8,
+    "shot": 4,
+    "mode": 2,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 63097,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 37.705,
+    "p10": 36.289,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 29.5438,
+    "p10": 22.314,
+    "hi": 0,
+    "low": 940,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 56.053799999999995,
+    "p10": 47.4778,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 8.161199999999997
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "low",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 0,
+    "mode": 0,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 69.53,
+    "p10": 64.9736,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 57.09859999999999,
+    "p10": 42.208600000000004,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 137.38979999999998,
+    "p10": 132.5788,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.43140000000001
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "low",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 1,
+    "mode": 0,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 65.1534,
+    "p10": 59.7466,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 51.605199999999996,
+    "p10": 49.8178,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 138.2454,
+    "p10": 132.8636,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 13.548200000000008
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "low",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 2,
+    "mode": 0,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 16042,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 61.2886,
+    "p10": 54.732200000000006,
+    "hi": 0,
+    "low": 4188,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 47.97139999999999,
+    "p10": 46.184,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 140.1692,
+    "p10": 138.2414,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 13.317200000000014
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "low",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 3,
+    "mode": 0,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 66.5156,
+    "p10": 61.596999999999994,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 52.745599999999996,
+    "p10": 36.0682,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 136.3898,
+    "p10": 134.38979999999998,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 13.77000000000001
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "low",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 4,
+    "mode": 0,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 22161,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 65.0904,
+    "p10": 61.67439999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 52.8178,
+    "p10": 37.068200000000004,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 147.1548,
+    "p10": 131.5106,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.272600000000004
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "med",
+  "shot": 0,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 0,
+    "mode": 1,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 11135,
+    "median": 120.62540000000001,
+    "p10": 88.32379999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 17721,
+    "median": 111.0378,
+    "p10": 79.78739999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 3304,
+    "median": 150.9382,
+    "p10": 139.9646,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 9.587600000000009
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "med",
+  "shot": 1,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 1,
+    "mode": 1,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 32276,
+    "median": 104.0402,
+    "p10": 77.4538,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 45097,
+    "median": 91.7742,
+    "p10": 62.4516,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 5407,
+    "median": 148.2952,
+    "p10": 141.3176,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 12.266000000000005
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "med",
+  "shot": 2,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 2,
+    "mode": 1,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 1990,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 123025,
+    "median": 84.1506,
+    "p10": 58.8634,
+    "hi": 0,
+    "low": 864,
+    "clip": 0
+   },
+   "plate": {
+    "n": 130331,
+    "median": 65.01719999999999,
+    "p10": 48.04359999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 12719,
+    "median": 142.16920000000002,
+    "p10": 139.24139999999997,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 19.13340000000001
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "med",
+  "shot": 3,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 3,
+    "mode": 1,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 19549,
+    "median": 103.61500000000001,
+    "p10": 80.5942,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 32947,
+    "median": 90.45499999999998,
+    "p10": 65.294,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 2138,
+    "median": 149.89639999999997,
+    "p10": 139.29399999999998,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 13.160000000000025
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ },
+ {
+  "name": "med",
+  "shot": 4,
+  "measurement": {
+   "params": {
+    "hour": 0,
+    "shop": 0.1,
+    "bounce": 0.36,
+    "oil": 0,
+    "pos": 2.21,
+    "height": 1.62,
+    "fog": 0.038,
+    "ev": -0.4,
+    "shot": 4,
+    "mode": 1,
+    "scale": 1280,
+    "debug": 0
+   },
+   "all": {
+    "n": 921600,
+    "median": null,
+    "p10": null,
+    "hi": 22161,
+    "low": 0,
+    "clip": 0
+   },
+   "wheel": {
+    "n": 9979,
+    "median": 70.0812,
+    "p10": 62.099599999999995,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "plate": {
+    "n": 6641,
+    "median": 53.605199999999996,
+    "p10": 51.81779999999999,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "fixture": {
+    "n": 647,
+    "median": 147.1548,
+    "p10": 131.5106,
+    "hi": 0,
+    "low": 0,
+    "clip": 0
+   },
+   "gap": 16.476
+  },
+  "last": {
+   "passes": 1,
+   "calls": 9,
+   "triangles": 15405
+  }
+ }
+]

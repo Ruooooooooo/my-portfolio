@@ -1,0 +1,296 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>影井　·　一人只留一个影子</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#map{font:16px/1.1 Consolas,monospace;background:#15333b;color:#f9dda4;text-align:center;max-width:100%;display:block;margin-top:8px;letter-spacing:2px}#time,#note{color:#98421e}#cursor{width:62%;flex:1}summary{font-weight:700;cursor:pointer}#garden:focus{outline:4px solid #df9036}aside{min-width:0}#cmdE{background:#16665e;color:#fff}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">213</em><span class="title">影井</span><span class="note">一人只留一个影子</span></h1>
+<main><article>
+<canvas id="garden" width="1140" height="810" tabindex="0" aria-label="四门庭院。方向键走，在大写压板上按 E 留影"></canvas>
+<div id="stats" role="status"></div>
+<nav id="buttons"></nav>
+<p>去 L 取灯，带回 S。珍珠可选。在大写板上留影，同字母小写门就开，原来的门会关。只能留一份影子。方向键或 WASD 走，E 留影。</p>
+</article><aside>
+<nav><select id="mode" aria-label="选择底图"><option value="grey">白盒</option><option value="color">分区</option><option value="bad">无路状态</option><option value="heat">走法</option></select><button id="back">撤一步</button><button id="reset">重来</button></nav>
+<nav><select id="version" aria-label="选择布局"></select><button id="change">载入此布局</button></nav>
+<details id="test"><summary>验收路径 · 含解法</summary>
+<div id="analysis"></div>
+<nav><button id="main">最短交灯</button><button id="bonus">再取珠</button><button id="lost">第一处无路</button><button id="resume">从此处交灯</button></nav>
+<small>点路径后拖进度或播放，途中输入将从当前拍续写。地图的无路统计仅针对交灯。</small></details>
+<nav><button id="watch">播放</button><input type="range" id="cursor" min="0" max="0" value="0" aria-label="第几次操作"></nav>
+<div id="time"></div>
+<nav><button id="save">存当前走法</button><button id="open">读走法</button><input type="file" id="upload" hidden accept=".json"></nav>
+<details id="sheet"><summary>编辑灰盒</summary>
+<textarea id="map" rows="13" cols="19" spellcheck="false"></textarea><nav><button id="apply">检查并重开</button><button id="restore">撤回地图</button></nav>
+<small>固定 19 列 13 行。# 墙，. 路，* 珠，SL 各一个，大写板可重复，边缘必须全墙。左上 (0,0)。换布局将清空本次轨迹。</small></details>
+<p id="note" role="status"></p></aside></main>
+<script>
+const EchoWard=(()=>{
+ const before=["###################","#...#....#...#...*#","#......B.b...#.#..#","#.####...#.#.#.##d#","#......#.#.#..##D.#","###a######.#####b##","#...#....#........#","#.###.##.####.###.#","#..A...#.#....#...#","#.###..#.c.####.C.#","#.S....#.#...L....#","#......#.#....#...#","###################"],W=19,H=13
+ const d={U:[0,-1],R:[1,0],D:[0,1],L:[-1,0],E:[0,0]},keys=Object.keys(d),word={U:'北',L:'西',D:'南',R:'东',E:'留影'}
+ const list={before:'初稿',fixed:'增补回板',cut:'开边道',free:'回门常开'}
+ function place(m,x,y,t){let z=m.slice();z[y]=z[y].slice(0,x)+t+z[y].slice(x+1);return z}
+ function plan(v='fixed'){
+  if(!Object.hasOwn(list,v))throw Error('不存在的版')
+  return v==='before'?before.slice():v==='cut'?place(before,17,5,'.'):v==='fixed'?place(before,17,4,'B'):place(place(before,17,4,'B'),9,9,'.')
+ }
+ function parse(m){
+  if(!Array.isArray(m)||m.length!==H||m.some((r,j)=>typeof r!=='string'||r.length!==W||!/^[.#*SLABCDabcd]+$/.test(r)||r[0]!=='#'||r[W-1]!=='#'||(j===0||j===H-1)&&r!==('#'.repeat(W))))throw Error('要求 19×13 有墙边界')
+  let t=m.join('')
+  for(let c of 'SL*')if(t.split(c).length!==2)throw Error(c+' 需要且只能有一个')
+  return m.slice()
+ }
+ function start(m){
+  let i=m.join('').indexOf('S');return {x:i%W,y:Math.floor(i/W),seal:'-',lamp:false,pearl:false}
+ }
+ const key=s=>[s.x,s.y,s.seal,+s.lamp,+s.pearl].join(',')
+ const won=(m,s)=>m[s.y][s.x]==='S'&&s.lamp
+ function change(m,s,a){
+  if(!Object.hasOwn(d,a))throw Error('指令错误')
+  let fail=note=>({s,note,accepted:false})
+  if(won(m,s))return fail('已交灯')
+  let x=s.x+d[a][0],y=s.y+d[a][1],t=m[y][x],u={...s,x,y}
+  if(a==='E'){
+   if(!'ABCD'.includes(t))return fail('要站在大写板上留影')
+   if(t===s.seal)return fail('这里的影子还在')
+   u.seal=t;return {s:u,accepted:true,note:'影子改守 '+t+'，只通小写 '+t.toLowerCase()}
+  }
+  if(t==='#')return fail('前面是墙')
+  if('abcd'.includes(t)&&t!==s.seal.toLowerCase())return fail('需要 '+t.toUpperCase()+' 板')
+  let note='向'+word[a]
+  if(t==='L'&&!u.lamp){u.lamp=true;note='取到主灯，送回 S'}
+  if(t==='*'&&!u.pearl){u.pearl=true;note='带上珍珠'}
+  if(won(m,u))note='交灯完成'
+  return {s:u,accepted:true,note}
+ }
+ function run(map,sequence){
+  let m=parse(map)
+  if(typeof sequence!=='string'||sequence.length>1000||/[^URDLE]/.test(sequence))throw Error('指令上限 1000，仅 URDLE')
+  let s=start(m),steps=[{s,note:'去 L 拿灯，带回 S。珍珠可选。',key:''}]
+  for(let k of sequence){let q=change(m,s,k);s=q.s;steps.push({...q,key:k})}
+  return {map:m,s,steps,sequence,win:won(m,s)}
+ }
+ function graph(m){
+  m=parse(m)
+  const nodes=[],index=new Map(),out=[],back=[]
+  function put(s,route){
+   let k=key(s);if(index.has(k))return index.get(k)
+   let i=nodes.length;index.set(k,i);nodes.push({s,route});out.push([]);back.push([]);return i
+  }
+  put(start(m),'');let goals=[],all=[]
+  for(let i=0;i<nodes.length;i++){
+   let {s,route}=nodes[i]
+   if(won(m,s)){goals.push(i);if(s.pearl)all.push(i);continue}
+   for(let a of keys){
+    let q=change(m,s,a)
+    if(!q.accepted)continue
+    let j=put(q.s,route+a)
+    out[i].push([a,j]);back[j].push([a,i])
+   }
+  }
+  function solve(seeds){
+   let open=seeds.slice(),routes=new Array(nodes.length).fill(null)
+   for(let i of seeds)routes[i]=''
+   for(let n=0;n<open.length;n++){
+    let i=open[n]
+    for(let [a,j] of back[i])if(routes[j]===null){
+      open.push(j);routes[j]=a+routes[i]
+    }
+   }
+   return routes
+  }
+  let routes=solve(goals),bonus=solve(all),dead=nodes.filter((v,i)=>routes[i]===null)
+  let edges=[]
+  nodes.forEach((v,i)=>{
+   if(routes[i]===null)return
+   for(let [a,j] of out[i])if(routes[j]===null)edges.push({s:v.s,route:v.route+a,key:a,to:nodes[j].s})
+  })
+  let stats={states:nodes.length,passed:goals.length,bonus:all.length,dead:dead.length,edges:edges.length,first:dead[0]?.route??null,main:routes[0],both:bonus[0]}
+  return {nodes,index,out,back,routes,bonus,dead,edges,stats}
+ }
+ function read(x){if(!x||x.version!=='echo-1')throw Error('未知记录')
+  return run(x.map,x.sequence)}
+ const save=(r,origin='设计者走查')=>({version:'echo-1',origin,map:r.map,sequence:r.sequence})
+ return {W,H,d,keys,word,list,place,parse,plan,key,start,won,change,run,graph,read,save}
+})()
+if(typeof module!=='undefined')module.exports=EchoWard
+function drawEcho(cv,g,net,mode){
+ let c=cv.getContext('2d'),s=g.s
+ c.save();c.setTransform(1.5,0,0,1.5,0,0)
+ let rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)}
+ let dot=(x,y,r,k)=>{c.fillStyle=k;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ let p=(ps,k,l)=>{c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(k){c.fillStyle=k;c.fill()}if(l){c.strokeStyle=l;c.lineWidth=1;c.stroke()}}
+ let txt=(v,x,y,k='#192c35',f=19)=>{c.fillStyle=k;c.font='bold '+f+'px Georgia,Microsoft YaHei';c.textAlign='center';c.textBaseline='middle';c.fillText(v,x,y)}
+ const colors={A:'#86dfc3',B:'#ffb855',C:'#91bef8',D:'#f6949b'}
+ let bg=c.createLinearGradient(0,0,760,540);bg.addColorStop(0,'#102a38');bg.addColorStop(1,'#173849');rect(0,0,760,540,bg)
+ let n=net.stats,counts=Array.from({length:13},()=>new Array(19).fill(0))
+ if(mode==='bad')for(let o of net.dead)counts[o.s.y][o.s.x]++
+ if(mode==='heat')for(let {s} of g.steps)counts[s.y][s.x]++
+ for(let j=0;j<13;j++)for(let i=0;i<19;i++){
+  let x=i*38+19,y=j*38+25,t=g.map[j][i],k=t.toUpperCase(),wall=t==='#'
+  if(wall){rect(x,y,38,38,'#183443')
+   if(g.map[j-1]?.[i]!=='#'){rect(x,y,38,2,'#386073')}
+   if(g.map[j+1]?.[i]!=='#'){rect(x,y+28,38,10,'#0d2634');rect(x,y+26,38,2,'#487688')}
+   if((j+i)%4===1)rect(x+6,y+17,12,1,'#2d4b58');continue
+  }
+  let floor=mode==='grey'?'#e5e6df':i<9?j<5?'#aec0a9':'#d6cba8':(i>=14&&j<=4)?'#dab0a0':'#c3c9be'
+  rect(x,y,38,38,floor);rect(x,y+37,38,1,'#9c9d8d');rect(x,y,1,38,'#a3a48f')
+  if(counts[j][i]){
+   rect(x,y,38,38,mode==='bad'?'#c55336':counts[j][i]>1?'#e58945':'#f2c75f')
+   txt(counts[j][i],x+31,y+7,'#392421',11)
+  }
+  if(t==='S'){dot(x+19,y+19,16,'#356056');txt('S',x+19,y+20,'#f7dfb2',23)}
+  if(t==='L'&&!s.lamp){rect(x+8,y+9,22,20,'#873721');rect(x+10,y+12,18,14,'#ffdc68');txt('L',x+19,y+19)}
+  if(t==='*'&&!s.pearl){dot(x+19,y+20,14,'#57404a');dot(x+19,y+20,10,'#ffe8ad');dot(x+16,y+16,3,'#fff')}
+  if('ABCD'.includes(t)){
+   let u=x+19,v=y+19
+   p([[u,v-18],[u+18,v],[u,v+18],[u-18,v]],colors[t],'#212f30')
+   txt(t,u,v+1,'#1d3134',19)
+   if(s.seal===t){p([[u-15,v-14],[u-10,v-4],[u-5,v-14]],'#213542');dot(u-10,v-15,5,'#fcf4cf')}
+  }
+  if('abcd'.includes(t)){
+   let on=s.seal===k
+   if(!on){
+    rect(x+1,y+1,36,36,'#253b3c')
+    for(let q=0;q<4;q++)rect(x+5+q*9,y+3,2,31,'#49615a')
+    rect(x+2,y+3,34,3,colors[k])
+    rect(x+2,y+31,34,3,colors[k])
+   }else{rect(x,y,4,37,'#14483c');rect(x+34,y,4,37,'#14483c');rect(x+4,y+11,30,16,colors[k])}
+   txt(t,x+19,y+17,on?'#193b37':colors[k],25)
+  }
+ }
+ if(mode==='heat'){
+  c.lineJoin='round';c.beginPath();g.steps.forEach(({s},i)=>i?c.lineTo(s.x*38+38,s.y*38+44):c.moveTo(s.x*38+38,s.y*38+44))
+  c.strokeStyle='#8a4125aa';c.lineWidth=3;c.stroke()
+ }
+ let x=s.x*38+38,y=s.y*38+44
+ dot(x,y+4,12,'#121e2d88');p([[x-12,y+11],[x-6,y-5],[x+6,y-6],[x+12,y+11],[x,y+8]],'#ac3924','#3b2925');dot(x,y-5,8,'#f1c78c');dot(x,y-9,8,'#20383e')
+ p([[x-15,y-7],[x-1,y-19],[x+15,y-7],[x+5,y-5],[x-7,y-5]],'#d39542','#493126')
+ if(s.lamp)dot(x+11,y+1,6,'#ffcf54')
+ if(s.pearl)dot(x-10,y+1,5,'#fffad4')
+ if(g.map[s.y][s.x]==='S'){rect(x-16,y-32,32,14,'#182e37');txt('S',x,y-24,'#fcdf86',15)}
+ if('ABCD'.includes(g.map[s.y][s.x])){rect(x-18,y-32,36,14,'#182e37');txt('E · '+g.map[s.y][s.x],x,y-25,colors[g.map[s.y][s.x]],12)}
+ let help={grey:'白盒 · 上北下南',color:'分区 · 离开板影子仍在',bad:'红底数字 · 该格有几种无路状态',heat:'金底数字 · 本次到访采样，含原地动作'}
+ txt(help[mode],380,527,'#e6d6b7',14)
+ c.restore()
+}
+const $=k=>document.getElementById(k),H=EchoWard,C=$('garden')
+let m,net,g,all,head,job,backup,origin
+const note=x=>$('note').textContent=x
+for(let [a,k] of Object.entries(H.word)){
+ let b=document.createElement('button');b.textContent=k;b.id='cmd'+a;b.onclick=()=>act(a);$('buttons').append(b)
+}
+for(let [v,t] of Object.entries(H.list))$('version').add(new Option(t,v))
+function stop(){clearInterval(job);job=null;$('watch').textContent='播放'}
+function frame(i){
+ head=Math.max(0,Math.min(all.length,i));g=H.run(m,all.slice(0,head))
+ let j=net.index.get(H.key(g.s)),u=net.routes[j]
+ drawEcho(C,g,net,$('mode').value)
+ $('cursor').max=all.length;$('cursor').value=head
+ $('time').textContent=head+' / '+all.length+' 步　'+origin+'　'+g.steps.filter(o=>o.accepted===false).length+' 次未生效'
+ let s=g.s
+ $('stats').textContent='位置 '+s.x+','+s.y+'　影 '+s.seal+'　灯 '+(s.lamp?'有':'无')+'　珠 '+(s.pearl?'有':'无')+'　'+g.steps.at(-1).note
+ let z=net.stats
+ $('analysis').textContent='可达 '+z.states+'，其中无法交灯 '+z.dead+'。进入无路的边 '+z.edges+' 条。起点交灯 '+(z.main?.length??'不可达')+'，两全 '+(z.both?.length??'不可达')+'。当前交灯剩余 '+(u?.length??'不可达')+'。'
+ $('back').disabled=!head
+}
+function replay(s,who,at=0){stop();all=s;origin=who;note('');frame(at)}
+function build(a,s='',who='手动',at=0){
+ let map=H.parse(a),q=H.graph(map);H.run(map,s)
+ if(m)backup=m.slice()
+ m=map;net=q;$('map').value=m.join('\n');$('restore').disabled=!backup
+ replay(s,who,at)
+}
+function act(k){
+ if(g.win){note('已交灯。可撤一步或重来。');return}
+ if(head>=1000){note('已到 1000 步上限。');return}
+ let s=g.sequence+k;replay(s,origin==='手动'?'手动':'重放后改写',s.length)
+}
+$('back').onclick=()=>replay(g.sequence.slice(0,-1),origin,head-1)
+$('reset').onclick=()=>replay('','手动')
+$('change').onclick=()=>build(H.plan($('version').value))
+$('mode').onchange=()=>frame(head)
+$('cursor').oninput=()=>{stop();frame(+$('cursor').value)}
+C.onkeydown=e=>{
+ let k=({arrowup:'U',arrowright:'R',arrowdown:'D',arrowleft:'L',w:'U',s:'D',a:'L',d:'R',e:'E'})[e.key.toLowerCase()]
+ if(k){e.preventDefault();act(k)}
+}
+function example(r){if(r==null)note('当前地图没有这条记录。');else replay(r,'自动示范',r.length)}
+$('main').onclick=()=>example(net.stats.main);$('bonus').onclick=()=>example(net.stats.both);$('lost').onclick=()=>example(net.stats.first)
+$('resume').onclick=()=>{
+ let r=net.routes[net.index.get(H.key(g.s))]
+ if(r==null)note('从这里已经无法交灯。')
+ else if(r.length+head>1000)note('总长超过 1000 步。')
+ else replay(g.sequence+r,'自动接续',head)
+}
+$('watch').onclick=()=>{
+ if(job){stop();return}
+ if(!all.length){note('先走几步，或选一条验收路径。');return}
+ if(head===all.length)frame(0)
+ $('watch').textContent='暂停'
+ job=setInterval(()=>{frame(head+1);if(head===all.length)stop()},180)
+}
+$('apply').onclick=()=>{try{build($('map').value.split(/\r?\n/));note('地图已生效。')}catch(e){note('保留原局。'+e.message)}}
+$('restore').onclick=()=>{if(backup)build(backup)}
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.download='影井.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(H.save(g,origin),null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('open').onclick=()=>$('upload').click()
+$('upload').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f||f.size>100000){note('文件太大');return}
+ try{
+  let j=JSON.parse(await f.text()),r=H.read(j)
+  build(r.map,r.sequence,'导入',r.sequence.length)
+ }catch(e){note('未读入。'+e.message)}
+}
+build(H.plan('before'))
+</script></html>

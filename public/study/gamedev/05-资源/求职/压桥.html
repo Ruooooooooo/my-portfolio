@@ -1,0 +1,495 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>压桥　·　连续三拍</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+h2{font-size:17px;margin:4px 0}label{margin:6px 0}input[type=number]{width:65px;padding:6px}#keys{width:68%;padding:7px}#strip{overflow:auto;position:relative}table{border-collapse:separate;border-spacing:2px;font-size:14px;text-align:center}th{min-width:58px;position:sticky;left:0;background:#d8e0db;z-index:1}td{min-width:36px;background:#ede8db;height:26px}td button{width:100%;padding:3px 0;font-size:14px;background:none;border:0}.lit{background:#186260;color:#fff}.bad{background:#af3818;color:#fff}.current{outline:2px solid #e69517;outline-offset:-2px}#note{color:#a33f23;min-height:48px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">212</em><span class="title">压桥</span><span class="note">连续三拍</span></h1>
+<main><article>
+<canvas id="view" width="1220" height="496" aria-label="两片压板、摇柄、吊桥与占用区"></canvas><div id="stats"></div>
+<nav><button id="prev">前一拍</button><button id="next" class="primary">后一拍</button><button id="play">播放</button><button id="clear">清空输入</button><button id="first">第一处偏差</button></nav>
+<div id="strip"></div>
+<p>点时间格里的 0 或 1 翻转，点拍号定位。横向可滚动。A 板占 1，B 板占 2，摇柄占 4，桥区占 8，每拍写成一位十六进制。</p>
+<nav><input id="keys" maxlength="80" aria-label="输入轨迹"><button id="apply">替换轨迹</button></nav>
+</article><aside>
+<h2>配桥</h2>
+<label>候选实现<select id="mode"></select></label>
+<label>压板阈值<input id="need" type="number" min="1" max="2"></label>
+<label>连续拍数<input id="hold" type="number" min="1" max="8"></label>
+<label>宽限拍数<input id="grace" type="number" min="0" max="6"></label>
+<label>还需摇柄<input id="requiresKey" type="checkbox"></label>
+<nav><button id="commit">试此配方</button><button id="find" class="primary">找最短反例</button></nav><div role="status" id="note"></div>
+<h2>现场试压</h2>
+<nav id="live"></nav>
+<nav><button id="add">按现况加一拍</button><button id="undo">撤回</button><button id="reset">还原</button></nav>
+<nav><button id="save">导出案例</button><button id="graph">导出单拍图</button><button id="file">读案例</button><input id="src" type="file" accept=".json" hidden></nav>
+<small>变动右侧配方后先试此配方。编辑历史格会从头重算。导出保留已试的配方及整串输入，单拍图可交给 196。</small>
+</aside></main>
+<script>
+const Reed=(()=>{
+ const flags={dry:'纸已干',paid:'已结账',guard:'在防御',key:'拿到摇柄',down:'桥落下'},ints={amount:'报酬',coins:'余额',hp:'生命',impact:'冲击',plates:'压板数'}
+ const names={...flags,...ints}
+ const defaults={dry:true,paid:false,guard:false,key:true,down:false,amount:3,coins:0,hp:90,impact:24,plates:1}
+ const spec={
+  start:['开始',{}, {go:'run'}],
+  stop:['结束',{in:'run'},{}],
+  delay:['等拍',{in:'run'},{go:'run'},'ticks'],
+  branch:['判断',{in:'run',test:'bool'},{yes:'run',no:'run'}],
+  cash:['交纸结账',{in:'run',n:'num'},{go:'run'}],
+  hit:['扣除生命',{in:'run',n:'num'},{go:'run'}],
+  set:['置真',{in:'run'},{go:'run'},'flag'],
+  say:['提示',{in:'run'},{go:'run'},'text'],
+  flag:['读开关',{}, {v:'bool'},'flag'],
+  value:['读整数',{}, {v:'num'},'int'],
+  literal:['常数',{}, {v:'num'},'number'],
+  ge:['不小于',{a:'num',b:'num'},{v:'bool'}],
+  and:['两项都真',{a:'bool',b:'bool'},{v:'bool'}],
+  not:['取反',{a:'bool'},{v:'bool'}]
+ }
+ const pins={go:'继续',in:'执行',test:'条件',yes:'是',no:'否',n:'数额',v:'值',a:'甲',b:'乙'}
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),copy=o=>JSON.parse(JSON.stringify(o))
+ function check(v,msg){if(!v)throw Error(msg)}
+ function plain(o){return o&&typeof o==='object'&&!Array.isArray(o)}
+ function row(n){
+  let [title,ins,outs,t]=spec[n.op]
+  return {title,ins,outs,t,data:!('in' in ins)&&n.op!=='start'}
+ }
+ function index(g){
+  check(plain(g)&&g.schema==='reed-1'&&Array.isArray(g.nodes)&&g.nodes.length<=48&&Array.isArray(g.wires)&&g.wires.length<=128,'图格式或规模不符')
+  let by=new Map()
+  for(let n of g.nodes){
+   check(plain(n)&&typeof n.id==='string'&&/^[a-z][a-z0-9_]{0,14}$/.test(n.id)&&!by.has(n.id),'节点标识重复或非法')
+   check(typeof n.op==='string'&&own(spec,n.op),n.id+' 未知操作')
+   check(Number.isInteger(n.x)&&n.x>=0&&n.x<=3000&&Number.isInteger(n.y)&&n.y>=0&&n.y<=2000,n.id+' 位置越界')
+   let {t}=row(n),v=n.arg
+   if(t==='number'||t==='ticks')check(Number.isInteger(v)&&v>=(t==='number'?0:1)&&v<=(t==='number'?999:20),n.id+' 数值超范围')
+   else if(t==='int'||t==='flag')check(typeof v==='string'&&own(t==='int'?ints:flags,v),n.id+' 读取字段类型不符')
+   else if(t==='text')check(typeof v==='string'&&v.length>=1&&v.length<=48,n.id+' 提示文字需要 1 至 48 字符')
+   else check(v===undefined||v===null,n.id+' 多余参数')
+   by.set(n.id,n)
+  }
+  return by
+ }
+ function compile(g){
+  let by=index(g),inputs=new Map(),outputs=new Map(),exec=new Map(),data=new Map()
+  for(let k of by.keys()){exec.set(k,[]);data.set(k,[])}
+  for(let e of g.wires){
+   check(Array.isArray(e)&&e.length===4&&e.every(x=>typeof x==='string'),'连线格式不符')
+   let [a,out,b,inp]=e,u=by.get(a),v=by.get(b)
+   check(u&&v,'端点丢失 '+a+' → '+b)
+   let from=row(u).outs,to=row(v).ins
+   check(own(from,out)&&own(to,inp),'不存在的端口 '+e.join('.'))
+   let type=from[out]
+   check(type===to[inp],a+'.'+out+' 是 '+type+'，不能送到 '+b+'.'+inp+' 的 '+to[inp])
+   if(type==='run'){
+    check(!outputs.has(a+'.'+out),a+' 同一执行出口接了两条线')
+    outputs.set(a+'.'+out,b)
+    exec.get(a).push(b)
+   }else{
+    check(!inputs.has(b+'.'+inp),b+'.'+inp+' 多个数据源')
+    data.get(b).push(a)
+   }
+   inputs.set(b+'.'+inp,a)
+  }
+  let entry=g.nodes.filter(n=>n.op==='start')
+  check(entry.length===1,'必须有一个开始节点')
+  function visit(edges,roots,tag){
+   let active=[],seen=new Set()
+   function walk(k){
+    check(!active.includes(k),tag+' 出现环 '+[...active,k].join(' → '))
+    if(seen.has(k))return
+    seen.add(k);active.push(k)
+    for(let next of edges.get(k))walk(next)
+    active.pop()
+   }
+   roots.forEach(walk)
+   return seen
+  }
+  let all=[...by.keys()]
+  visit(exec,all,'执行线');visit(data,all,'数据线')
+  for(let n of g.nodes){
+   let {ins,outs}=row(n)
+   for(let p in ins)check(inputs.has(n.id+'.'+p),n.id+'.'+p+' 还没有输入')
+   for(let p in outs)if(outs[p]==='run')check(outputs.has(n.id+'.'+p),n.id+'.'+p+' 没有去处')
+  }
+  let start=entry[0].id,run=visit(exec,[start],'执行线'),used=visit(data,[...run],'数据线')
+  for(let id of all)check(used.has(id),id+' 没有参与当前流程')
+  return {g:copy(g),by:new Map(g.nodes.map(n=>[n.id,copy(n)])),inputs,outputs,start}
+ }
+ function set(vm,key,val){
+  check(own(flags,key)?typeof val==='boolean':own(ints,key)&&Number.isInteger(val)&&val>=0&&val<=999,'外部数值越界')
+  vm.vars[key]=val
+ }
+ function boot(g,vars={}){
+  let code=compile(g),vm={code,pc:code.start,vars:{...defaults},clock:0,remain:0,trail:[],log:[],last:{},suspended:''}
+  for(let k of Object.keys(vars))set(vm,k,vars[k])
+  return vm
+ }
+ function record(vm,id,msg){
+  vm.log.push({id,clock:vm.clock,msg,vars:{...vm.vars},inputs:{...vm.last},next:vm.pc})
+ }
+ function patch(vm,key,val){set(vm,key,val);vm.last={};record(vm,'外部',names[key]+' → '+val)}
+ function evalPort(vm,id,pin){
+  let k=vm.code.inputs.get(id+'.'+pin)
+  if(own(vm.last,k))return vm.last[k]
+  let n=vm.code.by.get(k),read=p=>evalPort(vm,k,p),v
+  switch(n.op){
+   case 'value':case 'flag':v=vm.vars[n.arg];break
+   case 'literal':v=n.arg;break
+   case 'not':v=!read('a');break
+   case 'ge':v=read('a')>=read('b');break
+   case 'and':v=read('a')&&read('b');break
+   default:throw Error('无效数据节点')
+  }
+  vm.last[k]=v;return v
+ }
+ function step(vm){
+  if(!vm.pc)return 'end'
+  if(vm.remain)return 'wait'
+  let {code,vars:v,pc:id}=vm,node=code.by.get(id),get=p=>evalPort(vm,id,p)
+  let pin='go',msg=spec[node.op][0],a=node.arg
+  vm.last={};vm.suspended=''
+  switch(node.op){
+   case 'start':break
+   case 'stop':pin='';break
+   case 'branch':pin=get('test')?'yes':'no';msg+=' → '+pins[pin];break
+   case 'delay':vm.remain=a;msg+=' '+a;break
+   case 'set':v[a]=true;msg+=' '+names[a];break
+   case 'say':msg=a;break
+   case 'cash':{
+    let amount=get('n')
+    if(v.paid||!v.dry)msg='结账拒绝，已付或纸湿'
+    else if(v.coins+amount>999)msg='结账拒绝，超过余额上限'
+    else{v.coins+=amount;v.paid=true;msg='结账成功 +'+amount}
+    break
+   }
+   case 'hit':{let damage=get('n');let old=v.hp;v.hp=Math.max(0,v.hp-damage);msg='减去生命 '+(old-v.hp);break}
+   default:throw Error('纯数据节点不能直接执行')
+  }
+  vm.pc=pin?code.outputs.get(id+'.'+pin):''
+  if(vm.remain)vm.suspended=id
+  vm.trail.push([id,pin,vm.pc]);record(vm,id,msg)
+  return !vm.pc?'end':vm.remain?'wait':'step'
+ }
+ function tick(vm){
+  if(!vm.remain)return false
+  vm.clock++;vm.remain--;vm.last={}
+  record(vm,vm.suspended,'推进至 '+vm.clock+'，还等 '+vm.remain)
+  if(!vm.remain)vm.suspended=''
+  return true
+ }
+ function run(vm,bp=new Set()){
+  for(let n=0;n<64;n++){
+   if(!vm.pc)return 'end'
+   if(vm.remain)return 'wait'
+   if(bp.has(vm.pc))return 'pause'
+   step(vm)
+  }
+  throw Error('执行预算耗尽')
+ }
+ function serial(g,vars,changes={}){
+  let v=boot(g,vars)
+  while(v.pc){
+   if(v.remain){tick(v);let edit=changes[v.clock]||{};for(let k in edit)patch(v,k,edit[k])}
+   else run(v)
+  }
+  return v
+ }
+ return {spec,flags,ints,names,defaults,pins,row,index,compile,boot,step,run,serial,tick,patch,copy}
+})()
+const MiniGraphs=(()=>{
+ const make=(nodes,edges)=>({schema:'reed-1',nodes:nodes.map(([id,op,x,y,arg])=>({id,op,x,y,arg})),wires:edges.map(x=>{let [a,b]=x.split(' '),[from,o='go']=a.split('.'),[to,i='in']=b.split('.');return [from,o,to,i]})})
+ return [
+  make([['start','start',12,30],['later','delay',196,30,2],['ready','branch',381,30],['post','cash',578,30],['end','stop',776,30],['dry','flag',177,222,'dry'],['fee','value',391,200,'amount'],['wet','say',578,244,'再等一会儿']],
+   ['start later','later ready','ready.yes post','ready.no wet','post end','wet end','dry.v ready.test','fee.v post.n']),
+  make([['start','start',12,33],['cast','delay',197,33,3],['check','branch',379,33],['block','say',579,33,'挡住冲击'],['harm','hit',579,229],['end','stop',775,33],['shield','flag',182,238,'guard'],['power','value',380,257,'impact']],
+   ['start cast','cast check','check.yes block','check.no harm','block end','harm end','shield.v check.test','power.v harm.n']),
+  make([['start','start',11,24],['both','branch',384,24],['lower','set',582,24,'down'],['end','stop',776,24],['clue','say',584,219,'先找摇柄并压住两块板'],['items','and',204,191],['key','flag',11,167,'key'],['test','ge',211,350],['plates','value',10,306,'plates'],['need','literal',10,444,2]],
+   ['start both','both.yes lower','both.no clue','lower end','clue end','items.v both.test','key.v items.a','test.v items.b','plates.v test.a','need.v test.b'])
+ ]
+})()
+if(typeof module!=='undefined')module.exports={Reed,MiniGraphs}
+const GearBridge=(()=>{
+ const defaultCfg={type:'bridge-2',need:2,hold:3,grace:2,requiresKey:true}
+ const modes={later:'只锁起点',edges:'只查两头',rush:'连续但忽略占用',fixed:'连续并保护占用'}
+ function config(o=defaultCfg){
+  if(!o||typeof o!=='object'||Array.isArray(o)||o.type!=='bridge-2')throw Error('只接受 bridge-2 配方')
+  for(let k of Object.keys(o))if(!Object.hasOwn(defaultCfg,k))throw Error('未知字段 '+k)
+  for(let [k,n,m] of [['need',1,2],['hold',1,8],['grace',0,6]])if(!Number.isInteger(o[k])||o[k]<n||o[k]>m)throw Error(k+' 应在 '+n+' 至 '+m+' 之间且为整数')
+  if(typeof o.requiresKey!=='boolean')throw Error('requiresKey 须为布尔')
+  return {...o}
+ }
+ function graph(o=defaultCfg){
+  let g=Reed.copy(MiniGraphs[2])
+  g.nodes.find(n=>n.id==='need').arg=o.need
+  if(!o.requiresKey){
+   g.nodes=g.nodes.filter(n=>!['key','items'].includes(n.id));g.wires=g.wires.filter(e=>e[0]!=='key'&&e[0]!=='items'&&e[2]!=='items')
+   g.wires.push(['test','v','both','test'])
+  }
+  g.nodes.find(n=>n.id==='clue').arg='需要 '+o.need+' 块板'+(o.requiresKey?'和摇柄':'')
+  Reed.compile(g);return g
+ }
+ function truth(c){
+  let g=graph(c)
+  return Array.from({length:8},(_,i)=>Reed.serial(g,{key:!!(i&4),plates:(i&1)+((i&2)>>1)}).vars.down)
+ }
+ const parse=s=>{
+  if(typeof s!=='string'||!/^[0-9a-fA-F]{0,80}$/.test(s))throw Error('轨迹限 80 拍十六进制')
+  return Array.from(s,x=>parseInt(x,16))
+ }
+ const initial=()=>({charge:0,left:0,down:false})
+ function update(o,m,h,ready,occupied){
+  let next={...h},note='等待'
+  if(!h.down){
+   let coast=(m==='later'||m==='edges')&&h.charge>0
+   next.charge=ready||coast?h.charge+1:0
+   if(next.charge===o.hold){
+    if(ready||m==='later'){next.down=true;next.left=o.grace;note='落桥'}
+    else note='到点未满足'
+    next.charge=0
+   }else if(next.charge)note=ready?'蓄力':'错误续计'
+   else if(h.charge)note='清空蓄力'
+  }else if(ready){next.left=o.grace;note='续保'}
+  else if(h.left>0){next.left--;note='宽限'}
+  else if(occupied&&m!=='rush')note='等待净空'
+  else {next.down=false;note='抬桥'}
+  return {next,note}
+ }
+ function reference(c,h,on,occupied){
+  let window=(h.window+(on?'1':'0')).slice(-c.hold)
+  if(!h.down)return {window,down:window==='1'.repeat(c.hold),lost:0}
+  let lost=on?0:Math.min(c.grace+1,h.lost+1)
+  return {window,down:lost<=c.grace||occupied,lost}
+ }
+ const spec0=()=>({window:'',down:false,lost:0})
+ function direct(c,i){return (!c.requiresKey||!!(i&4))&&(Number(!!(i&1))+Number(!!(i&2))>=c.need)}
+ function run(cfg=defaultCfg,mode='fixed',sequence='7077770080'){
+  let c=config(cfg),list=parse(sequence)
+  if(!Object.hasOwn(modes,mode))throw Error('未知版本')
+  let table=truth(c),h=initial(),z=spec0(),steps=[]
+  for(let i of list){
+   let occupied=!!(i&8),on=table[i&7]
+   let {next,note}=update(c,mode,h,on,occupied)
+   z=reference(c,z,direct(c,i),occupied)
+   steps.push({beat:steps.length+1,input:i,on,occupied,note,...next,expected:z.down,match:next.down===z.down})
+   h=next
+  }
+  return {cfg:c,mode,sequence,steps,first:steps.find(x=>!x.match)?.beat??null}
+ }
+ function search(cfg=defaultCfg,mode='fixed'){
+   let c=config(cfg),table=truth(c)
+   if(!Object.hasOwn(modes,mode))throw Error('未知版本')
+   let seen=new Set(),q=[]
+   function push(h,z,s){
+    let key=[h.charge,h.left,+h.down,z.window,+z.down,z.lost].join(',')
+    if(!seen.has(key)){seen.add(key);q.push({h,z,s})}
+   }
+   push(initial(),spec0(),'')
+   let tested=0
+   for(let n=0;n<q.length;n++){
+    let {h,z,s}=q[n]
+    for(let i=0;i<16;i++){
+      tested++
+      let {next}=update(c,mode,h,table[i&7],!!(i&8)),want=reference(c,z,direct(c,i),!!(i&8)),p=s+i.toString(16).toUpperCase()
+      if(next.down!==want.down)return {sample:p,visited:seen.size,tested,beat:p.length}
+      push(next,want,p)
+    }
+   }
+   return {sample:null,visited:seen.size,tested}
+ }
+ function read(d){
+  if(!d||d.schema!=='case-1'||!d.cfg||typeof d.mode!=='string'||typeof d.sequence!=='string')throw Error('不是 case-1')
+  return run(d.cfg,d.mode,d.sequence)
+ }
+ function pack({cfg,mode,sequence}){return {schema:'case-1',cfg,mode,sequence}}
+ return {defaultCfg,modes,config,graph,truth,parse,initial,update,reference,direct,run,search,read,pack}
+})()
+if(typeof module!=='undefined')module.exports=GearBridge
+function bridgeArt(canvas,s,c){
+ let g=canvas.getContext('2d')
+ g.save();g.setTransform(2,0,0,2,0,0)
+ function box(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+ function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,6.284);g.fill()}
+ function line(a,b,c,d,w,col){g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+ function txt(t,x,y,c='#feefc5',size=14){g.font='bold '+size+'px Microsoft YaHei';g.fillStyle=c;g.fillText(t,x,y)}
+ let sky=g.createLinearGradient(0,0,0,248);sky.addColorStop(0,'#1c3c4d');sky.addColorStop(.66,'#de9872');sky.addColorStop(1,'#5c7384')
+ box(0,0,610,248,sky);dot(482,74,36,'#ffda93')
+ for(let j=0;j<2;j++)for(let i=0;i<610;i++){
+   let b=99+j*23+Math.cos(i*.031+j*.4)*20+Math.sin(i*.087)*9
+   box(i,b,1,200,j?'#446267':'#637375')
+ }
+ box(0,179,610,69,'#286375')
+ for(let i=1;i<74;i++)box(244+320*((.5+.5*Math.sin(i*i*.42))),181+(i*53)%67,9+12*Math.sin(i),1,i%4?'#548483':'#d8b578')
+ for(let [x,w] of [[0,279],[515,104]]){
+  box(x,153,w,100,'#1a3441')
+  for(let y=164;y<248;y+=24)for(let a=x;a<x+w-4;a+=38)box(a,y,Math.min(36,w-a),20,'#304955')
+  box(x,145,w,15,'#6b4730');box(x,145,w,3,'#e9b07b')
+ }
+ for(let i=0;i<2;i++){
+   let a=26+69*i,on=!!(s.input&(1<<i)),y=on?140:130
+   box(a,y,54,145-y,on?'#efbe56':'#6f4b35');box(a,y-2,54,4,on?'#ffea98':'#d5aa78')
+   txt(i?'B':'A',a+21,120,on?'#ffe080':'#152d34',18)
+ }
+ let key=!!(s.input&4)
+ box(194,110,35,35,'#815239');box(198,114,26,23,'#352925');dot(211,126,6,'#df9949')
+ if(key){line(211,126,226,99,6,'#f2c076');line(226,98,243,98,8,'#732e20')}
+ for(let x of [263,529]){
+  box(x,32,10,113,'#492c27');box(x-6,48,22,7,'#a26236');box(x+4,29,3,116,'#a76535');dot(x+5,28,8,'#edac68')
+ }
+ let angle=s.down?0:-.49
+ line(268,44,276+236*Math.cos(angle),147+236*Math.sin(angle),2,'#422929')
+ g.save();g.translate(276,147);g.rotate(angle)
+ for(let j=0;j<20;j++){box(j*12,-3,11,12,j%2?'#cc884d':'#dc9c58');box(j*12,10,12,4,'#552f28')}
+ g.restore();dot(276,150,11,'#3d2924');dot(276,150,6,'#e7a350')
+ if(s.occupied){
+   let x=s.down?427:549
+   line(x-6,142,x,118,5,'#24383d');line(x+6,142,x,118,5,'#24383d');box(x-8,102,16,25,'#cc4230');dot(x,96,8,'#ffc888');box(x-13,87,26,6,'#2d312c')
+ }
+ for(let i=0;i<c.hold;i++)box(19+i*25,39,19,8,i<s.charge||s.down?'#f4ca74':'#39616a')
+ txt(s.down?'已落桥 · 蓄力归零':'蓄力 '+s.charge+' / '+c.hold,18,28)
+ txt((s.down?'已落':'抬起')+'　宽限 '+s.left,21,205);txt(s.occupied?'桥区有人':'桥区空',21,229)
+ txt('第 '+s.beat+' 拍　'+s.note,315,218,s.match?'#fce9bb':'#fff2e4',16)
+ if(!s.match){box(299,227,213,4,'#f3634a');txt('不符',558,219,'#fff1da')}
+ g.restore()
+}
+const $=id=>document.getElementById(id),G=GearBridge
+const names=['A 板','B 板','摇柄','桥区']
+let data,now=0,history212=[],job
+for(let [m,n] of Object.entries(G.modes))$('mode').add(new Option(n,m))
+for(let k in names)$('live').insertAdjacentHTML('beforeend','<label><input type="checkbox" id="e'+k+'" '+(k<3?'checked':'')+'>'+names[k]+'</label>')
+const note=t=>$('note').textContent=t
+function stop(){clearInterval(job);job=null;$('play').textContent='播放'}
+function jump(n){
+ now=Math.max(0,Math.min(data.steps.length,n))
+ let s=data.steps[now-1]||{input:0,beat:0,note:'起始',match:true,...G.initial()}
+ bridgeArt($('view'),s,data.cfg)
+ $('stats').textContent='已试 '+G.modes[data.mode]+' · '+data.cfg.need+' 板'+(data.cfg.requiresKey?'和摇柄':'')+' 连续 '+data.cfg.hold+' 拍，宽限 '+data.cfg.grace+' 拍。'+(data.first?'首次偏差在第 '+data.first+' 拍。':'此串输出与规约相符。')
+ for(let x of $('strip').querySelectorAll('td'))x.classList.toggle('current',+x.dataset.t===now)
+ let cell=$('strip').querySelector('td.current')
+ if(cell){let d=$('strip');if(cell.offsetLeft-d.scrollLeft<80||cell.offsetLeft+40>d.scrollLeft+d.clientWidth)d.scrollLeft=cell.offsetLeft-90}
+}
+function draw(n){
+ let rows=['拍号',...names,'满足','应落','实际']
+ let html='<table>'
+ for(let j=0;j<8;j++){
+ html+='<tr><th>'+rows[j]+'</th>'
+ for(let s of data.steps){
+  let txt=j===0?s.beat:j<5?Number(!!(s.input&1<<(j-1))):Number([s.on,s.expected,s.down][j-5])
+  html+='<td data-t="'+s.beat+'" class="'+(j===7&&!s.match?'bad':j&&txt?'lit':'')+'">'+(j<5?'<button data-i="'+j+'" aria-label="'+rows[j]+'第'+s.beat+'拍 '+txt+'">'+txt+'</button>':txt)+'</td>'
+ }
+ html+='</tr>'
+ }
+ $('strip').innerHTML=html+'</table>';$('keys').value=data.sequence
+ for(let k of ['need','hold','grace'])$(k).value=data.cfg[k]
+ $('requiresKey').checked=data.cfg.requiresKey;$('mode').value=data.mode
+ $('undo').disabled=!history212.length
+ jump(n)
+}
+function commit(d,n,log=true){
+ stop();if(log&&data){history212.push([G.pack(data),now]);if(history212.length>30)history212.shift()}
+ data=d;draw(n);note('已按完整输入重新演算。')
+}
+function fromForm(){
+ let c={type:'bridge-2',requiresKey:$('requiresKey').checked}
+ for(let k of ['need','hold','grace'])c[k]=$(k).valueAsNumber
+ return G.config(c)
+}
+function safe(f){try{f()}catch(e){note('未应用。'+e.message)}}
+function replace(seq,n){safe(()=>commit(G.run(data.cfg,data.mode,seq),n))}
+$('strip').onclick=e=>{
+ let k=e.target.closest('td');if(!k)return
+ stop()
+ let n=+k.dataset.t,j=+e.target.dataset.i
+ if(j>0){let a=G.parse(data.sequence);a[n-1]^=1<<(j-1);replace(a.map(t=>t.toString(16)).join('').toUpperCase(),n)}
+ else jump(n)
+}
+$('prev').onclick=()=>{stop();jump(now-1)}
+$('next').onclick=()=>{stop();jump(now+1)}
+$('first').onclick=()=>{stop();if(data.first)jump(data.first);else note('当前输入未见偏差。')}
+$('play').onclick=()=>{
+ if(job){stop();return}
+ if(!data.steps.length)return
+ if(now===data.steps.length)jump(0)
+ $('play').textContent='停住'
+ job=setInterval(()=>{jump(now+1);if(now===data.steps.length)stop()},540)
+}
+$('apply').onclick=()=>replace($('keys').value,0)
+$('clear').onclick=()=>replace('',0)
+$('add').onclick=()=>{
+ let t=0;for(let i=0;i<4;i++)if($('e'+i).checked)t+=1<<i
+ replace(data.sequence+t.toString(16).toUpperCase(),data.sequence.length+1)
+}
+$('commit').onclick=()=>safe(()=>commit(G.run(fromForm(),$('mode').value,data.sequence),now))
+$('find').onclick=()=>safe(()=>{
+ let c=fromForm(),mode=$('mode').value,r=G.search(c,mode)
+ commit(G.run(c,mode,r.sample||data.sequence),r.beat??now)
+ note(r.sample?'最短反例 '+r.sample+'。比较到第 '+r.beat+' 拍出现差异。':'已核对 '+r.visited+' 个联合状态，'+r.tested+' 条转移。未发现桥位差异。')
+})
+$('undo').onclick=()=>{let [d,n]=history212.pop();commit(G.read(d),n,false)}
+$('reset').onclick=()=>commit(G.run(),5)
+function download(file,d){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('graph').onclick=()=>download('Gate.json',G.graph(data.cfg));$('save').onclick=()=>download('压板.json',G.pack(data))
+$('file').onclick=()=>$('src').click()
+$('src').onchange=async e=>{let f=e.target.files[0];e.target.value=''
+ if(!f||f.size>50000){note('文件为空或超过限制');return}
+ let text=await f.text();safe(()=>commit(G.read(JSON.parse(text)),0))}
+commit(G.run(),5,false)
+</script></html>
