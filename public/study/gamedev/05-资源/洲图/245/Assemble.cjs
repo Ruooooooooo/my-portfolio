@@ -1,0 +1,13 @@
+// 放在旧钟新渡.html 旁边。默认输出到 Local-River.html。
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').trim()
+let html=read('旧钟新渡.html')
+let core=read('Rules.cjs'),cut=read('All-Edges.json')
+core=core.replace(/^const Cuts=.+$/m,()=>('const Cuts='+cut))
+let source=[core,read('Display.js'),read('Interface.js')].join('\n')
+new Function(source)
+let k=html.indexOf('<script>'),j=html.lastIndexOf('</script>')
+assert(k>0&&j>k)
+const local=html.slice(0,k+8)+'\n'+source+'\n'+html.slice(j)
+fs.writeFileSync(path.join(__dirname,'Local-River.html'),local)
+console.log('Local-River.html',local.length)

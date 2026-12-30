@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>轮试　·　从一句简历到三次追问</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#clock{font:bold 32px Georgia;color:#ffd989}label{display:block;font-size:14px;margin:9px 0}#bench label{display:flex;align-items:center}textarea{display:block;width:100%;font:15px/1.4 system-ui;background:#fffdf9;border:1px solid #a3b6b8;padding:8px;color:#183337;resize:vertical}textarea[readonly]{color:#566164;background:#e6e5dc}#read{background:#faf8ec;border:1px solid #889997;cursor:pointer;border-radius:4px;padding:6px 10px}#mark input{margin-right:8px}#goal{font-size:13px}#cue{border-left:4px solid #b14216;padding:5px 12px;font-size:18px;font-weight:bold}#prompt{font-size:18px;padding:11px;background:#e2ece7}#key:not(:empty){padding:13px;background:#fae4b9}#list{font:14px/1.7 monospace;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}#msg{color:#974111}#count{font-size:14px;color:#304b50}aside{position:sticky;top:10px;align-self:start}#chart{background:#112f39}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">220</em><span class="title">轮试</span><span class="note">从一句简历到三次追问</span></h1>
+<main><article>
+<nav><select id="job" aria-label="方向"></select><span id="goal"></span></nav>
+<section id="cue"></section>
+<label>目标岗位的一项实际要求与出处<textarea id="target" rows="2" maxlength="8000" placeholder="写自己的核对记录，不粘贴非公开材料"></textarea></label>
+<label>一条可以被追问的简历句<textarea id="resume" rows="2" maxlength="8000" placeholder="做了什么，证据，边界"></textarea></label>
+<nav id="steps"></nav><div id="prompt"></div>
+<section id="bench"><small>练习用合成总帧时，单位 ms。P95 不高于每帧 1000 / 60 ms 才满足本题门槛。按最近秩，不做插值。</small><div id="list"></div><canvas width="1200" height="350" id="chart"></canvas><label>换一个目标检查（只改图，不改原题）<select id="fps"><option>60</option><option>45</option><option>90</option></select></label></section>
+<label>首次作答　/　上机可写可复现输入与证据所在位置<textarea id="own" rows="5" maxlength="8000"></textarea></label>
+<div id="key"></div><label>修订与复盘<textarea id="supplement" rows="3" maxlength="8000"></textarea></label>
+</article><aside><div id="stats"><span id="clock"></span><div id="stage"></div></div>
+<nav><button id="timer" class="primary">开始</button><button id="answer">封存后看参考</button></nav>
+<small>建议时长用于练习。超过也能作答。切换岗位、切题、导出会暂停。揭示参考后首答只读，可以继续补充。请自行保存，关闭页不会自动留档。</small>
+<h3>按材料自查</h3><section id="mark"></section><p id="count"></p>
+<nav><button id="save">存十岗练习</button><label id="read">读记录<input type="file" accept=".json" hidden id="local"></label><button id="ai">导出本岗辅导稿</button><button id="clear">重做这一题</button></nav>
+<div id="msg" role="alert"></div><small>本页没有评分模型或联网服务。自查标记不能验证操作或录用可能。若要交给别的 AI，请先去掉姓名、联系信息、内部题目和路径等不宜分享的内容。</small>
+</aside></main>
+<script>
+const Interview=(()=>{
+ const pool=[["渲染技术美术","209","让有版画线条的世界在移动时保持可读，向画师开放强度，解释成本。","面试记录有 A、B 两段同轨迹各 20 帧的总帧时，见下方试验。按 60 帧目标手算均值、最近秩 P95 和超时帧数，先写你的发布意见。","A 为 12.4、16、0。B 为 11.7、23、2。两组都来自合成练习。B 过不了本题 P95 门槛，不能凭这些数定位到某条 Shader。","打开第 209 章，保存院心底图、点采样和双轴积分。让画师区分风格作用与过滤作用，各给一个可重复的操作。","三张图标相机和参数。用底图比风格，比较过滤时保留同一风格，录相同运动再判断闪烁，另看 GPU 表。","同事要求今天全平台开最高档。只有笔记本数据，你能承诺什么？","展示该机该分辨率的实测及缓存条件，明确不能推断移动端。给开关、回退门槛、先测的高风险机型和复取镜头。"],["交互设计","210","旧交易状态与下一步去处要一起可见。任务失败时也能用键盘恢复。","入账后断线，重新打开只显示“网络失败”。画出未发出、已发出结果未知、已确认到账三条路径。","分开本地意图与权威结果。未发出可提交，未知查回执或同号重试，已到账给去向。写焦点落点与重复点击行为。","第 210 章设为入账后掉线，任选两条恢复路线。导出命令和回执。把寄存入口的说明改短，画窄屏布局。","对齐同一交易与断点。看每条路线的实际到账次数、动作和焦点。窄屏须看见袋内与寄存两笔，金额和单位不脱离。","某版命令更少，是否已证明更容易？","给出真人任务成功口径、首次找回时间、理解金额的复述，交换版本顺序。命令数只属于指定路线。"],["地编","211","保持生活细节，同时保住店铺灯窗与货车通行。","两组布架都有清楚的入口照。你还需要三个怎样的机位或数据才能做决定？","低眼位看布脚，转角看灯窗，车线沿路检查净空。指出单帧可见和实际通行属于不同测试。","在 211 章把布架从挡灯处移开，保留一张货车能过但灯窗被挡的反例，交修改前后坐标。","锁相机后看标签遮挡和车线，移动时不能改两套机位作弊。找不到反例应提供搜索范围与结果。","为什么不直接删掉这两匹布？","说明场景如何交代染坊职业。提出降低悬挂高度、缩窄单匹或改朝向，并以同样通行与构图条件比较。"],["技术策划","212","设计两块板同时压住并摇柄三拍放桥，离开后留两拍，有人时不得收桥。","A、B、摇柄、桥区依次为 1、2、4、8。707 与 777008 分别击穿什么错误？","707 击穿只查头尾。777008 第三拍放桥，四五拍用完宽限，第六拍有占用仍应保持。","第 212 章分别抓两种偏差的首拍，导出修正图，拿 7778880 再验一次。","第五拍结束宽限为零。第六拍仍有人须保留，第七拍空桥可抬。交真值、图、轨迹和重放结果。","玩家能在第六拍凭空进桥区吗？","区分组合穷举和运动可达性。保留最短逻辑反例，再把从第四拍连续占用的路径放到场景里复验。"],["关卡策划","213","保留影子换位和珍珠支线，避免正常玩法中永远无法交灯。","房间有 11 个危险格，每格通常有 2 种持灯状态和 2 种珍珠状态。珍珠格强制拾取。算危险状态数。","10×4+2＝42。格数、状态数和受困人数不同。说明影子位置在该范围内已固定。","在 213 章复现初稿困局。最多改一个格，证明两条目标路线仍可达并复查不可恢复状态。","可把回板 B 放到 (17,4)，给无路数、只交主灯和双目标路径。初稿只找到通关路径不够。","有人喜欢冒险，为什么不留一个可重启的陷阱？","说明受困前兆、显性成本、重置范围与保存点。把有意可恢复失败和无提示死局分开，并提出试玩问题。"],["灯光美术","214","断电后保持方位，备用灯引导手轮，不能抹掉暗场。","入口候选最亮，为什么还要用一个不参加筛选的机位？给出一项无法由亮度证明的结论。","入口最亮可能因曝光或墙面反光。用看窗机位找裁切与高光干扰。不做注视或操作测试就不能证明玩家找到了轮子。","运行 214 章四机位筛选，保留一个数值通过但构图不佳的画面。交断电、候选、另一个机位三图。","给筛选分辨率与范围、候选灯位和曝光。同机位看差异，再换机位挑刺，区分模型遮挡与光照不足。","程序希望把光柱采样砍成四分之一，你要什么？","同轨迹分档计时和并排动态画面，标出漏光、条带、抖动与低档替代方案。无数据不承诺成比例提速。"],["游戏特效","215","火花碰轮后发光，主次清楚，手机低档有替代。","两个圆光斑各多 4 个三角形。独立顶点每个 10 个 float。多传多少字节？这会证明更慢吗？","2×4×3×10×4＝960 字节。几何覆盖与有效片元、处理器瓶颈不同，要测目标设备。","第 215 章同机位 F35，比较减光和收紧网格，给轮廓、几何层数、视频及替代参数。","亮度与覆盖要分开对照。过箱镜头收紧后少 30,223 层·像素，代价与适用范围要同列。","显示 F30 后直接 F34，F32 事件怎么办？","推进区间跨过 F32 发一次，重复显示不再发。拖动预览与正式结算分开，视觉补到正确年龄。"],["客户端开发","216","连锁传火需要可复现。两套实现的选择不同，如何确认谁符合需求？","前进四跳，每跳取最近。给一个有路却走不到的图，再写最少跳且平局编号小的选择法。","从 0 通向近端死路 1 和稍远但连终点的 2。反向广度优先求距，沿能递减距离且可达的最小编号邻点走。无向图或明确反边。","第 216 章全灯与隔离 2、5、7 各看一次。记录第一帧分歧、目标、剩余跳数和终局。","全灯第一跳到 1，F32 选下一跳时两者分去 2、4。隔离后重查平局规则，区分决定与到达。","C++ 和 C# 完全一致，可以删测试吗？","共享理解会共享错误。保留独立路径枚举、小图边界、帧间开关和同帧命令时序。"],["战斗策划","217","守在桥上的人能读招反打，愿意退的人也有活路。","闪年龄 3 到 12 无敌。钩 F42 到 44，锚 F46 到 49。找全部共同单闪，最早把锚延到何时能消除它们？","F37～39。锚持续 4 格，安全起点为落锚帧减 9，升到 F49 才晚于 F39。","第 217 章让锚 F50 才落，找出两条分支都安全而且能削壳的相同输入。","钩长 365 下 0J 18-29< 30K，退 12 步到 275，枪尖打到，钩打不到，两边都削 6。","美术说新做的抬手动画白费了，必须封掉这个解。","说明关卡教学目标。可保留长枪站位奖励，或另设明显长钩敌人。检测提示起点、反应时间、动画和判定同步。"],["系统策划","218","满桥老号也可参与节日，不清空成长，不重复发灯。","满桥玩家剩 2 票、0 钉，两次协修每次 8 票 4 钉，两胜各给 6 票 6 钉。差多少，向哪个岗位提什么改动？","有 14 票 12 钉，差 2 票。可与经济同学讨论降至 7 票，或与活动策划讨论多一次胜局。不能靠增加钉弥补。","第 218 章对照旧桥追认与协修，给两套配置、开幕状态、最低成本和一次关闭后重试。","默认两种均 177 可达，所选路径耗 575 与 1,770 票。区分 WRXR 与 WXR。不能当作实际玩家分布。","如果活动运营临时想把旧档切到新价目怎么办？","保存版本和已付款凭据，副本差异检查，已承诺权益不重复扣，列补偿条件和回滚门槛。"]]
+ const samples=[
+ [12,12,12,12,12,12,16,12,12,12,12,12,12,12,12,12,12,16,12,12],
+ [10,10,10,10,10,10,23,10,10,10,10,10,10,10,10,10,10,31,10,10]
+ ]
+ const specs=[['笔试',8],['上机',35],['答辩',5]]
+ const criteria=['说清自己的贡献与约束','证据可复放，给了条件','考虑过失败或替代方案','结论没有越过数据']
+ function stats(raw,hz=60){
+  let a=raw.slice().sort((a,b)=>a-b)
+  if(!a.length||a.some(x=>!Number.isFinite(x)||x<=0))throw Error('帧时必须为正')
+  return {mean:a.reduce((s,x)=>s+x,0)/a.length,p95:a[Math.ceil(.95*a.length)-1],bad:a.filter(x=>x*hz>1000).length}
+ }
+ function blank(){
+  return {format:'mock-220-v1',entries:pool.map(()=>({target:'',resume:'',notes:specs.map(()=>({own:'',supplement:'',checked:[false,false,false,false],ref:false,ms:0}))}))}
+ }
+ function load(x){
+  if(x?.format!=='mock-220-v1'||!Array.isArray(x.entries)||x.entries.length!==pool.length)throw Error('需要本页导出的练习记录')
+  let good=z=>typeof z==='string'&&z.length<=8000
+  for(let r of x.entries){
+   if(!good(r.target)||!good(r.resume)||!Array.isArray(r.notes)||r.notes.length!==3)throw Error('核对岗位和记录')
+   for(let k of r.notes)if(!good(k.own)||!good(k.supplement)||typeof k.ref!=='boolean'||!Number.isFinite(k.ms)||k.ms<0||!Array.isArray(k.checked)||k.checked.length!==4||k.checked.some(z=>typeof z!=='boolean'))throw Error('分段记录不完整')
+  }
+  return x
+ }
+ function ask(x,i){
+  let q=pool[i],r=x.entries[i]
+  let m='请扮演'+q[0]+'面试官。以下是练习材料，不是正式招聘结果。不要替我编经历。把证据无法支持的地方挑出来，一次只问一个问题，先等我答。根据补充证据调整判断。最后给一个两小时内能验证的返工任务。没有附件的地方只评表达，不声称看过作品。\n练习需求　'+q[2]+'\n我的目标　'+r.target+'\n简历句　'+r.resume
+  for(let [j,k] of r.notes.entries()){
+   m+='\n\n'+specs[j][0]+'　'+q[j*2+3]+'\n已计用时 '+Math.round(k.ms/1000)+' 秒　'+(k.ref?'已揭示参考':'未揭示参考')+'\n首次回答　'+k.own+'\n复盘　'+k.supplement+'\n自查勾选　'+criteria.filter((a,i)=>k.checked[i]).join('、')
+  }
+  return m
+ }
+ return {pool,samples,specs,criteria,stats,ask,load,blank}
+})()
+if(typeof module!=='undefined')module.exports=Interview
+const I=Interview,$=k=>document.getElementById(k)
+let data=I.blank(),index=0,section=0,begin=null,changed=false
+const rec=()=>data.entries[index],task=()=>rec().notes[section]
+I.pool.forEach(([k],i)=>$('job').add(new Option(k,i)))
+I.specs.forEach(([k,v],i)=>{
+ let b=document.createElement('button');b.textContent=k+' '+v+' 分';b.onclick=()=>{pause();section=i;render()};$('steps').append(b)
+})
+I.criteria.forEach((title,i)=>{
+ let a=document.createElement('label'),v=document.createElement('input');v.type='checkbox'
+ a.append(v,document.createTextNode(title));$('mark').append(a)
+ v.onchange=()=>{task().checked[i]=v.checked;changed=true;count()}
+})
+function count(){
+ let n=task().checked.filter(Boolean).length
+ $('count').textContent=n+' / 4 项自查　·　已封存 '+rec().notes.filter(k=>k.ref).length+' / 3 题'
+}
+function show(){
+ let k=task(),now=k.ms+(begin===null?0:performance.now()-begin),sec=Math.floor(now/1000)
+ $('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+' : '+String(sec%60).padStart(2,'0')
+ let [s,v]=I.specs[section]
+ $('stage').textContent=s+'　建议 '+v+' 分钟　'+(k.ref?'已封存':sec>=v*60?'已到建议时间':begin===null?'未计时 / 暂停':'计时中')
+ $('timer').textContent=begin===null?(k.ms?'继续':'开始'):'暂停'
+}
+function pause(){if(begin!==null){task().ms+=performance.now()-begin;begin=null;changed=true}show()}
+function note(s=''){$('msg').textContent=s}
+function draw(){
+ let g=$('chart').getContext('2d'),limit=1000/(+$('fps').value)
+ g.setTransform(2,0,0,2,0,0);g.fillStyle='#112f39';g.fillRect(0,0,600,175)
+ let y=t=>142-4*t
+ g.font='13px system-ui'
+ for(let [i,a] of I.samples.entries())for(let [j,t] of a.entries()){
+   let x=29+j*28+10*i
+   g.fillStyle=i?'#fc9d66':'#81d2bf';g.fillRect(x,y(t),9,4*t)
+   if(!i){g.fillStyle='#f4e5cc';g.fillText(j+1,x,161)}
+ }
+ g.fillStyle='#fbd962';g.fillRect(10,y(limit),580,1);g.fillText('目标 '+limit.toFixed(2)+' ms',11,y(limit)-4)
+ g.fillStyle='#81d2bf';g.fillText('A',30,25);g.fillStyle='#fc9d66';g.fillText('B',55,25)
+ if(task().ref){let a=I.samples.map(q=>I.stats(q,+$('fps').value));g.fillStyle='white';g.fillText('超时　A '+a[0].bad+'　B '+a[1].bad,98,25)}
+}
+$('fps').onchange=draw
+$('list').textContent=I.samples.map((q,i)=>(i?'B':'A')+'  '+q.join(' ')).join('\n')
+for(let k of ['target','resume','own','supplement'])$(k).oninput=()=>{let v=k==='target'||k==='resume'?rec():task();if(k==='own'&&v.ref)return;v[k]=$(k).value;changed=true;note()}
+function render(){
+ let k=task(),q=I.pool[index]
+ $('job').value=index;$('cue').textContent=q[2];$('goal').textContent='配套第 '+q[1]+' 章　/　自编练习'
+ for(let s of ['target','resume'])$(s).value=rec()[s]
+ for(let s of ['own','supplement'])$(s).value=k[s]
+ $('own').readOnly=k.ref;$('answer').disabled=$('timer').disabled=k.ref
+ $('prompt').textContent=q[3+section*2];$('key').textContent=k.ref?'复核方向　'+q[4+section*2]:''
+ $('bench').hidden=index!==0||section!==0
+ Array.from($('steps').children).forEach((b,i)=>b.className=i===section?'primary':'')
+ $('mark').querySelectorAll('input').forEach((v,i)=>v.checked=k.checked[i]);draw();show();count();note()
+}
+$('job').onchange=e=>{pause();index=+e.target.value;section=0;render()}
+$('timer').onclick=()=>{if(begin===null)begin=performance.now();else pause();show()}
+$('answer').onclick=()=>{if(!task().own.trim()){note('先写下你目前能确认的部分。卡住时，写明缺哪条证据。');return}pause();task().ref=true;changed=true;render()}
+$('clear').onclick=()=>{pause();if(!confirm('清除本题的回答、修订与计时？'))return;rec().notes[section]=I.blank().entries[0].notes[0];changed=true;render()}
+function download(name,txt,type){
+ let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([txt],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)
+}
+$('save').onclick=()=>{pause();download('Mock220.json',JSON.stringify(data,null,2),'application/json');changed=false;note('已请求下载本页十岗记录。请检查下载文件。')}
+$('ai').onclick=()=>{pause();download('Review-'+I.pool[index][1]+'.txt',I.ask(data,index),'text/plain;charset=utf-8');note('只含当前方向，附件需另核对。')}
+$('local').onchange=async e=>{
+ let f=e.target.files[0];e.target.value=''
+ if(!f)return
+ pause()
+ try{
+  if(f.size>6000000)throw Error('文件过大')
+  let q=I.load(JSON.parse(await f.text()))
+  if(changed&&!confirm('有未保存改动。确认用文件替换本页记录？'))return
+  data=q;changed=false;render()
+ }catch(e){note('未替换　'+e.message)}
+}
+setInterval(show,240);render()
+</script></html>

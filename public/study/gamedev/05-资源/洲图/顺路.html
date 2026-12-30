@@ -1,0 +1,675 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>顺路　·　你愿意绕多远</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+main{grid-template-columns:minmax(0,2.1fr) minmax(332px,1fr)}article,aside{min-width:0}body{max-width:1360px}#examples button.on{background:#105a62;color:white}nav label{display:flex;margin:0}nav input{width:53px;font-size:15px}button,select{font-size:14px}h2{font:700 21px serif;margin:14px 0 4px}#price,#stats,#ledger,#tip{white-space:pre-wrap;padding:11px}#price{background:#f1e6c5}#tip{color:#944223;min-height:50px}#ledger{background:#e2e7d5;min-height:78px}#matrix{font-size:14px}#matrix div{border-top:1px solid #c0c8bd;padding:6px 0}#time,#map{cursor:crosshair}summary{cursor:pointer;font-weight:600;padding:9px 0}button:disabled{opacity:.5}@media(max-width:830px){main{grid-template-columns:minmax(0,1fr)}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="" data-study="chart"><h1><em class="no">242</em><span class="title">顺路</span><span class="note">你愿意绕多远</span></h1>
+<nav id="examples"></nav>
+<main><article>
+<nav><select id="way" aria-label="旅程"><option>ACF</option><option selected>ABCF</option><option>ABDECF</option></select>
+<select id="tide" aria-label="潮水"><option value="0">低水</option><option value="1">高水</option></select>
+<select id="which" aria-label="兴趣点"></select>
+<select id="pen" aria-label="点图"><option>图上选点</option><option>图上挪动当前点</option></select></nav>
+<canvas id="map" width="1500" height="1161" aria-label="兴趣点与旅行路线"></canvas>
+<canvas id="time" width="1500" height="548" aria-label="每处可顺路游玩的区间，点击定位"></canvas>
+<label>主路第几步<output id="tick"></output><input type="range" id="seek" min="0" value="0" max="1"></label>
+<nav><button id="cheap">去最省时处</button><button id="long">去最长空段</button><button id="next">下一步</button><button id="stop" class="primary">去玩再回</button><button id="back">撤回一步</button></nav>
+<div id="ledger"></div>
+</article><aside>
+<div id="stats"></div>
+<label>单次离开上限<output id="per"></output><input id="win" type="range" min="8" max="60" step="1" value="24"></label>
+<label>全程额外预算<output id="totalCap"></output><input id="cap" type="range" min="10" max="120" step="5" value="60"></label>
+<h2 id="poi"></h2><p id="face"></p>
+<div id="price"></div><nav><label>东<input type="number" id="cx" min="0" max="64"></label><label>北<input type="number" id="cy" min="0" max="48"></label><button id="go">挪到坐标</button></nav>
+<nav><label>钱<input type="number" id="coin" min="0" max="12"></label><label>粮<input type="number" id="food" min="0" max="12"></label><label>纸<input type="number" id="paper" min="0" max="12"></label><button id="edit">改回报</button></nav>
+<nav><button id="undo">撤销改稿</button><button id="redo">重做</button></nav>
+<h2>带什么回来</h2>
+<nav><select id="prize" aria-label="目标"><option>铜钱</option><option>行粮</option><option>纸样</option></select><button id="best">按预算跑一次</button><button id="clear">清空试走</button></nav>
+<div id="tip" role="status"></div><div id="matrix"></div>
+<details><summary>怎么玩与如何读</summary><p>用时间条选离开时刻，再点去玩再回，支付来回与停留时间。每处每趟只得一次。主路条往回或向前拖会以空背包从头跳到该步。要保留已有收获请按下一步。先按预算跑一次看示例，再清空自己试。</p>
+<p>单次上限决定某个点在各路口是否来得及去，全程预算决定一趟能带回多少。表中“钱粮纸”把来得及去的点各加一次，尚未扣全程预算。最长间隔为相邻机会节点的时间差，含出发与终点。</p></details>
+<nav><button id="save">存布局</button><button id="export">存这次走法</button><button id="load">读入</button><input type="file" id="file" hidden accept=".json"></nav>
+<small>布局、试走都能读回。切换路线、潮位、时间和改稿会清空试走。每次挪动要重查场地事实与文字。</small>
+</aside></main>
+<script>
+const SedgeBend=(()=>{
+ const w=65,h=49,n=w*h,unit=8,cl=(a,m=0,M=1)=>Math.max(m,Math.min(a,M)),x=i=>i%w,y=i=>Math.floor(i/w),id=(x,y)=>x+y*w
+ const ok=(a,b)=>a>=0&&b>=0&&a<w&&b<h,inside=i=>Number.isInteger(i)&&i>=0&&i<n
+ const pos=i=>[x(i)*unit,y(i)*unit],xy=i=>[x(i),y(i)],delta=(a,b)=>Math.hypot(x(a)-x(b),y(a)-y(b)),check=(b,m)=>{if(!b)throw Error(m)}
+ const f=Math.sin,c=Math.cos,gauss=(x,y,u,v,p,q)=>Math.exp(-(((x-u)/p)**2+((y-v)/q)**2))
+ const stream=y=>31.6+3.7*f(y*.202-1.3)+1.42*c(.318*y-.281)
+ const width=y=>1.38+2.36*cl((20-y)/16)+.39*f(y*.36)
+ const cells=Array.from({length:n},(_,i)=>i)
+ function level(a,b){
+    let d=Math.abs(a-stream(b))-width(b)
+    let low=d<0?-1.6+1.07*cl(1+d/1.5):Math.min(3.15,.15+1.06*d)
+    let marsh=gauss(a,b,28,9,11.4,6.7)+1.2*gauss(a,b,36,22,6.2,4.5)
+    let s=.22*f(a*.73+b*.32)+.21*c(a*.3-b*.734)+.092*f(a*2.1+b*.58)
+    let ground=low+(s+.021*b-1.62*marsh)*cl(d/1.8)
+    let hills=37*gauss(a,b,11,38,6.4,7.6)+21*gauss(a,b,6,18,5.1,6.9)+43*gauss(a,b,47,31,6.5,6.9)+23*gauss(a,b,62,26,5,13)+19*gauss(a,b,57,46,12,5.8)
+    let coast=(b-3.3-.68*f(a*.28))*1.14+.2*s
+    return Math.round(100*Math.min(ground+hills*cl((d-1.3)/2.6),coast))/100
+ }
+ const grid=cells.map(i=>level(x(i),y(i)))
+ const salt=i=>{let a=x(i),b=y(i);return grid[i]>0&&grid[i]<2.88&&b>4&&b<17&&a>=21&&a<=43}
+ const zone=i=>grid[i]<0?'常水':salt(i)?'护滩':grid[i]<2.1?'湿岸':grid[i]>=23?'岩顶':grid[i]>8?'山林':'台地'
+ const hubs={A:['渡纸埠',16,10],B:['西抄坊',19,26],C:['东学宫',50,16],D:['采竹坡',21,38],E:['茶坞',54,38],F:['灰仓',43,8],G:['观鹭棚',24,14]}
+ const points=Object.fromEntries(Object.entries(hubs).map(([k,[label,a,b]])=>[k,{label,i:id(a,b)}]))
+ const bridges=[
+   ['南','芦脚排',11,6,1.62,2],
+   ['中','库门桥',21,5,2.56,4],
+   ['北','石弓桥',34,5,3.91,5],
+   ['上','竹索桥',42,5,3.73,2]
+ ].map(([sig,name,j,r,deck,cost],k)=>{
+    const a=Math.round(stream(j))
+    return {sig,name,j,r,deck,cost,k,bit:1<<k,a,left:id(a-r,j),right:id(a+r,j)}
+ })
+ const modes=[{name:'快步',v:3.2,slope:.63,up:.19,down:.06},{name:'挑担',v:2,slope:.31,up:.42,down:.11},{name:'推车',v:3.6,slope:.18,up:.53,down:.2}]
+ const tide=[0,1.88]
+ function grade(i){return Math.hypot((grid[id(cl(x(i)+1,0,w-1),y(i))]-grid[id(cl(x(i)-1,0,w-1),y(i))])/16,(grid[id(x(i),cl(y(i)+1,0,h-1))]-grid[id(x(i),cl(y(i)-1,0,h-1))])/16)}
+ function open(q,b){return !!(q.mask&b.bit)&&b.deck>tide[q.high]&&(b.k!==3||q.kind!==2)}
+ function site(i){
+   let dist=Math.abs(x(i)-stream(y(i)))-width(y(i)),flood=grid[i]<=tide[1]
+   let reasons=[]
+   if(flood)reasons.push('高潮淹脚')
+   if(salt(i))reasons.push('护滩')
+   if(grade(i)>.19)reasons.push('基底坡大')
+   if(bridges.some(b=>b.j===y(i)&&Math.abs(b.a-x(i))<=b.r))reasons.push('占过桥廊')
+   return {i,level:grid[i],land:zone(i),grade:grade(i),riverGap:Math.max(0,dist)*unit,reasons,build:!reasons.length}
+ }
+ function field(opts={}){
+   let q={mask:6,high:0,kind:0,avoid:0,...opts}
+   check(Number.isInteger(q.mask)&&q.mask>=0&&q.mask<16&&[0,1].includes(q.high)&&modes[q.kind]&&Number.isInteger(q.kind)&&[0,1,2].includes(q.avoid),'交通方案无效')
+   const surface=grid.slice(),deck=new Int8Array(n).fill(-1),span=new Int8Array(n).fill(-1)
+   let cost=0
+   for(let b of bridges)if(q.mask&b.bit){
+     cost+=b.cost
+     for(let i=b.left+1;i<b.right;i++){
+       span[i]=b.k
+       if(open(q,b)){deck[i]=b.k;surface[i]=b.deck}
+     }
+   }
+   let walk=i=>inside(i)&&surface[i]>tide[q.high]&&(span[i]<0||deck[i]>=0)&&(q.avoid!==2||!salt(i))
+   let m=modes[q.kind],steps=Array.from({length:n},()=>[])
+   function gradeOk(i,j,len=unit){
+      return walk(j)&&Math.abs(surface[i]-surface[j])<=m.slope*len+1e-6
+   }
+   for(let i=0;i<n;i++)if(walk(i)){
+     let a=x(i),b=y(i)
+     for(let dx of [1,0,-1])for(let dy of [0,1,-1]){
+        if(!(dx||dy)||!ok(a+dx,b+dy))continue
+        let to=id(a+dx,b+dy),len=dx&&dy?unit*Math.SQRT2:unit
+        if(!gradeOk(i,to,len))continue
+        if((deck[i]>=0||deck[to]>=0)&&dy)continue
+        if(dx&&dy){
+          let sideX=i+dx,sideY=i+dy*w
+          if(deck[sideX]>=0||deck[sideY]>=0||!gradeOk(i,sideX)||!gradeOk(i,sideY)||!gradeOk(to,sideX)||!gradeOk(to,sideY))continue
+        }
+        let dh=surface[to]-surface[i],base=Math.hypot(len,dh)/m.v
+        let fragile=(salt(i)?len*.5:0)+(salt(to)?len*.5:0)
+        let time=base+(dh>0?dh*m.up:-dh*m.down)+(zone(to)==='湿岸'&&deck[to]<0?.64:0)
+        const value=time+(q.avoid===1?fragile*2:0)
+        steps[i].push({to,value,time,fragile,dh,len})
+     }
+   }
+   return {q,deck,span,cost,surface,walk,m,steps}
+ }
+ function from(a,start){
+   const dist=new Float64Array(n).fill(Infinity),prev=new Int32Array(n).fill(-1),list=[]
+   if(!a.walk(start))return {dist,prev,start}
+   const push=p=>{let i=list.length;list.push(p);while(i){let j=(i-1)>>1;if(list[j][0]<=p[0])break;list[i]=list[j];i=j}list[i]=p}
+   function pop(){
+      const root=list[0],last=list.pop()
+      if(list.length){
+        let i=0
+        while(2*i+1<list.length){let b=2*i+1;if(b+1<list.length&&list[b+1][0]<list[b][0])b++
+          if(list[b][0]>=last[0])break;list[i]=list[b];i=b}
+        list[i]=last
+      }
+      return root
+   }
+   dist[start]=0;push([0,start])
+   while(list.length){
+      let [v,i]=pop()
+      if(v>dist[i])continue
+      for(let e of a.steps[i]){
+         let d=v+e.value
+         if(d<dist[e.to]-1e-9){dist[e.to]=d;prev[e.to]=i;push([d,e.to])}
+      }
+   }
+   return {dist,prev,start}
+ }
+ function trace(tree,end){
+   if(!Number.isFinite(tree.dist[end]))return []
+   let out=[end]
+   while(out.at(-1)!==tree.start){let k=tree.prev[out.at(-1)];if(k<0||out.length>n)throw Error('前驱表不完整');out.push(k)}
+   return out.reverse()
+ }
+ function stats(a,path){
+   if(!path.length)return null
+   check(a.walk(path[0]),'起点不通')
+   let time=0,len=0,up=0,down=0,fragile=0,value=0,uses=new Set(),schedule=[0]
+   for(let k=1;k<path.length;k++){
+     let i=path[k-1],j=path[k],e=a.steps[i].find(v=>v.to===j)
+     check(e,'这一步不可通行 '+i+' 到 '+j)
+     time+=e.time;len+=e.len;up+=Math.max(e.dh,0);down+=Math.max(-e.dh,0);fragile+=e.fragile;value+=e.value;schedule.push(time)
+     if(a.deck[j]>=0)uses.add(a.deck[j])
+   }
+   return {time,len,up,down,fragile,value,uses:[...uses],schedule,path}
+ }
+ function route(a,u,v){
+    let b=typeof u==='number'?from(a,u):u
+    return stats(a,trace(b,v))
+ }
+ const ptr=k=>points[k].i
+ const byName=(a,u,v)=>route(a,ptr(u),ptr(v))
+ return {w,h,n,unit,x,y,xy,pos,id,inside,ok,grid,level,width,stream,hubs,points,site,ptr,cells,open,salt,zone,grade,bridges,tide,modes,field,trace,route,from,stats,byName,cl,delta,check}
+})()
+if(typeof module!=='undefined')module.exports=SedgeBend
+const ReedStops=(()=>{
+ const T=SedgeBend,check=T.check,colors=['#b04126','#d98225','#285667','#416d53']
+ const roles=['手作','歇脚','见闻','登临']
+ const kinds=['铜钱','行粮','纸样']
+ const paths=['ACF','ABCF','ABDECF']
+ const catalog=[
+   ['渔箔棚',16,14,1,5,1,2,0,4,'一蓬晒干的草帘','避开湿风，把袋底的糯米饼烘热。'],
+   ['白榆坎',20,20,2,6,0,0,1,9,'树枝上晾着一截白绳','染坊的结绳记下了上回涨水的高度。'],
+   ['刻印摊',22,25,0,8,5,0,0,5,'一排细木牌反着写字','认一枚反字，换得把印版送回西岸的脚钱。'],
+   ['旧纤碑',28,21,2,6,1,0,1,6,'绳痕磨亮的青石','两行名字，一个守桥，另一个守着已经不在的渡口。'],
+   ['白浆塔',40,21,3,10,0,0,2,15,'河桥尽头的白塔','向西看完整条旧纤路，抄下两种护绳花纹。'],
+   ['斜帘铺',46,16,0,8,7,0,0,6,'成排斜挂的竹帘','替掌柜收下一架纸帘，领一笔工钱。'],
+   ['灰船灶',45,11,1,4,1,2,0,5,'白烟贴着船棚爬','交给炉边的人一角碎饼，得到刚蒸好的两份。'],
+   ['新笋垛',21,33,0,8,5,1,0,6,'山脚堆着青竹','把最下面三根竹梢从湿草里抽出来。'],
+   ['迎风台',26,42,3,10,0,0,2,14,'北坡上一根长长的旗杆','铺开纸，按下两张风向不同的墨印。'],
+   ['石鼓',42,43,2,7,0,1,1,7,'站在石鼓上的铜鹭','鹭的喙偏向一条废路，那里有给后来人留的行粮。'],
+   ['灯茶寮',52,39,1,6,1,3,0,7,'风里一串杯盖','主人留了一壶热茶，足够走下长坡。'],
+   ['空架寺',54,28,3,9,2,0,1,13,'山壁上露出没有钟的架子','把手伸进塔眼，里面只有一张按过指印的纸。']
+ ].map(([label,x,y,role,dwell,coin,food,paper,height,shape,line],i)=>({id:i,label,x,y,role,dwell,reward:[coin,food,paper],height,shape,line}))
+ const where=()=>catalog.map(p=>T.id(p.x,p.y))
+ const layouts=[
+    where(),[[17,14],[18,15],[19,17],[19,19],[18,21],[19,24],[21,25],[22,26],[23,24],[24,25],[25,25],[25,23]].map(p=>T.id(...p)),where()
+ ]
+ layouts[2][5]=T.id(51,22)
+ layouts.push(where());layouts[3][3]=T.id(32,20)
+ const tags=['两岸分散','挤在作坊','移斜帘铺','桥下碑']
+ const copy=v=>JSON.parse(JSON.stringify(v))
+ function make(k=0){return {format:'sedge-stops/1',positions:layouts[k].slice(),prizes:catalog.map(p=>p.reward.slice())}}
+ function verify(v){
+   check(v&&v.format==='sedge-stops/1'&&Array.isArray(v.positions)&&v.positions.length===catalog.length&&new Set(v.positions).size===catalog.length,'检查点数、重叠或版本')
+   check(Array.isArray(v.prizes)&&v.prizes.length===catalog.length&&v.prizes.every(t=>Array.isArray(t)&&t.length===3&&t.every(n=>Number.isInteger(n)&&n>=0&&n<=12)),'奖励需三项，每项 0 至 12')
+   let base=Object.values(T.points).map(o=>o.i)
+   for(let i of v.positions){
+     check(T.inside(i)&&!base.includes(i),'不能和已有地名重叠或移到图外')
+     check(!T.bridges.some(b=>b.j===T.y(i)&&T.x(i)>=T.x(b.left)&&T.x(i)<=T.x(b.right)),'不能摆在桥廊')
+     check(T.grid[i]>0&&!T.salt(i),'点位要离开常水与护滩')
+   }
+   return v
+ }
+ function install(v,high=0,mask=10){
+   verify(v)
+   const a=T.field({mask,kind:0,high,avoid:0})
+   const back={walk:a.walk,steps:Array.from({length:T.n},()=>[])}
+   for(let i=0;i<T.n;i++)for(let e of a.steps[i])back.steps[e.to].push({to:i,value:e.value})
+   const points=catalog.map((p,k)=>{
+     let i=v.positions[k],inbound=T.from(back,i),outbound=T.from(a,i)
+     return {...p,i,inbound,outbound,reward:v.prizes[k]}
+   })
+   return {a,points,v}
+ }
+ function trip(a,way){
+   let path=[T.ptr(way[0])]
+   for(let k=1;k<way.length;k++){
+      let r=T.route(a,path.at(-1),T.ptr(way[k]))
+      check(r,'路段不通 '+way[k-1]+way[k])
+      path.push(...r.path.slice(1))
+   }
+   return T.stats(a,path)
+ }
+ function offer(p,i){return p.inbound.dist[i]+p.outbound.dist[i]+p.dwell}
+ function walk(p,i){
+   let to=T.trace(p.inbound,i).reverse(),back=T.trace(p.outbound,i)
+   return {to,back}
+ }
+ function measure(w,way='ABCF',window=24){
+   let {a,points}=w,base=trip(a,way)
+   let list=points.map(p=>{
+     let costs=base.path.map(i=>offer(p,i)),cheap=Math.min(...costs),j=costs.indexOf(cheap),mins=base.path.map(i=>T.delta(i,p.i)*T.unit)
+     let spans=[]
+     for(let [k,c] of costs.entries())if(c<=window){
+       if(!k||costs[k-1]>window)spans.push([k,k])
+       else spans.at(-1)[1]=k
+     }
+     return {costs,cheap,j,mins,nearest:Math.min(...mins),spans,p}
+   })
+   let available=base.path.map((_,k)=>list.filter(r=>r.costs[k]<=window).map(v=>v.p.id))
+   let moments=[0,...available.map((v,i)=>v.length?i:-1).filter(i=>i>=0),base.path.length-1]
+   let gap={a:0,b:0,dt:0}
+   for(let i=1;i<moments.length;i++){
+     let start=moments[i-1],end=moments[i],dt=base.schedule[end]-base.schedule[start]
+     if(dt>gap.dt)gap={a:start,b:end,dt}
+   }
+   let active=list.filter(v=>v.cheap<=window)
+   let loot=kinds.map((_,j)=>active.reduce((s,v)=>s+v.p.reward[j],0))
+   return {a,base,list,available,gap,active,loot,way,window}
+ }
+ function best(r,budget,k){
+   check(Number.isFinite(budget)&&budget>=0&&kinds[k],'上限或奖励类型不符')
+   let top={value:0,seconds:0,choices:[]}
+   for(let mask=1;mask<1<<r.active.length;mask++){
+     let choices=[],value=0,seconds=0
+     for(let [j,v] of r.active.entries())if(mask&1<<j){
+       seconds+=v.cheap;choices.push(v);value+=v.p.reward[k]
+     }
+     if(seconds<=budget&&(value>top.value||value===top.value&&seconds<top.seconds))top={value,seconds,choices}
+   }
+   top.choices.sort((a,b)=>a.j-b.j)
+   return top
+ }
+ function play(r,record=[],limit=60){
+   let k=0,bag=[0,0,0],time=0,taken=new Set(),log=[]
+   for(let key of record){
+     if(key===-1){
+       check(k<r.base.path.length-1,'已到终点');k++;continue
+     }
+     check(Number.isInteger(key)&&r.available[k].includes(key),'这里绕过去太远')
+     check(!taken.has(key),'本趟已收过')
+     let p=r.list[key],cost=p.costs[k];check(cost+time<=limit+1e-7,'额外时间不够')
+     taken.add(key);time+=cost;bag=bag.map((b,j)=>b+p.p.reward[j])
+     log.push({k,key,elapsed:r.base.schedule[k]+time,cost})
+   }
+   return {k,bag,time,elapsed:r.base.schedule[k]+time,taken,log,record,limit}
+ }
+ function realise(r,plan,budget){
+   let k=0,a=[]
+   for(let m of plan.choices){while(k<m.j){a.push(-1);k++}a.push(m.p.id)}
+   while(k++<r.base.path.length-1)a.push(-1)
+   return play(r,a,budget)
+ }
+ return {catalog,colors,roles,kinds,paths,where,make,copy,tags,layouts,verify,install,measure,best,offer,walk,trip,play,realise}
+})()
+if(typeof module!=='undefined')module.exports={SedgeBend,ReedStops}
+const StopBook=(()=>{
+ const U=ReedStops,T=SedgeBend
+ function save(layout,way,high,win,cap,seq){
+   return {format:'stop-trip/1',layout,way,high,win,cap,seq:seq.slice()}
+ }
+ function validate(v){
+   T.check(v&&v.format==='stop-trip/1'&&U.paths.includes(v.way)&&[0,1].includes(v.high)&&Number.isInteger(v.win)&&v.win>=8&&v.win<=60&&Number.isInteger(v.cap)&&v.cap%5===0&&v.cap>=10&&v.cap<=120&&Array.isArray(v.seq)&&v.seq.length<500,'试走记录尺寸或版本不符')
+   let world=U.install(v.layout,v.high),r=U.measure(world,v.way,v.win)
+   let z=U.play(r,v.seq,v.cap)
+   return {world,r,z}
+ }
+ return {validate,save}
+})()
+if(typeof module!=='undefined')module.exports={SedgeBend,ReedStops,StopBook}
+const SedgeChart=(()=>{
+ const T=SedgeBend,ink='#21343b',cream='#fff1c7',sea='#20727b',red='#b5422b',gold='#e3a044',blue='#20535d',pale='#abe5db'
+ const W=1000,H=774,u=14,X=x=>52+u*x,Y=y=>714-u*y,point=i=>[X(T.x(i)),Y(T.y(i))],cl=T.cl
+ const hash=(a,b=0)=>{let j=Math.sin(211*a+73*b+.237)*7213.33;return j-Math.floor(j)}
+ function pick(c,e){
+   let r=c.getBoundingClientRect(),x=Math.round(((e.clientX-r.left)*W/r.width-52)/u),y=Math.round((714-(e.clientY-r.top)*H/r.height)/u)
+   return T.ok(x,y)?T.id(x,y):null
+ }
+ function art(c,w=W,h=H){
+  let g=c.getContext('2d')
+  g.setTransform(c.width/w,0,0,c.height/h,0,0);g.lineJoin='round';g.lineCap='round'
+  const box=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)}
+  const tx=(s,x,y,d=16,col=ink,align='center',lim=620)=>{g.fillStyle=col;g.textAlign=align;g.textBaseline='middle';g.font='600 '+d+'px Georgia,"Microsoft YaHei UI"';g.fillText(s,x,y,lim)}
+  function path(pts){g.beginPath();for(let i=0;i<pts.length;i++)g[i?'lineTo':'moveTo'](...pts[i])}
+  function stroke(pts,f,n=1,d=[]){if(!pts.length)return;path(pts);g.setLineDash(d);g.lineWidth=n;g.strokeStyle=f;g.stroke();g.setLineDash([])}
+  function line(x,y,a,b,col,d=1,ds=[]){stroke([[x,y],[a,b]],col,d,ds)}
+  function disk(x,y,r,col,l,d=1){
+   g.beginPath();g.arc(x,y,r,0,Math.PI*2)
+   if(col){g.fillStyle=col;g.fill()}
+   if(l){g.lineWidth=d;g.strokeStyle=l;g.stroke()}
+  }
+  function poly(color,...a){path(a);g.fillStyle=color;g.fill()}
+  function tag(s,x,y,fill=ink,col=cream,n=15){
+    g.font='600 '+n+'px Georgia,"Microsoft YaHei UI"';let w=g.measureText(s).width+14
+    box(x-w/2,y-n*.79,w,n*1.58,fill);tx(s,x,y+.5,n,col)
+  }
+  return {g,box,tx,stroke,line,disk,poly,tag}
+ }
+ function sample(src,x,y){
+   x=cl(x,0,64);y=cl(y,0,48)
+   let a=Math.min(63,Math.floor(x)),b=Math.min(47,Math.floor(y)),k=x-a,j=y-b,i=T.id(a,b)
+   return (src[i]*(1-k)+src[i+1]*k)*(1-j)+(src[i+T.w]*(1-k)+src[i+T.w+1]*k)*j
+ }
+ const pal=[[-6,[27,80,95]],[-1,[52,119,130]],[0,[93,164,161]],[.01,[193,183,128]],[2.2,[220,194,132]],[3.8,[177,180,120]],[6,[123,158,113]],[11,[71,122,101]],[19,[66,106,85]],[25,[120,132,101]],[37,[139,130,109]],[49,[236,222,185]]]
+ function color(v){
+   let j=1;while(j<pal.length-1&&pal[j][0]<v)j++
+   let [a,ac]=pal[j-1],[b,bc]=pal[j],t=cl((v-a)/(b-a))
+   return ac.map((n,i)=>n+(bc[i]-n)*t)
+ }
+ let stamps=new Map()
+ function paper(high,contour){
+   let key=high+':'+contour
+   if(stamps.has(key))return stamps.get(key)
+   let tmp=document.createElement('canvas')
+   tmp.width=903;tmp.height=679
+   let g=tmp.getContext('2d'),p=g.createImageData(903,679),water=T.tide[high]
+   for(let j=0;j<679;j++)for(let i=0;i<903;i++){
+     let x=(i-3)/14,y=48-(j-3)/14
+     let h=sample(T.grid,x,y),o=(j*903+i)*4
+     let v=h<=water?h-water:Math.max(.01,h),cols=color(v)
+     let dx=sample(T.grid,x+.55,y)-sample(T.grid,x-.55,y)
+     let dy=sample(T.grid,x,y+.55)-sample(T.grid,x,y-.55)
+     let slope=Math.hypot(dx,dy)
+     let k=v>0?1+cl((dx-dy)*.068,-.34,.27):1
+     if(v>0&&contour&&h>3.7&&h%4<(slope+.4)*.102)k*=.72
+     let grain=hash(i,j)*7-3.5+.94*Math.sin(i*.159+j*.431)
+     for(let b=0;b<3;b++)p.data[o+b]=cols[b]*k+grain
+     p.data[o+3]=255
+   }
+   g.putImageData(p,0,0);stamps.set(key,tmp);return tmp
+ }
+ function map(c,a,op={}){
+   let h=a.q.high
+   let z=art(c),{g,box,tx,stroke,line,disk,poly,tag}=z
+   box(0,0,W,H,'#efe1b9')
+   for(let y of [31,724])line(38,y,960,y,'#897c60',1.3)
+   box(47,37,906,683,ink)
+   g.drawImage(paper(h,op.contour!==false),49,39)
+   for(let j=0;j<=48;j+=4){
+     tx(j,27,Y(j),14)
+     if(op.grid)line(X(0),Y(j),X(64),Y(j),'#2c42384d')
+   }
+   for(let i=0;i<=64;i+=4){
+     tx(i,X(i),741,14)
+     if(op.grid)line(X(i),Y(0),X(i),Y(48),'#2c42384d')
+   }
+   tx(op.title||'白 苇 洲   /   山 口 与 渡 路',43,17,17,ink,'left')
+   tx('每格 8 m　　　　 '+(h?'高水 +1.88 m':'低水 ±0 m'),950,17,16,ink,'right')
+   for(let i of T.cells){
+     let [x,y]=point(i),a=hash(i),b=hash(i,8),r=T.grid[i]
+     if(r<=T.tide[h]&&a<.24){let k=x+(b-.5)*8;line(k-5,y,k+5,y,'#fdf8df93',1.22);continue}
+     if(!op.flat&&r>6.2&&r<20&&a<.41){
+       let X=x+(b-.5)*10,Y=y+4,r=6+10*b
+       line(X,Y,X,Y-r,'#5c583b',1.4)
+       poly('#345a46a8',[X-r*.34,Y-3],[X,Y-r],[X+r*.36,Y-4])
+       poly('#cccd77a1',[X-r*.34,Y-3],[X,Y-r],[X-.6,Y-4])
+     }
+     if(T.salt(i)&&op.protect!==false){
+       box(x-7,y-7,14.2,14.2,'#fe9d4367');line(x-7,y+7,x+6,y-6,'#92492099',1.15)
+       if(a>.58){
+          line(x,y+3,x-4,y-5,'#955a24',1.5);line(x,y+3,x+4,y-5,'#955a24',1.5);line(x,y+3,x,y-8,'#83461c',1.6)
+       }
+     }
+   }
+   if(op.heat)op.heat(z)
+   if(op.block)for(let i of T.cells)if(!a.walk(i)&&T.grid[i]>T.tide[h]){let [x,y]=point(i);box(x-7,y-7,14,14,'#752d3274')}
+   for(let b of T.bridges){
+      let [x,y]=point(b.left),[u]=point(b.right),on=T.open(a.q,b)
+      if(!(a.q.mask&b.bit)){if(op.candidates)line(x,y,u,y,'#fff5cecc',2,[4,6]);continue}
+      line(x,y,u,y,on?ink:'#702e2c',14)
+      for(let j=x;j<u;j+=7)box(j,y-5,6,10,on?'#d6a569':'#80594f')
+      if(!on){line(x,y,u,y,'#a2301b',3);tag('×',(x+u)/2,y,red)}
+      if(op.bridgeNames)tag(b.name,(x+u)/2,y-24,on?blue:red,cream,15)
+   }
+   for(let s of op.paths||[]){
+     if(!s?.path?.length)continue
+     let pts=s.path.map(point)
+     stroke(pts,s.edge||cream,(s.width||4)+3)
+     stroke(pts,s.col||red,s.width||4,s.dash)
+   }
+   if(op.hubs!==false)for(let k in T.points){
+     let m=T.points[k],[x,y]=point(m.i)
+     if(op.hubFilter&&!op.hubFilter.includes(k))continue
+     if(op.icons!==false){
+       for(let j of [-1,1]){let u=x+j*17
+         box(u-7,y-5,14,11,cream);box(u-2,y-1,4,7,ink)
+         poly(j===1?blue:'#744334',[u-10,y-5],[u,y-14],[u+10,y-5])
+       }
+     }
+     disk(x,y,14,op.ends?.includes(k)?red:ink,cream,2.1)
+     tx(k,x,y+1,18,cream)
+     if(op.names!==false)tag(m.label,x,y+26,'#f5e9cffe',ink,15)
+   }
+   if(op.sites)for(let [k,i] of op.sites.entries()){
+     let [x,y]=point(i)
+     disk(x,y,15,cream,red,2.1);tx(k?'乙':'甲',x,y,17,red)
+   }
+   if(T.inside(op.cursor)){
+      let [x,y]=point(op.cursor)
+      disk(x,y,18,null,ink,5);disk(x,y,18,null,'#fffad7',2.6)
+   }
+   tx('北',976,67,17)
+   poly(ink,[966,116],[976,85],[986,116],[976,110])
+   line(813,762,925,762,ink,3)
+   for(let x of [813,869,925])line(x,758,x,766,ink,2)
+   tx('64 m',803,762,14,ink,'right')
+   tx(op.foot||'沿横轴向东，纵轴向北。橙斜线是护滩。',49,761,15,ink,'left',694)
+   return z
+ }
+ function profile(c,a,run,at=0){
+   const {tx,line,box,stroke,disk,tag}=art(c,1000,187)
+   box(0,0,1000,187,ink)
+   if(!run){tx('两头还没有接通。查水位、桥位和货物。',500,95,22,cream);return}
+   let p=run.path,v=p.map(i=>a.surface[i]),top=Math.max(5,...v)+.75,water=T.tide[a.q.high]
+   let X=t=>56+914*t/Math.max(.001,run.time),Y=v=>146-101*v/top
+   tx('沿线高程   /   横轴为累计秒数',29,23,18,cream,'left')
+   tx('累计上行 '+run.up.toFixed(1)+' m　　沿护滩 '+run.fragile.toFixed(1)+' m',970,23,17,gold,'right')
+   for(let f of [0,.5,1]){
+     let x=X(f*run.time);line(x,48,x,150,'#51747a',1);tx((f*run.time).toFixed(1),x,167,14,cream)
+   }
+   line(50,Y(water),970,Y(water),pale,2,[6,4]);tx(water,25,Y(water),13,pale)
+   stroke(v.map((w,i)=>[X(run.schedule[i]),Y(w)]),cream,3)
+   for(let [i,k] of p.entries())if(a.deck[k]>=0)disk(X(run.schedule[i]),Y(v[i]),3,gold)
+   let j=cl(at,0,p.length-1)
+   disk(X(run.schedule[j]),Y(v[j]),6,red,cream,2)
+   tag(v[j].toFixed(2)+' m',cl(X(run.schedule[j]),72,936),Math.max(51,Y(v[j])-23),red,cream,14)
+ }
+ return {W,H,hash,ink,cream,sea,red,gold,blue,pale,u,X,Y,point,pick,art,sample,map,profile}
+})()
+const ReedMap=(()=>{
+ const U=ReedStops,T=SedgeBend,V=SedgeChart,{point,ink,blue,cream,red,gold}=V
+ function map(c,r,k,key){
+   let m=r.list[key],from=r.base.path[k],pair=U.walk(m.p,from)
+   let paths=[{path:r.base.path,width:6,col:'#123954'},{path:r.base.path.slice(r.gap.a,r.gap.b+1),col:'#b13d22',width:5,dash:[5,7]}]
+   if(pair.to.length)paths.push({path:pair.to,width:3,col:'#b15716',edge:cream})
+   let g=V.map(c,r.a,{paths,ends:r.way,hubFilter:r.way,icons:false,names:false,title:'白 苇 洲   /   路 边 的 十 二 件 事',foot:'蓝线  原路　　红虚线  最长间隔　　黄褐线  从圈处出发去所选点'})
+   for(let q of [...r.list.filter(a=>a!==m),m]){
+     let id=q.p.id,[x,y]=point(q.p.i),is=q===m,ok=q.costs[k]<=r.window
+     let a=id%3===0?-9:id%3===2?9:0
+     g.line(x,y,x+a,y-14,ink,2)
+     g.disk(x,y,4,cream,ink)
+     g.disk(x+a,y-16,is?16:12,U.colors[q.p.role],ok?'#8effbd':cream,is?3.5:1.7)
+     g.tx(id+1,x+a,y-15,is?18:14,cream)
+     if(is){g.disk(x+a,y-16,20,null,ink,2);g.tag(q.p.label,x+6,y-53,ink,cream,16)}
+   }
+   g.disk(...point(from),9,red,cream,3)
+ }
+ function timeline(c,r,k,key){
+   let {box,tx,line,disk}=V.art(c,1000,365),X=t=>123+837*t/r.base.time,Y=i=>51+i*24
+   box(0,0,1000,365,ink)
+   let start=X(r.base.schedule[r.gap.a]),end=X(r.base.schedule[r.gap.b])
+   box(start,33,end-start,300,'#fa735022')
+   for(let i=0;i<=5;i++){
+     let t=i*r.base.time/5,x=X(t)
+     line(x,31,x,335,'#ffffff37');tx(t.toFixed(1),x,19,15,cream)
+   }
+   for(let [i,v] of r.list.entries()){
+      let y=Y(i);tx((i+1)+' '+v.p.label,108,y,15,i===key?'#f9bb58':cream,'right')
+      line(122,y,960,y,'#78939444',1)
+      for(let [a,b] of v.spans){
+        let u=X(r.base.schedule[a]),w=X(r.base.schedule[b])
+        line(u,y,w,y,i===key?gold:'#66b59a',10)
+        disk(u,y,4,cream);disk(w,y,4,cream)
+      }
+   }
+   let x=X(r.base.schedule[k])
+   line(x,33,x,330,'#ffca4f',2)
+   disk(x,Y(key),6,red,cream,2)
+   tx('横轴只算主路秒数。白点首尾均可，一枚点表示只有这个节点。最长间隔 '+r.gap.dt.toFixed(2)+' 秒',25,347,16,cream,'left',950)
+ }
+ function select(c,r,e){
+   let p=c.getBoundingClientRect(),x=(e.clientX-p.left)/p.width*1000,y=(e.clientY-p.top)/p.height*365
+   let t=T.cl((x-123)/837)*r.base.time
+   let d=r.base.schedule.map(v=>Math.abs(v-t))
+   return [d.indexOf(Math.min(...d)),T.cl(Math.round((y-51)/24),0,11)]
+ }
+ return {map,timeline,select}
+})()
+
+const T=SedgeBend,U=ReedStops,B=StopBook,V=SedgeChart,$=id=>document.getElementById(id)
+let v=U.make(),world,r,z,past=[],redo=[],active=0
+let key=()=>+$('which').value,hi=()=>+$('tide').value,cap=()=>+$('cap').value,win=()=>+$('win').value,hint=s=>$('tip').textContent=s
+const number=s=>isFinite(s)?s.toFixed(2)+' 秒':'不可达'
+const gift=b=>'钱 '+b[0]+'　粮 '+b[1]+'　纸 '+b[2]
+function safe(f){try{f()}catch(e){hint(e.message)}}
+function updateFields(){
+ let p=r.list[key()].p
+ $('cx').value=T.x(p.i);$('cy').value=T.y(p.i)
+ for(let [i,k] of ['coin','food','paper'].entries())$(k).value=p.reward[i]
+}
+function show(){
+ const k=key(),m=r.list[k],p=m.p
+ ReedMap.map($('map'),r,z.k,k)
+ ReedMap.timeline($('time'),r,z.k,k)
+ $('stats').textContent=r.way+'　走路 '+number(r.base.time)+'\n可顺路 '+r.active.length+' 处　最长间隔 '+number(r.gap.dt)+'\n单次上限内合计　'+gift(r.loot)
+ $('price').textContent='离路线最近 '+m.nearest.toFixed(1)+' m　停留 '+p.dwell+' 秒\n此处绕回 '+number(m.costs[z.k])+'\n最省时 '+number(m.cheap)+'　'+(isFinite(m.cheap)?'第 '+m.j+' 步':'')+'\n可选步 '+(m.spans.map(s=>s[0]===s[1]?s[0]:s.join('–')).join('，')||'无')
+ $('poi').textContent=(k+1)+'　'+p.label+'　·　'+U.roles[p.role]
+ $('face').textContent=p.shape+'。高度 '+p.height+' m。'
+ $('per').textContent=win()+' 秒';$('totalCap').textContent=cap()+' 秒'
+ $('tick').textContent=z.k+' / '+(r.base.path.length-1)+'　'+number(r.base.schedule[z.k])
+ $('seek').max=r.base.path.length-1;$('seek').value=z.k
+ let last=z.log.at(-1)
+ $('ledger').textContent='实走　'+gift(z.bag)+'　额外 '+number(z.time)+'　已用 '+number(z.elapsed)+'\n'+(last?z.log.map(l=>l.key+1).join(' → ')+'　'+r.list[last.key].p.line:'沿蓝线走，选择要去的地方。')
+ $('next').disabled=z.k>=r.base.path.length-1
+ $('back').disabled=!z.record.length
+ $('undo').disabled=!past.length;$('redo').disabled=!redo.length
+ $('cheap').disabled=!isFinite(m.cheap)
+ Array.from($('examples').children).forEach((b,i)=>b.classList.toggle('on',i===active))
+}
+function play(seq){z=U.play(r,seq,cap());show()}
+function enter(seq=[]){
+ world=U.install(v,hi())
+ r=U.measure(world,$('way').value,win())
+ let mat=$('matrix');mat.replaceChildren()
+ for(let l of U.paths){
+   let q=U.measure(world,l,win()),row=document.createElement('div')
+   row.textContent=l+'　'+q.active.length+' 处　最长 '+q.gap.dt.toFixed(1)+' 秒　'+q.loot.join(' / ');mat.appendChild(row)
+ }
+ updateFields();play(seq)
+}
+function change(t,idx=-1){
+ U.verify(t)
+ past.push({v,active});if(past.length>64)past.shift();redo=[];v=t;active=idx
+ enter();hint('已重新计算三条走法。')
+}
+function historyStep(x,y){
+ if(!x.length)return
+ y.push({v,active})
+ let a=x.pop();v=a.v;active=a.active;enter();hint('已回到另一稿。')
+}
+function warp(j){play(Array(j).fill(-1));hint('从空背包开始试。')}
+function move(i){T.check(i!==null,'请点图内');let t=U.copy(v);t.positions[key()]=i;change(t)}
+for(let [i,s] of U.tags.entries()){
+ let b=document.createElement('button');b.textContent=s;b.id='l'+i;b.onclick=()=>change(U.make(i),i);$('examples').appendChild(b)
+}
+U.catalog.forEach((p,i)=>{let b=document.createElement('option');b.textContent=(i+1)+' '+p.label;b.value=i;$('which').appendChild(b)})
+$('which').value=3
+$('which').onchange=()=>{updateFields();show()}
+$('cap').oninput=$('win').oninput=$('tide').onchange=$('way').onchange=()=>{enter();hint('')}
+$('seek').oninput=()=>warp(+$('seek').value)
+$('time').onclick=e=>{let [j,k]=ReedMap.select($('time'),r,e);$('which').value=k;updateFields();warp(j)}
+$('cheap').onclick=()=>warp(r.list[key()].j)
+$('long').onclick=()=>warp(r.gap.a)
+$('clear').onclick=()=>warp(0)
+$('next').onclick=()=>safe(()=>{play(z.record.concat([-1]));hint('')})
+$('back').onclick=()=>play(z.record.slice(0,-1))
+$('stop').onclick=()=>safe(()=>{play(z.record.concat([key()]));hint('回到出发格。')})
+$('map').onclick=e=>safe(()=>{
+ let i=V.pick($('map'),e)
+ if($('pen').selectedIndex){move(i);return}
+ T.check(i!==null,'请选择图内位置')
+ let d=r.list.map(v=>T.delta(v.p.i,i)),k=d.indexOf(Math.min(...d))
+ $('which').value=k;updateFields();show()
+})
+$('go').onclick=()=>safe(()=>{
+ let x=+$('cx').value,y=+$('cy').value;T.check(T.ok(x,y)&&Number.isInteger(x)&&Number.isInteger(y),'请输入整数坐标。')
+ move(T.id(x,y))
+})
+$('edit').onclick=()=>safe(()=>{let t=U.copy(v);t.prizes[key()]=['coin','food','paper'].map(id=>+$(id).value);change(t)})
+$('undo').onclick=()=>historyStep(past,redo)
+$('redo').onclick=()=>historyStep(redo,past)
+$('best').onclick=()=>safe(()=>{
+ let k=$('prize').selectedIndex,b=U.best(r,cap(),k)
+ z=U.realise(r,b,cap());show()
+ hint('在每次回原格的条件下，最多收 '+U.kinds[k]+' '+b.value+'。')
+})
+function exportData(name,v){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),600)
+}
+$('save').onclick=()=>exportData('Stops',v)
+$('export').onclick=()=>exportData('Trip',B.save(v,r.way,hi(),win(),cap(),z.record))
+$('load').onclick=()=>{$('file').value='';$('file').click()}
+$('file').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ try{
+  T.check(f.size<30000,'记录太大')
+  let v=JSON.parse(await f.text())
+  if(v.format==='sedge-stops/1')change(v)
+  else{
+    B.validate(v);$('way').value=v.way;$('tide').value=v.high;$('win').value=v.win;$('cap').value=v.cap;change(v.layout);play(v.seq)
+  }
+  hint('已从头复算。')
+ }catch(e){hint(e.message)}
+}
+enter()
+</script></html>

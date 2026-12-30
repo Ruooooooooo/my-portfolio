@@ -1,0 +1,351 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>渡月　·　一条路，两个答案</title><script src="A13/Course.js"></script><script src="A13/Print.js"></script><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#0c1e34;--ink:#e4eadd;--dim:#a5bbc4;--sun:#ffdc90;--edge:#33485b;--title:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif;--digits:"Cascadia Mono",Consolas,monospace}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft Yahei","PingFang SC",sans-serif;max-width:1300px;padding:26px clamp(16px,4.6vw,72px) 68px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sun);min-width:0}
+button,select,summary{cursor:pointer}
+button{padding:4px 0;border:0;background:none;white-space:nowrap}
+select{border:0;background:var(--paper);max-width:100%}
+button:hover,summary:hover,select:hover,a:hover,button[aria-pressed=true]{color:var(--sun)}
+button[aria-pressed=true]::before{content:"";position:absolute;inset:auto 0 0;width:100%;height:1px;background:currentColor}
+button{position:relative}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #fff7b5;outline-offset:3px}
+[hidden]{display:none!important}
+header,.row,nav,.compare,.nav,.block,.tools,.read,.foot,.calc{display:flex;align-items:center;flex-wrap:wrap;gap:0 23px}
+header{justify-content:space-between;margin-bottom:14px}
+h1,h2,h3,p{margin:0}
+h1,h2,.compare b{font-family:var(--title);font-weight:400}
+h1{display:flex;align-items:center;font-size:clamp(29px,3.6vw,49px);letter-spacing:6px;line-height:1.34}
+h1 svg{color:var(--sun);height:1em;width:1.1em;margin-right:11px}
+h2{font-size:20px;letter-spacing:.03em}
+nav{column-gap:clamp(17px,3.1vw,39px)}
+nav button{color:var(--dim);font-size:17px;line-height:1.8}
+.nav,.tools,.row,.foot{font-size:14px;color:var(--dim)}
+.nav,.foot{gap:4px 18px}
+.frame{position:relative;isolation:isolate}
+#lake{width:100%;display:block;height:auto;touch-action:manipulation;cursor:crosshair;max-height:none}
+.compare{align-items:baseline;gap:0 12px;font-size:15px;padding:13px 0 9px}
+.compare strong{font-size:18px;font-weight:normal;color:var(--sun)}
+.compare b{color:var(--sun);font-size:30px;font-family:Georgia,var(--title);line-height:1.4}
+#reason{margin-right:auto}
+#readout{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tools{border-top:1px solid var(--edge);padding:12px 0;gap:7px 22px}
+.tools button,#import{font-size:14px}
+.tools #reset{margin-left:auto}
+div.tip,p.tip,#filemsg{font-size:14px;color:var(--dim)}
+#filemsg{color:#f6c992}
+#editbar{padding:0 0 13px}
+.block{justify-content:space-between;padding-top:15px;border-top:1px solid var(--edge);gap:8px 24px}
+.block h2{display:inline}
+.read{align-items:baseline;gap:0 12px}
+#title{font:15px var(--digits);color:var(--sun)}
+#at{font:14px var(--digits);color:var(--dim)}
+#scrub{width:100%;margin:13px 0;cursor:pointer}
+#frame{font-size:16px;margin-bottom:8px}
+details{margin-top:19px;border-top:1px solid var(--edge)}
+summary{padding:13px 0;list-style:none;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--dim)}
+details[open] summary::after{content:"−"}
+.calc{align-items:start;gap:22px 36px}
+.calc>div{min-width:0;flex:1 1 280px}
+#heap{display:block;height:auto;margin:10px auto;max-width:100%;font-family:var(--digits)}
+#neighbors,#queue{margin:12px 0;font:15px/1.7 var(--digits);color:var(--ink);word-break:break-word}
+#state{color:var(--sun)}
+#explain{max-width:51em}
+#explain p+p{margin-top:12px}
+#explain em{font-style:normal;color:var(--sun)}
+.foot{margin-top:30px;justify-content:flex-start;border-top:1px solid var(--edge);padding-top:18px}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--edge)}
+@media(min-width:1000px){.block{margin-top:4px}}
+@media(max-width:890px){body{padding-top:18px}header{row-gap:11px}nav{order:3;width:100%} .tools #reset{margin-left:0}.tools{gap:5px 18px}#reason{flex:1 1 15em}}
+@media(max-width:600px){body{font-size:15px;padding-top:14px}.frame{margin:0 -16px}.nav,.row{gap:8px 16px}.tools{padding:9px 0}.compare{padding:6px 0 10px;gap:3px 10px}.compare strong{font-size:17px}.compare b{font-size:25px}#reason{flex-basis:95%}#readout{font-size:13px}h1{letter-spacing:3px}h1 svg{margin-right:6px}nav{justify-content:space-between;gap:0}nav button{font-size:15px}header{margin-bottom:8px}.block{padding-top:12px;gap:6px}#scrub{margin:7px 0 14px}#frame{font-size:15px}.tools button{line-height:1.55}}
+@media(max-width:340px){.nav{gap:5px 7px;font-size:13px}.tools{gap:2px 14px}h1 svg{display:none}}
+
+#zoom{display:none}
+@media(max-width:840px){
+  #zoom{display:inline-block}
+  .frame{overflow-x:auto;overscroll-behavior:contain;scrollbar-color:#74959e var(--paper);scrollbar-width:thin}
+  .frame.magnify canvas{width:940px!important}
+}
+#scrub{appearance:none;height:19px;background:transparent;border:0;border-radius:0;--done:100%}
+#scrub::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--sun) var(--done),var(--edge) var(--done))}
+#scrub::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--sun) var(--done),var(--edge) var(--done))}
+#scrub::-webkit-slider-thumb{appearance:none;border-radius:50%;width:13px;height:13px;margin-top:-5.5px;background:var(--sun)}
+#scrub::-moz-range-thumb{border:none;border-radius:50%;width:13px;height:13px;background:var(--sun)}
+
+</style></head><body>
+<main>
+<header>
+<h1><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 29a19 19 0 1 1 38 0M3 33h17m4 0h21M10 37h21m4 0h4M17 41h16M6 29h36"/><path fill="currentColor" stroke="none" d="M13 26q12-6 3-17q12 5 18 17ZM8 27h31l-6 4H14Z"/></svg>渡月</h1>
+<nav aria-label="选寻路方法"><button data-method="steps">最少步数</button><button data-method="time">最短时间</button><button data-method="star">A*</button><button data-method="flow">从渡口算</button></nav>
+<div class="nav"><select id="preset" aria-label="切换航图"><option value="lake">一池水草</option><option value="calm">水草消失</option><option value="block">两岸隔断</option><option value="small">只留十格</option><option value="user" disabled>自绘航图</option></select><button id="import">读入航图</button><input id="file" type="file" accept="application/json,.json" hidden></div>
+</header>
+<div class="frame"><canvas width="1600" height="800" id="lake" tabindex="0" aria-label="十六列八行的航道。用方向键探查，修改时按空格或回车落笔。"></canvas></div>
+<div class="compare" aria-live="polite"><strong id="count"></strong><span id="reason"></span><span id="readout"></span></div>
+<div class="tools">
+<button id="edit" aria-pressed="false">改航图</button>
+<button id="ghost" aria-pressed="true">对照路线</button>
+<button id="labels" aria-pressed="false">显示格号</button>
+<button id="zoom" aria-pressed="false">放大水面</button><button id="reset">恢复原图</button>
+<button id="save">保存航图 ↓</button><button id="image">存图 ↓</button>
+</div>
+<div class="row" id="editbar" hidden><button data-brush="6">水草</button><button data-brush="1">清水</button><button data-brush="0">陆地</button><button data-brush="start">移船</button><button data-brush="end">移渡口</button><button id="undo">撤回一笔</button><span class="tip">点一格落笔。移动时选水面。</span></div>
+<p id="filemsg" role="status"></p>
+<section class="block">
+<div class="read"><h2 id="subtitle">逐步推演</h2><span id="title">BFS</span><span id="at"></span></div>
+<div class="row"><button id="begin">开头</button><button id="prev">上一步</button><button id="next">下一步</button><button id="run">回放</button><button id="last">结果</button></div>
+</section>
+<input type="range" id="scrub" aria-label="取出多少条候选记录" min="0" value="0">
+<div id="frame"></div>
+<div class="tip" id="legend"></div>
+<details id="probe"><summary id="sum">看候选队列和本次计算</summary>
+<div class="calc">
+<div><h2 id="dtype"></h2><p id="queue"></p><canvas id="heap" width="900" height="356" aria-label="队列或最小堆的前几项"></canvas><p class="tip" id="qlabel"></p></div>
+<div><h2 id="state"></h2><div id="neighbors"></div><p id="change" class="tip"></p><div class="row" id="jump"></div></div>
+</div></details>
+<details><summary>船怎么走，数字怎么看</summary>
+<div id="explain">
+<p>小舟从左边的帆出发，穿过水面到月下的渡口。<em>金线</em>是选中方法走的路线。比较步数与时间时，浅色虚线画出另一种走法。重合的段只看得到金线。水只在上、右、下、左相接。沿途每进清水一拍，每进红花标出的水草六拍。起点免费。</p>
+<p>选择「只留十格」，拉动进度条。清水与水草在最少步数里都算一步。切到最短时间，两种水面消耗的时间开始影响取出顺序。A* 再加上到渡口至少还要走几格的估计。从渡口出发倒着算，会留下每一格到渡口的最少拍数和下一跳。倒算从甲去乙时，付的是正向从乙进甲的费用。</p>
+<p>默认显示最终路线。回放时金线暂时跟随本次取出的格子，金环圈着当前格。橙环是还在候选表里的有效记录，深色是已经取出的格子。红环表示刚跳过一张旧记录，金线仍画当前已知走法。按「显示格号」让左下的数字改成行号 × 16 + 列号。屏幕窄时可点格子读数，也可放大后左右滑动。格号从左上角的 0 开始，右下角是 127。</p>
+<p>航图只在本机计算。可读入这里存的 JSON 或《印塘》里的 Pond.json。印塘只提供水陆轮廓，水面默认通行一拍。船和渡口优先取 49、62，位置是陆地时改去首尾的水格。可以把船和渡口放在同一格。只剩一个水格时两者重合。</p>
+</div></details>
+<div class="foot"><a href="A13/Course.py">Python</a><a href="A13/Course.js">JavaScript</a><a href="A13/Check.cjs">逐图复核</a><a href="A13/lake.json" download>初始航图</a></div></main>
+<script>
+const A=Passage(),art=Woodblock()
+const $=s=>document.getElementById(s),all=q=>[...document.querySelectorAll(q)]
+let board=A.preset(),original=A.read(board),mapKey='lake'
+let mode='steps',brush='6',edit=false,ghost=true,labels=false,hot=-1,chosen=25,timer=0
+let view,base,table,step=0,stack=[],importId=0
+const canvas=$('lake'),ctx=canvas.getContext('2d')
+const method={steps:'BFS',time:'Dijkstra',star:'A*',flow:'Dijkstra · 反向'}
+const unit=()=>mode==='steps'?'步':' 拍'
+const num=n=>Number.isFinite(n)?String(n):'∞'
+function heapPicture(work,frame){
+ const q=$('heap'),c=q.getContext('2d')
+ let bfs=mode==='steps',count=Math.min(work.length,bfs?7:15),rows=count?Math.floor(Math.log2(count))+1:0
+ q.hidden=count===0
+ if(q.hidden)return
+ q.height=bfs?128:95*rows+8
+ let points=[]
+ for(let i=0;i<count;i++){
+   let level=bfs?0:Math.floor(Math.log2(i+1))
+   points.push(bfs?[68+i*127,59]:[(i-2**level+1.5)/2**level*q.width,47+95*level])
+ }
+ if(!bfs){
+   c.beginPath()
+   for(let i=1;i<count;i++){c.moveTo(...points[(i-1)>>1]);c.lineTo(...points[i])}
+   c.lineWidth=2;c.strokeStyle='#7c9da3';c.stroke()
+ }
+ for(let i=0;i<count;i++){
+   let [x,y]=points[i],item=work[i],bad=frame.g[item.k]!==item.g
+   c.lineWidth=3
+   c.strokeStyle=bad?'#ed967d':i===0?'#ffd788':'#88b2bf'
+   c.fillStyle='#0c1e34';c.beginPath()
+   if(bfs)c.rect(x-51,y-42,102,84)
+   else c.arc(x,y,40,0,2*Math.PI)
+   c.fill();c.stroke()
+   c.font='bold 32px Consolas,monospace';c.textAlign='center';c.textBaseline='middle'
+   c.fillStyle=c.strokeStyle
+   c.fillText(item.k,x,y-13)
+   c.font='25px Consolas,monospace';c.fillText(item.f,x,y+16)
+ }
+}
+function detail(f,final){
+ let bfs=mode==='steps',star=mode==='star',rev=mode==='flow'
+ $('sum').textContent=bfs?'看队列和这一步的计算':'看最小堆和这一步的计算'
+ if(!$('probe').open)return
+ let i=f.item,w=f.work
+ $('dtype').textContent=(bfs?'先进先出':'最小堆')+'　'+w.length+' 条'
+ $('queue').textContent=w.length?(final?'停止时还剩 ':'接下来取 ')+w[0].k+' 号'+(star?'，'+w[0].g+' + '+w[0].h+' = '+w[0].f:'，'+w[0].g+' '+unit()):'候选表已空'
+ if(w.length&&final)$('queue').textContent='停止时表头是 '+w[0].k+' 号。未取完。'
+ heapPicture(w,f)
+ $('qlabel').textContent=bfs?'格号在上，步数在下。从左向右读，至多显示前七格。':'格号在上，'+(star?'已走拍数加预估余量':'拍数')+'在下。最小值在顶端。红色表示已被改进的旧记录。至多显示前十五条。'
+ $('state').textContent=!i?'从第 '+(rev?board.end:board.start)+' 格起算':i.k+' 号　'+(f.skip?'跳过旧记录':(star?i.g+' + '+i.h+' = '+i.f:i.g+' '+unit()))
+ let messages=[],changed=0
+ for(let q of f.changes){
+   let improve=q.alt<q.old
+   if(improve)changed++
+   messages.push(q.v+' 号　'+i.g+' + '+q.inc+' = '+q.alt+(improve?'　'+num(q.old)+' → '+q.alt:'　保留 '+q.old))
+ }
+ $('neighbors').replaceChildren()
+ if(!messages.length)messages.push(!i?'先放一条代价为零的记录。':f.skip?'已有更低代价 '+f.g[i.k]+'，手里的旧数是 '+i.g+'。':i.k===board.end&&!rev?'已取出渡口，停止搜索。':'此处没有水路。')
+ for(let t of messages){let n=document.createElement('div');n.textContent=t;$('neighbors').append(n)}
+ $('change').textContent=f.changes.length?'试过 '+f.changes.length+' 个邻居，改写 '+changed+' 个。'+(rev?'倒算时，加本格的进入代价。':bfs?'每次加一步。':'加进入邻格的拍数。'):''
+ $('jump').replaceChildren()
+ for(let [kind,label] of [['lower','第一次改小'],['skip','第一次跳过']]){
+   let k=view.frames.findIndex(q=>kind==='lower'?q.changes.some(t=>Number.isFinite(t.old)&&t.alt<t.old):q.skip)
+   if(k<0)continue
+   let b=document.createElement('button');b.textContent=label+' ↗ '+k
+   b.onclick=()=>seek(k);$('jump').append(b)
+ }
+}
+function readCell(f){
+ let k=hot<0?chosen:hot
+ let c=board.cost[k],where=k===board.start&&k===board.end?'同址':k===board.start?'船':k===board.end?'渡口':c===6?'水草':c?'清水':'陆地'
+ let price=!c?'':' · 进入 '+c+' 拍',value=Number.isFinite(f.g[k])?' · '+(mode==='flow'?'余':'累计 ')+f.g[k]+unit():''
+ $('readout').textContent=k+' 号　'+where+price+value
+}
+function info(){
+ let r=view,val=r.time!==null,compare=table[mode==='steps'?'time':'steps']
+ $('count').innerHTML=val?'<b>'+r.steps+'</b> 步　<b>'+r.time+'</b> 拍':'无路可达'
+ let note=''
+ if(!val)note=mode==='flow'?'船在渡口的可达范围之外。':'可走的水路已经找完，两边仍然不通。'
+ else if(!r.steps)note='船已停在渡口，不必再付一次进入的代价。'
+ else if(mode==='star')note='有效取出 '+r.visits.length+' 格，Dijkstra 取出 '+table.time.visits.length+' 格。'
+ else if(mode==='flow')note='从 '+r.visits.length+' 个水格都能到渡口。点一格水换起点。'
+ else if(r.time===compare.time)note='按步数与按时间选出的路都要 '+r.time+' 拍。'
+ else if(mode==='steps')note='多走 '+(compare.steps-r.steps)+' 步，可以早到 '+(r.time-compare.time)+' 拍。'
+ else note='比最少步数的路快 '+(compare.time-r.time)+' 拍。'
+ $('reason').textContent=note
+ for(let b of all('[data-method]'))b.setAttribute('aria-pressed',b.dataset.method===mode)
+ $('title').textContent=method[mode]
+ $('ghost').disabled=mode==='flow'
+ $('ghost').setAttribute('aria-pressed',mode!=='flow'&&ghost)
+ $('labels').setAttribute('aria-pressed',labels)
+ $('edit').setAttribute('aria-pressed',edit)
+ $('editbar').hidden=!edit
+ $('undo').disabled=!stack.length
+ for(let b of all('[data-brush]'))b.setAttribute('aria-pressed',b.dataset.brush===brush)
+}
+function draw(){
+ const {frame:f,trail}=A.sample(view,board,step),final=step===view.frames.length-1
+ const other=table[mode==='steps'?'time':'steps']
+ art.draw(ctx,board,base,f,trail,final&&ghost&&mode!=='flow'?other.path:null,{edit,labels,search:!final,flow:mode==='flow',hot})
+ readCell(f)
+}
+function describe(){
+ const f=view.frames[step],final=step===view.frames.length-1
+ $('at').textContent=step+' / '+(view.frames.length-1)
+ $('scrub').value=step;$('scrub').style.setProperty('--done',step/(view.frames.length-1)*100+'%')
+ $('begin').disabled=$('prev').disabled=!step
+ $('last').disabled=$('next').disabled=final
+ $('run').textContent=timer?'暂停':final?'回放':'播放'
+ let text=''
+ if(final){
+    text='取出 '+step+' 条，'+(view.stale?'其中 '+view.stale+' 条已失效。':'全部有效。')+
+      (mode==='flow'?'顺着箭头走可到渡口。':view.time===null?'候选表已空。':'取到 '+board.end+' 号渡口，沿前驱找回路线。')
+ }else if(!f.item)text='先把 '+(mode==='flow'?board.end:board.start)+' 号放进候选表，代价是 0。'
+ else if(f.skip)text=f.item.k+' 号已经降到 '+f.g[f.item.k]+unit()+'，跳过这张 '+f.item.g+unit()+' 的旧记录。金线标出当前已知走法。'
+ else text='取出 '+f.item.k+' 号，'+(mode==='star'?'已走 '+f.item.g+' 拍，还至少 '+f.item.h+' 拍。':(mode==='flow'?'到渡口还需 ':'累计 ')+f.item.g+unit()+'。')+'更新 '+f.changes.filter(q=>q.alt<q.old).length+' 个邻居。'
+ $('frame').textContent=text
+ $('legend').textContent=(!final?'金环为当前格，橙环为候选格。':mode!=='flow'&&ghost?'金线为当前路线，虚线为'+(mode==='steps'?'最省时的路线。':'最少步数的路线。'):'')+(labels?'数字为格号。':mode==='flow'?'数字为剩余拍数。':!final?'数字为已知最小'+(mode==='steps'?'步数。':'拍数。'):'')+'清水一拍，水草六拍。'
+ detail(f,final)
+ draw()
+}
+
+function stop(){if(timer)clearInterval(timer);timer=0}
+function seek(i){
+ stop();step=Math.min(Math.max(i,0),view.frames.length-1);describe()
+}
+function choose(m){
+ stop();mode=m;view=table[mode]
+ $('scrub').max=view.frames.length-1
+ step=view.frames.length-1;hot=-1
+ info();describe()
+}
+function load(redraw=true){
+ if(redraw)base=art.terrain(board)
+ table=Object.fromEntries(['steps','time','star','flow'].map(m=>[m,A.solve(board,m,true)]))
+ choose(mode)
+}
+function switchTo(m){
+ let atEnd=step===view.frames.length-1,at=step
+ choose(m);if(!atEnd)seek(at)
+}
+function init(t,map){
+ original=A.read(t);board=A.read(original);stack=[];mapKey=map
+ $('preset').value=map;chosen=board.cost.indexOf(6)>=0?board.cost.indexOf(6):board.start
+ load()
+}
+function mark(k){
+ chosen=k
+ if(!edit&&mode!=='flow'){draw();return}
+ let src=A.read(board),kind=edit?brush:'start'
+ if(kind==='start'||kind==='end'){
+    if(!board.cost[k]){$('filemsg').textContent='船和渡口只能落在水面上。';draw();return}
+    if(board[kind]===k){draw();return}
+    board[kind]=k
+ }else{
+    if(+kind===0&&(board.start===k||board.end===k)){$('filemsg').textContent='先移开船或渡口，再填上这格。';draw();return}
+    if(+kind===board.cost[k]){draw();return}
+    board.cost[k]=+kind
+ }
+ importId++;stack.push(src);if(stack.length>120)stack.shift()
+ $('preset').value='user';$('filemsg').textContent=''
+ load(src.end!==board.end||board.cost[k]!==src.cost[k])
+ hot=k;draw()
+}
+function locate(e){
+ let b=canvas.getBoundingClientRect(),x=Math.floor(16*(e.clientX-b.left)/b.width),y=Math.floor(8*(e.clientY-b.top)/b.height)
+ return x<0||y<0||x>=16||y>=8?-1:A.id(x,y)
+}
+canvas.onpointermove=e=>{
+ if(e.pointerType==='touch')return
+ let k=locate(e);if(k!==hot){hot=k;draw()}
+}
+canvas.onpointerleave=()=>{hot=-1;draw()}
+canvas.onclick=e=>{const k=locate(e);if(k>=0){hot=k;mark(k)}}
+canvas.onkeydown=e=>{
+ let [x,y]=A.XY(hot===-1?chosen:hot)
+ if(e.key==='ArrowLeft')x--
+ else if(e.key==='ArrowRight')x++
+ else if(e.key==='ArrowUp')y--
+ else if(e.key==='ArrowDown')y++
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();mark(A.id(x,y));return}
+ else return
+ e.preventDefault()
+ hot=A.id(Math.min(15,Math.max(0,x)),Math.min(7,Math.max(y,0)));chosen=hot;draw();const box=canvas.parentElement;if(box.clientWidth<box.scrollWidth){let x=A.XY(hot)[0],u=box.scrollWidth/16;if(x*u<box.scrollLeft)box.scrollLeft=x*u;else if((x+1)*u>box.scrollLeft+box.clientWidth)box.scrollLeft=(x+1)*u-box.clientWidth}
+}
+canvas.onblur=()=>{hot=-1;draw()}
+for(let b of all('[data-method]'))b.onclick=()=>switchTo(b.dataset.method)
+for(let b of all('[data-brush]'))b.onclick=()=>{brush=b.dataset.brush;info()}
+$('run').onclick=()=>{
+ if(timer){stop();describe();return}
+ if(step>=view.frames.length-1)step=0
+ timer=setInterval(()=>{step++
+   if(step>=view.frames.length-1)stop()
+   describe()
+ },420)
+ describe()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();describe()}})
+$('scrub').oninput=e=>seek(Number(e.target.value))
+$('begin').onclick=()=>seek(0);$('last').onclick=()=>seek(view.frames.length-1)
+$('prev').onclick=()=>seek(step-1);$('next').onclick=()=>seek(step+1)
+$('probe').ontoggle=describe
+$('edit').onclick=()=>{edit=!edit;info();draw()}
+$('labels').onclick=()=>{labels=!labels;info();describe()}
+$('zoom').onclick=()=>{let area=canvas.parentElement,on=area.classList.toggle('magnify');$('zoom').textContent=on?'缩小水面':'放大水面';$('zoom').setAttribute('aria-pressed',on);area.scrollLeft=on?(chosen%16+.5)/16*area.scrollWidth-area.clientWidth/2:0}
+$('ghost').onclick=()=>{ghost=!ghost;info();describe()}
+$('reset').onclick=()=>{importId++;$('filemsg').textContent='';init(original,mapKey)}
+$('undo').onclick=()=>{if(!stack.length)return;importId++;board=stack.pop();$('filemsg').textContent='';$('preset').value=stack.length?'user':mapKey;load()}
+$('preset').onchange=e=>{importId++;$('filemsg').textContent='';init(A.preset(e.target.value),e.target.value)}
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ let f=e.target.files[0];e.target.value=''
+ if(!f)return
+ const n=++importId
+ try{
+   if(f.size>262144)throw Error('请选小于 256 KiB 的 JSON 航图。')
+   let text=await f.text()
+   if(importId!==n)return
+   let v=JSON.parse(text),t=A.read(v)
+   init(t,'user')
+   $('filemsg').textContent=(v.schema==='pond/1'?'已读入印塘的水面。':'已读入航图。')+'船在 '+board.start+' 号，渡口在 '+board.end+' 号。'
+ }catch(err){
+   if(importId===n)$('filemsg').textContent=(err instanceof SyntaxError?'JSON 格式有误。':String(err.message))+'已保留原图。'
+ }
+}
+function down(file,blob){
+ if(!blob)return
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),9000)
+}
+$('save').onclick=()=>down('Moon.json',new Blob([JSON.stringify(board,null,1)],{type:'application/json'}))
+$('image').onclick=()=>canvas.toBlob(b=>down('Moon.png',b))
+load()
+
+</script></body></html>

@@ -1,0 +1,247 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>漏窗 · 两层木棂的影子</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fffdf7;color:#29271f;font:15px/1.7 'Microsoft YaHei UI',sans-serif;--red:#a22b11;accent-color:var(--red)}main{width:min(1220px,91%);margin:auto;padding:4vh 0}header,nav,figcaption,aside label,section{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:2.2vw}h1,strong,summary{font:normal 44px/1.2 Georgia,'Songti SC',SimSun,serif;letter-spacing:.08em;margin:0}button,select,input{font:inherit;cursor:pointer;color:inherit;background:transparent;border:0}button{padding:8px 0 4px;border-bottom:1px solid #b9ae92}button:hover,select:hover{color:var(--red)}nav{gap:26px}.view{gap:5%;align-items:start}figure{flex:1;margin:0;min-width:0}canvas{width:100%;display:block;touch-action:pan-y;cursor:crosshair}figcaption{font-size:14px;padding:13px 0 0;color:#504733;line-height:1.8}input[type=checkbox]{width:15px;height:15px;vertical-align:-2px;margin:0 4px 0 0}aside{width:27%;min-width:261px}aside label{flex-wrap:wrap;margin:21px 0;font-size:14px}input[type=range]{width:100%;height:17px;margin:10px 0 0}output,dd{font-family:Consolas,monospace}select{padding:3px 0;border-bottom:1px solid}.change{justify-content:flex-start;color:var(--red)}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:15px 0 0;border-top:1px solid}.summary>span:nth-child(2){color:var(--red);text-align:right}strong{display:block;font-size:clamp(30px,3.05vw,43px);letter-spacing:0;margin-top:5px}p{margin:1em 0;line-height:1.85}#why{border-bottom:1px solid #c4bda8;min-height:5.2em;padding-bottom:1em;font-family:SimSun,serif;font-size:17px}details{border-block:1px solid #a29a86;margin-top:2.2vw}summary{cursor:pointer;font-size:21px;letter-spacing:.03em;padding:18px 0}footer,.more{display:grid;grid-template-columns:1fr 1fr;gap:5%;font-size:14px;color:#645d51;align-items:start}dt{color:#645d51}dd{margin:0 0 14px;color:#302b1e;font-size:16px;overflow-wrap:anywhere}dl{margin:0}button:focus-visible,input:focus-visible{outline:2px solid #2860af;outline-offset:4px}
+@media(max-width:1050px){main{width:94%}.view{gap:3%}aside label{margin:14px 0}#why{font-size:16px;min-height:0}}
+@media(max-width:850px){.view{display:block}main{width:min(92%,660px);padding:18px 0}figure{margin:15px 0 20px}header{font-size:14px}nav{gap:18px}h1{font-size:34px}aside{width:auto;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 7%}aside label{margin:6px 0}.summary,#why{grid-column:span 2}.summary{padding-top:8px}#why{margin:2px 0;font-size:15px}aside .change{grid-column:span 2}figcaption{font-size:13px}summary{font-size:18px}footer,.more{display:block}footer{font-size:14px}}
+@media(max-width:540px){aside{display:block}aside label{margin:15px 0}#why{padding-bottom:8px}input[type=range]{margin:4px 0 0}.summary{display:flex;justify-content:space-between}.summary>span{font-size:14px}strong{font-size:27px}figcaption{font-size:12px}nav{gap:12px}h1{font-size:32px}header{font-size:13px}main{width:92%}}
+</style></head><body>
+<main><header><h1>漏窗</h1><nav><button id="leak">看另一处漏光</button><button id="restore">回到正中</button></nav></header>
+<section class="view"><figure><canvas width="1800" height="1160" id="plot" aria-label="上半部分是窗棂截面与垂直观察的投影，下面同一幅柿子图从中间横向分开，比较两种阴影"></canvas>
+<figcaption><span id="up"></span><span id="down"></span><label><input id="pin" type="checkbox" checked> 标记测点</label></figcaption></figure>
+<aside><div class="summary" aria-live="polite"><span>逐层求交<strong id="known"></strong></span><span><span id="guesslabel"></span><strong id="guess"></strong></span></div>
+<p id="why"></p>
+<label>下半幅<select id="mode"><option value="pcss">PCSS</option><option value="hard">硬比较</option><option value="pcf">固定 PCF</option><option value="box">全宽 PCF</option><option value="vsm">VSM</option></select></label>
+<label>纸上位置<output id="xval"></output><input id="x" type="range" min="-300" max="300" value="0"></label>
+<label>光线最大斜率<output id="wval"></output><input id="w" type="range" min="1" max="65" value="40"></label>
+<label>红棂离纸高度<output id="hval"></output><input id="h" type="range" min="4" max="245" value="40"></label>
+<label class="change"><input id="off" type="checkbox"> 移走红棂</label></aside></section>
+<details id="work"><summary>这一点的光从哪儿来</summary><section class="more"><div>
+<dl><dt>能透过的斜率区间</dt><dd id="ranges"></dd><dt>搜到的平均高度</dt><dd id="height"></dd><dt>PCSS 半径</dt><dd id="rad"></dd><dt>高度的一阶矩与二阶矩</dt><dd id="ms"></dd></dl></div>
+<div><dl><dt>固定 PCF · 半径 0.56 m</dt><dd id="pcf"></dd><dt>全宽 PCF · 半径为最大斜率 × 2.5 m</dt><dd id="box"></dd><dt>VSM · 与全宽 PCF 同窗口</dt><dd id="vsm"></dd></dl><button id="two">两根都看得见，为什么还漏光？</button></div></section></details>
+<footer><p>拖动画面选点。第一排是侧视图，下面的短黑条标出从正上方看到的遮挡范围。黄色部分的光能落到测点。移走红棂，看看画中哪一半变亮了。</p><p>这里按斜率均匀分配一维平行光束的权重。画幅外两条细灰带只表示可见度。纸上另有底色和环境光，读数以旁边的百分比为准。</p></footer></main>
+<script>
+// 漏窗 | 长度用米，s 是有符号的光线斜率。无纹素离散，所有窗口做长度积分。
+function aperture(hideNear=false,height=.4){
+ const beams=[[-2.48,-2.20,2.5],[-1.62,-1.04,.58],[-.5,.5,2.5],[1.08,1.29,.4],[1.64,1.92,2.50],[2.18,2.32,1.22]]
+ if(!hideNear)beams.push([-.25,.25,height])
+ // 从上方垂直看，同一坐标只保留最靠近灯的那一层。高度最大等价于深度最小。
+ const end=[...new Set(beams.flatMap(([l,r])=>[l,r]))].sort((a,b)=>a-b)
+ const single=[]
+ for(let i=0;i<end.length-1;i++){
+   let l=end[i],r=end[i+1],z=0
+   for(let [a,b,h] of beams)if(a<=l&&b>=r)z=Math.max(z,h)
+   if(!z)continue
+   let j=single.at(-1)
+   if(j&&j[1]===l&&j[2]===z)j[1]=r
+   else single.push([l,r,z])
+ }
+ return {beams,single}
+}
+function rays(scene,x,w){
+ const cuts=[]
+ for(let [l,r,h] of scene.beams){
+   const a=Math.max(-w,(l-x)/h),b=Math.min(w,(r-x)/h)
+   if(a<b)cuts.push([a,b])
+ }
+ cuts.sort((a,b)=>a[0]-b[0])
+ let prev=-w,out=[]
+ for(let [a,b] of cuts){
+   if(a>prev)out.push([prev,a])
+   prev=Math.max(prev,b)
+ }
+ if(prev<w)out.push([prev,w])
+ return out
+}
+function average(scene,x,R){
+ let occ=0,sum=0,square=0
+ for(let [l,r,h] of scene.single){
+   let length=Math.max(0,Math.min(x+R,r)-Math.max(x-R,l))
+   occ+=length;sum+=length*h;square+=length*h*h
+ }
+ // 使用高度 H，接收面 H=0。单侧界 P(H<=0)<=1-(E[H])²/E[H²]。
+ return {lit:Math.max(0,1-occ/(2*R)),height:occ>0?sum/occ:0,m1:sum/(2*R),m2:square/(2*R),
+         bound:square?Math.max(0,1-sum*sum/(2*R*square)):1}
+}
+function eval7(scene,x,w){
+ let open=rays(scene,x,w),exact=open.reduce((s,[l,r])=>s+(r-l),0)/(2*w)
+ let hard=Number(!scene.single.some(([l,r])=>x>=l&&x<=r))
+ let fixed=average(scene,x,.56),search=average(scene,x,w*2.5)
+ let radius=search.height*w,pcss=radius?average(scene,x,radius).lit:1
+ return {open,exact,hard,pcf:fixed.lit,pcss,radius,box:search.lit,vsm:search.bound,search}
+}
+if(typeof module!=='undefined')module.exports={aperture,rays,average,eval7}
+// 一笔画枝，墨线折处带枯锋。插图的层次独立于下面用来查验的灰阶。
+function album(){
+ let c=document.createElement('canvas'),a=c.getContext('2d')
+ c.width=1800;c.height=580;a.scale(2,2)
+ let seed=1723,ran=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ let pi=2*Math.PI
+ a.fillStyle='#f4e2b8';a.fillRect(0,0,900,290)
+ for(let i=0;i<9800;i++){
+   let x=ran()*900,y=ran()*290
+   a.fillStyle=ran()<.58?'#7c4d240a':'#ffffed24';a.fillRect(x,y,ran()*2.5,ran()*.9)
+ }
+ function ink(x,y,u,v,w,color='#33352c',n=28){
+   let len=Math.hypot(u-x,v-y),i=(v-y)/len,j=(x-u)/len
+   for(let k=0;k<n;k++){
+     let q=(ran()-.5)*w,p=ran()*.21
+     a.strokeStyle=color;a.globalAlpha=.23+ran()*.38
+     a.beginPath();a.lineWidth=.3+ran()*w*.19
+     a.moveTo(x+(u-x)*p+q*i,y+(v-y)*p+j*q)
+     a.quadraticCurveTo((x+u)/2+q*i+ran()*w*.32,(y+v)/2+q*j-ran()*w*.32,u+(q*.46+ran())*i,v+(q*.46+ran())*j)
+     a.stroke()
+   }
+   a.globalAlpha=1
+ }
+ function bud(x,y,r,ang,col){
+   a.save();a.translate(x,y);a.rotate(ang)
+   for(let k=0;k<23;k++){
+     a.globalAlpha=.08+ran()*.12;a.fillStyle=col
+     a.beginPath();a.moveTo(ran()*4,0);let L=r*(.83+ran()*.23),B=L*(.35+.09*ran())
+     a.bezierCurveTo(.14*L,-B,.84*L,-B*.47,L,0)
+     a.quadraticCurveTo(L*.31,B,0,ran()*5);a.fill()
+   }
+   a.globalAlpha=1;ink(0,0,r*.84,-.7,1.2,'#c8b581',3)
+   a.restore()
+ }
+ function fruit(x,y,r,angle){
+   a.save();a.translate(x,y);a.rotate(angle)
+   for(let layer=0;layer<31;layer++){
+     a.globalAlpha=.12;a.fillStyle=layer<11?'#ce5016':layer<23?'#db3f07':'#b93613'
+     let w=r*(.83+.22*ran()),h=r*(.77+.22*ran()),j=ran()*3
+     a.beginPath();a.moveTo(0,-h*.88);a.bezierCurveTo(w*.85,-h*1.16,w*1.25,-h*.13,w*.89,h*.56)
+     a.bezierCurveTo(w*.58,h*1.10,j+h*.22,h*.97,j,h*.91)
+     a.bezierCurveTo(-w*.9,h*1.14,-1.14*w,h*.32,-.94*w,-.21*h)
+     a.bezierCurveTo(-.83*w,-h*.84,-.37*w,-1.09*h,0,-h*.88);a.fill()
+   }
+   a.globalAlpha=.48;a.fillStyle='#ffc055'
+   a.beginPath();a.ellipse(-.45*r,-r*.16,r*.17,r*.27,.64,0,pi);a.fill()
+   a.globalAlpha=1
+   bud(0,-.72*r,.7*r,-.18,'#443126');bud(0,-.72*r,.65*r,3.2,'#343626')
+   bud(0,-.72*r,.51*r,1.12,'#4b4b23')
+   ink(0,-.69*r,-.2*r,-1.28*r,6)
+   a.restore()
+ }
+ function stem(l,t){
+   for(let i=2;i<l.length;i+=2){
+     const x=l[i-2],y=l[i-1],u=l[i],v=l[i+1]
+     ink(x,y,u,v,t)
+     a.fillStyle='#33352c';a.beginPath();a.arc(u,v,t*.34,0,pi);a.fill()
+     t*=.78
+   }
+ }
+ stem([-40,215,66,167,174,141,202,118,275,91,356,47,478,28,508,-18],19)
+ stem([158,146,259,94,351,109,388,91],6)
+ stem([244,105,216,74,150,61,109,14],5)
+ stem([357,48,482,67,571,110,647,111,727,107,814,121],8)
+ stem([650,110,734,76,748,50],4)
+ stem([567,110,627,139,666,190],5)
+ stem([272,92,247,149,190,178],4)
+ stem([475,66,532,42,573,17],4)
+ stem([81,165,58,100,39,81],5)
+ for(let [x,y,r,g] of [[53,115,73,-.8],[205,73,89,-2.84],[228,143,99,2.69],[535,40,68,-.28],[518,87,103,.68],[736,73,74,-.15],[672,108,79,.78],[621,140,89,1.84],[799,118,58,.35],[369,48,88,-2.78],[84,162,73,1.3],[190,171,69,2.11]])bud(x,y,r,g,'#36483c')
+ fruit(359,159,44,.04); fruit(418,135,36,-.23);fruit(665,231,35,-.25);fruit(190,226,40,.22)
+ for(let i=0;i<94;i++){
+   const x=ran()*900,y=ran()*290
+   if(x>715&&y>152)continue
+   a.globalAlpha=.15+ran()*.39;a.fillStyle='#332d15';a.beginPath();a.arc(x,y,ran()**4*2.7,0,pi);a.fill()
+ }
+ a.globalAlpha=1
+ a.fillStyle='#b43f21';a.fillRect(815,210,35,35);a.font='24px STKaiti, KaiTi, serif';a.fillStyle='#f0cf95';a.fillText('柿',820,235)
+ for(let i=0;i<90;i++)a.fillRect(815+ran()*35,210+ran()*35,ran()*1.9,ran()*1.26)
+ return c
+}
+const $=q=>document.getElementById(q)
+const folio=album(),graph=$('plot'),g=graph.getContext('2d')
+g.scale(2,2)
+const X=x=>450+150*x,Y=h=>217-67*h
+let cache,selector,ink7,labels={pcss:'PCSS',pcf:'PCF',hard:'硬比较',vsm:'VSM',box:'全宽 PCF'}
+const fmt=t=>t.toFixed(3),pct=t=>(t*100).toFixed(1)+'%'
+function scene7(){
+ let w=+$('w').value/100,h=+$('h').value/100,off=$('off').checked
+ let x=+$('x').value/100,mode=$('mode').value,scene=aperture(off,h),ev=eval7(scene,x,w),key=[w,h,off,mode].join()
+ $('h').disabled=off
+ $('hval').textContent=off?'已移走':h.toFixed(2)+' m';$('wval').textContent=w.toFixed(2);$('xval').textContent=x.toFixed(2)+' m'
+ $('known').textContent=pct(ev.exact);$('guess').textContent=pct(ev[mode])
+ $('guesslabel').textContent=labels[mode];$('up').textContent='上 · 逐层求交';$('down').textContent='下 · '+labels[mode]
+ if(key!==selector){
+   selector=key
+   cache=Array.from({length:1800},(_,i)=>eval7(scene,(i+.5)/300-3,w))
+   if(!ink7){ink7=document.createElement('canvas');ink7.width=1800;ink7.height=1160}
+   let u=ink7.getContext('2d')
+   u.fillStyle='#fffcf4';u.fillRect(0,0,1800,1160)
+   u.drawImage(folio,0,572);u.fillRect(0,858,1800,6)
+   for(let i=0;i<1800;i++){
+     let v=cache[i]
+     u.fillStyle='#172736'
+     for(let [k,o] of [['exact',0],[mode,298]]){
+       u.globalAlpha=.71*(1-v[k]);u.fillRect(i,572+o,1,282)
+       u.globalAlpha=1;u.fillStyle='#272823'
+       u.fillRect(i,o===0?537:1153,1,7)
+       u.globalAlpha=v[k];u.fillStyle='#fff5dd';u.fillRect(i,o===0?537:1153,1,7)
+       u.fillStyle='#172736'
+     }
+   }
+   // 画幅外的灰条直接表示可见比例，彩画只作观看效果参考。
+   u.globalAlpha=1
+ }
+ g.drawImage(ink7,0,0,900,580)
+ g.fillStyle='#eee8d9';g.fillRect(0,0,900,217)
+ g.fillStyle='#c2bfb6';g.fillRect(0,217,900,1)
+ for(let a=-3;a<=3;a++){
+   g.fillStyle='#78634c';let xx=X(a);g.fillRect(xx,217,1,5)
+   if(Math.abs(a)<3&&graph.clientWidth>=545){
+     g.font='17px Georgia, serif';g.textAlign='center';g.fillText(a===0?'0 m':a,xx,238)
+   }
+ }
+ let mark=X(x)
+ function cone(a,b,c){
+   g.fillStyle=c;g.beginPath();g.moveTo(mark,217);g.lineTo(X(x+a*217/67),0);g.lineTo(X(x+b*217/67),0);g.closePath();g.fill()
+ }
+ cone(-w,w,'#7c695e19')
+ for(let [a,b] of ev.open)cone(a,b,'#ffd35d91')
+ function line(x,y,u,v,c,width=1){
+   g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=width;g.stroke()
+ }
+ for(let i=0;i<=44;i++){
+   let s=(i/22-1)*w,dd=217/67
+   for(let [l,r,z] of scene.beams)if(x+s*z>=l&&x+s*z<=r)dd=Math.min(dd,z)
+   line(mark,217,X(x+s*dd),Y(dd),dd<217/67?'#89593786':'#d49728',.9)
+ }
+ for(let [i,[l,r,h]] of scene.beams.entries()){
+   let y=Y(h),near=i===6
+   g.fillStyle=near?'#a83415':'#242d2e';g.fillRect(X(l),y-4,X(r)-X(l),8)
+   g.fillStyle=near?'#df6d41':'#70645a';g.fillRect(X(l),y-4,X(r)-X(l),1.6)
+ }
+ for(let [l,r] of scene.single){
+   g.fillStyle='#383638';g.fillRect(X(l),255,X(r)-X(l),6)
+ }
+ g.fillStyle='#ab3215';g.beginPath();g.arc(mark,217,5,0,Math.PI*2);g.fill()
+ if($('pin').checked){
+   line(mark,267,mark,580,'#fffdf49f',3)
+   line(mark,267,mark,580,'#a82a19',1.3)
+   for(let y of [280,436,572])line(mark-5,y,mark+5,y,'#a82a19',1.4)
+ }
+ $('height').textContent=ev.search.height?fmt(ev.search.height)+' m':'无'
+ $('rad').textContent=fmt(ev.radius)+' m'
+ $('ranges').textContent=ev.open.map(([a,b])=>'('+fmt(a)+', '+fmt(b)+')').join(' ∪ ')||'全部被挡'
+ $('ms').textContent=fmt(ev.search.m1)+' m · '+fmt(ev.search.m2)+' m²'
+ $('pcf').textContent=pct(ev.pcf);$('box').textContent=pct(ev.box);$('vsm').textContent=pct(ev.vsm)
+ let atDouble=(mode==='pcss'&&w===.25&&x===1.22),atCenter=(w===.40&&x===0&&h===.40)
+ $('why').textContent=atDouble?'右边两根木条一高一低，恰好把光全挡住。取平均高度以后，中间却出现了缝隙。':atCenter?(off?'移走下层，光从两边漏进来了。上方深度图仍只看见宽一米的那根。':'红棂把斜射的光也遮尽了。从上往下看，深度图里却没有它。'):(mode==='vsm'||mode==='box'?'用同宽 PCF 复核 VSM 的上界。逐层求交用的是另一个分布。':mode==='hard'?'硬比较只沿正上方看一次。转到影子边沿，看看斜方向还有多少光。':mode==='pcf'?'固定窗口的半径总是 0.56 米。下层木条贴近纸时，注意它的影子。':'先在上方深度图里找木条，再用平均高度估计滤波范围。')
+}
+for(let el of document.querySelectorAll('input,select'))el.addEventListener('input',scene7)
+function choose(e){
+ let r=graph.getBoundingClientRect()
+ $('x').value=Math.round((e.clientX-r.x)/r.width*600-300);scene7()
+}
+graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);choose(e)}
+graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))choose(e)}
+function set(x,mode){
+ $('mode').value=mode;$('x').value=x;$('h').value=40;$('w').value=40;$('off').checked=false;$('pin').checked=true;$('work').open=false;scene7()
+}
+$('restore').onclick=()=>set(0,'pcss')
+$('leak').onclick=()=>{set(-63,'vsm');$('work').open=true}
+$('two').onclick=()=>{set(122,'pcss');$('h').value=4;$('w').value=25;scene7();graph.scrollIntoView({block:'center'})}
+scene7()
+window.addEventListener("resize",scene7)
+</script></body></html>

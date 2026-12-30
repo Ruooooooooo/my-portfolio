@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候潮台 · 第 088—090 章离线实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#183a40;font:15px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:20px 30px 28px}header{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin:0 0 15px}header small{letter-spacing:.08em;font-weight:bold;color:#39726e}h1{font:700 30px/1.2 'STSong','SimSun',serif;letter-spacing:.09em;margin:0}h2{font-size:17px;line-height:1.5;margin:10px 0}header span{margin-left:auto;font-size:13px}button,select{border:1px solid #acc3be;border-radius:6px;color:inherit;background:#fffdfa;font:inherit;padding:6px 11px;cursor:pointer}select{width:100%;margin-bottom:5px}button:hover{border-color:#183a40}button.prime{color:#fff;background:#146967;border-color:#146967}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #d96627;outline-offset:1px}.pair{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:21px}.hero{isolation:isolate;position:relative;background:#144253;border-radius:10px;overflow:hidden}.label{position:absolute;top:15px;left:17px;border-radius:3px;letter-spacing:.03em;color:white;background:#123645d9;padding:5px 12px;pointer-events:none;font-size:14px}canvas{width:100%;display:block;max-width:100%}#main{aspect-ratio:1.68;touch-action:pan-y}#main.press{cursor:crosshair}#cut{height:155px}#err{background:#cd4626;color:white}aside,.lower{border:1px solid #d8d9cb;background:#fcfaf4;border-radius:10px;padding:15px 17px}aside label{display:block;font-size:14px;margin-top:7px;font-weight:600}aside output{float:right;text-align:right;color:#0b6963;font-variant-numeric:tabular-nums}aside input[type=range]{width:100%;accent-color:#167365;margin:7px 0 3px}.strip{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}#time{margin-left:auto;font:600 16px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums}#stats{padding:9px 0 0;text-align:left;color:#115557;font-size:14px}#prompt{margin:2px 0 8px;font-size:14px}p{margin:0 0 10px}#name{font-size:19px;font-weight:700;margin:8px 0;color:#773d26}#summary{font-size:14px;line-height:1.8}footer{font-size:13px;margin-top:16px;color:#556967}hr{border:0;border-bottom:1px solid #dedfd8;margin-top:13px}[hidden]{display:none!important}.lower{padding:9px 15px}a{color:#136768}section{min-width:0}@media(max-width:850px){main{padding:15px}.pair{display:flex;flex-direction:column;gap:10px}aside{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;order:1}aside>*{min-width:0}aside div#lesson,aside hr,aside h2{grid-column:1/-1}button{padding:6px 8px;font-size:14px}#cut{height:127px}header{gap:8px}header span{display:none}#stats{line-height:1.7}#main{aspect-ratio:1.28}.label{font-size:12px;top:8px;left:8px}aside{padding:10px}h1{font-size:25px}.strip{gap:5px}#time{font-size:13px}aside label{font-size:13px}select{font-size:13px;padding:5px}} 
+</style>
+</head>
+<body>
+<main>
+<header><h1>候潮台</h1><small>海湾实习簿　088—090</small><span>24 m 周期网格　·　固定种子　·　离线运行</span></header>
+<div id="err" role="alert"></div>
+<div class="pair">
+<section>
+<div class="hero">
+<canvas id="main" aria-label="三维水面。水池模式点水面施加扰动，键盘可用下方的落水按钮" tabindex="0"></canvas>
+<span class="label" id="mark"></span>
+</div>
+<div class="strip"><button id="play" class="prime">播放</button><button id="step">走 1 帧</button><button id="reset">复位</button><button id="drop" hidden>中央落水</button><button id="save">保存图</button><span id="time">0.00 s</span></div>
+<div class="lower">
+<h2>穿过中心的一排顶点</h2>
+<p id="prompt"></p>
+<canvas id="cut" aria-label="中央截线，橙点表示跟随顶点，竖虚线标记它的初始位置"></canvas>
+<p id="stats"></p>
+</div>
+</section>
+<aside>
+<div><label for="mode">计算方法</label><select id="mode">
+<option>单个正弦波</option><option>单个 Gerstner 波</option><option selected>五组方向波</option><option>波谱与二维 IFFT</option><option>线性浅水波动</option></select></div>
+<div><label for="view">检查视图</label><select id="view"><option>傍晚海面</option><option>单位法线</option><option>高度着色</option><option>网格与折叠</option></select></div>
+<div><label for="angle">俯角<output id="angleN"></output></label><input id="angle" type="range" min="7" max="89" value="15"></div>
+<div><label for="depth">水深<output id="depthN"></output></label><input id="depth" type="range" min=".2" max="12" step=".1" value="3"></div>
+<div><label for="gain">振幅倍率<output id="gainN"></output></label><input id="gain" type="range" min=".05" max="3" step=".05" value="1"></div>
+<div id="showChop"><label for="chop">水平移动系数<output id="chopN"></output></label><input id="chop" type="range" min="0" max="2.4" step=".02" value=".74"></div>
+<div hidden id="showWind"><label for="wind">风速<output id="windN"></output></label><input id="wind" type="range" min="0" max="15" step=".5" value="7"></div>
+<div hidden id="showTurn"><label for="turn">风向<output id="turnN"></output></label><input id="turn" type="range" min="-180" max="180" step="1" value="32"></div>
+<hr>
+<div id="lesson"><div id="name"></div><p id="summary"></p><p id="detail"></p></div>
+</aside>
+</div>
+<footer>水面由 64 × 64 个样本计算。每步 1/60 秒。慢设备会放慢演示。海面模式平铺同一周期，水池单独显示。颜色采用解析天空、经验反射与染色，不能用于测量真实海水亮度。离线打开需保留同目录的 <a href="088-Ocean.js">088-Ocean.js</a> 与 <a href="088-View.js">088-View.js</a>。</footer>
+</main>
+<script src="088-Ocean.js"></script>
+<script src="088-View.js"></script>
+</body></html>

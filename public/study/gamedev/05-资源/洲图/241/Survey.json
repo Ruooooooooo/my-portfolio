@@ -1,0 +1,42 @@
+{
+  "compared": 917280,
+  "checks": 4808832,
+  "summary": [
+    {
+      "swap": 0,
+      "avoid": 0,
+      "minimum": null,
+      "mask": null
+    },
+    {
+      "swap": 0,
+      "avoid": 1,
+      "minimum": 6,
+      "mask": 10
+    },
+    {
+      "swap": 0,
+      "avoid": 2,
+      "minimum": 6,
+      "mask": 10
+    },
+    {
+      "swap": 1,
+      "avoid": 0,
+      "minimum": null,
+      "mask": null
+    },
+    {
+      "swap": 1,
+      "avoid": 1,
+      "minimum": 9,
+      "mask": 6
+    },
+    {
+      "swap": 1,
+      "avoid": 2,
+      "minimum": 9,
+      "mask": 6
+    }
+  ]
+}
