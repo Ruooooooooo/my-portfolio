@@ -1,0 +1,26 @@
+{
+  "name": "1280x720",
+  "shape": [
+    720,
+    1280,
+    4
+  ],
+  "dtype": "<f2",
+  "order": "RGBA top-down",
+  "space": "linear",
+  "bytes": 7372800,
+  "compressed": 1039162,
+  "sha256": "168f250737395ab4125e4e066fca057508ffb2fc5a9d2e1314c6b2bc39d43804",
+  "generator": {
+    "index": "warp",
+    "name": "WARP software",
+    "software": true,
+    "level": "0xb000"
+  },
+  "streaks": 21819,
+  "files": {
+    "Sky.hlsl": "94ba1e8ba34379f8c0ff74869ed2109828e4dfe249ef502345e9ceea788b238c",
+    "Sparks.py": "4e0d68b627fc2de7341be51155d7b536a8d6d270e31e05c18af92e6ec950ec4c",
+    "Stage.py": "66b2228e0ad7e4701db241e0b5c9e4dbd68c12c4b65b52c81e15ea611b06bf13"
+  }
+}
