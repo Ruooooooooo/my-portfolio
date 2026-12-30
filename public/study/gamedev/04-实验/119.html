@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>119　性能分析方法</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#119">← 本章</a><span>GPU、性能分析与优化</span><a href="../开始阅读.html#119/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>119</b><h1>性能分析方法</h1></div><p class="ask">平均帧率有 73，玩家为什么还说跑到码头拐角会卡？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/性能/读帧.html">读帧 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"119","title":"性能分析方法","hint":"先只把慢帧从集中改成分散，核对平均和连续段。再改变慢帧时长，用虚线查有几个间隔超出目标。","knobs":[["慢帧耗时",14,55,1,32,"ms"],["慢帧数量",1,12,1,6,"帧"],["分散慢帧",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let arr0=Array(36).fill(12);for(let j=0;j<b;j++)arr0[c?Math.floor((j+.5)*36/b):11+j]=a
+let ms=arr0.reduce((s,v)=>s+v)/36,peak=0,now=0
+bg();panel(15,13,690,333,'相同的时长，换一个排列顺序');for(let [j,v]of arr0.entries()){let h=v*3.45;box(42+j*17.8,260-h,13,h,v>1000/60?R:T,2);now=v>1000/60?now+1:0;peak=Math.max(peak,now)}
+let y=260-3.45*1000/60;line(34,y,690,y,B,2,[6,3]);txt('60 帧预算',649,y-14,14,B,'right')
+txt('平均 '+fmt(ms)+' ms',48,304,18);txt('等效 '+fmt(1000/ms,1)+' FPS',271,304,18);txt('最长连慢 '+peak+' 帧',663,304,18,R,'right')
+report('36 个间隔',c?'分散排列':'集中排列','超预算 '+arr0.filter(v=>v>1000/60).length+' 次')
+});standalone(window.experiment)</script></body></html>

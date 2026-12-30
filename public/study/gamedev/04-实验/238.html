@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>238　机制设计</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#238">← 本章</a><span>高级关卡策划</span><a href="../开始阅读.html#238/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>238</b><h1>机制设计</h1></div><p class="ask">出了五间涨水退水的房间，怎么让每间都教会玩家一件新事？怎样发现一条今天用不到、删掉就会困住人的路？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/关卡/换潮.html">《换潮》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"238","title":"机制设计","hint":"把轮放在 N，先走一步看能否补救。再走一步拿印。换到 O，保持相同开头，把最后三步走完。","knobs":[["轮 0在N 1在O",0,1,1,0,""],["已走几步",0,5,1,2," 步"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(16,14,365,330,'隔水相望　·　先顺流去 K')
+let seq=a?'KO+NJ':'KOKOK',at=('J'+seq.replace('+','O'))[b],hi=!a||b<3,taken=b>=2,locked=b>0&&!a,won=a&&b===5
+let loc={N:[90,105],O:[300,105],J:[90,262],K:[300,262]}
+line(90,105,90,262,K,9);line(90,105,300,105,hi?L:T,8,hi?[8,6]:[])
+line(300,105,300,262,hi?B:L,8,hi?[]:[8,6]);arr(117,262,268,262,hi?B:L,5,19)
+for(let [id,[x,y]] of Object.entries(loc)){circle(x,y,21,id===at?R:K);txt(id,x,y,20,W,'center',700);if((a?'O':'N')===id)tag('轮',x,y-37,Y,13,K)}
+txt(hi?'浅滩没入水下':'浅滩露出',195,82,15,hi?M:T,'center')
+txt(hi?'浮桥':'断开',336,182,14,hi?B:M,'center');txt('石街',53,182,14,K,'center');txt('单向顺流',194,237,15,hi?B:M,'center')
+txt('出发 / 靠泊',90,306,15,K,'center');txt(taken?'印已带走':'印在 O',193,137,15,R,'center')
+panel(393,14,311,330,'此刻还能赢吗？',D,W)
+for(let i=0;i<6;i++){let x=426+48*i;circle(x,79,18,b===i?Y:i<b?T:M);txt(('J'+seq)[i],x,79,16,b===i?D:W,'center',700)}
+txt('站在 '+at+'　'+(hi?'涨潮':'退潮')+'　'+(taken?'带印':'空手'),416,133,18,P)
+txt(locked?'已经回不去了':won?'拿印靠泊':'还可完成',416,180,24,locked?'#ff987e':Y,'left',700)
+let explain=locked?['在 K、O 之间还能往返。','却碰不到 N 的轮。','没法退潮，也没法逆流。']:won?['顺流离开原岸。','带印退潮。','走刚才没法走的路回家。']:a?['接下来可以走','KO+NJ'.slice(b).split('').join('  '),'加号表示原地转轮。']:['先别上船。','可从 N 转轮再拿印。','试 N + O N J。']
+explain.forEach((v,i)=>txt(v,416,222+i*38,16,W))
+report('轮在 '+(a?'O':'N'),locked?'后续无解':won?'已完成':'能走完',a?'8 个可达，0 个死局':'12 个可达，3 个死局')
+});standalone(window.experiment)</script></body></html>

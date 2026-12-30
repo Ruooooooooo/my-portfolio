@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>200　动作与判定</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#200">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#200/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>200</b><h1>动作与判定</h1></div><p class="ask">回钩到来前按了架，为什么按早一帧和按晚一帧都可能挨打？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/战斗/停帧.html">停在相撞的那一帧 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"200","title":"动作与判定","hint":"钩从 F30 开始。将模式从架切到闪，试试 F18、F20。下排只标真正首次受伤或架返的那一帧。假定全程站在钩内。","knobs":[["起手帧",12,32,1,18,"帧"],["敌招长度",1,14,1,3,"帧"],["方式　0 架　1 闪",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+const low=a+(c?3:2),high=a+(c?12:9),left=c?30+b-1-12:21,right=c?27:28
+let xs=t=>128+(t-12)*16,hit=-1,stop=-1,ev=[]
+for(let i=30;i<30+b;i++){if(i>=low&&i<=high){if(c){ev.push(i);continue}stop=i;break}hit=i;break}
+txt((c?"闪 · 逐帧免疫":"架 · 一次拨开")+"　　　年龄 "+(c?"3～12":"2～9"),24,29,21,K,"left",700)
+for(let t=12;t<=47;t++){let x=xs(t);line(x,78,x,269,L,1);if(t%3===0)txt(t,x+8,63,14,t===30?R:M,"center")}
+;["起手","我方有效","回钩威胁","这一帧"].forEach((s,j)=>txt(s,21,102+j*47,16,K))
+const strip=(f,n,y,color)=>{for(let j=f;j<=n;j++)box(xs(j)+1,y-14,14,28,color,2)}
+strip(a,a,102,B);strip(low,high,149,T);strip(30,29+b,196,R)
+ev.forEach(j=>strip(j,j,243,B));if(hit>=0)strip(hit,hit,243,R);if(stop>=0)strip(stop,stop,243,T)
+line(xs(30),78,xs(30),267,K,2)
+let res=hit>=0?"F"+hit+" 中招":stop>=0?"F"+stop+" 架返":"整招穿过"
+tag(res,127,310,hit>=0?R:T)
+txt(left>right?"原地没有能躲完整招的起手帧":"安全起手 F"+left+" ～ F"+right+"　共 "+(right-left+1)+" 个",446,311,18,K,"center",650)
+report("有效 F"+low+" 至 "+high,"回钩 F30 至 "+(29+b),res)
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>232　玩法快速开发</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#232">← 本章</a><span>技术策划与玩法工程</span><a href="../开始阅读.html#232/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>232</b><h1>玩法快速开发</h1></div><p class="ask">怎样把一条能玩的双镜机关同时交给 C# 程序、蓝图策划和负责表现的美术？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/技术策划/镜桥.html">镜桥 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"232","title":"玩法快速开发","hint":"用动作编号 0 转 A、1 转 B、2 等待。先令旧镜向为 2，观察转 B 后能否点亮。再把旧镜向设为 0、进度设成 2，试等待与转镜的差别。演示假定此前门未开，暗态不能带入非零进度。","knobs":[["动作 0A 1B 2等",0,2,1,1,""],["旧镜向编号",0,3,1,2,""],["上拍连亮",0,2,1,0,"拍"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let code=b^[1,2,0][a],n=code?0:1+(b===0?c:0)
+box(18,16,395,327,K,9)
+let sx=i=>55+i*39,sy=j=>49+j*43
+for(let i=0;i<9;i++)for(let j=0;j<7;j++)box(sx(i)-18,sy(j)-20,36,40,'#234958',1)
+let ray=[[sx(0),sy(5)],[sx(3),sy(5)]]
+if(code&1)ray.push([sx(3),sy(6)+20]);else ray.push([sx(3),sy(1)],[code?sx(0)-17:sx(8),sy(1)])
+seg(ray,Y,5);circle(sx(0),sy(5),9,R)
+circle(sx(8),sy(1),13,code?M:Y,P,2)
+for(let [i,key] of [[0,5],[1,1]]){
+ let x=sx(3),y=sy(key),d=code>>i&1?1:-1
+ circle(x,y,17,K,Y);line(x-11,y-11*d,x+11,y+11*d,W,5);txt(i?'B':'A',x-33,y-14,15,W,'center')
+}
+txt(['转 A','转 B','等一拍'][a],445,42,22,K,'left',700)
+txt('旧 '+b+'　→　新 '+code,445,93,19,K)
+txt('A 位 '+(code&1)+'　B 位 '+(code>>1),445,135,17,M)
+txt(code?'未照到':'东轮亮',445,183,20,code?M:T)
+for(let i=0;i<3;i++)circle(465+i*56,230,12,i<n?Y:L,K,2)
+tag(n===3?'本拍刚开':'门仍关着',541,297,n===3?T:K,19,W)
+report('新镜向 '+code,'亮拍 '+n+(b!==0&&c!==0?'，旧镜未亮，按零接续':''))
+});standalone(window.experiment)</script></body></html>

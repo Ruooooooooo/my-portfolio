@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>042　UV 与程序化图形</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#042">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#042/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>042</b><h1>UV 与程序化图形</h1></div><p class="ask">八瓣潮花纹章要改成五瓣，选中后还要卷起来。怎样只画一片，调一个数就能改掉整圈，同时保证中间不破、接缝不断？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"042","title":"UV 与程序化图形","hint":"左边是折回到同一扇区的花瓣。橙点固定在半径 0.65 处。先关扭转，试 80° 与 100°，再加扭转，读右侧折叠前后的角。","knobs":[["瓣数",3,16,1,8,"瓣"],["查询角",0,360,1,100,"度"],["扭转",-1.5,1.5,0.02,0,"弧度"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D)
+let d=Math.PI*2/a,rr=.65,ang=rad(b),phase=ang-c*rr*rr,local=(frac(phase/d+.5)-.5)*d,deg=180/Math.PI
+let uv=(r,t)=>[187+154*r*Math.cos(t),180-154*r*Math.sin(t)]
+for(let k=0;k<a;k++){let points=[];for(let sign of [1,-1])for(let i=0;i<=42;i++){let x=(sign===1?i:42-i)/42*.607-.3035,y=sign*(Math.sqrt(.386**2-x*x)-.238)/(.17*a),X=.495+x,r=len(X,y);points.push(uv(r,k*d+Math.atan2(y,X)+c*r*r))}poly(points,T,Y,1.8)}
+circle(187,180,134,null,Y,4);circle(187,180,20,R,Y,3);let [x,y]=uv(rr,ang);line(187,180,x,y,W,2);circle(x,y,6,R,W,2)
+panel(370,17,331,326,'从整圈折回第一瓣')
+;[['每片角宽',fmt(d*deg,1)+'°'],['进入扭转前',b+'°'],['反向扣除',fmt(c*rr*rr*deg,1)+'°'],['折回局部角',fmt(local*deg,2)+'°'],['局部 x',fmt(rr*Math.cos(local),3)],['局部 y',fmt(rr*Math.sin(local),3)]].forEach(([k,v],j)=>{txt(k,397,91+j*42,17,M);txt(v,675,91+j*42,19,j===3?R:K,'right',650)})
+report('局部角 '+fmt(local*deg,2)+'°','半径 0.65','扇区宽 '+fmt(d*deg,2)+'°')
+});standalone(window.experiment)</script></body></html>

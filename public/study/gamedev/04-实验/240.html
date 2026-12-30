@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>240　完整关卡开发</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#240">← 本章</a><span>高级关卡策划</span><a href="../开始阅读.html#240/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>240</b><h1>完整关卡开发</h1></div><p class="ask">机关图上没有死局，为什么换成街景后还会走不通？怎样把文档、白盒、演出、存档和测试做成能交给别人玩的同一关？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/关卡/三印药船.html">进《三印药船》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"240","title":"完整关卡开发","hint":"在 F 南侧朝北看。先只挪检测线，经过轮圈后再把轮心移开。留意只测中心线会漏掉什么。","knobs":[["向东偏",0,145,1,31," cm"],["轮心偏东",81,115,1,81," cm"],["检测高度",90,160,1,116," cm"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(13,12,425,336,'从 B 接近 F　·　南侧潮轮')
+let X=x=>82+1.87*x,Y0=h=>311-(h-60)*1.87
+let x0=X(b),y0=Y0(124),hit=false,what='空隙'
+let u=a-b,v=c-124
+box(X(-31),55,X(31)-X(-31),258,'#e4ece5')
+line(X(0),52,X(0),319,M,1,[6,4])
+line(X(31),52,X(31),319,T,1,[4,4])
+function beam(o,p,w,col){
+ let d=p[0]-o[0],e=p[1]-o[1],l=Math.hypot(d,e),xx=u-o[0],yy=v-o[1],h=(xx*d+yy*e)/l,k=(-xx*e+yy*d)/l
+ if(h>=0&&h<=l&&Math.abs(k)<=w/2){hit=true;what=w===9?'轮圈':'轮辐'}
+ line(X(o[0]+b),Y0(o[1]+124),X(p[0]+b),Y0(p[1]+124),col,w*1.87)
+}
+let pt=(t,r)=>[r*Math.cos(t),r*Math.sin(t)]
+for(let j=0;j<12;j++)beam(pt(j*Math.PI/6,54),pt((j+1)*Math.PI/6,54),9,'#99522f')
+for(let j=0;j<6;j++)beam([0,0],pt(j*Math.PI/3-.4,66),7,'#d1923f')
+circle(x0,y0,31.6,Y,K,2)
+if(Math.hypot(u,v)<=16.9){hit=true;what='轴心'}
+line(25,Y0(c),428,Y0(c),M,1,[4,4]);circle(X(a),Y0(c),9,hit?R:T,W,3)
+txt('街心',X(0),328,14,K,'center');txt('31',X(31),328,14,T,'center');txt(b+' cm',x0,328,14,M,'center')
+panel(450,12,257,336,'一条线的结果',D,W)
+txt(hit?'碰到了'+what:'从空隙穿过',469,88,24,hit?'#ff9264':'#8ddbcc','left',650)
+txt('轮心向东 '+b+' cm',469,138,17,W)
+txt('检测线偏 '+a+' cm',469,170,17,W)
+txt('高度 '+c+' cm',469,202,17,W)
+line(467,230,685,230,M)
+txt('高 116 cm 的模型采样',469,259,15,Y)
+txt('轮心 81　首次碰到 25',469,291,15,W)
+txt('轮心 115　首次碰到 59',469,321,15,W)
+report('前视截面',hit?'命中'+what:'此处未碰到','纵深与支架另查模型')
+});standalone(window.experiment)</script></body></html>

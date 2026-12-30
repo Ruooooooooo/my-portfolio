@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>106　原创渲染风格开发</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#106">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#106/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>106</b><h1>原创渲染风格开发</h1></div><p class="ask">海报、人物和可操作道具看起来像三个项目，哪几条美术决定值得写进同一套工具？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"106","title":"原创渲染风格开发","hint":"先让花纹铺满人物，再给脸留白。最后将显示宽度降到 192，比较仍在传递信息的颜色与先消失的细纹。","knobs":[["显示宽度",128,1024,8,560,"px"],["纹样量",0,2,0.05,1,""],["面部保护",0,1,0.05,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let p=560/a,t=sat((p-1.1)/2.1),fade=1-t*t*(3-2*t),power=Math.min(1,b)*fade;
+txt('同一张印版，局部放大检查',25,30,18,K,'left',700);box(24,57,400,267,'#143a43',9)
+function fillpattern(path,color,amount){
+ ctx.save();ctx.beginPath();path();ctx.fillStyle=color;ctx.fill();ctx.clip()
+ ctx.globalAlpha=sat(power*amount)
+ for(let j=0;j<11;j++)for(let i=0;i<10;i++)for(let r of [11,18,24]){
+ ctx.beginPath();ctx.arc(23+i*50+(j%2)*25,70+j*28,r,Math.PI,2*Math.PI);ctx.strokeStyle='#f6e2aa';ctx.lineWidth=2;ctx.stroke()}
+ ctx.restore()
+}
+fillpattern(()=>ctx.ellipse(196,161,100,92,.27,0,Math.PI*2),mix('#9bbca7','#eace9a',c),(.27+.73*sat(b-1))*(1-c))
+fillpattern(()=>{ctx.moveTo(60,286);ctx.lineTo(324,207);ctx.lineTo(371,250);ctx.lineTo(151,324);ctx.lineTo(93,324)},'#bb361e',.88);
+for(let x of [169,248]){oval(x,160,22,10,'#fff2d5',D);circle(x+5,160,9,'#1b514f');circle(x+7,160,5,D);circle(x+9,157,2,W);line(x-11,139,x+15,137,D,4)}
+curve(190,214,202,219,214,218,225,211,K,2.8)
+txt('一屏幕像素跨过',452,78,17);txt(fmt(p)+' 源像素',452,119,28,T,'left',700)
+txt('细节保留',452,177,17);bar(452,199,226,14,fade,T);txt(fmt(fade*100,1)+'%',452,239,23,R)
+txt('朱色仍属于围巾',452,292,17)
+report('正视简化',fmt(p)+' 倍取样跨度','纹样权重 '+fmt(power,3))
+});standalone(window.experiment)</script></body></html>

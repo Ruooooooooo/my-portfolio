@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>054　经典光照模型</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#054">← 本章</a><span>材质艺术与物理渲染</span><a href="../开始阅读.html#054/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>054</b><h1>经典光照模型</h1></div><p class="ask">同一盏灯下，旧帆布、插画里的帆布和涂漆浮球，分别该怎样明暗交接？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"054","title":"经典光照模型","hint":"蓝线和橙线分别画两种归一到峰值的高光。把两个指数先调成一样，再把 Blinn 调到约四倍，比较半高线交点。","knobs":[["Phong 指数",1,64,1,16,""],["Blinn 指数",1,256,1,16,""],["镜片偏转",-45,45,0.5,10,"°"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P);let f=x=>Math.max(0,Math.cos(rad(2*x)))**a,g=x=>Math.max(0,Math.cos(rad(x)))**b;
+txt("共面小镜片  ·  峰值归一",30,29,19,K,"left",650);let xx=38,yy=64,ww=425,hh=228;
+grid(xx,yy,ww,hh,ww/10);line(xx,yy+hh/2,xx+ww,yy+hh/2,M,2,[5,4]);plot(xx,yy,ww,hh,t=>f(t*90-45),B);plot(xx,yy,ww,hh,t=>g(t*90-45),R);let u=xx+ww*(c+45)/90;line(u,yy,u,yy+hh,K,1.5);circle(u,yy+hh*(1-f(c)),5,B,W);circle(u,yy+hh*(1-g(c)),5,R,W);
+for(let i=0;i<5;i++)txt((i*22.5-45)+"°",xx+i*ww/4,315,15,M,"center");
+panel(486,44,213,270,"法线角半宽");let ap=Math.acos(.5**(1/a))*90/Math.PI,bp=Math.acos(.5**(1/b))*180/Math.PI;
+txt("Phong",504,111,18,B);txt(fmt(ap)+"°",675,111,19,B,"right");txt("Blinn",504,160,18,R);txt(fmt(bp)+"°",675,160,19,R,"right");line(505,193,680,193,L);txt("偏转 "+c+"° 时",504,220,17,K);txt(fmt(f(c),3),504,266,21,B);txt(fmt(g(c),3),675,266,21,R,"right");
+report("虚线为半峰","半宽差 "+fmt(Math.abs(ap-bp))+"°","只画高光形状");
+});standalone(window.experiment)</script></body></html>

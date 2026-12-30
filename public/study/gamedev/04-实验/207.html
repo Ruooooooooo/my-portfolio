@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>207　经济与社交系统</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#207">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#207/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>207</b><h1>经济与社交系统</h1></div><p class="ask">港口十二天成交 406 票，为什么两会的账上没有多出 406 票？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/系统/集市.html">进入两会集市 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"207","title":"经济与社交系统","hint":"第一日九张成交单。费率设为 10%，再改 25%。比较逐笔、按卖家汇总、全日合并三种取整结果。","knobs":[["费率",0,60,1,10,"%"],["按哪种扣　0 逐笔　1 卖家　2 全日",0,2,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let d=[3,3,4,4,4,4,5,5,6],tax=n=>Math.floor(n*a/100),sum=x=>x.reduce((s,t)=>s+t,0)
+let fees=[sum(d.map(tax)),sum([11,11,16].map(tax)),tax(sum(d))]
+txt("第一日　六枚钉 · 三匹布",24,26,21,K,"left",700)
+for(let i=0;i<9;i++){let x=26+i*75,col=i<6?T:B;box(x,63,67,76,W,5)
+ txt((i<6?"钉 ":"布 ")+d[i],x+33,83,17,col,"center",700)
+ txt("费 "+tax(d[i]),x+33,118,16,tax(d[i])?R:M,"center")
+}
+;["逐笔","分卖家","合全日"].forEach((v,i)=>{let x=24+226*i;box(x,166,215,83,i===b?K:L,5)
+txt(v+"　"+fees[i]+" 票",x+107,191,19,i===b?W:K,"center",650)
+txt(["9 次取整","3 次取整","1 次取整"][i],x+107,224,15,i===b?P:M,"center")})
+txt("期末　84 + 42 − 9 − 9 − "+fees[b]+" ＝ "+(108-fees[b])+" 票",358,305,20,K,"center",650)
+report("总成交 38","手续费 "+fees[b],"实际费率 "+fmt(100*fees[b]/38,2)+"%")
+});standalone(window.experiment)</script></body></html>

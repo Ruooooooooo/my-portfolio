@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>192　商业游戏拆解</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#192">← 本章</a><span>游戏设计与技术策划</span><a href="../开始阅读.html#192/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>192</b><h1>商业游戏拆解</h1></div><p class="ask">两款游戏都让你买牌变强。只剩两回合时，花完资源买一张好牌还值吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/玩法/在途.html">打开《在途》概率台和拆解卡 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"192","title":"商业游戏拆解","hint":"按架上还有三件来算。先把取件次数从一加到三，再让下一包变厚，观察平均分超过五与稳过五分别要等多久。","knobs":[["还可取件",0,6,1,2,"次"],["新包总件",5,22,1,10,"件"],["架上旧货",0,12,1,3,"件"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let vals=h=>{let d=clamp(h*5-c,0,b);return [d,8*d/b,d*(d-1)/(b*(b-1))]}
+let [d,mean,prob]=vals(a),X=h=>57+68*h,py=f=>260-200*f
+txt('等两件新品　·　每件 4 分',28,27,19,K,'left',650)
+for(let i=0;i<=4;i++){let y=py(i/4);line(57,y,465,y,L,1);txt(2*i,41,y,14,K,'right')}
+for(let j=0;j<=6;j++)txt(j,X(j),280,15,j===a?R:M,'center')
+line(57,py(5/8),465,py(5/8),R,2,[6,4])
+line(X(a),60,X(a),260,M,1.5,[6,4])
+let pts=Array.from({length:7},(_,i)=>[X(i),py(vals(i)[1]/8)])
+seg(pts,T,3);pts.forEach(([x,y],i)=>circle(x,y,i===a?7:3,i===a?K:T))
+txt('还能取几次',260,317,16,K,'center')
+panel(492,50,208,226,'可取 '+d+' / '+b+' 件')
+txt('新品期望 '+fmt(mean)+' 分',505,121,16,T)
+txt('立刻可得 5 分',505,158,16,R)
+txt('等新品，过五分线',505,204,15,K)
+txt(fmt(prob*100,1)+'%',505,240,23,T)
+report('平均 '+fmt(mean)+' 分','等新品达标 '+fmt(prob*100,2)+'%','立取稳得 5 分')
+});standalone(window.experiment)</script></body></html>

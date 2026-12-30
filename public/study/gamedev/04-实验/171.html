@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>171　信息架构</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#171">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#171/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>171</b><h1>信息架构</h1></div><p class="ask">玩家回大厅想找刚才的船票，它该放在玩法、背包、队伍，还是断线帮助里？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/找船票.html">找船票 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"171","title":"信息架构","hint":"十次查票按第一步分流。改变直达与绕回的次数，看总成功率相同时该先改哪一层。首步正确固定六次。","knobs":[["首步正确且直达",0,6,1,5,"次"],["首步错但绕回成功",0,4,1,3,"次"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();txt('十次查票　/　同一棵两层树',20,26,20,K,'left',700)
+let branch=(x,y,w,label,col)=>{box(x,y-20,w,40,col,6);txt(label,x+w/2,y,16,P,'center',600)}
+line(95,168,125,168,M);line(125,98,125,237,M)
+for(let [y,count,n,lab] of [[98,6,a,'首步正确'],[237,4,b,'首步走错']]){
+ arr(125,y,155,y,M,2);branch(155,y,140,lab+' '+count,y===98?T:B)
+ line(295,y,328,y,M);line(328,y-31,328,y+31,M)
+ arr(328,y-31,350,y-31,T,2);arr(328,y+31,350,y+31,R,2)
+ branch(350,y-31,144,(y===98?'直达 ':'绕回成功 ')+n,T)
+ branch(350,y+31,144,'未完成 '+(count-n),R)
+}
+branch(16,168,79,'开始',K)
+for(let [i,n,label] of [[0,6,'首步正确'],[1,a,'直达'],[2,a+b,'最终成功']]){
+ let y=75+85*i
+ txt(label,526,y,16,K);txt(n*10+'%',696,y,17,i===1?B:T,'right',700)
+ bar(527,y+21,168,14,n/10,i===1?B:T)
+}
+txt('绕行多时，先翻首步日志。首步正确后仍选错，再看第二层的词。',20,327,16,M)
+report('直达 '+a+'/10','绕回 '+b+'/10','总成功 '+(a+b)+'/10')
+});standalone(window.experiment)</script></body></html>

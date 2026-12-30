@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>114　Unreal 渲染架构</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#114">← 本章</a><span>高级渲染管线与图形学研究</span><a href="../开始阅读.html#114/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>114</b><h1>Unreal 渲染架构</h1></div><p class="ask">在 Unreal 里选中了灯，为什么手都伸不过去的横板上也出现了灯的金边？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/管线/遮灯.html">遮灯实验 ↗</a><a target="_blank" rel="noopener" href="../05-资源/暗房/留一张底片.html">留一张底片 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"114","title":"Unreal 渲染架构","hint":"保持灯在 382 cm。先把落点从横板移到远墙，再让来源也被遮住。看哪一道检查先关掉。","knobs":[["来源处场景深度",150,600,1,382,"cm"],["落点处场景深度",150,950,1,215,"cm"],["容差",0,200,1,1,"cm"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let ok1=382<=a+c,ok2=382<=b+c,yy=v=>64+v*.241
+bg();panel(20,15,400,330,"同一条外边线的两个采样位置");panel(435,15,265,330,"灯深度固定为 382 cm")
+for(let i=0;i<2;i++){let x=[135,307][i],d=[a,b][i],v=yy(d)
+txt(i?'落点 P':'来源 Q',x,70,17,K,'center');line(x,86,x,307,L,2,[5,4]);box(x-62,v-6,124,12,T,3);txt(d+' cm',x,v+22,15,M,'center')
+}
+line(62,yy(382),384,yy(382),R,3,[4,4]);circle(135,yy(382),8,Y,R,2);arr(146,yy(382),304,yy(382),R,2);txt("绿色是场景，红线是灯的深度",220,326,16,K,'center')
+for(let i=0;i<2;i++){let v=[ok1,ok2][i],y=88+80*i;txt(i?'检查落点':'检查来源',453,y,17);tag(v?'通过':'挡住',640,y,v?T:R,16);txt('382 ≤ '+[a,b][i]+' + '+c+'   '+(v?'成立':'不成立'),453,y+33,16,M)}
+box(455,242,225,78,ok1&&ok2?Y:D,8);txt(ok1&&ok2?'允许画线':'保留原色',568,281,23,ok1&&ok2?K:P,'center',700)
+report('假设 Q 编号为 5，P 无编号',ok1&&ok2?'画线':'停止扩张')
+});standalone(window.experiment)</script></body></html>

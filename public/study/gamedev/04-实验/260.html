@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>260　交互叙事系统</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#260">← 本章</a><span>叙事设计与互动叙事</span><a href="../开始阅读.html#260/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>260</b><h1>交互叙事系统</h1></div><p class="ask">跳过妈妈的最后一句，私人合影凭什么还在选项里？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/叙事/多洗一张.html">《多洗一张》 ↗</a><a target="_blank" rel="noopener" href="../05-资源/叙事/分场本.html">分场本 ↗</a><a target="_blank" rel="noopener" href="../05-资源/叙事/对白试排.html">对白试排 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"260","title":"交互叙事系统","hint":"把时间停在 12 499 毫秒，然后选跳播。对照三行写入次数，再模拟一次已经过期的片尾通知。","knobs":[["停在",11000,14000,1,12499,"毫秒"],["跳播",0,1,1,1,""],["旧通知送达",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#15252a')
+let shade='#ffcd7e',ink='#f5e4bb',dull='#9cb0a6'
+let to=t=>54+(t-11000)*612/3000
+let skipped=!!b&&a<14000,finished=!skipped&&a===14000,late=!!c
+txt('母女　／　最后三秒',34,33,21,ink,'left',650)
+txt(a+' ms　'+(a===14000?'转到答复':a>=12500?'「我也是。」':a>=11100?'停顿中':'「嗯。」'),683,33,17,shade,'right',500,363)
+let bars=[[11000,11100,R,''],[11100,12500,'#495c62','停 1.4 秒'],[12500,14000,'#ad5433','台词 1.5 秒']]
+for(let [lo,hi,col,word] of bars){let x=to(lo),w=to(hi)-x;box(x,68,w-2,39,col);txt(word,x+w/2,87,16,W,'center')}
+line(to(a),55,to(a),114,shade,3)
+poly([to(a)-6,53,to(a)+6,53,to(a),61],shade)
+for(let u of [11000,12500,14000])txt(u+'',to(u),129,14,dull,'center')
+let ttl=['片尾才写','选择、片尾都写','只在选择时写'],on=[+finished+ +late,1+ +finished+ +late,1]
+for(let j=0;j<3;j++){
+ let y=189+j*44,co=on[j]===1?(j===2?shade:ink):'#ff8c76'
+ txt(ttl[j],40,y,18,ink)
+ for(let z=0;z<3;z++){box(273+z*42,y-12,33,23,z<on[j]?co:'#33464b',2);if(z<on[j])txt('✓',289+z*42,y,16,K,'center',700)}
+ txt(on[j]+' 次',440,y,18,co)
+ let msg=on[j]>1?'重复扣时':!on[j]?(skipped?'漏掉许可':'等片尾'):j===2?'旧票无效':j===0&&late?'迟来的写入':'碰巧一次'
+ txt(msg,676,y,17,co,'right',600)
+}
+line(34,303,685,303,'#52605d',1)
+txt(skipped?'跳过演出，直接给答复':finished?'自然播放结束':'当前还没到片尾',35,329,16,dull)
+txt(late?'另送一张旧票':'无旧票',686,329,16,dull,'right')
+report('当前 '+a+' ms',skipped?'已跳播':finished?'自然结束':'尚未结束','三种写入次数 '+on.join(' / '))
+});standalone(window.experiment)</script></body></html>

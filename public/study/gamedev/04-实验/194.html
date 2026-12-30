@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>194　数据驱动设计</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#194">← 本章</a><span>游戏设计与技术策划</span><a href="../开始阅读.html#194/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>194</b><h1>数据驱动设计</h1></div><p class="ask">只把潮契从四折改成三折，另一张明信也跟着变了。上线前能把这些连带变化指出来吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/玩法/校样.html">打开纸样配置台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"194","title":"数据驱动设计","hint":"让基础折数变三，看哪张纸一起变。再把单枚报酬从继承改到明写零，对照两种取值方式。","knobs":[["基础折数",2,5,1,4,"折"],["明信 0继承 1写死四折",0,1,1,0,""],["单枚报酬 0继承 1明写零",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(228,16,264,79,'潮契  tide')
+txt('折数 '+a+'　完成报酬 3',244,72,17,a<3?R:T)
+arr(305,94,184,134,K,2);arr(411,94,537,134,K,2)
+panel(26,135,311,123,'明信  letter')
+txt('生效 '+(b?4:a)+' 折　·　'+(b?'自己写的':'取自潮契'),43,198,17,b?B:T)
+txt((b?4:a)<3?'检查失败，折数不足':'本张可满足最短 3 折',43,233,15,(b?4:a)<3?R:M)
+panel(369,135,322,123,'单枚  tide_one')
+txt('跟随 '+a+' 折　·　应给 '+(c?0:3),386,198,17,a<3?R:T)
+txt('错误地按真假回退，给 3',386,233,15,c?R:M)
+tag(a<3?'整批拒收，原包保留':'这三张的折数都足够',354,311,a<3?R:T)
+report('明信 '+(b?4:a)+' 折','正确报酬 '+(c?0:3),'按真假回退多给 '+(c?3:0))
+});standalone(window.experiment)</script></body></html>

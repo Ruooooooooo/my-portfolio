@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>012　线性空间</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#012">← 本章</a><span>游戏数学与物理基础</span><a href="../开始阅读.html#012/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>012</b><h1>线性空间</h1></div><p class="ask">鼠标只往右拖了 100 像素，为什么编辑器把箱子往右上方拽走了？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/甲板/摆箱.html">甲板上摆箱子 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"012","title":"线性空间","hint":"蓝圈是鼠标目标，橘点是直接把两次投影当格数的结果。右图沿平行线拆回两轴。B 的水平分量调到 100，观察为什么不能唯一还原。","knobs":[["鼠标向右",-120,120,5,100,"px"],["鼠标向上",-80,80,5,0,"px"],["B 每格向右",0,100,1,60,"px"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let h=Math.sqrt(10000-c*c),s=.62,u=h?(a-c*b/h)/100:0,v=h?b/h:0,oldA=a/100,oldB=(a*c+b*h)/10000,ox=100*oldA+c*oldB,oy=h*oldB;
+bg('#ebe7db');for(let j=0;j<2;j++){let x=165+j*353,y=183;panel(10+j*353,10,347,340,j?'02   从两轴重新拼回去':'01   错把投影当坐标');
+let X=q=>x+s*q,F=q=>y-s*q;ctx.save();ctx.beginPath();ctx.rect(17+j*353,48,330,230);ctx.clip();
+for(let i=-3;i<=3;i++){line(X(-310+i*c),F(i*h),X(310+i*c),F(i*h),L,1);line(X(100*i-4*c),F(-4*h),X(100*i+4*c),F(4*h),L,1)}
+arr(x,y,X(145),y,K,2);arr(x,y,X(1.5*c),F(1.5*h),T,2);txt('A',X(153),y+9,14,K);txt('B',X(1.5*c)+2,F(1.5*h)-10,15,T);
+if(j===0){line(X(a),F(b),X(c*oldB),F(h*oldB),R,1,[4,3]);line(X(a),F(b),X(a),y,R,1,[4,3]);line(x,y,X(ox),F(oy),R,2);line(X(ox),F(oy),X(a),F(b),R,3,[5,4]);circle(X(ox),F(oy),5,R)}
+else if(h){line(x,y,X(c*v),F(h*v),T,4);line(X(c*v),F(h*v),X(a),F(b),R,3);line(X(100*u),y,X(a),F(b),T,1.8,[4,3]);line(x,y,X(100*u),y,R,2);circle(X(a),F(b),4,T)}
+circle(x,y,4,K);circle(X(a),F(b),8,null,B,3);ctx.restore();
+txt(!j?'旧法 ('+fmt(oldA)+', '+fmt(oldB)+')':h?'坐标 ('+fmt(u)+', '+fmt(v)+')':b===0?'多组走法':'目标在线外',x+14,294,17,j?T:R,'center',700);
+txt(!j?'落点偏离 '+fmt(len(a-ox,b-oy),1)+' px':h?'B 每格高 '+fmt(h,2)+' px':'两轴已经重合',x+14,327,15,M,'center')}
+report('目标 ('+a+', '+b+') px',h?'沿 A '+fmt(u,3)+' 格，沿 B '+fmt(v,3)+' 格':'不能唯一求解',h&&Math.max(Math.abs(u),Math.abs(v))>2?'部分辅助线超出图窗':'网格以 1 格为单位')
+});standalone(window.experiment)</script></body></html>

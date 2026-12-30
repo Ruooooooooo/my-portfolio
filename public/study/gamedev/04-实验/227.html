@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>227　游戏操作设计</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#227">← 本章</a><span>游戏交互体验策划</span><a href="../开始阅读.html#227/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>227</b><h1>游戏操作设计</h1></div><p class="ask">明明只按了十分之一秒，为什么纸鸢已经冲过了收信口？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/体验/飞简.html">飞简 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"227","title":"游戏操作设计","hint":"浅色是按住区间。蓝线为指定追赶比例，红线固定为 0.15。提高比例，看松手之后还要上移多少。延长按住时间，再分开检验两种抱怨。","knobs":[["按住",1,32,1,6,"格"],["追赶比例",0.04,0.4,0.01,0.3,""],["目标速率",1,5,0.25,4,"单位每步"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();txt('松手之后还有多远',22,29,21,K,'left',700)
+let X=f=>60+630*f/120,H=a*c,toY=s=>232-144*s/H
+box(X(0),71,X(a)-X(0),170,'#eee3c8')
+for(let i=0;i<3;i++){let dy=H*i/2;line(54,toY(dy),690,toY(dy),L,1);txt(fmt(dy,1),48,toY(dy),12,M,'right')}
+line(X(a),61,X(a),242,K,1.7,[3,3]);txt('松手',X(a),56,14,K,'center')
+let summary=[]
+for(let [k,col] of [[.15,R],[b,B]]){
+ let s=0,v=0,z=[[60,232]],at=0
+ for(let i=1;i<=120;i++){v+=k*((i<=a?c:0)-v);s+=v;z.push([X(i),toY(s)]);if(i===a)at=s}
+ seg(z,col,2.5);circle(X(a),toY(at),5,col)
+ summary.push(H-at)
+}
+for(let i=0;i<=120;i+=20)txt(i,X(i),254,13,M,'center')
+box(19,277,682,65,K,7)
+txt('红 0.15　余 '+fmt(summary[0]),40,310,17,W)
+txt('蓝 '+fmt(b)+'　余 '+fmt(summary[1]),281,310,17,'#b6daff')
+txt('最终 '+fmt(H),674,310,18,Y,'right',700)
+report('纵轴累计上移量　横轴格数','蓝线松手已走 '+fmt(H-summary[1])+'，余 '+fmt(summary[1]))
+});standalone(window.experiment)</script></body></html>

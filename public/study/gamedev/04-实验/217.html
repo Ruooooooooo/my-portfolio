@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>217　战斗策划</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#217">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#217/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>217</b><h1>战斗策划</h1></div><p class="ask">敌人有回钩和沉锚两种招，为什么有人完全不看动作也能无伤，还能反打？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/辨招.html">打开《辨招》双线战斗台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"217","title":"战斗策划","hint":"把落锚帧从 46 加到 49，找到最后一格两招通吃的输入。再把提示从 35 提前到 23，看红线左边那些理论安全时机何时真正能用。","knobs":[["落锚帧",43,60,1,46,"帧"],["看清招式",8,41,1,35,"帧"],["辨认到输入",0,20,1,9,"帧"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();const sx=t=>129+(t-25)*14.8,lo=a-9,hi=a-3,d=b+c,common=Math.max(0,40-lo)
+txt('一次按键能否覆盖两招？',24,30,22,K,'left',700)
+txt('可按起点 F'+d,690,30,18,R,'right',650)
+for(let i=25;i<=60;i+=5){let x=sx(i);line(x,73,x,263,L,1);txt(i,x+7,60,15,M,'center')}
+;[['闪过钩',32,39,B],['闪过锚',lo,hi,T],['一起躲',lo,39,R],['架返钩',33,40,K]].forEach(([lab,j,k,co],m)=>{let y=82+m*46;txt(lab,26,y+14,17,K);for(let i=25;i<=60;i++)box(sx(i),y,13.6,28,i<j||i>k?'#e8e3d9':i<d?mix(co,P,.52):co,2)})
+let v=clamp(sx(d),123,678);line(v,71,v,265,R,2.5,[4,3])
+box(20,277,680,65,K,7);txt('预判两招都闪　'+common+' 格',38,310,18,Y,'left',700)
+let h=Math.max(0,41-Math.max(33,d)),z=Math.max(0,hi-Math.max(lo,d)+1)
+txt('看清后　架钩 '+h+' 格　闪锚 '+z+' 格',675,310,18,W,'right')
+report('闪锚 '+lo+'～'+hi,'最晚架 F40',d>60?'红线在图右外':d<25?'红线在图左外':'浅色须提前按')
+});standalone(window.experiment)</script></body></html>

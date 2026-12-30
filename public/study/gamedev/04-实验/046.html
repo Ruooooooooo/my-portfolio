@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>046　顶点动画</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#046">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#046/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>046</b><h1>顶点动画</h1></div><p class="ask">一面旗已经随风起伏，光却像贴在一张平纸上。怎样固定旗杆边、控制风往哪儿走，并让亮暗跟着褶皱变化？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/风鲤/风鲤.html">两条立体风鲤 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"046","title":"顶点动画","hint":"米色曲线代表连续的理想旗边，蓝绿色折线只连接真正采过的顶点。固定相位先减少格数，再提高频率，观察哪一段最先丢失形状。","knobs":[["横向格数",2,64,1,8,"格"],["周期数",0.5,5,0.1,2.2,"周"],["相位",0,6.28,0.02,0.4,"弧度"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D);txt('同一条位移函数　/　实际网格只能连接采过的点',36,37,19,W,'left',650)
+let f=u=>173-108*u*u*Math.sin(2*Math.PI*b*u+c),X=u=>62+604*u
+for(let j=-1;j<=1;j++)line(60,173+j*95,670,173+j*95,M,1,[4,6])
+line(54,77,54,285,W,6);let ideal=Array.from({length:601},(_,j)=>[X(j/600),f(j/600)]);seg(ideal,Y,3)
+let pts=Array.from({length:a+1},(_,j)=>[X(j/a),f(j/a)]);seg(pts,'#5fc1b6',3)
+pts.forEach(([x,y])=>circle(x,y,a>30?2:4,W))
+let worst=0;for(let j=0;j<600;j++){let q=j/600*a,n=Math.floor(q);worst=Math.max(worst,Math.abs(f(j/600)-lerp(pts[n][1],pts[n+1][1],q-n)))}
+txt('每周期 '+fmt(a/b,2)+' 格',38,321,18,W);txt('最大纵向差　'+fmt(worst,1)+' 图上单位',677,321,18,Y,'right')
+report('顶点数 '+(a+1),'每周 '+fmt(a/b,2)+' 格','最大差 '+fmt(worst,1))
+});standalone(window.experiment)</script></body></html>

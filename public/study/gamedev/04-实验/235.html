@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>235　生产流程设计</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#235">← 本章</a><span>技术策划与玩法工程</span><a href="../开始阅读.html#235/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>235</b><h1>生产流程设计</h1></div><p class="ask">两位同事的修改分别能通关，合并也没有字段冲突，为什么交到测试手里钟却再也打不响？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/技术策划/合稿台.html">打开合稿台 ↗</a><a target="_blank" rel="noopener" href="../05-资源/技术策划/鸣钟台.html">鸣钟台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"235","title":"生产流程设计","hint":"连续亮一段时间后，门看的是珠子，技能该看哪个数？把实际时长拉到八，看看等下去还有没有用。","knobs":[["门槛 h",1,5,1,1,"拍"],["技能 k",1,5,1,2,"拍"],["实际连亮",1,8,1,6,"拍"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();txt('同一束光，沿两条路径交给技能',24,32,21,K,'left',700)
+const given=Math.min(a,c)
+for(let [i,title,v,col] of [[0,'实际亮拍',c,B],[1,'门上珠子',given,T],[2,'独立计数',c,B]]){
+ let y=95+i*73;txt(title,23,y,17,K)
+ for(let j=1;j<=8;j++){
+  let x=97+j*45
+  if(i===1&&j>a){line(x-8,y-8,x+8,y+8,L,2);line(x-8,y+8,x+8,y-8,L,2)}
+  else circle(x,y,13,j<=v?col:P,col,2)
+ }
+ txt(''+v,503,y,20,col,'center',700)
+ if(!i)txt(c>=a?'门已开':'门未开',604,y,18,K,'center',700)
+ else tag(v>=b?'允许震钟':'不能震钟',604,y,v>=b?T:R,16)
+}
+let pos=97+b*45;box(pos-17,130,34,135,null,6,Y,3);txt('第 '+b+' 格',pos,281,15,K,'center')
+box(16,303,688,43,D,6);txt(a<b?'共用珠子永远不够，读独立计数才能继续比较。':c<b?'目标没有超过容量，实际时间还不够。':'这一段亮光，两种读法都已达到门槛。',32,325,16,P)
+report('门只保存 '+given+'，真实连续亮了 '+c+' 拍。'+(a<b?'要看出差别，可以等到第 '+b+' 拍。':'这次技能所需数没有超过门的容量。'))
+});standalone(window.experiment)</script></body></html>

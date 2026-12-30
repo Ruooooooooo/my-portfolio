@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>137　数字资产交换</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#137">← 本章</a><span>三维资产、计算几何与工具开发</span><a href="../开始阅读.html#137/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>137</b><h1>数字资产交换</h1></div><p class="ask">导出时每个软件都说成功，为什么路线正确、招牌却又变亮了？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"137","title":"数字资产交换","hint":"把顶部点先送到 Y 向上的接收端，比较“交换两轴”和“旋转”看到的正面。再故意重复放大 100 倍，查看一根 1 米标杆会给出什么判断。","knobs":[["换轴方式",0,2,1,2,""],["额外倍率指数",-2,2,2,0,"次方"],["上端偏右",0,36,2,0,"cm"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let X=c/100,H=2.85+Math.sqrt(.372**2-X**2),unit=10**b,pt=[[X,-1.025,H],[X,H,-1.025],[X,H,1.025]][a].map(v=>v*unit),q=pt.map(v=>fmt(v,3))
+txt('01　接收端　Y 向上',32,26,18,K,'left',700);txt('02　'+['原值照搬','只交换 Y / Z','绕轴旋转'][a],371,26,18,K,'left',700)
+let point=([x,y,z])=>[163+52*x+32*z,251-50*y+13*z];for(let [v,label,col] of [[[2.3,0,0],'X',R],[[0,4,0],'Y',T],[[0,0,2.6],'Z',B]]){let [p,h]=point(v);arr(163,251,p,h,col);txt(label,p+10,h-8,15,col)}
+let center=[0,a===0?-1.025:2.85,a===0?2.85:a===1?-1.025:1.025],s=point(center),n=a===0?[0,-1,0]:[0,0,a===1?-1:1]
+let shape=Array.from({length:40},(_,i)=>{let t=i*Math.PI/20;return point([.372*Math.cos(t),center[1]+(a?.372*Math.sin(t):0),center[2]+(a?0:.372*Math.sin(t))])})
+poly(shape,Y,K,1);arr(...s,...point(center.map((v,i)=>v+n[i]*1.4)),R,4);circle(...point(pt.map(t=>t/unit)),5,T)
+txt('红箭头表示正面，示意图归一化',33,332,15,M)
+for(let i=0;i<3;i++){txt(['X','Y','Z'][i],379,83+42*i,17,[R,T,B][i]);txt(q[i]+' m',434,83+42*i,21,K,'left',650)}
+box(370,200,320,111,W,7);txt('摊位宽　'+fmt(2.4*unit,3)+' m',387,223,18,K);txt(a===2?'正面沿 +Z':a===1?'正面沿 −Z　手性已变':'正面朝地面',387,255,17,a===2?T:R);txt(unit===1?'通过 1 米标杆检查':'检查源单位和导入缩放',387,287,16,unit===1?T:R)
+report('单位倍率 '+unit,'换轴矩阵行列式 '+(a===1?'-1':'+1'),'连续圆周的位置示意')
+});standalone(window.experiment)</script></body></html>

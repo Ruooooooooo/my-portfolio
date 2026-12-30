@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>183　自然地理与生态</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#183">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#183/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>183</b><h1>自然地理与生态</h1></div><p class="ask">纸库背后的低地比潮水低半米，为何墙上从来没有河潮留下的水线？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/旧埠西滩.html">打开旧埠西滩 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"183","title":"自然地理与生态","hint":"浅蓝是与河面连通的部分。先把水位停在 −75，再挖开中间的坎。特别比较 −81 和 −80，两次都从空地开始。","knobs":[["河面高度",-180,-40,1,-75,"cm"],["是否开槽",0,1,1,0,""],["只比高低",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let h=[58,32,20,-93,-110,-125,-130,-128,-110,-94,b?-80:20,-92,-104,-116,-128,-140,-152,-164,-176,-184,-220,-250]
+let u=i=>29+i*30,v=y=>101-y*.81,on=true,m=Array(h.length).fill(0)
+bg(P)
+for(let j=h.length-1;j>=0;j--){
+ on=on&&h[j]<=a;m[j]=on
+ let x=u(j),y=v(h[j]);box(x,y,30.5,318-y,j===10?'#9d593d':'#a59068')
+ if(h[j]<=a&&(on||c))box(x,v(a),30.5,y-v(a),on?'#60b6ba':'#e99d67')
+ line(x,y,x+30,y,deepColor(j),2)
+}
+function deepColor(i){return i===10?R:K}
+line(23,v(a),698,v(a),B,2,[7,4])
+txt('南　堤内低地',30,32,19,K,'left',600);txt('北　河水从这边来',690,32,18,K,'right',600)
+arr(635,62,552,62,B,2)
+arr(345,54,345,v(h[10])-4,R,2)
+txt('坎顶 '+h[10],356,52,15,R)
+txt('洼心 −130',u(6)+11,243,16,P,'center',600)
+txt('当前河面 '+a+' cm',680,v(a)-14,15,B,'right',600)
+txt(m[6]?'地表水接通':c&&h[6]<=a?'橘色是误涂的水':'洼心与河面隔断',360,339,17,m[6]?T:R,'center',600)
+report('几何通口 '+Math.max(0,a-h[10])+' cm','可达时才填水',m[6]?'洼心水面高出地面 '+(a+130)+' cm':'封闭，不推断内部水量')
+});standalone(window.experiment)</script></body></html>

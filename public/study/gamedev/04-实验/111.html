@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>111　渲染路径</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#111">← 本章</a><span>高级渲染管线与图形学研究</span><a href="../开始阅读.html#111/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>111</b><h1>渲染路径</h1></div><p class="ask">舱里挂了 84 盏彩灯，每个像素都得问过这 84 盏灯吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/管线/点灯.html">点灯实验 ↗</a><a target="_blank" rel="noopener" href="../05-资源/管线索引/零盏灯.html">零盏灯 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"111","title":"渲染路径","hint":"侧面看同一屏幕块内的两处表面。灯中心先停在前铜盘，再向后墙移动。候选只看深度区间相交，真实距离还要再测。","knobs":[["灯中心深度",0,24,0.1,7.1,"m"],["影响半径",0.2,16,0.1,1.2,"m"],["深度层数",1,12,1,8,"层"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let X=z=>48+z*26,sz=24/c,items=[7.4,21.4],act=z=>Math.abs(z-a)<b,sel=z=>{let g=Math.floor(z/sz);return a+b>=g*sz&&a-b<(g+1)*sz}
+txt('同一个屏幕块 · 沿视线看深度',31,31,19,K,'left',650)
+for(let i=0;i<c;i++){
+ let x=X(i*sz),d=sz*26,hit=a+b>=i*sz&&a-b<(i+1)*sz
+ box(x,104,d-2,103,hit?'#f4d891':'#dce6e0',3)
+ txt(i,x+d/2,185,15,hit?K:M,'center')
+}
+line(X(Math.max(0,a-b)),78,X(Math.min(24,a+b)),78,R,5);circle(X(a),78,8,R);txt('0 m',48,233,15,M,'center');txt('24 m',672,233,15,M,'center')
+for(let j=0;j<2;j++){let z=items[j],x=X(z);line(x,103,x,165,j?B:T,4);circle(x,134,10,act(z)?R:W,j?B:T,2)
+ tag((j?'后墙 21.4':'铜盘 7.4')+' m',j?534:184,264,j?B:T)
+ txt(sel(z)?act(z)?'入表，距离通过':'入表，距离排除':'不在灯的候选层',j?534:184,313,17,act(z)?R:K,'center')
+}
+report('层厚 '+fmt(sz)+' m','入表表面 '+items.filter(sel).length,'通过半径 '+items.filter(act).length)
+});standalone(window.experiment)</script></body></html>

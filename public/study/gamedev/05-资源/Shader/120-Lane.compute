@@ -1,0 +1,21 @@
+// 128 x 128 RGBA32F source and destination. Dispatch(256,1,1) for 16384 elements.
+// The sole change between modes is assignment of data elements to threads.
+#pragma kernel MapHarbor
+Texture2D<float4> _Input;
+RWTexture2D<float4> _Output;
+cbuffer Cases { float4 _Opt; };  // x = permutation mode
+[numthreads(64,1,1)]
+void MapHarbor(uint3 id:SV_DispatchThreadID)
+{
+    uint t=id.x;
+    if(t>=16384)return;
+    uint k=t;
+    if(_Opt.x>.5) k=(t%512)*32+t/512;
+    if(_Opt.x>1.5) k=(t%128)*128+t/128;
+    uint2 pos=uint2(k%128,k/128);
+    float4 a=_Input.Load(int3(pos,0));
+    float wave=a.x*.75+a.y*.25;
+    if(a.z>.5)wave=wave*wave;
+    else wave=.5*wave+.125;
+    _Output[pos]=float4(wave,a.z,a.w,1);
+}

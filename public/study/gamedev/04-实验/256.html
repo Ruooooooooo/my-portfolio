@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>256　故事与世界观</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#256">← 本章</a><span>叙事设计与互动叙事</span><a href="../开始阅读.html#256/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>256</b><h1>故事与世界观</h1></div><p class="ask">照片上只有两个人，取件联为什么要加洗三张？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/叙事/相纸袋.html">相纸袋 ↗</a><a target="_blank" rel="noopener" href="../05-资源/叙事/工作校样.html">画面校样 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"256","title":"故事与世界观","hint":"只看招工牌，能不能说是同一张底片？加上工作照以后，哪一句还要直接去问桂枝？","knobs":[["翻过工作照",0,1,1,1,""],["翻过招工牌",0,1,1,1,""],["听桂枝讲东门的事",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#f7f0dc')
+let on=[a,b,c],head=['1991　工作照','1998　招工牌','今晚　东门见闻']
+let face=(x,y,hat)=>{
+ circle(x,y,20,hat?'#c38762':'#efad79')
+ if(hat){box(x-22,y-22,44,16,K,5);line(x-25,y-8,x+21,y-8,K,6);line(x-9,y+11,x+7,y+10,K,3)}
+ else{oval(x,y-14,21,10,K);poly([x-21,y+24,x+20,y+21,x+3,y+36,x+12,y+46,x+1,y+48,x-4,y+35],R)
+ for(let j=0;j<3;j++)line(x+5+j,y+37+3*j,x+j,y+39+3*j,W,1)}
+ circle(x-8,y,1.8,K);circle(x+7,y,1.8,K)
+}
+for(let i=0;i<3;i++){
+ let x=31+i*232
+ txt(head[i],x,35,18,on[i]?K:M,'left',650)
+ box(x,62,194,122,on[i]?['#364c4e','#b03a21','#e2b665'][i]:'#e2dcca')
+ if(!on[i]){txt(i===2?'尚未听说':'未翻看',x+97,122,18,M,'center');continue}
+ if(i===0){
+  face(x+55,120,1);face(x+137,120,0)
+  if(b){line(x+100,68,x+100,177,Y,2,[5,6]);box(x+101,68,78,110,null,1,Y,1.7)}
+ }else if(i===1){
+  box(x+9,70,78,107,'#364c4e');face(x+48,120,0)
+  txt('招工',x+137,121,32,'#fee2a0','center',700)
+ }else{
+   txt('“我路过东门，',x+11,97,19,K)
+   txt('才知道印了我。”',x+10,139,19,K)
+ }
+}
+line(30,214,690,214,'#989174',1)
+txt('小满现在有根据怎么问？',30,244,17,M)
+txt(c?'你第一次看见那块牌，身边有人吗？':a&&b?'东门那张，是从你们俩的合照上裁的吧？':b?'妈，这个像不像你？':a?'那天谁替你和戴师傅照的？':'相机还剩几格？',30,285,25,K,'left',650)
+txt(c?'有当事人证词。仍不知谁决定印。':'材料中找不到此前是否征求过同意。',30,331,16,R)
+report(a&&b?'可对照两件实物':'实物不足以对照',c?'听过母亲的讲述':'尚未问过母亲')
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>001　视觉造型基础</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#001">← 本章</a><span>美术基础与视觉艺术</span><a href="../开始阅读.html#001/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>001</b><h1>视觉造型基础</h1></div><p class="ask">把整条码头涂成黑色，你还能找到可以呼叫渡船的那盏灯吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"001","title":"视觉造型基础","hint":"把灯缩到 16 像素。先从右图找出孔和接头，再把采样中心平移半格。开口够宽时，提手本身会不会断？","knobs":[["目标高度",8,64,1,20,"px"],["提手内宽",0,36,2,18,"%"],["水平相位",0,1,0.05,0,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+const paper='#fff9e9',metal='#193d48';
+panel(15,14,328,331,'01   设计形',paper);panel(356,14,349,331,'02   像素中心取样',paper);
+function mark(x,y){x=Math.abs(x);let out=x*x/(22*22)+(y-22)**2/(22*22)<=1||y>=22&&x<=22;
+let inner=b>0&&((x*x/((b/2)**2)+(y-22)**2/225<=1)||(y>=22&&x<=b/2));
+if(y<0||y>=100)return false;
+if(y<28)return out&&!inner;
+if(y<39)return x<23+(y-28)*1.25;
+if(y<88)return x<31-(y-39)*.083;
+return x<31}
+px(59,58,240,240,(u,v)=>mark((u-.5)*100,v*100)?metal:paper,2);
+let h=240/a,count=0,mid=0;for(let j=0;j<a;j++)for(let i=0;i<a;i++){let x=(i+.5+c-a/2)*100/a,y=(j+.5)*100/a;if(mark(x,y))box(410+h*i,58+h*j,h+.08,h+.08,metal);else if(y<28&&y>10&&Math.abs(x)<b/2){count++;if(j===Math.floor(.22*a))mid++}}
+if(a<=32)grid(410,58,240,240,h,'#b2b9a890');
+let x=179-b*1.2;box(x,106.5,358-2*x,3,R);box(x-1,102.5,2,11,R);box(357-x,102.5,2,11,R);txt('孔的标称宽度 '+b+' 单位',179,322,16,M,'center');txt('物体高 '+a+' px',530,322,16,M,'center');report('最宽处投影 '+fmt(a*b/100)+' px','约 22% 高处一行的孔内采样 '+mid+' 个','相位 '+fmt(c)+' 格')
+});standalone(window.experiment)</script></body></html>

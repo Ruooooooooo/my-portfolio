@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>120　GPU 硬件原理</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#120">← 本章</a><span>GPU、性能分析与优化</span><a href="../开始阅读.html#120/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>120</b><h1>GPU 硬件原理</h1></div><p class="ask">每个像素都只读一次、写一次，换了线程编号为什么仍可能变慢？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/性能/一个波.html">一个波 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"120","title":"GPU 硬件原理","hint":"先只改变分支分布，比较两栏空位。再把组大小变成 65，检查最后一波。下方统计按八步与两步路径计算。","knobs":[["每组线程",32,128,1,128,"个"],["分支分布",0,2,1,1,""],["每波通道",32,64,32,32,"个"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(15,12,690,336,"按一维线程号分波　　绿色 A 八步　橙色 B 两步　灰色未用")
+let work=0,total=0,n=Math.ceil(a/c)
+for(let j=0;j<n;j++){let A=0,C=0,y=73+j*48;txt('波 '+j,36,y,16,K)
+for(let k=0;k<c;k++){let i=j*c+k,ok=i<a,heavy=b===0?i<Math.floor(a/2):b===1?i%2===0:true
+if(ok)heavy?A++:C++;box(91+k*419/c,y-13,419/c-1,26,ok?(heavy?T:R):L,1)}
+let steps=(A?8:0)+(C?2:0);work+=A*8+C*2;total+=steps*c;txt(A+' A  '+C+' B　'+steps+' 步',525,y,15,K)}
+txt(['前后分段','奇偶交错','都走 A'][b],33,273,18,M);bar(144,265,370,17,work/total,T);txt(fmt(work/total*100,1)+'%',677,273,20,T,'right')
+txt('有用 '+work+' / 可用 '+total+' 个通道步骤',360,319,16,K,'center')
+report(n+' 波','有效位置 '+fmt(work/total*100,1)+'%','教学模型不计访存、调度与分支开销')
+});standalone(window.experiment)</script></body></html>

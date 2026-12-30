@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>186　关卡设计理论</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#186">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#186/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>186</b><h1>关卡设计理论</h1></div><p class="ask">只让人往返一次，怎样让回去时真的要换个想法？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/送灯罩.html">玩一局《一张船签》 ↗</a><a target="_blank" rel="noopener" href="../05-资源/地编/纸上送灯.html">纸面棋盘和五张剪卡 ↗</a><a target="_blank" rel="noopener" href="../05-资源/晒鱼天/晒鱼天.html">《晒鱼天》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"186","title":"关卡设计理论","hint":"两条线上的点代表状态改变，不是难度分数。停在第 7、20、25 拍，读出手里拿着什么，最后把交班线提前到 31。","knobs":[["查看第几拍",0,34,1,20,"拍"],["交班线",28,40,1,34,"拍"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+let x=t=>37+16*t
+for(let j=0;j<2;j++){
+ let y=96+146*j,events=(j?[[12,'跳'],[25,'取罩'],[28,'坐船'],[32,'交付']]:[[4,'坐船'],[7,'取罩'],[13,'托架'],[20,'放桥'],[31,'交付']])
+ let end=events.at(-1)[0],col=j?B:T,hold=a>=(j?25:7)&&a<end
+ panel(17,y-81,685,137)
+ txt(j?'留签返程':'先船后桥',35,y-57,17,col,'left',650)
+ txt('船签 '+(a<(j?28:4)?1:0)+'　'+(a>=end?'已交付':hold?'抱罩':'空手')+'　'+(a>=20&&!j?'桥已放':'桥未放'),675,y-57,16,K,'right')
+ line(x(0),y,x(40),y,L,5);line(x(0),y,x(Math.min(a,end)),y,col,5)
+ for(let [t,msg] of events){
+  circle(x(t),y,6,t<=a?col:W,col,2)
+  txt(msg,x(t),y-22,15,col,'center',600);txt(t,x(t),y+24,15,K,'center')
+ }
+ line(x(b),y-39,x(b),y+40,R,2,[4,3]);line(x(a),y-39,x(a),y+40,K,1.5)
+}
+txt('黑线　当前拍　　　红线　交班截止　　　按原路线时长展示',358,330,16,M,'center')
+report('截止 '+b+' 拍',b>=31?'坐船去能交':'坐船去超时',b>=32?'留签也能交':'留签超时')
+});standalone(window.experiment)</script></body></html>

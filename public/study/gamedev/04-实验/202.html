@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>202　技能与角色设计</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#202">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#202/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>202</b><h1>技能与角色设计</h1></div><p class="ask">两套角色共用挑、崩、架、闪，怎样让他们想抓住的机会完全不同？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/战斗/镀甲.html">潮雷与铸甲 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"202","title":"技能与角色设计","hint":"固定 F6 挑中与 14 帧崩前摇，改实际起崩帧。把时长设为 18，比较 F9、F10 两次起手。再求让最晚一次取消也能引雷的时长。","knobs":[["崩起手",9,12,1,9,"帧"],["潮痕时长",10,29,1,18,"帧"],["净壳　0 关闭",0,32,1,0,"帧"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let end=6+b,cut=c>6?Math.min(end,c):end,t=a+14,pass=t<cut,x=i=>95+16*i
+txt("F6 留水　·　F"+t+" 检查导雷",20,30,20,K,"left",650)
+for(let i=0;i<=36;i++){line(x(i),88,x(i),246,L,1);if(i%3===0)txt("F"+i,x(i)+7,72,13,M,"center")}
+txt("潮痕",22,119,17,K);txt("崩",22,187,17,K)
+box(x(6),102,(end-6)*16,35,L)
+box(x(6),102,(cut-6)*16,35,T);txt("有效 "+(cut-6),x(6)+(cut-6)*8,120,14,W,"center",600,Math.max(1,(cut-6)*16-2))
+box(x(a),172,14*16,30,B);txt("准备 14 帧",x(a)+112,188,16,W,"center")
+box(x(t),172,16,30,pass?Y:R)
+if(c)line(x(c),82,x(c),245,R,2,[4,4])
+line(x(t)+8,90,x(t)+8,245,K,2)
+tag(pass?"引雷 +2":"只打基础",113,294,pass?T:R)
+txt("失效 F"+end+"　"+(c?"净壳 F"+c:"未净壳")+"　全段削 "+(pass?8:6),464,295,18,K,"center",650)
+report("首次打壳 F6","再次接触 F"+t,pass?"引雷成功":"反应未触发")
+});standalone(window.experiment)</script></body></html>

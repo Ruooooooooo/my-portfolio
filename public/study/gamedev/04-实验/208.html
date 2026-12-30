@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>208　数据分析与版本迭代</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#208">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#208/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>208</b><h1>数据分析与版本迭代</h1></div><p class="ask">新版新手、熟手的破门率都高了十个百分点，为什么日报上却低了十四个百分点？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/系统/漏斗.html">版本复盘台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"208","title":"数据分析与版本迭代","hint":"把 B 的新手比例从 80% 拉到 20%。上两行保留各自构成，下两行换成同一种目标构成。改共同权重，观察哪一个差值不动。","knobs":[["A 新手占比",0,100,5,20,"%"],["B 新手占比",0,100,5,80,"%"],["目标新手占比",0,100,5,50,"%"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let v=[[a,.3,.7],[b,.4,.8],[c,.3,.7],[c,.4,.8]]
+let r=v.map(([w,n,o])=>n*w+o*(100-w))
+txt("新手贡献",21,25,16,T,"left",700);txt("熟手贡献",140,25,16,B,"left",700)
+for(let i=0;i<4;i++){
+ let [w,n,o]=v[i],y=71+i*63
+ txt(["原始 A","原始 B","统一 A","统一 B"][i],23,y,17,K)
+ box(112,y-16,410,32,L);box(112,y-16,4.1*n*w,32,T);box(112+4.1*n*w,y-16,4.1*o*(100-w),32,B)
+ txt(fmt(r[i],1)+"%",579,y,18,K,"center",650)
+ if(i%2){let d=r[i]-r[i-1];txt((d>=0?"+":"")+fmt(d,1),665,y-31,18,d>=0?T:R,"center",700)}
+}
+line(23,167,698,167,M,1)
+txt("最右数字为 B 减 A，单位是百分点",360,324,16,M,"center")
+report("原始差 "+fmt(r[1]-r[0],1)+" 个百分点","统一后差 "+fmt(r[3]-r[2],1)+" 个百分点")
+});standalone(window.experiment)</script></body></html>

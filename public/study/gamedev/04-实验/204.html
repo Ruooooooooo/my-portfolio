@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>204　系统设计方法</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#204">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#204/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>204</b><h1>系统设计方法</h1></div><p class="ask">打赢守潮鳌，点了领奖却断线。玩家回来时，你敢让他再按一次吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/系统/桥账.html">打开桥账实验 ↗</a><a target="_blank" rel="noopener" href="../05-资源/系统/胜场箱.html">修订版 · 胜场箱 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"204","title":"系统设计方法","hint":"甲领 G01，乙尝试领同一场，甲再重发。切换是否只认请求号，数实际发放。图中专看核销策略，假定每次发起前已同步余额。","knobs":[["首次消息　0 未达　1 已提交",0,1,1,1,""],["去重　0 无　1 请求　2 加场次",0,2,1,2,""],["乙也领取　0 否　1 是",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let ids=new Set(),paid=0,arrs=[["甲 R1",a],["乙 R2",c],["甲 R1",1]]
+txt("一场胜利　·　两端请求",22,27,20,K,"left",700)
+for(let i=0;i<3;i++){
+ let [s,ok]=arrs[i],x=26+i*225,old=ids.has(s)&&b>=1,claimed=paid&&b===2,add=ok&&!old&&!claimed
+ if(ok)ids.add(s)
+ if(add)paid++
+ let col=add?(paid>1?R:T):M
+ panel(x,71,205,162,s,W,K)
+ txt(!ok?(i?"未操作":"未到达"):old?"同号重试":claimed?"本场领过":"发放一次",x+102,141,20,col,"center",700)
+ txt("账上 "+(10+paid*6)+" 票",x+102,190,17,K,"center")
+ if(i<2)arr(x+200,151,x+229,151,M,1.8,8)
+}
+tag("发放 "+paid+" 笔",110,296,paid===1?T:R)
+txt("应有 16 票　实际 "+(10+6*paid)+" 票　多 "+(paid-1)*6,445,296,18,K,"center",650)
+report("一次资格","写入 "+paid+" 笔","多发 "+(paid-1)*6+" 票")
+});standalone(window.experiment)</script></body></html>

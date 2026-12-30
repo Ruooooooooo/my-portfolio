@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>214　灯光美术</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#214">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#214/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>214</b><h1>灯光美术</h1></div><p class="ask">绞盘房突然停电，观众要感到不安，玩家还得找得到红轮。哪盏灯应当留下？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/停电.html">实时绞盘房 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"214","title":"灯光美术","hint":"先只拉曝光，看两排色块何时开始趋同。再压回原曝光，试着只提亮轮缘。右边的数用简化曲线，未做显示编码。","knobs":[["曝光补偿",-4,10,0.25,0,"挡"],["背板线性灰",0.01,0.2,0.01,0.04,""],["手轮额外灰",0,0.5,0.01,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let tm=x=>x/(1+x),lit=(x,t)=>tm(x*2**t),u=lit(.08+c,a),v=lit(b,a),g=x=>Math.round(255*Math.pow(x,1/2.2))
+panel(18,18,286,324,'轮与板　/　灰阶')
+let ink=x=>'rgb('+[g(x),g(x),g(x)].join(',')+')'
+box(38,65,245,210,ink(v));circle(160,169,84,null,ink(u),15)
+for(let i=0;i<3;i++){let t=i*Math.PI/3,x=76*Math.cos(t),y=76*Math.sin(t);line(160-x,169-y,160+x,169+y,ink(u),9)}
+txt('差　'+fmt(u-v,3),160,307,18,K,'center',650)
+panel(324,18,378,324,'简化压缩后　/　0 到 1')
+grid(360,72,310,185,31);let x=360+(a+4)/14*310
+plot(360,72,310,185,t=>lit(.08+c,14*t-4),R)
+plot(360,72,310,185,t=>lit(b,14*t-4),B)
+line(x,66,x,264,K,1.5,[4,4]);circle(x,257-u*185,5,R);circle(x,257-v*185,5,B)
+txt('−4',360,278,13,M,'center');txt('+10',670,278,13,M,'center')
+txt('轮 '+fmt(u,3),373,310,16,R);txt('板 '+fmt(v,3),536,310,16,B)
+report('曝光倍率 '+fmt(2**a),'轮 '+fmt(u,3),'板 '+fmt(v,3),'差 '+fmt(u-v,3))
+});standalone(window.experiment)</script></body></html>

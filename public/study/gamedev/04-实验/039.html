@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>039　几何处理与光栅化</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#039">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#039/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>039</b><h1>几何处理与光栅化</h1></div><p class="ask">桥面明明是一整块平板，为什么黄色护栏会在中间突然折一下？一条画在桥长一半的红线，应该落到屏幕哪里？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"039","title":"几何处理与光栅化","hint":"横向从左近端到右远端。选屏幕中点，再看它只走过多少桥面。把远端 w 从 4 改成 1，观察蓝线与橙线相遇的条件。","knobs":[["远端 w",1,8,0.25,4,""],["屏幕比例 s",0,1,0.01,0.5,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let t=b/(a-(a-1)*b),f=u=>a*u/(1+(a-1)*u)
+panel(15,15,690,330,'同样长的桥板　/　分别画在表面直尺与屏幕直尺上')
+for(let j=0;j<2;j++){let y=j?239:110;txt(j?'屏幕':'表面',45,y,17,M,'left',600);for(let i=0;i<8;i++){let x=118+525*(j?f(i/8):i/8),z=118+525*(j?f((i+1)/8):(i+1)/8);box(x,y-15,z-x-1.5,30,i%2?L:'#aad6c9',2)}}
+for(let i=0;i<=8;i++)line(118+525*i/8,125,118+525*f(i/8),224,L,1)
+line(118+525*t,110,118+525*b,239,B,3);line(118+525*b,110,118+525*b,239,R,2,[5,4])
+circle(118+525*t,110,7,B);circle(118+525*b,239,7,B);txt('t = '+fmt(t,3),118+525*t,72,17,B,'center',650);txt('s = '+fmt(b,2),118+525*b,277,17,B,'center',650)
+txt('红虚线直接沿用屏幕比例　　蓝线还原到表面',360,319,16,K,'center')
+report('表面 '+fmt(t,3),'屏幕 '+fmt(b,3),'真实中点投到 '+fmt(f(.5),3))
+});standalone(window.experiment)</script></body></html>

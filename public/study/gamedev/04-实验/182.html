@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>182　建筑与景观设计</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#182">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#182/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>182</b><h1>建筑与景观设计</h1></div><p class="ask">从巷口看得见塔，走到门边就只剩半扇窗，图纸哪里漏了？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/门洞.html">打开南门图纸 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"182","title":"建筑与景观设计","hint":"最外角能否挤过右上角？先把厚度设为零，看点和看面各试一次。再增厚到 40 厘米，比较前后两面。","knobs":[["墙厚",0,80,5,40,"cm"],["看中心／看窗边",0,1,1,1,""],["眼睛横移",-30,30,1,0,"cm"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+for(let k=0;k<2;k++){
+ let off=14+349*k,z=6+(k?1:-1)*a/200,t=z/24,x0=c/100,proj=X=>x0+(X-x0)*t,H=h=>1.6+(h-1.6)*t
+ let X=u=>off+186+(u-1.2)*322,F=v=>102+(3.2-v)*322
+ let edge=proj(b?4.7:4),top=H(b?7.9:7.2),d=(1.2-edge)*100,e=(3.2-top)*100
+ panel(off,13,335,321)
+ txt((k?'背面':'迎面')+'　Z '+fmt(z),off+18,41,19,K,'left',650)
+ ctx.save();ctx.beginPath();ctx.rect(off+9,62,317,203);ctx.clip()
+ box(off+7,61,321,206,K);box(off+8,102,178,165,'#dce8dd')
+ for(let u=0;u<6;u++){let x=X(1.1-u*.1);line(x,103,x,266,'#b8cbbd',1);let y=F(3.1-u*.1);line(off+9,y,off+186,y,'#b8cbbd',1)}
+ if(b)for(let [l,h] of [[3.3,3.85],[4.15,4.7]]){
+  box(X(proj(l)),F(top),322*(h-l)*t,322*1.4*t,Y,0,R,1)
+  let u=Math.min(1.2,proj(h)),v=Math.min(3.2,top)
+  if(u>proj(l)&&v>H(6.5))box(X(proj(l)),F(v),322*(u-proj(l)),322*(v-H(6.5)),T)
+ }
+ circle(X(proj(4)),F(H(7.2)),5,R,W,1.5)
+ ctx.restore()
+ txt('门框右上角',off+204,82,15,P)
+ txt('横向余 '+fmt(d,2)+' cm',off+16,286,16,d<0?R:T,'left',600)
+ txt('上方余 '+fmt(e,2)+' cm',off+16,312,16,e<0?R:T,'left',600)
+}
+report('门洞右界 1.2 m，头顶 3.2 m',b?'黄为越界，绿为通过':'红点是两窗之间的中心')
+});standalone(window.experiment)</script></body></html>

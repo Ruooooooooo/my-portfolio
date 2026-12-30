@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>216　客户端开发</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#216">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#216/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>216</b><h1>客户端开发</h1></div><p class="ask">同一招连锁传火，火头已经到了第一盏灯，接着该瞄谁？帧率、隔离开关和第二次施放同时来会怎样？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/传火.html">打开双轨客户端 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"216","title":"客户端开发","hint":"让甲实际做四次就近选择。先只隔离 2 和 5，找到第三跳之后仍会选错的地方。再隔离 7。","knobs":[["隔离 2",0,1,1,1,""],["隔离 5",0,1,1,1,""],["隔离 7",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D);let points=[[0,2],[2,2],[2,1],[0,0],[4,2],[4,4],[6,2],[6,4],[8,2]]
+let p=i=>[63+points[i][0]*74,247-47*points[i][1]],d=(u,v)=>points[u].reduce((s,n,i)=>s+(n-points[v][i])**2,0),off=[a?2:-1,b?5:-1,c?7:-1],set=[0]
+for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)if(d(i,j)<=5)line(...p(i),...p(j),'#385d64',2)
+for(let j=0;j<4;j++){
+ let cur=set.at(-1),best=-1,small=6
+ for(let i=1;i<9;i++)if(!set.includes(i)&&!off.includes(i)&&d(cur,i)<small){small=d(cur,i);best=i}
+ if(best===-1)break
+ set.push(best)
+ line(...p(cur),...p(best),Y,6)
+ if(best===8)break
+}
+for(let i=0;i<9;i++){let [x,y]=p(i),k=off.includes(i)?R:set.includes(i)?Y:L
+circle(x,y,20,k);txt(i,x,y,18,K,'center',700)
+if(off.includes(i))line(x-16,y-16,x+16,y+16,W,3)}
+txt('甲　就近四跳',28,27,19,W);txt('乙　最少跳仍可走 0 → 1 → 4 → 6 → 8',690,27,15,'#88ddc5','right')
+txt('甲　'+set.join(' → '),28,316,19,Y);tag(set.includes(8)?'接通':set.length===5?'次数用完':'无路',604,314,set.includes(8)?T:R)
+report('隔离掩码 '+(4*a+32*b+128*c),'实际跳数 '+(set.length-1),'最后 '+set.at(-1))
+});standalone(window.experiment)</script></body></html>

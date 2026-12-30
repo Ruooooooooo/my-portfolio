@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>124　Shader 性能优化</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#124">← 本章</a><span>GPU、性能分析与优化</span><a href="../开始阅读.html#124/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>124</b><h1>Shader 性能优化</h1></div><p class="ask">湿玻璃只遮住半扇窗，怎样少算另一半，又不让雨滴在运行一小时后卡住？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/性能/湿窗.html">湿窗对照 ↗</a><a target="_blank" rel="noopener" href="../05-资源/花火/花火.html">花火 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"124","title":"Shader 性能优化","hint":"绿色位置读一次，橙色位置读五次。同波需要两种结果时两条路径都发射。改变分布，看静态采样总数和实际波内工作有什么区别。","knobs":[["遮罩分布",0,3,1,0,""],["波宽档 8、16、32",0,2,1,1,""],["湿区采样数",2,9,1,5,"次"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let ww=[8,16,32][b],n=64,num=0,hits=0,groups=0
+bg();panel(16,13,688,335,'64 个相邻像素　　干区一次，湿区 '+c+' 次')
+for(let i=0;i<64;i++){let wet=a===0?i>=32:a===1?i%2===1:a===2?false:true,x=39+(i%32)*20,y=i<32?73:116;box(x,y,17,29,wet?R:T,2);if(wet)num++;if(i%ww===0)line(x-2,y-5,x-2,y+34,K,2)}
+for(let i=0;i<n;i+=ww){let count=0;groups++;for(let j=i;j<i+ww;j++)count+=a===0?j>=32:a===1?j%2===1:a===2?0:1;hits+=(count?c:0)+(count<ww?1:0)}
+let both=groups*(c+1)
+for(let [i,v]of [['两边都算',both],['按波选择',hits]].entries()){let y=204+48*i;txt(v[0],40,y,17);bar(171,y-10,394,20,v[1]/both,i?B:M);txt(v[1]+' 次',658,y,17,K,'right')}
+txt(['半幅','交错棋格','全干','全湿'][a]+'　湿像素 '+num+' 个　共 '+groups+' 波',360,311,17,K,'center')
+report('按连续 '+ww+' 个位置一波','仅统计采样指令发射，不代表真实时间')
+});standalone(window.experiment)</script></body></html>

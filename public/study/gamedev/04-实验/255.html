@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>255　创作体验研究</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#255">← 本章</a><span>UGC 与创作工具设计</span><a href="../开始阅读.html#255/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>255</b><h1>创作体验研究</h1></div><p class="ask">新版让做对的人快了九秒，你愿意把所有创作者都换过去吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/纸戏/排练室.html">排练室 ↗</a><a target="_blank" rel="noopener" href="../05-资源/纸戏/复看排练.html">复看排练 ↗</a><a target="_blank" rel="noopener" href="../05-资源/纸戏/摆台尺.html">摆台尺 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"255","title":"创作体验研究","hint":"先只看做对的人，再把其余场次放回来。把“用过提示也算”打开，哪些数字值得重新写？","knobs":[["看全部场次",0,1,1,0,""],["用过提示也算完成",0,1,1,0,""],["计入切出场次",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#fcf7e8')
+let qa=c?[15,18,21,25,37]:[15,18,21,25],qb=b?[10,12,14,40]:[10,12,14]
+let med=q=>(q[q.length>>1]+q[q.length-1>>1])*.5
+txt('完成者交稿用时',29,34,20,K,'left',650)
+txt('纸戏　送猫　/　教学模拟',690,34,14,M,'right')
+line(29,64,689,64,K,1)
+for(let g=0;g<2;g++){
+ let y=106+132*g,z=g?qb:qa,clr=g?R:T
+ txt(g?'乙':'甲',30,y,28,clr,'left',700)
+ txt('中位 '+med(z)+' 秒',84,y,20,K,'left',650)
+ txt(a?z.length+' / '+(g?6:5+c)+' 完成':z.length+' 场',688,y,18,clr,'right',650)
+ let x=32
+ for(let v of z){
+    box(x,y+25,90,44,clr)
+    txt(v+(v===37?'*':v===40?' 提示':' 秒'),x+45,y+47,16,W,'center',650)
+    x+=111
+ }
+ if(a)for(let v of g?(b?['错交','到时']:['错交','提示后','到时']):['跳过']){
+    box(x,y+25,90,44,'#f5dfc1',0,'#bb9863')
+    txt(v,x+45,y+47,16,K,'center');x+=111
+ }
+}
+line(29,320,689,320,'#bfbdac',1)
+txt(a?'按当前口径比较完成份数':'未进入时间比较的场次已藏起',30,339,14,M)
+txt(c?'* 其中一场切出过窗口':'已剔除切出场次',690,339,14,M,'right')
+report('甲比乙多用 '+(med(qa)-med(qb))+' 秒',a?'甲比乙多完成 '+(qa.length-qb.length)+' 场':'先看中位数')
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>187　白盒设计</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#187">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#187/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>187</b><h1>白盒设计</h1></div><p class="ask">纸片能跳过一格水，换成有身体、会加速的角色，为什么落到对岸还会掉下去？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/断栈.html">打开断栈白盒 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"187","title":"白盒设计","hint":"先比第 45 和第 53 帧。深蓝框看首次接触，黄色框看停下。把右岸加长再试，哪个问题还在？","knobs":[["起跳时刻",43,54,1,53,"帧"],["落岸深度",1.2,2.8,0.05,1.8,"m"],["制动减速度",8,24,1,16,"m/s²"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let u=-3.6+(a/60)*4.8-.96,flight=(5.2+Math.sqrt(5.2*5.2-32*.16))/16,v=u+4.8*flight,end=v+11.52/c
+let x=d=>43+(d-1.25)*169
+let l=1.8,h=l+b,r=.25
+bg(P)
+txt('沿行进方向展开　·　只查对岸',30,29,18,K,'left',650)
+box(x(l),152,169*b,76,K);box(x(l+r),152,169*(b-2*r),9,T)
+txt('可以停住中心的区域',x((l+h)/2),195,16,W,'center',600,169*(b-.15))
+for(let [d,y,t,col] of [[v,86,'落地',B],[end,269,'停稳',end+r>h?R:T]]){
+ let a=x(d-r),b=x(d+r)
+ box(a,y-19,b-a,38,col,4)
+ circle(x(d),y,4,W)
+ txt(t+' '+fmt(d,3),x(d),y+(y>200?40:-33),15,col,'center',650)
+ for(let f of [a,b])line(f,y+(y>200?-22:22),f,y>200?230:150,col,1,[3,3])
+}
+for(let d of [l,h]){line(x(d),49,x(d),282,M,1,[4,3]);txt(fmt(d),x(d),133,14,K,'center')}
+txt('前缘余 '+fmt(v-l-r,3)+' m　　停稳余 '+fmt(h-end-r,3)+' m',360,339,18,K,'center',600)
+report(u>-.25?'离地前脚已越界':v<l+r?'后跟仍悬空':v>h-r?'落脚已过头':end>h-r?'能落下，停不住':'两项都通过','制动距离 '+fmt(end-v,3)+' m')
+});standalone(window.experiment)</script></body></html>

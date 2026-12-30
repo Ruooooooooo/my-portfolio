@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>231　技术需求分析</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#231">← 本章</a><span>技术策划与玩法工程</span><a href="../开始阅读.html#231/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>231</b><h1>技术需求分析</h1></div><p class="ask">一句“让月光照到门上，亮够了就开”，为什么三个人都按它做完，拼在一起却过不了关？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/技术策划/排期.html">借月门排期台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"231","title":"技术需求分析","hint":"把房数从 1 改到 2，再到 3。看总人时最小的是哪种。下面的返工只给图形工具，练习算一笔单独发生的额外投入。","knobs":[["房间数",1,22,1,2,"间"],["图形工具额外返工",0,12,1,0,"小时"],["想省到",0,15,1,3,"人时"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let counts=[21+6*a,28+3*a,42+2*a+b],tr=14+b+c
+txt('把工具投入摊进每一间',21,28,22,K,'left',700)
+let sx=u=>52+u*17,sy=v=>272-v*1.54
+for(let t=0;t<=150;t+=25){let y=sy(t);line(53,y,430,y,L,1);txt(t,43,y,13,M,'right')}
+for(let i of [1,4,8,12,16,20])txt(i,sx(i),289,13,M,'center')
+line(sx(a),44,sx(a),272,K,1.5,[4,4])
+;[[21,6,R,'逐间脚本'],[28,3,T,'读配置'],[42+b,2,B,'图和预览']].forEach(([v,m,col,t],i)=>{
+ line(sx(1),sy(v+m),sx(22),sy(v+22*m),col,3);circle(sx(a),sy(counts[i]),5,col)
+ box(457,68+i*60,227,42,col,4);txt(t,473,89+i*60,17,W);txt(counts[i]+' 人时',670,89+i*60,17,W,'right',600)
+})
+txt('横轴为房数，纵轴为人时',463,263,15,K)
+box(20,304,680,44,K,5);txt('图形工具比配置至少省 '+c+' 人时，需 '+tr+' 间',360,326,17,Y,'center',600)
+report('最低 '+Math.min(...counts)+' 人时','图形相对配置节省 '+(counts[1]-counts[2])+' 人时')
+});standalone(window.experiment)</script></body></html>

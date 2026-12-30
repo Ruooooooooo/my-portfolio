@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>010　三角函数与向量</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#010">← 本章</a><span>游戏数学与物理基础</span><a href="../开始阅读.html#010/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>010</b><h1>三角函数与向量</h1></div><p class="ask">目标船离我越远，屏幕边上的方向箭头怎么也跟着飞远了？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"010","title":"三角函数与向量","hint":"数学方向从正东开始逆时针旋转。改变船的距离，比较左边的原向量和右边的单位方向。把距离降到零，再转角度。","knobs":[["方向角",-180,180,1,53,"°"],["距离倍率",0,2,0.1,1,"倍"],["显示半径",35,110,5,80,"px"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let u=Math.cos(rad(a)),v=Math.sin(rad(a)),d=5*b;
+panel(14,14,334,332,'01   世界平面');panel(365,14,341,332,'02   屏幕指示');
+grid(51,63,256,240,24,'#e0e6df');line(36,183,315,183,M,1.4);line(179,57,179,308,M,1.4);circle(179,183,4,K);let x=179+12*d*u,y=183-12*d*v;
+if(d){line(x,183,x,y,R,2,[4,3]);line(179,183,x,183,T,3);arr(179,183,x,y,K,3,9);circle(x,y,5,R)}txt('东',324,183,14,M,'center');txt('Δ = ('+fmt(d*u)+', '+fmt(d*v)+') m',181,324,16,K,'center');
+let X=535,Y0=183;circle(X,Y0,c,'#edf0e6',T,2);line(X-c,Y0,X+c,Y0,L,1.2);line(X,Y0-c,X,Y0+c,L,1.2);
+if(d){let q=X+c*u,w=Y0-c*v;line(X,Y0,q,Y0,T,3);line(q,Y0,q,w,R,2);arr(X,Y0,q,w,K,4,15);circle(X,Y0,5,K)}else tag('已到达',X,Y0,T);
+txt(d?'屏幕偏移 ('+fmt(c*u,1)+', '+fmt(-c*v,1)+')':'无方向，收起箭头',535,324,16,K,'center');report('长度 '+fmt(d,1)+' m',d?'单位方向 ('+fmt(u,3)+', '+fmt(v,3)+')':'零向量',d?'角 '+fmt(rad(a),3)+' rad':'不参与归一化')
+});standalone(window.experiment)</script></body></html>

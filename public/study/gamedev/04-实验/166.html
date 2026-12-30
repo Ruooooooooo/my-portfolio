@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>166　战斗与环境特效</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#166">← 本章</a><span>游戏特效设计与实现</span><a href="../开始阅读.html#166/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>166</b><h1>战斗与环境特效</h1></div><p class="ask">同一记落印，有人明明举盾却扣了血，有人连落地瞬间都没看见却成功格挡，先改哪一层？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/特效/守印.html">沉潮印训练场 ↗</a><a target="_blank" rel="noopener" href="../05-资源/性能/读帧.html">读帧工具 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"166","title":"战斗与环境特效","hint":"把显示间隔设成 5，起盾从 F27 改到 F28。金色点有没有正好压住落地时刻？逻辑线上的格挡结果为什么仍能改变？","knobs":[["首次举盾",20,41,1,28,"步"],["显示间隔",1,9,1,5,"步"],["显示相位",0,8,1,0,"步"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let x=f=>71+(f-18)*21.4,phase=c%b,block=a<=36&&36<a+9,appears=(36-phase)%b===0
+txt('逻辑　每一步都经过',32,36,18,K,'left',650)
+box(x(a)-9,69,21.4*9-3,49,'#b6ded1',5)
+for(let f=18;f<=46;f++){
+ line(x(f),82,x(f),104,f===36?R:K,f===36?3:1)
+ if(f%3===0||f===28)txt(f,x(f),132,14,K,'center')
+}
+let first=36+((phase-36)%b+b)%b
+txt('显示　每 '+b+' 步取一次，相位 '+phase,32,166,17,K,'left',650)
+box(29,192,662,63,D,6)
+for(let f=18;f<=46;f++)if((f-phase)%b===0){circle(x(f),216,5,Y);txt(f,x(f),239,13,P,'center')}
+line(x(36),45,x(36),265,R,2,[4,3])
+txt('F36　'+(block?'盾有效':'盾无效')+'　·　'+(appears?'抽到判定步':'下一次显示 F'+first),356,289,21,block?T:R,'center',620)
+txt('盾窗 '+a+'～'+(a+8)+'，末格在内。播放可跳显示点，逻辑必须处理跨过的事件。',357,327,16,M,'center')
+report('盾持续 9 步','脚点保持 X=0.8 m','最终生命 '+(block?100:70),'下次可见延迟 '+fmt((first-36)*1000/60,1)+' ms')
+});standalone(window.experiment)</script></body></html>

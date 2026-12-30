@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>169　人机交互理论</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#169">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#169/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>169</b><h1>人机交互理论</h1></div><p class="ask">同一个查票按钮，移近一点、做宽一点、换成快捷键，哪个能帮玩家赶上船？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/操作时间.html">哪一步慢 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"169","title":"人机交互理论","hint":"先让下方条宽翻倍，再试把距离减半。下排多出的误点会吃掉多少节省？条件 A 固定，B 可调。","knobs":[["B 距离",48,288,12,192,""],["B 条宽",12,96,12,48,""],["B 多错",0,6,0.5,0,"个百分点"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let calc=(d,w)=>100+120*Math.log2(1+d/w),t0=calc(192,24),t1=calc(a,b),risk=c*60
+txt('同一个查票动作',26,28,20,K,'left',700);txt('假设每次补救需要 6 秒',692,28,15,M,'right')
+for(let [i,d,w,t] of [[0,192,24,t0],[1,a,b,t1]]){
+ let y=86+i*120,col=i?T:B
+ tag(i?'B':'A',43,y,col);circle(92,y,6,K);line(92,y,92+d,y,M,2,[5,4]);box(92+d-w/2,y-23,w,46,col,3);line(92+d,y-28,92+d,y+28,K,1)
+ txt('D '+d+'  /  W '+w+'      '+fmt(Math.log2(1+d/w))+' bit',85,y+45,16,K)
+ box(454,y-13,t*.254,26,col,3);if(i)box(454+.254*t,y-13,.254*risk,26,R,3)
+ txt(fmt(t,0)+' ms'+(i?'  +  '+fmt(risk,0)+' ms':''),454,y+39,16,col)
+}
+box(25,284,670,58,K,6);txt('B 的平均总成本',48,313,17,P)
+txt(fmt(t1+risk,1)+' ms',255,313,19,Y);txt('较 A '+(t1+risk>t0?'多 ':'省 ')+fmt(Math.abs(t1+risk-t0),1)+' ms',465,313,18,W)
+report('指向节省 '+fmt(t0-t1,1)+' ms','额外补救 '+fmt(risk,1)+' ms','假设 a=100、b=120')
+});standalone(window.experiment)</script></body></html>

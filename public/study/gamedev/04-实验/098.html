@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>098　几何描边</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#098">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#098/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>098</b><h1>几何描边</h1></div><p class="ask">一盏航灯既要做背包图标，又要画拆装说明。哪些线属于物体，哪些线只有从这里看才出现？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/风格/航灯线描台.html">航灯线描台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"098","title":"几何描边","hint":"从两页都朝向你开始。先只动观察方向，再只改折角阈值。图中的箭头指向面外，虚线标出观察方向。","knobs":[["观察方向",-165,165,1,28,"度"],["两法线转角",0,154,1,78,"度"],["最小折角",0,90,1,32,"度"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+let ns=[-b/2,b/2],v=[Math.sin(rad(a)),-Math.cos(rad(a))],cc=ns.map(n=>Math.cos(rad(n-a))),f=cc.map(x=>x>.000001)
+let border=f[0]!==f[1],crease=f[0]&&f[1]&&b>=c,ink=border?B:crease?R:M
+let ox=209,oy=154
+circle(ox,oy,130,null,L,1.2)
+line(ox,oy,ox+141*v[0],oy+141*v[1],B,2,[5,4]);circle(ox+130*v[0],oy+130*v[1],8,B)
+ns.forEach((n,j)=>{
+let x=Math.sin(rad(n)),y=-Math.cos(rad(n)),k=j?1:-1,X=-y*k*135,Y=x*k*135
+line(ox,oy,ox+X,oy+Y,f[j]?T:'#b8b5ab',10);arr(ox+X*.5,oy+Y*.5,ox+X*.5+x*63,oy+Y*.5+y*63,j?R:T,3)
+})
+circle(ox,oy,7,ink);txt('书脊横截面　·　蓝点是眼睛',209,330,15,K,'center')
+panel(390,26,305,299,'哪一笔会出现')
+for(let j=0;j<2;j++){txt((j?'右':'左')+'页  '+fmt(cc[j],3),411,91+49*j,17,j?R:T);txt(f[j]?'朝前':'背向',666,91+49*j,16,K,'right')}
+line(410,176,675,176,L,1)
+txt('法线点积   '+fmt(Math.cos(rad(b)),3),411,201,16)
+txt('折角门限   '+fmt(Math.cos(rad(c)),3),411,232,16)
+tag(border?'候选轮廓':crease?'候选折线':'这一笔略去',541,280,ink,18)
+report('两面朝向'+(border?'相反':'同侧'),'法线转角 '+b+'°','还要检查这条线是否被别的面挡住')
+});standalone(window.experiment)</script></body></html>

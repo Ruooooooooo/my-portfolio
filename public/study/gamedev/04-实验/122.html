@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>122　图形调试工具</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#122">← 本章</a><span>GPU、性能分析与优化</span><a href="../开始阅读.html#122/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>122</b><h1>图形调试工具</h1></div><p class="ask">绘制列表里明明有箭头，玩家为什么只能看到空牌？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/性能/像素履历.html">像素履历 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"122","title":"图形调试工具","hint":"先预测箭头能否通过。方式 0 为甲，1 为乙，2 为丙。改玻璃深度时，丙仍保持固定顺序，请自行检查几何前提。","knobs":[["执行方式",0,2,1,0,""],["玻璃深度",0.1,0.5,0.01,0.2,""],["箭头深度",0.1,0.5,0.01,0.28,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let z=.4,col=[12,37,50]
+let g=['玻璃',b,[31,151,176],96/255],h=['箭头',c,[255,169,52],224/255]
+panel(15,12,690,337,'同一个像素　普通深度，允许小于等于')
+for(let [j,v] of (a===2?[h,g]:[g,h]).entries()){
+ let [name,d,t,opacity]=v,pass=d<=z+1e-9,y=95+j*100
+ txt((j+1)+'　'+name,38,y,18,K)
+ txt(fmt(d)+' ≤ '+fmt(z),163,y,18,M)
+ tag(pass?'通过':'挡住',354,y,pass?T:R,16)
+ if(pass){col=t.map((x,i)=>Math.round(x*opacity+col[i]*(1-opacity)));if(v===g&&a===0)z=b}
+ box(425,y-27,90,54,'rgb('+col.join(',')+')',5);txt('深度 '+fmt(z),541,y,17)
+}
+txt('铁牌原始值　RGB 12 / 37 / 50，深度 0.4',42,280,17,M)
+txt('计算按通道四舍五入，实际混合可能有末位差异',42,315,15,M)
+report('方式 '+['甲','乙','丙'][a],'结果 '+col.join(' / '),'深度 '+fmt(z))
+});standalone(window.experiment)</script></body></html>

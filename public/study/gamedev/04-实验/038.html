@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>038　软件渲染器</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#038">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#038/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>038</b><h1>软件渲染器</h1></div><p class="ask">橙帆明明离镜头更近，为什么把两句画船代码上下交换，白帆就能盖住它？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/光栅/038-码头.html">码头夜航实验 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"038","title":"软件渲染器","hint":"用 ABC 和 ACD 拼成方帆。切换共边接收方式，再把整条帆边向右挪一格。橙点为重复，空圈为漏画。右侧始终显示覆盖次数。","knobs":[["共边模式 0全收 1全拒 2分给一侧",0,2,1,0,""],["方帆横移",0,2,1,0,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,380,330,'8 × 8 方格与两列移动余量');panel(405,15,300,330,'6 × 6 方帆　/　覆盖次数',D,W)
+let u=34,x0=35,y0=58;grid(x0,y0,u*10,u*8,u,L)
+for(let j=0;j<8;j++)for(let i=0;i<10;i++){let x=x0+(i+.5)*u,y=y0+(j+.5)*u,inside=i>b&&i<7+b&&j>0&&j<7,d=i-b-j
+if(inside){box(x-u/2+1,y-u/2+1,u-2,u-2,d===0?(a===0?'#f8cdad':a===1?W:'#b4e0d7'):d>0?'#b4e0d7':'#ccd9f3',3)}
+circle(x,y,inside?5:2.2,inside&&d===0?(a===0?R:a===1?W:T):inside?(d>0?T:B):L,inside&&d===0&&a!==2?R:null,1.5)}
+line(x0+(1+b)*u,y0+u,x0+(7+b)*u,y0+7*u,a===2?T:R,1.4,[3,3])
+let vals=[a===1?6:0,a===2?36:30,a===0?6:0]
+vals.forEach((v,i)=>{let y=104+i*61;txt(['缺失','一次','两次'][i],430,y,17,W);bar(494,y-8,128,16,v/36,[R,T,R][i],M);txt(v,675,y,20,W,'right',700)})
+txt(['双方都接受','双方都拒绝','每格恰好一次'][a],555,294,19,Y,'center',650)
+report('漏画 '+vals[0],'一次 '+vals[1],'重复 '+vals[2],'写入尝试 '+(vals[1]+2*vals[2]))
+});standalone(window.experiment)</script></body></html>

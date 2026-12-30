@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>140　工业生产管线</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#140">← 本章</a><span>三维资产、计算几何与工具开发</span><a href="../开始阅读.html#140/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>140</b><h1>工业生产管线</h1></div><p class="ask">一件护栏写坏了，你能说清谁需要停工、谁可以继续、谁来修吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/三维/追件.html">追件 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"140","title":"工业生产管线","hint":"在 B 和 C 之间切换故障。把西码头对 B 的引用断开，夜航还会亮红吗？再加一条直达 B 的引用，数一数需要通知几次。","knobs":[["故障件 A 至 D",1,4,1,2,""],["西码头使用 B",0,1,1,1,""],["夜航直接使用 B",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let g=[[2,3,7,...(c?[5]:[])],[4],[4,5],[6,...(b?[5]:[])],[],[],[],[]],pts=[[97,218],[97,57],[338,122],[338,234],[624,55],[624,134],[624,213],[624,292]],names=['夜航','教程','东码头','西码头','A','B','C','D'],bad=new Set([a+3])
+for(let i=0;i<3;i++)g.forEach((d,j)=>{if(d.some(q=>bad.has(q)))bad.add(j)})
+g.forEach((d,j)=>d.forEach(q=>{let [x,y]=pts[j],[u,v]=pts[q],col=bad.has(j)&&bad.has(q)?R:'#90a4a0'
+if(j===0&&q===7){seg([[x,y+20],[x,292],[u-44,292]],col);arr(u-70,v,u-44,v,col)}
+else if(j===0&&q===5){seg([[x,198],[x,172],[473,172],[518,134]],col,2);arr(518,134,u-44,v,col)}
+else arr(x+52,y,u-44,v,col,2)
+}))
+for(let [j,[x,y]] of pts.entries()){let w=j>3?88:106;box(x-w/2,y-21,w,42,bad.has(j)?R:W,6);txt(names[j],x,y,18,bad.has(j)?W:K,'center',650)}
+txt('箭头指向依赖件',217,24,16,M);txt('故障 '+names[a+3]+'　受影响合计 '+bad.size+' 项',35,335,16,K,'left',650)
+report(Array.from(bad,j=>names[j]).join('、'),'每个对象只通知一次')
+});standalone(window.experiment)</script></body></html>

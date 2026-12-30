@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>239　类型关卡</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#239">← 本章</a><span>高级关卡策划</span><a href="../开始阅读.html#239/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>239</b><h1>类型关卡</h1></div><p class="ask">同一座桥从 150 格加长到 210 格，怎么会让一种打法变容易，另一种玩法根本过不去？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/关卡/一桥五用.html">打开《一桥五用》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"239","title":"类型关卡","hint":"不闪身，第一次落钳后才挑锁。把净跨从 180 改成 210，然后把出招从第 10 拍挪到第 11 拍。底下的起跳机会怎么变？","knobs":[["净跨",120,240,30,210," 格"],["落钳到出招",0,21,1,10," 拍"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(14,12,692,188,'铜蟹　·　按住右，首轮只挑一次')
+let edge=360+a,X=x=>92+(x-360)*2.12,at=Math.min(450,edge-45),jab=Math.min(450+b*5,edge-45),got=edge-at<=110,ok=!got&&edge-jab<=65
+for(let [y,v,d,label] of [[80,at,110,'落钳'],[140,jab,65,'挑锁']]){
+ line(X(360),y,X(edge),y,L,8)
+ line(X(edge-d),y,X(edge),y,y===80?R:T,9)
+ txt(label,35,y,16);circle(X(edge),y,12,K);circle(X(v),y,10,Y,K)
+ txt('差 '+(edge-v),X(v),y-22,15,K,'center')
+}
+txt('落点区',645,79,15,R,'center');txt('够得着',645,140,15,T,'center')
+txt(got?'先挨了钳，下面只是假设还在跑':ok?'先让它砸空，再挑锁':'已经躲过，挑锁还短 '+(edge-jab-65)+' 格',360,177,17,ok?T:R,'center',700)
+panel(14,211,692,135,'平台　·　把能落稳的起跳位置排成一行',D,W)
+for(let i=0;i<19;i++){
+ let x=290+i*5,u=49+i*34.6,good=x>=edge-180&&x<=370
+ box(u-12,258,25,26,good?Y:M,4)
+ if(!(i%2))txt(x,u,303,14,good?Y:W,'center')
+}
+txt('最早 '+(edge-180)+'　最迟 370　共 '+Math.max(0,(190-a)/5+1)+' 个可用时刻',360,329,16,W,'center')
+report('净跨 '+a,got?'受击':ok?'开锁':'挑空',a>190?'平台无解':'存在一次跳过的走法')
+});standalone(window.experiment)</script></body></html>

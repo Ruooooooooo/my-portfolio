@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>167　设计学理论</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#167">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#167/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>167</b><h1>设计学理论</h1></div><p class="ask">船签少了一枚，却没看见预约成功，设计师该改哪一个画面？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/夜航.html">末班船 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"167","title":"设计学理论","hint":"先停在第 2 步，只换断点。玩家能看见的东西有变化吗？再走到第 3 步，指出哪一项新证据允许界面改口。","knobs":[["步骤",0,4,1,2,""],["断点　0 请求前 1 回信中",0,1,1,1,""],["末步　0 退回 1 登船",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let held=a>=1&&b,returned=held&&a===4&&!c,used=held&&a===4&&c
+let actual=held&&!returned?1:2,shown=a<3?2:actual
+row(['看航次','点击预约','等待超时','查本航次','处理席位'],76,a)
+txt('末班船　T07',29,23,18,K,'left',650);txt(c?'若有席位，目标是登船':'若有席位，目标是退回',687,23,16,c?T:R,'right',600)
+panel(25,121,315,208,'屏幕　·　玩家可见',W,K)
+panel(380,121,315,208,'柜台　·　后台记录',D,P)
+let seen=['准备预约','等待处理','还没收到确认',b?'已留座 T07-01':'无席位，未扣签',b?c?'已登船':'已退 1 枚':'可重新预约'][a]
+let fact=!held?'未留座':used?'席位已核销':returned?'已释放并退签':'留座 T07-01'
+txt(seen,48,199,22,T,'left',650,270);txt((a===1||a===2?'上次余额　':'当前余额　')+shown,48,245,19,K)
+txt(a<3?'尚无查票凭证':'已取得最新记录',48,295,15,M)
+txt(fact,403,199,22,Y,'left',650);txt('实际余额　'+actual,403,245,19,P)
+txt(a===0?'尚未操作':b?'先留座，确认回信丢失':'请求未抵达',403,295,15,P)
+if(a===3||a===4)arr(378,223,343,223,T,3)
+if(a===2){line(349,213,372,235,R,3);line(372,213,349,235,R,3)}
+report('屏显与账面相差 '+(shown-actual)+' 枚',a===2?'界面此刻无法断言成败':seen)
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>226　玩家行为与心理</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#226">← 本章</a><span>游戏交互体验策划</span><a href="../开始阅读.html#226/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>226</b><h1>玩家行为与心理</h1></div><p class="ask">远驿奖励更高，为什么把信全送到近处可能是最明智的决定？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/体验/风邮局.html">风邮局 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"226","title":"玩家行为与心理","hint":"把每步折价从 0.75 降到 0，观察起点决定。再把剩余额外步数调到 0，想想为什么已经挂好线的人不用再算一次同一笔成本。","knobs":[["远投把握",0,100,5,70,"%"],["每步折价",0,2,0.05,0.75,"印"],["剩余额外步数",0,3,1,2,"步"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let ew=1+6*a/100,cost=b*c,val=ew-cost,s=(3+cost)/6,d=val-4,x=v=>348+43*v
+txt('从现在开始，还愿意绕多远',24,30,23,K,'left',700);txt('以印为共同单位',690,32,15,M,'right')
+line(x(0),67,x(0),233,M,1);for(let i=-4;i<=7;i++){txt(i,x(i),244,13,M,'center');line(x(i),73,x(i),225,L,1)}
+for(let [k,v,col,y] of [['近驿',4,B,92],['远驿预期',ew,T,145],['扣去操作',val,d>=0?T:R,198]]){
+ txt(k,23,y,17,K);box(x(Math.min(0,v)),y-12,Math.abs(v)*43,24,col,3);txt(fmt(v),v<0?x(v)-7:x(v)+7,y,15,K,v<0?'right':'left',700)
+}
+line(x(4),60,x(4),226,K,1.5,[4,4]);if(cost>.01)arr(x(ew),170,x(val),170,R,2)
+box(20,267,680,70,K,7);txt(Math.abs(d)<.0001?'持平':(d>0?'远赢 ':'近赢 ')+fmt(Math.abs(d))+' 印',42,302,20,Y,'left',700)
+txt(s>1?'把握十成也不够':'打平需 '+fmt(s*100,1)+'% 把握',675,302,18,W,'right',600)
+report('预期 '+fmt(ew)+'　折去 '+fmt(cost),'远与近差 '+fmt(d))
+});standalone(window.experiment)</script></body></html>

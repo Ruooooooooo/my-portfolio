@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>249　玩法验证</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#249">← 本章</a><span>玩法策划与游戏创新</span><a href="../开始阅读.html#249/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>249</b><h1>玩法验证</h1></div><p class="ask">练习时把影子落点画出来，撤掉箭头后，人还会自己找吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/月蚀/试飞纸样.html">试飞纸样 ↗</a><a target="_blank" rel="noopener" href="../05-资源/月蚀/试飞.html">试飞 ↗</a><a target="_blank" rel="noopener" href="../05-资源/月蚀/试飞记录.html">试飞记录 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"249","title":"玩法验证","hint":"每个圆是一份演练记录。先只把得到提示的改计为通过，再把未交齐的移出。看清楚哪一个编号换了位置。","knobs":[["允许提示",0,1,1,0,""],["只看交齐两题",0,1,1,0,""],["把主动跳过移出",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#fbf7ea')
+const ink='#253f50',rust='#a53920'
+txt('八份构造记录，不是试玩结果',25,28,17,rust,'left',650)
+line(24,53,696,53,ink,1.2)
+let tallies=[]
+for(let g of [0,1]){
+ let nums=g?[2,3,6,7]:[1,4,5,8],m=0,n=0,y=117+121*g
+ txt(g?'乙':'甲',38,y,23,ink,'center',700)
+ for(let i=0;i<4;i++){
+   let x=127+i*124,j=nums[i],off=j===8&&b||j===7&&c
+   let pass=j<4||j===6||j===5&&a
+   let label=['','全对','全对','改选后对','第一题错','有人提示','曾切出','第二题跳过','交到第一题'][j]
+   let shade=off?'#d5d6d1':pass?T:rust
+   if(!off){n++;m+=+pass}
+   circle(x,y-8,27,off?L:pass?shade:'#fbf7ea',shade,1.8)
+   txt('00'+j,x,y-8,16,off?M:pass?W:shade,'center',650)
+   if(off)line(x-22,y+10,x+23,y-26,M,2)
+   txt(label,x,y+37,15,off?M:ink,'center')
+ }
+ txt(m+' / '+n,644,y-6,26,ink,'center',700)
+ tallies.push(m/n)
+}
+line(24,303,696,303,ink,1)
+txt('实色计入分子　空心仍在分母　划掉的另报',26,330,16,ink)
+txt('乙高 '+fmt((tallies[1]-tallies[0])*100,1)+' 个百分点',692,330,16,rust,'right',600)
+report('甲 '+fmt(tallies[0]*100,1)+'%','乙 '+fmt(tallies[1]*100,1)+'%',c?'把主动跳过移出会放大乙组结果':'主问题包括主动跳过')
+});standalone(window.experiment)</script></body></html>

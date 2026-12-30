@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>027　并发与异步编程</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#027">← 本章</a><span>计算机科学与游戏引擎</span><a href="../开始阅读.html#027/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>027</b><h1>并发与异步编程</h1></div><p class="ask">美术最后选中铜灯，预览窗口却又跳回了先前的木箱。为什么加一把锁还会错？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"027","title":"并发与异步编程","hint":"A 在 0 ms 请求，B 在 40 ms 请求。改变两项耗时，观察完成顺序与最终显示。若同毫秒完成，本图约定先处理 A，实际系统要另记序号。","knobs":[["A 耗时",20,440,10,300,"ms"],["B 耗时",10,380,10,50,"ms"],["等待中关闭 0 否 1 在 80ms",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#eee8da');panel(14,12,692,336,'时间线　/　点击与完成');let xx=m=>131+m*1.17;
+for(let t=0;t<=400;t+=100){line(xx(t),58,xx(t),200,L,1.5);txt(t+' ms',xx(t),215,14,M,'center')}
+for(let [i,n,s,h,col] of [[0,'木箱 A',0,a,R],[1,'铜灯 B',40,40+b,T]]){let y=92+i*70;txt(n,35,y,17,col,'left',650);line(xx(s),y,xx(h),y,col,10);circle(xx(s),y,7,W,col,2);circle(xx(h),y,7,col);txt(h,xx(h),y-22,15,col,'center',650)}
+if(c){line(xx(80),45,xx(80),202,K,2,[5,4]);tag('关闭',xx(80),44,K,14)}
+let raw=a>40+b?'A 木箱':'B 铜灯',guard=c?'已关闭':'B 铜灯';line(35,240,684,240,L,1);
+txt('完成即写',40,273,16,M);txt(raw,159,273,18,raw===guard?T:R,'left',700);txt('按票提交',374,273,16,M);txt(guard,491,273,18,T,'left',700);txt(c?'关闭会使全部旧票失效':a===40+b?'同一时间，需记录先后':'最后一次选择为 B',40,317,15,M);
+report('A 在 '+a+' ms 完成','B 在 '+(40+b)+' ms 完成',raw===guard?'这次碰巧相同':'结果分歧')
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>052　法线与表面细节</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#052">← 本章</a><span>材质艺术与物理渲染</span><a href="../开始阅读.html#052/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>052</b><h1>法线与表面细节</h1></div><p class="ask">共用一张法线图，为什么左边的门环凸起，右边却凹进去了？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"052","title":"法线与表面细节","hint":"右板水平镜像。先在右侧漏掉符号，再补回。注意 T 横向改变，B 应否跟着变？灯从斜上方照来。","knobs":[["法线的 y",-1,1,0.01,0.6,""],["右板镜像",0,1,1,1,""],["保留手性",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P);
+for(let k=0;k<2;k++){
+let x=24+343*k,m=k*b?-1:1,s=c?m:1,by=s*m,z=Math.sqrt(Math.max(0,1-a*a)),v=.8*by*a+.6*z;
+panel(x,20,329,313,k?"右侧  ·  "+(m<0?"镜像 U":"普通 U"):"左侧  ·  普通 U");
+let X=x+147,Y0=155;box(x+25,63,278,178,mix('#272b34','#f2ce7e',sat(v)),6);circle(X,Y0,4,W);arr(X,Y0,X+81*m,Y0,'#a62927',4);arr(X,Y0,X,Y0-66*by,'#00665f',4);txt("T",X+94*m,Y0,19,W,"center",700);txt("B",X+13,Y0-64*by,20,W,'left',700);arr(X,Y0,X+34*z,Y0+34*z-56*a*by,B,4);txt('n',X+34*z+8,Y0+34*z-56*a*by+12,18,W);txt("B 朝"+(by<0?"下":"上")+"    使用的符号 "+(s>0?"+1":"−1"),x+24,268,17,M);txt("正面受光  "+fmt(sat(v),3),x+24,302,20,K,'left',650)
+}
+report("蓝色为局部法线变换后的投影","N 垂直朝外","L = (0, 0.8, 0.6)");
+});standalone(window.experiment)</script></body></html>

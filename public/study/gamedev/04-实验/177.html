@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>177　实验与数据分析</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#177">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#177/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>177</b><h1>实验与数据分析</h1></div><p class="ask">改版后独立完成从六成到八成，能不能用这二十个百分点决定全量上线？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/比较方案.html">差多少才有把握 ↗</a><a target="_blank" rel="noopener" href="../05-资源/山外/快门之前.html">《快门之前》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"177","title":"实验与数据分析","hint":"两组成功率固定从 60% 到 80%。把独立样本数逐步调高，再拖动团队认为值得改动的门槛。下界超过零与超过门槛相差多远？","knobs":[["每组人数",10,500,10,10,"人"],["有意义的提升",0,20,1,10,"百分点"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let z=1.95996398454,ci=(p,n)=>{let q=z*z/n,r=z*Math.sqrt((p*(1-p)+q/4)/n)/(1+q),m=(p+q/2)/(1+q);return [m-r,m+r]},x=t=>70+(t+30)*6.5
+txt('成功率差的 95% 区间　/　百分点',22,25,19,K,'left',650)
+for(let i=-30;i<=60;i+=10){let u=x(i);line(u,69,u,279,i?L:K,i?1:2);txt(i,u,56,14,K,'center')}
+line(x(b),69,x(b),279,R,2,[5,4])
+let d0=0,u0=0
+for(let [i,n] of [10,a].entries()){
+ let [la,ua]=ci(.6,n),[lb,ub]=ci(.8,n),low=20-Math.hypot(80-lb*100,ua*100-60),hi=20+Math.hypot(ub*100-80,60-la*100),y=127+i*103,col=i?T:B
+ line(x(low),y,x(hi),y,col,5);for(let j of [low,hi])line(x(j),y-12,x(j),y+12,col,3)
+ circle(x(20),y,8,col)
+ txt('每组 '+n+' 人　['+fmt(low,1)+'，'+fmt(hi,1)+']',36,y-33,16,col)
+ d0=low;u0=hi
+}
+box(22,292,676,47,K,5);txt('红线 '+b+' 点　　'+(d0>b?'本次下界超过门槛':d0>0?'下界过零，仍未超过门槛':'区间仍包含零'),42,316,17,P)
+report('观察差 20 点','下界 '+fmt(d0,2),'上界 '+fmt(u0,2))
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>094　环境整体表现</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#094">← 本章</a><span>环境渲染与自然现象</span><a href="../开始阅读.html#094/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>094</b><h1>环境整体表现</h1></div><p class="ask">雾散了，为什么还是看不清灯塔？怎样让玩家先找到货箱，再抬头辨认航标？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"094","title":"环境整体表现","hint":"先让远板对焦，再升高雾。底部的两行数分别测量大块明暗差与几何模糊半径，两者可以分开变化。","knobs":[["对焦平面",2,60,0.5,4,"米"],["消光系数",0,0.08,0.001,0.025,"每米"],["虚焦系数",0,52,1,30,"像素·米"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D)
+const zs=[4,8,40,100],tone=x=>255*Math.pow(sat(x),1/2.2)
+let values=[]
+zs.forEach((z,j)=>{
+let x=14+j*174,h=Math.exp(-b*z),r=Math.min(15,Math.abs(1/z-1/a)*c),d=.36*h
+txt(z+' 米',x+83,26,20,W,'center',650)
+px(x,49,163,173,(u,v,i,k)=>{
+let w=0
+for(let t=-20;t<=20;t++){let p=i+t*r/20;let light=v<.43?p>80:(v<.5?0:frac(p/13)>.5);w+=.08+.36*light}
+let l=tone(.55*(1-h)+h*w/41);return [l,l,l]
+})
+txt('差值  '+fmt(d,3),x+7,250,16,W);bar(x+7,267,149,6,d/.36,Y,M)
+txt('半径  '+fmt(r,1)+' px',x+7,297,16,W);bar(x+7,314,149,6,r/15,'#61c5c4',M)
+values.push(d)
+})
+report('40 米保留 '+fmt(values[2]/.36*100,1)+'% 对比','4 米半径 '+fmt(Math.min(15,c*Math.abs(.25-1/a)))+' 像素','板面放到同样大作比较')
+});standalone(window.experiment)</script></body></html>

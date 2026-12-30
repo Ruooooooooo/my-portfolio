@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>102　中国水墨</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#102">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#102/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>102</b><h1>中国水墨</h1></div><p class="ask">画了山、水、松、船，再刷满黑白颗粒，为什么江上反而没地方行船？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/风格/隔江.html">《隔江》分层画台 ↗</a><a target="_blank" rel="noopener" href="../05-资源/风格/潮纸.html">潮纸 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"102","title":"中国水墨","hint":"先把飞白降到零，改笔锋和弯曲。等轮廓满意再让笔毫间歇断开。三条曲线是固定的横向纤维位置。","knobs":[["中段弯曲",-60,60,1,38,"像素"],["收尖",0,1,0.01,0.91,""],["飞白",0,1,0.01,0.47,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#f4eee0')
+const base=t=>197-66*t-4*a*t*(1-t),wide=t=>48*lerp(1,.046+Math.pow(Math.max(0,Math.sin(Math.PI*t)),.73)*(1.39-.85*t),b)
+px(34,32,650,248,(u,v)=>{
+let q=(v*248+32-base(u))/wide(u),grain=noise(u,v)
+let i=Math.floor(q*32),k=u*7+noise(i,4),h=lerp(noise(Math.floor(k),i),noise(1+Math.floor(k),i),frac(k))
+let gap=.63*h+.37*noise(i,83)<c*(.61+.41*u+.13*Math.abs(q)),cov=sat((1-Math.abs(q))*44)
+let m=gap?0:cov*(.74+.26*grain)
+return [244-m*222,238-m*199,224-m*180]
+},1.75)
+for(let s of [-.7,0,.7])seg(Array.from({length:96},(_,i)=>[34+650*i/95,base(i/95)+s*wide(i/95)]),s===0?'#e18a5d':'#419c9b',1.6)
+txt('起',34,243,17,K);txt('收',666,200,17,K)
+txt('同一条浅缝，追随笔腹变宽和收细',354,306,18,K,'center',650)
+report('中心半宽 '+fmt(wide(.5),1)+' px','末端半宽 '+fmt(wide(1),1)+' px','橙色为笔心，青色取正负 0.7')
+});standalone(window.experiment)</script></body></html>

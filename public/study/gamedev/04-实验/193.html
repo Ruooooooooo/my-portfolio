@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>193　快速原型</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#193">← 本章</a><span>游戏设计与技术策划</span><a href="../开始阅读.html#193/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>193</b><h1>快速原型</h1></div><p class="ask">别人说“这个折纸游戏挺有意思”，明天该继续做什么？一小时内能不能找到一句比喜欢更具体的证据？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/玩法/翻印纸.html">可打印网页 ↗</a><a target="_blank" rel="noopener" href="../05-资源/玩法/翻印铺.html">《翻印铺》数字版 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"193","title":"快速原型","hint":"先看 V3 后接 H3。改为 V4 后接 V3。单枚演示第一折取 D3，第二折横线取 B4，竖线优先取 E3，没有就取 D3。","knobs":[["第一折 0 V3　1 V4",0,1,1,0,""],["第二折 0 H3　1 V3",0,1,1,0,""],["做法 0 整面　1 单枚",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let start=[13,16],axis1=a?'V4':'V3',axis2=b?'V3':'H3'
+function trans(set,f,sel){
+ let n=new Set(set)
+ for(let p of set){if(c&&sel!==p)continue
+ let x=p%5,y=Math.floor(p/5),u=+f[1]*2-1
+ if(f[0]==='V')x=u-x;else y=u-y
+ if(x>=0&&x<5&&y>=0&&y<5)n.add(y*5+x)}
+ return Array.from(n)
+}
+let first=trans(start,axis1,13),last=trans(first,axis2,b?(first.includes(14)?14:13):16)
+function board(x,set,prev,f,title){
+ txt(title,x+96,32,18,K,'center',650)
+ for(let k=0;k<25;k++){
+  let u=x+(k%5)*38,v=74+Math.floor(k/5)*38
+  box(u,v,36,36,[17,23,24].includes(k)?'#93ceca':W,2)
+  if(k<5)txt('ABCDE'[k],u+18,62,12,M,'center')
+  if(k%5===0)txt(k/5+1,x-11,v+18,12,M,'center')
+  if([7,11,12].includes(k))circle(u+18,v+18,14,null,'#b98110',2)
+  if(set.includes(k))box(u+9,v+9,18,18,prev.includes(k)?K:R,3)
+ }
+ if(f){let k=38*(+f[1])-1;if(f[0]==='V')line(x+k,72,x+k,265,R,2,[5,4]);else line(x-1,74+k,x+189,74+k,R,2,[5,4])}
+}
+board(32,start,start,'','旧印')
+board(268,first,start,axis1,'沿 '+axis1+' 折')
+board(504,last,first,axis2,'再沿 '+axis2+' 折')
+let fail=last.some(i=>[17,23,24].includes(i)),hit=[7,11,12].filter(i=>last.includes(i)).length
+txt('朱色为新印，青格禁沾',30,312,16,M)
+txt('已盖 '+hit+' / 3',321,312,17,K)
+tag(fail?'沾水作废':last.length===first.length?'第二折没有新印':'本次没有沾水',590,312,fail?R:T,16)
+report(c?'只用一枚':'整面',axis1+' → '+axis2,'新增 '+(last.length-start.length)+' 枚',fail?'作废':'尚未检验后续')
+});standalone(window.experiment)</script></body></html>

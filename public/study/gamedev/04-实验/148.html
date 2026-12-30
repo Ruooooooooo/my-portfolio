@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>148　程序化建筑</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#148">← 本章</a><span>Houdini 与程序化内容生成</span><a href="../开始阅读.html#148/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>148</b><h1>程序化建筑</h1></div><p class="ask">上一章 8.841 米宽的铺地要有一扇居中的门，为什么“复制窗户排五间”会被工具拒绝？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/生成/架屋.html">架屋 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"148","title":"程序化建筑","hint":"地宽先保持 8.841 米，换成五间。再把地宽调到 10.53 米，看柱心、柱宽与可装门板之间还差多少。柱宽取商铺规格。","knobs":[["地块宽",7,23,0.001,8.841,"m"],["间数",3,9,2,3,"间"],["两端伸出",0.16,0.9,0.01,0.42,"m"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,690,330,'临街正视　/　屋面两端各离地界 0.22 m')
+let span=a-2*(.22+c),bay=span/b,door=Math.min(1.85,bay-.34),can=bay>=1.85-1e-8&&bay<=3.60+1e-8,s=Math.min(598/a,57),X=v=>360+v*s,lc=can?T:R
+for(let l of [-1,1])line(X(l*a/2),69,X(l*a/2),260,M,1.5,[5,4])
+box(X(-span/2),137,s*span,99,'#f0e4cd')
+let w=a-.44
+poly([X(-w/2),135,X(-w/2+.22),101,X(w/2-.22),101,X(w/2),135],K)
+for(let i=0;i<b;i++){
+ let j=i-(b-1)/2
+ if(j===0){box(X(-door/2),164,door*s,74,lc);line(360,165,360,238,W,1.2)}
+ else {let v=(bay-.35)*s*.77;box(X(bay*j)-v/2,170,v,43,'#d7ac6a');line(X(bay*j),170,X(bay*j),212,K,1)}
+}
+for(let i=0;i<=b;i++){let x=X(i*bay-span/2);box(x-.09*s,135,.18*s,105,'#73412d');circle(x,238,3,'#342322')}
+let lo=X(-span/2),hi=X(-span/2+bay)
+line(lo,86,hi,86,lc);for(let q of [lo,hi])line(q,79,q,96,lc)
+txt(fmt(bay,3)+' m',Math.max(92,(lo+hi)/2),65,15,lc,'center')
+line(X(-a/2),249,X(a/2),249,K);txt('地宽 '+fmt(a,3)+' m    /    柱心总跨度 '+fmt(span,3)+' m',360,268,16,K,'center')
+tag(can?'可装　门板 '+fmt(door,3)+' m':bay<1.85?'拒绝　跨距不足':'拒绝　跨距过大',360,311,lc)
+report('每间 '+fmt(bay,3)+' m','柱 '+(b+1)+' 根',can?'可生成':'调整间数或跨度')
+});standalone(window.experiment)</script></body></html>

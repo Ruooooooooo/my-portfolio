@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>037　一帧画面的诞生</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#037">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#037/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>037</b><h1>一帧画面的诞生</h1></div><p class="ask">脚本已经把灯打开了，屏幕里为什么还是黑的？怎样沿着一个像素，把“有没有画、画到哪里、最后给谁看”查清楚？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"037","title":"一帧画面的诞生","hint":"看前三帧的起止点。同一编号上下两条带属于同一帧。切到逐帧等待，区分首幅完成与后续两幅的间隔。","knobs":[["CPU 准备",2,14,1,6,"毫秒"],["GPU 执行",2,18,1,10,"毫秒"],["逐帧等待",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,690,330,'三帧时间线　/　不计呈现与垂直同步')
+let tasks=[],last=0,prev=0
+for(let i=0;i<3;i++){let start=c?last:i*a,mid=start+a,gs=Math.max(last,mid);prev=last;last=gs+b;tasks.push([start,mid,gs,last])}
+let X=t=>105+555*t/last;txt('CPU',41,105,18,K,'left',650);txt('GPU',41,180,18,K,'left',650)
+tasks.forEach(([s,m,t,e],i)=>{let col=[T,B,R][i]
+for(let [l,r,y] of [[s,m,105],[t,e,180]]){box(X(l),y-23,Math.max(1,X(r)-X(l)-2),46,col,4);txt(i+1,(X(l)+X(r))/2,y,17,W,'center',700)}
+line(X(m),128,X(t),157,col,2,[4,4]);txt(e,X(e),224,15,col,'center',600)})
+line(105,242,665,242,L,2);txt('首幅完成　'+(a+b)+' ms',45,292,20,K,'left',700);txt('后两幅间隔　'+(last-prev)+' ms',665,292,20,T,'right',700)
+report('第 3 幅完成 '+last+' ms','理想间隔 '+(last-prev)+' ms',c?'串行':'允许重叠')
+});standalone(window.experiment)</script></body></html>

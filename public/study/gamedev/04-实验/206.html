@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>206　数值模型</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#206">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#206/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>206</b><h1>数值模型</h1></div><p class="ask">一轮平均只多削 0.44 点，为什么六轮内破壳的机会几乎翻倍？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/系统/削壳.html">在第几轮打破壳 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"206","title":"数值模型","hint":"柱子是恰好在该轮破壳的概率。把限轮从 6 改到 7，比较两侧被纳入的柱子，再关暴击手算第六轮。","knobs":[["限定轮数",4,9,1,6,"轮"],["快接率",0,100,5,60,"%"],["崩暴击率",0,100,5,20,"%"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+txt("目标 48 壳　·　护甲 0　·　亮色计入限内",22,27,19,K,"left",650)
+for(let j=0;j<2;j++){
+ let w=j?.5+.5*b/100:b/100,p=c/100,ps=[[6,(1-w)*(1-p)],[8,w*(1-p)+(1-w)*p],[11,w*p]],q=Array(49).fill(0);q[48]=1
+ let x0=35+j*345,col=j?T:B
+ txt(j?"雨篙　36 帧":"基础　24 帧",x0,64,18,col,"left",650)
+ let answer=0
+ for(let i=1;i<=9;i++){
+ let h=Array(49).fill(0)
+ for(let k=0;k<=48;k++)for(let [d,ch] of ps)h[Math.max(0,k-d)]+=q[k]*ch
+ let m=h[0]-q[0];q=h;if(i===a)answer=h[0]
+ if(i<4)continue
+ let x=x0+(i-4)*52,y=253-145*m
+ box(x,y,42,145*m,i<=a?col:L,3);txt(fmt(m*100,1),x+21,y-13,13,K,"center");txt(i,x+21,270,14,M,"center")
+ }
+ line(x0,253,x0+303,253,M,1)
+ tag(a+" 轮内 "+fmt(answer*100,2)+"%",x0+151,318,col)
+ if(j)report("雨篙限内 "+fmt(answer*100,2)+"%","引雷 "+fmt(w*100,0)+"%")
+}
+});standalone(window.experiment)</script></body></html>

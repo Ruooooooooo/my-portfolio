@@ -1,0 +1,83 @@
+#pragma kernel Reset
+#pragma kernel Launch
+#pragma kernel Integrate
+#pragma kernel Spark
+// World is XZ horizontal, Y up. One casting at a time. Fixed dt 1/120.
+struct Parent { float4 where; float4 speed; };
+RWStructuredBuffer<Parent> _Water : register(u0);
+RWStructuredBuffer<float4> _Mail : register(u1);
+RWStructuredBuffer<uint> _Count : register(u2);
+RWStructuredBuffer<float4> _Spark : register(u3);
+StructuredBuffer<float4> _Wind : register(t0);
+cbuffer Stage164 : register(b0)
+{
+    uint _N, _Capacity, _Side, _Tick;
+    float _Radius, _Strength;
+    uint _UseRoot, _Reserved;
+};
+float2 gust(float2 xz)
+{
+    float2 uv=saturate(xz/7.0+.5)*(_Side-1);
+    uint2 a=min((uint2)floor(uv),_Side-2);
+    float2 w=uv-a;
+    uint i=a.x+a.y*_Side;
+    return lerp(lerp(_Wind[i].xy,_Wind[i+1].xy,w.x),
+                lerp(_Wind[i+_Side].xy,_Wind[i+_Side+1].xy,w.x),w.y);
+}
+[numthreads(1,1,1)] void Reset(uint3 id:SV_DispatchThreadID)
+{
+    _Count[0]=0;_Count[1]=0;_Count[2]=0;
+}
+[numthreads(64,1,1)] void Launch(uint3 gid:SV_DispatchThreadID)
+{
+    uint i=gid.x;if(i>=_N)return;
+    float u=(i+.5)/_N;
+    float r=_Radius*(_UseRoot!=0?sqrt(u):u);
+    float a=6.28318530718*((i*40503u+2999u)%65536u)/65536.0;
+    float2 outward=float2(cos(a),sin(a));
+    float T=(24.5+((i*37u+13u)%48u))/120.0;
+    float velocity=6*T-.04/T;
+    float v=1.15+1.33*((i*83u+27u)%109u)/109.0;
+    Parent p;
+    p.where=float4(outward.x*r,.04,outward.y*r,1);
+    p.speed=float4(outward.x*v,velocity,outward.y*v,T);
+    _Water[i]=p;
+}
+[numthreads(64,1,1)] void Integrate(uint3 gid:SV_DispatchThreadID)
+{
+    uint i=gid.x;if(i>=_N)return;
+    Parent p=_Water[i];if(p.where.w<.5)return;
+    float t=(_Tick-1)/120.0;
+    float dt=clamp(p.speed.w-t,0,1.0/120);
+    float2 force=gust(p.where.xz)*_Strength;
+    p.speed.xz=(p.speed.xz+dt*force)*exp(-.4*dt);
+    p.where.xz+=dt*p.speed.xz;
+    p.where.y+=dt*(p.speed.y-6*dt);
+    p.speed.y-=12*dt;
+    if(_Tick/120.0>=p.speed.w)
+    {
+        p.where.y=0;p.where.w=0;
+        uint slot;
+        InterlockedAdd(_Count[0],1,slot);
+        if(slot<_Capacity)
+            _Mail[slot]=float4(p.where.xz,p.speed.w,float(i));
+        else
+            InterlockedAdd(_Count[1],1);
+    }
+    _Water[i]=p;
+}
+[numthreads(64,1,1)] void Spark(uint3 gid:SV_DispatchThreadID)
+{
+    uint k=gid.x;if(k>=_Capacity*2)return;
+    uint slot=k/2;
+    if(slot>=min(_Count[0],_Capacity)){_Spark[k]=0;return;}
+    float4 q=_Mail[slot];
+    float t=_Tick/120.0-q.z;
+    float angle=6.28318530718*(((uint(q.w)*173u+19u)%701u)/701.0)+
+                 ((k&1u)!=0?3.14159265:0);
+    float2 dir=float2(cos(angle),sin(angle));
+    float u=saturate(t/.16);
+    float2 xz=q.xy+dir*(t*1.28);
+    float y=.46*u*(1-u);
+    _Spark[k]=t>=0&&t<.16?float4(xz.x,y,xz.y,1-u):0;
+}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>161　特效艺术基础</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#161">← 本章</a><span>游戏特效设计与实现</span><a href="../开始阅读.html#161/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>161</b><h1>特效艺术基础</h1></div><p class="ask">铜印砸得很响，为什么人明明退到亮圈外面，还是会挨打？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/特效/落印.html">沉潮印的六张小稿 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"161","title":"特效艺术基础","hint":"把脚点放在 1.8 米，拖到第 28 帧。哪幅图还让你看得出离安全区差多少？再把脚点挪到恰好 2.4 米。","knobs":[["读图时刻",0,35,1,28,"帧"],["脚点 X",0,3.2,0.1,1.8,"米"],["右图进度　0 圈 1 刻度",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D);let q=sat((a-5)/31),t=1-q*q*(3-2*q),inside=b<=2.400001
+for(let j=0;j<2;j++){
+ let x=177+j*357,y=174
+ box(x-168,18,334,270,'#1c3a48',9)
+ txt(j?'危险外沿固定':'只有一个收缩圈',x,47,19,P,'center',650)
+ for(let k=-3;k<=3;k++)line(x-153,y+26*k,x+153,y+26*k,'#284956',1)
+ if(j){oval(x,y,112,66,'#673831',Y,3)
+ for(let k=0;k<12;k++){let z=k*Math.PI/6;line(x+102*Math.cos(z),y+60*Math.sin(z),x+111*Math.cos(z),y+65*Math.sin(z),P,3)}}
+ if(j&&c){for(let k=0;k<8;k++)box(x-52+k*13,y-34,9,10,k<Math.ceil(t*8)?Y:M,1)}
+ else oval(x,y,Math.max(3,(j?91:112)*t),Math.max(2,(j?53:66)*t),j?null:'#673831',Y,3)
+ let p=x+112*b/2.4
+ circle(x,y,3,Y);oval(p,y,10,6,'#99edd8');line(p,y-6,p,y-26,'#7fcdb6',9);circle(p,y-32,7,P);line(p-12,y-27,p+12,y-27,Y,3)
+ txt(j?'固定半径 2.4 m':'眼前半径 '+fmt(2.4*t)+' m',x,264,16,P,'center')
+}
+txt('F'+a+'　距判定 '+fmt((36-a)/60,3)+' s　　当前站位若保持到落地 → '+(inside?'命中':'安全'),360,323,19,inside?'#ffbf8b':'#85e4ce','center',620)
+report('脚点 '+fmt(b,1)+' m',inside?'越出边界还需大于 '+fmt(Math.max(0,2.4-b),1)+' m':'安全余量 '+fmt(b-2.4,1)+' m','逻辑只在 F36 检测')
+});standalone(window.experiment)</script></body></html>

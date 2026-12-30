@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>020　信号处理</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#020">← 本章</a><span>游戏数学与物理基础</span><a href="../开始阅读.html#020/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>020</b><h1>信号处理</h1></div><p class="ask">栈桥木缝本来又细又直，镜头一退，为什么反而长出几条粗波纹？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"020","title":"信号处理","hint":"金色是连续条纹，蓝色虚线是能穿过同一组采样点的慢波。固定八个样本，把频率从 6 推到 8，再改变采样相位。","knobs":[["原图周期数",1,16,1,6,""],["样本数量",4,32,1,8,""],["相位偏移",0,1,0.05,0,"周期"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+const f=a-Math.round(a/b)*b,F=(x,q)=>.5+.5*Math.cos(2*Math.PI*(q*x+c)),x0=35,w=650,h=136,y=86;
+bg('#122f39');txt('输入 '+a+' 周',32,28,19,Y,'left',700);txt('采样后可解释为 '+Math.abs(f)+' 周',688,28,18,'#7fd3dc','right',650);
+px(x0,49,w,25,(u,v)=>[236*F(u,a),208*F(u,a),151*F(u,a)]);
+for(let i=0;i<=4;i++)line(x0,y+i*h/4,x0+w,y+i*h/4,'#335661',1);
+plot(x0,y,w,h,t=>F(t,a),Y,2.5,650);
+ctx.beginPath();for(let i=0;i<=450;i++){let xx=x0+i*w/450,yy=y+h*(1-F(i/450,f));if(i)ctx.lineTo(xx,yy);else ctx.moveTo(xx,yy)}
+ctx.strokeStyle='#80ddeb';ctx.lineWidth=2.7;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);
+let avg=0;for(let j=0;j<b;j++){let v=F(j/b,a),X=x0+w*j/b;avg+=v;line(X,y+h*(1-v),X,248,'#dfebdb75',1);circle(X,y+h*(1-v),4.7,W,K,1);box(X,253,w/b-1,38,mix('#061924','#ffeed3',v))}
+txt('下排仅保留 '+b+' 个读数',x0,323,16,P);txt('样本平均 '+fmt(avg/b,3),684,323,17,P,'right');report('每周期 '+fmt(b/a,2)+' 个样本','奈奎斯特频率 '+fmt(b/2,1),a>=b/2?'达到或越过边界':'单频在可分辨范围内')
+});standalone(window.experiment)</script></body></html>

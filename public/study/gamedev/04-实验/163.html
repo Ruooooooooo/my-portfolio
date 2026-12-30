@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>163　特效 Shader</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#163">← 本章</a><span>游戏特效设计与实现</span><a href="../开始阅读.html#163/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>163</b><h1>特效 Shader</h1></div><p class="ask">铜镜护盾已经碎光，为什么身后的塔还在晃，靠墙又会露出一条切口？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/特效/护盾.html">铜镜防护的像素对照 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"163","title":"特效 Shader","hint":"想象两扇窗后是同一盏灯。把覆盖率降到 0，再把偏移降到 0，看看哪次真正证明背景能还原。两幅图都只在圆形区域试错。","knobs":[["覆盖率",0,1,0.05,0.25,""],["偏移",0,32,1,18,"像素"],["原地红通道",0,1,0.05,0.2,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D);let tower=(x,y)=>{let pane=Math.floor(x/18)%2===1;let hot=Math.abs(y-83)<31||Math.abs(y-158)<22;let linear=hot?(pane?.8:c):.062;return linear}
+let enc=x=>255*(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)
+let sampled=tower(152+b,83)
+for(let j=0;j<2;j++){
+ let x=18+350*j
+ txt(j?'先保留原窗，再合成':'错误　底图已经换掉',x+166,34,18,P,'center',650)
+ px(x,56,332,189,(u,v,i,k)=>{let inside=Math.hypot(i-165,k-96)<87;let base=tower(i,k),alt=tower(i+b,k),f=inside?(j?lerp(base,alt,a):alt):base;let t=enc(f);return [t,t*.83,t*.59]})
+ circle(x+152,139,5,null,'#5cfff6',2);arr(x+152,139,x+152+b,139,'#52f5db',2,6)
+ txt('圈内取样 R = '+fmt(j?lerp(c,sampled,a):sampled,3),x+166,272,16,Y,'center')
+}
+txt('原地 '+fmt(c)+'　　　错采 '+fmt(sampled)+'　　　右图 '+fmt(1-a)+' × 原地 + '+fmt(a)+' × 错采',360,324,17,P,'center')
+report('青圈是取样点','图中按显示曲线编码，数字是线性的','两侧取样差 '+fmt((1-a)*Math.abs(c-sampled),4))
+});standalone(window.experiment)</script></body></html>

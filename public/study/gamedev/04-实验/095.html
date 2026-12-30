@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>095　艺术风格的计算表达</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#095">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#095/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>095</b><h1>艺术风格的计算表达</h1></div><p class="ask">美术说“像一张安静的旧航运招贴，只有灯和返航船带红”。这句话能拆成几项可试的画面规则？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"095","title":"艺术风格的计算表达","hint":"先把邻域设为 0，看细小水纹如何在分档后变成硬边。再加宽邻域，观察白帆是否变窄。保护强度决定哪些邻居能投票。","knobs":[["邻域半宽",0,15,1,6,"格"],["分档阈值",0.17,0.38,0.002,0.264,""],["差异保护",0,150,1,32,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P);let samples=Array.from({length:240},(_,i)=>i>112&&i<126?.82:.248+.048*Math.sin(i*.83)+.028*Math.sin(i*.19)+.019*(noise(i)-.5))
+let fs=samples.map((x,i)=>{let sum=0,w=0;for(let k=-a;k<=a;k++){let t=samples[clamp(i+k,0,239)],h=Math.exp(-1.1*k*k/Math.max(1,a*a)-c*(x-t)**2);w+=h;sum+=h*t}return sum/w})
+let cuts=0;nxt:for(let s=1;s<240;s++)if((fs[s]>b)!=(fs[s-1]>b))cuts++
+txt('一条扫描线穿过水面和白帆',24,23,18,K,'left',650)
+txt('原值',495,23,15,M);txt('合形后',562,23,15,T);txt('分界',652,23,15,R)
+box(24,50,672,145,W)
+for(let q of [samples,fs])seg(q.map((t,i)=>[24+i*672/239,194-t*158]),q===samples?'#a4b2b4':T,q===samples?1.6:2.7)
+line(24,194-b*158,696,194-b*158,R,2,[5,4])
+for(let j=0;j<2;j++){let q=[samples,fs][j];txt(['直接分档','先合形再分档'][j],24,224+j*70,15,K);q.forEach((t,i)=>box(24+i*2.8,238+j*70,2.9,33,t>.56?'#ffedc2':t>b?'#79b8b4':'#255465'))}
+report('分界穿越 '+cuts+' 次','帆心 '+fmt(fs[119],3),'两侧各 '+a+' 个邻居')
+});standalone(window.experiment)</script></body></html>

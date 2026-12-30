@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>150　PCG 工具落地</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#150">← 本章</a><span>Houdini 与程序化内容生成</span><a href="../开始阅读.html#150/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>150</b><h1>PCG 工具落地</h1></div><p class="ask">美术指定了街口一家的屋顶，重分街区后，怎样防止这份修改掉到隔壁店上？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/生成/返修.html">返修 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"150","title":"PCG 工具落地","hint":"先看重分后的红色箭头，再把工作单切到换色、修桥和重分地。这里缩成四户，重分后只剩三户。试试把旧覆盖重新绑定，区分几何变化与覆盖冲突。","knobs":[["操作 0换色 1修桥 2重分",0,2,1,2,""],["重分后确认新地址",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(16,16,688,328,'同一排用地　/　一次只改一件事')
+txt(['给第 2 户换色','封桥，绕行送货','四户合成三户'][a],674,42,16,M,'right')
+let n=a===2?3:4,w=[.26,.25,.23,.26],v=n===4?w:[.336,.31,.354],conf=n===3&&!b
+function units(ys,arr,top){
+ let x=120
+ txt(top?'旧输入':'新输入',32,ys+28,16,M)
+ for(let i=0;i<arr.length;i++){
+  let Wd=arr[i]*546,edit=i===1&&(top?a!==0:!conf),col=edit?'#316e72':'#d79b61'
+  box(x+2,ys,Wd-4,58,col,5)
+  txt('户 '+(i+1),x+Wd/2,ys+24,18,W,'center',600)
+  line(x+Wd/2-9,ys+51,x+Wd/2+9,ys+51,Y,6)
+  if(!top)txt(i===1&&conf?'改建 · 待确认':n===3||a===0&&i===1?'改建':'复用',x+Wd/2,ys+78,15,i===1&&conf?R:T,'center',600)
+  x+=Wd
+ }
+}
+units(78,w,true);units(184,v,false)
+let old=120+(w[0]+w[1]/2)*546,next=120+(v[0]+v[1]/2)*546
+arr(old,139,next,179,conf?R:K,2.8)
+tag(conf?'暂停发布　旧门牌与地界不匹配':n===3?'已确认　3 户改建，1 户移除':a===1?'只动通行，复用 4 户':'改建 1 户，复用 3 户',360,307,conf?R:T,16)
+report('旧 4 户','新 '+n+' 户',conf?'1 处冲突':'可发布')
+});standalone(window.experiment)</script></body></html>

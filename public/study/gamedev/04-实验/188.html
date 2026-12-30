@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>188　空间与动线</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#188">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#188/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>188</b><h1>空间与动线</h1></div><p class="ask">玩家刚花掉唯一的船签，这才知道对岸还有座桥。提示放在哪里才来得及？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/转角.html">打开转角量测 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"188","title":"空间与动线","hint":"把识别距离调到八格，再从低旗抬到 6.55 m 和 6.60 m。看墙近侧的交点。另把范围缩到四格，比较是被挡还是看不远。","knobs":[["标记高度",1.15,7.15,0.05,5.8,"m"],["识别范围",2,10,0.5,8,"格"],["瓦房高度",1,4,0.1,2.8,"m"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+let X=t=>51+t*601,py=h=>293-h*33,d=Math.sqrt(52),lo=.25,hi=.375,see=1.55+(a-1.55)*lo,check=Math.min(see,1.55+(a-1.55)*hi),clear=check>c+1e-7
+panel(17,12,686,334)
+txt('起点到落桥轮　沿着视线剖开',37,38,19,K,'left',650)
+line(40,293,676,293,K,2)
+let end=Math.min(1,b/d)
+box(51,299,601*end,6,B)
+line(X(0),py(1.55),X(1),py(a),clear?T:R,2.5,[7,3])
+box(X(lo),py(c),X(hi)-X(lo),c*33,'#776450')
+line(X(0),293,X(0),py(1.55),K,5);circle(51,py(1.55),6,K)
+line(652,293,652,py(a),K,4)
+poly([652,py(a),609,py(a)+5,652,py(a)+18],R)
+line(X(lo),py(c),X(lo),py(see),R,4)
+circle(X(lo),py(see),5.5,clear?T:R,W)
+txt('近侧 '+fmt(see,3)+' m',X(hi)+12,257,16,K)
+txt('瓦房',X((lo+hi)/2),273,15,W,'center')
+txt('0 格',51,326,15,M,'center')
+txt('7.21 格',652,326,15,M,'center')
+txt(clear?(b>=d?'标记可见':'越过屋面，距离不足'):(b>=d?'瓦房阻挡':'太远，且瓦房阻挡'),678,39,17,clear&&b>=d?T:R,'right',650)
+report('蓝线为识别范围','最低处与屋顶差 '+fmt(check-c,3)+' m','只检验标记顶点')
+});standalone(window.experiment)</script></body></html>

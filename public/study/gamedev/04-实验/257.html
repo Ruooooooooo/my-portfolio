@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>257　人物与剧作</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#257">← 本章</a><span>叙事设计与互动叙事</span><a href="../开始阅读.html#257/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>257</b><h1>人物与剧作</h1></div><p class="ask">“给我也洗一张。”一个人说了两回，为什么第二回你才听出她舍不得？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/叙事/对白试排.html">对白试排 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"257","title":"人物与剧作","hint":"停在 8.6 秒，把开口前停顿改成 0.2 秒。再把时间拖回 8.1 秒。先看到交接，还是先听到请求？","knobs":[["当前时间",7.8,10.8,0.05,8.6,"秒"],["开口前停顿",0,1.8,0.05,1.2,"秒"],["保留这一行",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#1f2b30')
+let n=clamp((a-7.8)/.63),e=n*n*(3-2*n)
+let x=210+306*e
+let say=c&&a>=7.8+b-.0001&&a<9.65+b-.0001
+for(let j of [0,1]){
+ let u=98+524*j
+ oval(u,82,71,76,j?'#af643a':'#365b60')
+ oval(u,40,39,44,'#e1a676')
+ oval(u,9,43,19,K)
+ for(let k of [-12,12])line(u+k-4,40,u+k+4,40,K,3)
+ if(!j)poly([u-27,79,u+32,78,u+16,97,u+37,98,u+13,99],R)
+ txt(['桂枝','小满'][j],u,119,16,W,'center',700)
+}
+box(0,137,720,43,'#815039')
+box(x-47,96,94,68,'#bead85',2,D,2);box(x-18,82,36,20,'#bead85',1,D,2)
+box(x-47,105,94,44,K)
+circle(x,127,25,D,Y,3);circle(x,127,13,T)
+circle(x-4,121,4,W)
+txt(say?'给我也洗一张。':!c?'无词':a<7.8+b?'……':'这一行已过',360,209,say?25:17,say?'#ffe2ae':'#adb1a7','center',600)
+let pos=t=>107+(t-7.8)*183
+for(let [label,y,l,h,col] of [['移动',267,7.8,8.43,'#9abeb2'],['字幕',312,7.8+b,9.65+b,Y]]){
+ txt(label,33,y,17,P)
+ line(107,y,656,y,'#68706b',1.3)
+ if(y===267||c)box(pos(l),y-6,pos(Math.min(10.8,h))-pos(l),12,col,2)
+}
+line(pos(a),241,pos(a),333,R,3)
+txt(a.toFixed(2)+' s',pos(a),345,13,W,'center')
+txt('7.8',84,345,13,L,'right')
+txt('10.8',678,345,13,L,'left')
+report(n>=1?'相机到手':'交接中',!c?'保留空拍':(b>=.63?'字幕晚到 ':'字幕早到 ')+Math.round(Math.abs(b-.63)*1000)+' ms',say?'正在说':'这句未显示')
+});standalone(window.experiment)</script></body></html>

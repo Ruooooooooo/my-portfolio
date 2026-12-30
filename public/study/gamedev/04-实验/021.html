@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>021　数值计算与力学</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#021">← 本章</a><span>游戏数学与物理基础</span><a href="../开始阅读.html#021/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>021</b><h1>数值计算与力学</h1></div><p class="ask">没人再碰灯笼了，它为什么越摆越高，换台电脑摆法还变了？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"021","title":"数值计算与力学","hint":"比较两种更新顺序。相同质量和刚度下，先取无阻尼，再加阻尼。超出纵轴的线会被图窗裁掉，峰值仍按完整数据算。","knobs":[["时间步长",10,150,5,100,"ms"],["阻尼",0,10,0.5,0,""],["模拟步数",10,100,5,40,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let dt=a/1000,energy=(x,v)=>8*x*x+.5*v*v;
+bg('#f6efdf');txt('横轴 0 至 '+fmt(c*dt,2)+' 秒',26,25,17,K,'left',700);txt('显式欧拉',463,25,16,R,'left',650);txt('半隐式欧拉',563,25,16,T,'left',650);
+panel(17,48,686,131);panel(17,190,686,151);txt('位置',29,73,15,M);txt('能量',29,215,15,M);line(80,114,684,114,L,1.5);line(80,263,684,263,L,1.5,[6,4]);txt('0',56,114,14,M);txt('8 J',43,263,14,M);
+let maxes=[];for(let j=0;j<2;j++){
+let x=1,v=0,maxE=8,pt=[],ev=[];for(let i=0;i<=c;i++){let xx=80+i*604/c,en=energy(x,v);maxE=Math.max(en,maxE);pt.push([xx,114-x*34]);ev.push([xx,323-en*7.5]);let old=v;v+=(-16*x-b*v)*dt;x+=(j?v:old)*dt}
+for(let [y,h,pts] of [[54,116,pt],[196,131,ev]]){ctx.save();ctx.beginPath();ctx.rect(79,y,607,h);ctx.clip();seg(pts,j?T:R,2.4);ctx.restore()}maxes.push(maxE)}
+let show=q=>q>10000?q.toExponential(2):fmt(q,2);report('能量峰值（含初态）','显式 '+show(maxes[0])+' J','半隐式 '+show(maxes[1])+' J','ωΔt = '+fmt(dt*4,3))
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>180　智能交互与设计研究</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#180">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#180/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>180</b><h1>智能交互与设计研究</h1></div><p class="ask">AI 说“已经找到需要改的五件材质”，你凭什么敢按下确认？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/方案复核.html">材质方案复核 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"180","title":"智能交互与设计研究","hint":"候选码的六个二进制位依次代表 M01 至 M06。先试 31、21 和 29，分清提得准、找得全、整批能不能交。","knobs":[["候选集合码",0,63,1,31,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let k=0,h=0
+txt('一笔委托，六件材料',22,26,19,K,'left',650)
+txt('目标　01、03、04、05',692,26,16,M,'right')
+for(let i=0;i<6;i++){
+ let x=20+i*114,yes=!!(29&1<<i),pick=!!(a&1<<i),right=yes===pick
+ if(pick)k++;if(pick&&yes)h++
+ box(x,61,105,143,right?W:'#f9e0cf',7,right?L:R)
+ txt('M0'+(i+1),x+52,86,17,K,'center',700)
+ txt(yes?'应改':i===5?'只读':'绕过分阶',x+52,125,15,M,'center')
+ txt(right?pick?'选对':'排除正确':pick?'多选':'漏选',x+52,171,17,right?T:R,'center',600)
+}
+txt('精确率　'+(k?h+'/'+k+' = '+fmt(100*h/k,1)+'%':'无提议，未定义'),28,243,17,K)
+txt('召回率　'+h+'/4 = '+fmt(25*h,1)+'%',393,243,17,K)
+box(22,278,676,58,inkColor(),5)
+function inkColor(){return a===29?T:K}
+txt(a===29?'集合正确，还要核对路径、增量与版本':'整批拒绝　·　多选 '+(k-h)+'，漏选 '+(4-h),360,307,18,P,'center',600)
+report('提议 '+k+' 件','应改 4 件','命中 '+h+' 件')
+});standalone(window.experiment)</script></body></html>

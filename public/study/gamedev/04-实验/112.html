@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>112　Unity 渲染管线</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#112">← 本章</a><span>高级渲染管线与图形学研究</span><a href="../开始阅读.html#112/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>112</b><h1>Unity 渲染管线</h1></div><p class="ask">材质预览看着对，怎么把它接到整台相机上，又不让它读写同一张图？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"112","title":"Unity 渲染管线","hint":"先把处理写到临时图，再观察谁读它。丢掉回写，或故意让第一步写回原图，看看最后一格和冲突标记怎样变。","knobs":[["模式 0 正常 1 漏回写 2 原地",0,2,1,0,""],["进行到第几步",0,2,1,2,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let fault=a===2&&b>0,done=a===0&&b===2
+txt('相机颜色 A',41,38,19,K,'left',700);txt('临时图 B',430,38,19,K,'left',700)
+function frame(x,kind){
+ box(x,63,242,142,kind===3?'#743429':kind===2?L:kind?'#143c47':'#233658',6)
+ if(kind>1){txt(kind===3?'读写冲突':'还没有内容',x+121,134,18,kind===3?W:M,'center',600);return}
+ circle(x+169,102,19,kind?'#dfae75':'#c7dee6')
+ poly([x,156,x+46,123,x+96,161,x+206,136,x+241,146,x+241,199,x,199],kind?'#235b60':'#316477')
+ for(let k=0;k<3;k++){box(x+54+40*k,154,30,23,kind?D:'#143348',1);box(x+60+40*k,160,16,10,kind?Y:'#f6d9ab',1)}
+}
+frame(40,fault?3:done?1:0);frame(427,b>0&&a!==2?1:2)
+if(b>=1&&a!==2){arr(293,103,415,103,T);txt('效果',354,85,16,T,'center')}
+if(done){arr(415,164,293,164,B);txt('拷贝',354,188,16,B,'center')}
+row(['相机已画好','处理颜色','交给下一道'],265,b)
+txt(fault?'同一资源同时读写，结果不可靠':done?'下一道读取 A，得到处理后的图':a===1&&b===2?'临时图改了，相机 A 仍是原图':'下一道仍然认相机 A',360,323,18,fault?R:K,'center',650)
+report('入队对象是 Pass','管线拥有 A','功能拥有 B')
+});standalone(window.experiment)</script></body></html>

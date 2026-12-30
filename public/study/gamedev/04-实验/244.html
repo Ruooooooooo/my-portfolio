@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>244　生态与动态事件</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#244">← 本章</a><span>开放世界策划</span><a href="../开始阅读.html#244/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>244</b><h1>生态与动态事件</h1></div><p class="ask">桥上忽然起风，约好优先运茶的船却装走了纸。村民在按自己的日子生活，还是任务出了错？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/洲图/应钟.html">应钟 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"244","title":"生态与动态事件","hint":"设为无风、优先发茶，试 10:08 和 10:09。再保持能赶上的敲钟时间，只变天气。这个局部算例中余伯已经在采竹坡，两家尚无信用加减。","knobs":[["六点后敲钟分钟",180,270,1,248,"分"],["八点风雨",0,1,1,0,""],["优先茶户",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let X=t=>131+(t-180)*2.57,t=a+92,u=t+12,z=b?391:323
+let f=t=>String(6+Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+bg();panel(9,8,702,342)
+txt('钟响 '+f(a)+'　·　'+(b?'风雨绕行':'无风直行'),29,34,19,K,'left',650)
+txt('同一分钟先开台，再装船',682,34,15,M,'right')
+for(let j of [180,210,240,270,300,330,360,390]){
+ let x=X(j);line(x,78,x,240,L,1);txt(f(j),x,67,13,M,'center')
+}
+for(let [j,n] of ['余伯','柳青 · 纸','阿虹 · 茶'].entries())txt(n,31,111+j*54,17,K)
+function segm(i,s,e,k,title){
+ let x=X(s),y=98+i*54,w=X(e)-x;box(x,y,w,26,k,4)
+ if(title)txt(title,x+w/2,y+13,14,W,'center',600,w-4)
+}
+segm(0,a,t,B,'去塔下 92 分');segm(0,t,u,Y)
+segm(1,180,274,T,'带货 · 验签 · 到塔');segm(2,180,Math.min(z,352),b?M:T,b?'正在赶船 · 收船前未到':'带货 · 验签 · 到塔')
+for(let [j,v] of [u,274,z].entries()){
+ if(v>380)continue
+ let y=111+54*j;circle(X(v),y,5,K,W);txt(f(v),X(v)+9,y,15,K)
+}
+let e=X(352);line(e,78,e,242,R,2,[5,3]);txt('11:52 收船',e,254,15,R,'center')
+box(26,278,668,57,D,6)
+txt(u>352?'晚 '+(u-352)+' 分钟 · 空船':c&&!b?'纸茶均到 · 茶走':'纸走'+(b?' · 茶未到':' · 纸先到'),43,307,20,Y,'left',600)
+txt('蓝色行走　黄色开锁 12 分',673,307,15,W,'right')
+report(f(u)+' 预计开台',b?'茶没有赶上':'茶 11:23 到',u>352?'当天来不及开台':c&&!b?'装茶':'装纸')
+});standalone(window.experiment)</script></body></html>

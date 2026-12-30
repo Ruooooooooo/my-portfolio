@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>184　场景搭建</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#184">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#184/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>184</b><h1>场景搭建</h1></div><p class="ask">渡口的门、桥和车都有了，为什么按概念图摆完反而过不去了？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/旧埠.html">开三维旧埠 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"184","title":"场景搭建","hint":"第二节往右挪，先猜两处接缝哪处张开。下图把接头放大，负宽代表平面有重叠。板长可改成满铺试一次。","knobs":[["第二节北移",-10,10,0.5,8,"cm"],["每块板实际深度",230,250,1,242,"mm"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let pitch=250,h=pitch-b,shift=Math.round(a*10),wd=205
+bg(P);txt('俯视　南 → 北',23,24,16,M)
+for(let i=0;i<3;i++){
+ let u=51+i*wd+(i===1?shift*.1025:0)
+ for(let j=0;j<8;j++){box(u+j*wd/8,47,wd/8*b/250,80,i===1?'#975234':'#b79262',0,K,.6)}
+ txt('第 '+(i+1)+' 节',u+102,87,17,W,'center',650)
+}
+for(let i=0;i<2;i++){
+ let x=17+i*351,k=i?-1:1,d=h+k*shift,m=x+166,s=1.18
+ panel(x,151,335,188)
+ txt((i?'北接头':'南接头')+'　× 局部放大',x+15,178,16,K,'left',650)
+ let L1=m-(h*.5+(i?-shift:0))*s,R1=m+(h*.5+(i?0:shift))*s
+ box(x+14,206,L1-x-14,64,i?'#975234':'#b79262');box(R1,206,x+321-R1,64,i?'#b79262':'#975234')
+ if(d<0)box(R1,206,L1-R1,64,R)
+ else if(d>0)box(L1,206,R1-L1,64,'#b8d7d0')
+ line(m,194,m,278,K,1,[3,3])
+ txt(d===0?'贴齐':(d<0?'重叠 ':'留缝 ')+Math.abs(d)+' mm',m,305,19,d<0?R:T,'center',650)
+}
+report('轴心偏移 '+shift+' mm','标准间隙 '+h+' mm','南北净缝之和 '+(2*h)+' mm')
+});standalone(window.experiment)</script></body></html>

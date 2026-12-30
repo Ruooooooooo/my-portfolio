@@ -1,0 +1,5 @@
+﻿path,w,h,alpha0,alpha1_254,alpha255,state,flag
+./render0.png,480,480,0,0,230400,read,check
+./render1.png,480,480,0,0,230400,read,check
+./render2.png,480,480,0,0,230400,read,check
+./shift.png,320,320,0,0,102400,read,ok

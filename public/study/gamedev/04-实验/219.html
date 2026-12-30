@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>219　作品集与个人品牌</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#219">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#219/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>219</b><h1>作品集与个人品牌</h1></div><p class="ask">同一套渡口作品，怎样一眼认出你想做渲染，又能看出你做过交互、知道如何验证画面？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/219/index.html">打开已经装订的汐灯渡样站 ↗</a><a target="_blank" rel="noopener" href="../05-资源/求职/手册台.html">打开离线排印台 ↗</a><a target="_blank" rel="noopener" href="../05-资源/求职/青铜.html">第 209 章的实时原型 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"219","title":"作品集与个人品牌","hint":"把末帧降到 31、32、46，比较没接触、刚接触和看见余波。再把起点挪到 F10，观察接通仍在而发射不见了。","knobs":[["片段起点",0,30,1,0,"帧"],["片段末帧",31,84,1,84,"帧"],["末段慢放倍数",1,6,1,4,"倍"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let n=b-a+1,sum=n*(2+c),t=2*n+(32-a)*c,j=b>=32
+txt('三个镜头　/　剪辑点检验',24,29,21,K,'left',700);txt(sum+' 帧　'+fmt(sum/60,3)+' 秒',690,29,18,R,'right',700)
+let x=f=>117+552*f/sum
+for(let [i,lab,lo,f,col] of [[0,'主机位',0,1,T],[1,'侧机位',n,1,B],[2,'慢放',n*2,c,K]]){
+ let y=70+i*57;txt(lab,25,y+16,17,K);box(117,y,552,34,L,3);box(x(lo),y,x(lo+f*n)-x(lo),34,col,2)
+ for(let [p,q] of [[8,W],[32,Y],[46,'#fa754a']])if(p>=a&&p<=b){let u=x(lo+(p-a+.5)*f);line(u,y-4,u,y+38,q,3)}
+}
+row(['发射 F8 '+(a<=8?'在':'缺'),'接触 F32 '+(j?'在':'缺'),'余波 F46 '+(b>=46?'在':'缺')],259,-1)
+txt(j?'慢放首张接触　输出 F'+t+'，约 '+fmt(t/60,3)+' 秒':'剪在接触以前，三个镜头都没有 F32',360,319,18,j?T:R,'center',700)
+report('白线发射','黄线接触','橙线余波','按每秒 60 帧显示')
+});standalone(window.experiment)</script></body></html>

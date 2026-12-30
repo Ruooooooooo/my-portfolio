@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>143　噪声与分形</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#143">← 本章</a><span>Houdini 与程序化内容生成</span><a href="../开始阅读.html#143/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>143</b><h1>噪声与分形</h1></div><p class="ask">一块石滩要有大块岩石、细缝和会涨退的潮线，为什么铺一层随机灰点做不出来？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/生成/潮滩.html">潮滩实验 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"143","title":"噪声与分形","hint":"把查询点拖到四分之一，比较两块斜板的局部答案和加权后的曲线。再换成线性权重，观察曲线在起点的切向是否贴左板。","knobs":[["从左到右",0,1,0.01,0.25,""],["五次权重",0,1,1,1,""],["右端坡度",-1,1,0.1,-1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let wt=t=>b?t*t*t*(t*(6*t-15)+10):t,s1=t=>t,s2=t=>(t-1)*c,calc=t=>lerp(s1(t),s2(t),wt(t)),X=t=>45+418*t,H=t=>184-t*121
+box(27,34,458,290,W,7);line(45,184,463,184,L);line(45,54,463,184,L,1,[3,3])
+for(let [f,col,k]of [[s1,T,2],[s2,B,2],[calc,R,4]])seg(Array.from({length:101},(_,i)=>[X(i/100),H(f(i/100))]),col,k)
+line(X(a),46,X(a),306,M,1,[4,4]);for(let [f,col]of [[s1,T],[s2,B],[calc,R]])circle(X(a),H(f(a)),6,col)
+txt('0',45,204,14,M);txt('1',460,204,14,M)
+txt('坡向与混合',513,49,19,K,'left',650)
+for(let [i,n,v,col]of [[0,'左板',s1(a),T],[1,'右板',s2(a),B],[2,'右权重',wt(a),K],[3,'结果',calc(a),R]]){txt(n,515,104+i*50,16,col);txt(fmt(v,4),690,104+i*50,16,col,'right',650)}
+txt(b?'五次权重':'线性权重',510,305,16,M)
+report('t = '+fmt(a),'左板斜率 +1','右板斜率 '+fmt(c),'混合结果 '+fmt(calc(a),7))
+});standalone(window.experiment)</script></body></html>

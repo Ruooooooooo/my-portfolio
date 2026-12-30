@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>225　交互式演出</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#225">← 本章</a><span>游戏演出策划</span><a href="../开始阅读.html#225/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>225</b><h1>交互式演出</h1></div><p class="ask">玩家按下跳过时还没决定要不要护灯，系统应该把哪一盏灯交到谁手里？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/演出/护灯.html">护灯试演 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"225","title":"交互式演出","hint":"限时方案里，在不同画格按一次护灯键。先把按键推到边界，再跨过片尾。跳过在这张图里发生于按键处理之后。","knobs":[["按下时刻",740,848,1,839,"帧"],["向前推进",0,738,1,6,"帧"],["随后跳过 0否 1是",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();txt('能不能把这一按记进故事里',22,27,22,K,'left',700)
+let x=f=>64+(f-740)*5.48
+box(x(740),93,x(744)-x(740),42,L);box(x(744),93,x(840)-x(744),42,T);box(x(840),93,x(848)-x(840),42,R)
+txt('96 个受理格',x(792),114,17,W,'center',700)
+for(let n of [744,792,840]){txt(n,x(n),156,15,M,'center');line(x(n),88,x(n),140,K,1)}
+arr(x(a),76,x(a),102,K,3);txt('F'+a,x(a),62,16,K,'center',700)
+let win=a>=744&&a<840,now=a+b,late=!win&&now>=840,ask=c&&!late&&!win
+if(c&&now<1440)now=ask?Math.max(792,now):1440
+let label=win?'已护灯':late?'逾时归岸':ask?'等你选择':'还没决定',ending=now>=1440
+box(22,187,676,67,K,6);txt(label,43,220,20,W,'left',700);txt('当前 F'+now,670,220,18,Y,'right',700)
+for(let [i,t] of ['演出','交还','玩家'].entries()){let sel=i===(now<1440?0:now<1464?1:2);box(23+i*141,275,127,57,sel?B:L,4);txt(t,86+i*141,304,17,sel?W:K,'center',600)}
+txt(ending?'航签 '+Number(win):'尚未交付',575,304,19,K,'center',700)
+report(win?'按键在窗内':'未收到有效按键',label+'　'+(ending?(win?'追船':'整修'):'未进入尾声'))
+});standalone(window.experiment)</script></body></html>

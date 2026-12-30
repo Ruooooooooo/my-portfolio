@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>040　Shader 编程语言</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#040">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#040/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>040</b><h1>Shader 编程语言</h1></div><p class="ask">从一个空文件做一枚能旋转的航标徽章。为什么材质面板有旋钮，画面却纹丝不动？为什么编译成功了，圆还可能变成一条带？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"040","title":"Shader 编程语言","hint":"将检查位置从中心向右移动。停在约 0.73 时读环的判定，再改角度。留意哪条形状转动，哪几个刻度始终不动。","knobs":[["角度",-180,180,1,32,"度"],["半径",0.25,0.9,0.01,0.73,""],["探针横坐标",-1,1,0.01,0.73,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,340,330,'几何预览');panel(370,15,334,330,'固定在水平直径上的探针',D,W)
+let x=184,y=189,r=139*b,rr=Math.abs(c),s=Math.sin(rad(a)),h=Math.cos(rad(a)),q=[c*h,-c*s],v=3.8*Math.abs(q[0]/b)+Math.abs(q[1]/b)-.79
+circle(x,y,r,null,K,5);circle(x,y,r*.86,null,K,1.5)
+for(let i=0;i<4;i++){let u=Math.cos(rad(i*90)),w=Math.sin(rad(i*90));line(x+u*r*.87,y+w*r*.87,x+u*r*1.13,y+w*r*1.13,K,4)}
+const p=(u,t)=>[x+r*(h*u-s*t),y-r*(s*u+h*t)]
+poly([p(0,.79),p(.208,0),p(-.208,0)],R);poly([p(0,-.79),p(.208,0),p(-.208,0)],K);circle(x,y,.085*r,P)
+line(x-139,y,x+139,y,M,1.5,[3,4]);circle(x+c*139,y,6,Y,K,1.5)
+;[['r',fmt(rr)],['| r − 半径 |',fmt(Math.abs(rr-b),3)],['局部 x',fmt(q[0])],['局部 y',fmt(q[1])]].forEach(([k,v],i)=>{txt(k,399,88+i*40,17,L);txt(v,675,88+i*40,19,W,'right',650)})
+txt('圆环内　'+(Math.abs(rr-b)<=.02000001?'是':'否'),399,266,18,Y);txt('指针内　'+(v<=0?'是':'否'),399,304,18,Y)
+report('角度 '+a+'°','半径 '+b,'探针 '+fmt(c),'按中心判定，未计边缘过渡')
+});standalone(window.experiment)</script></body></html>

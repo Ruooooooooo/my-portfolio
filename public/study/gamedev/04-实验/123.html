@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>123　渲染开销分析</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#123">← 本章</a><span>GPU、性能分析与优化</span><a href="../开始阅读.html#123/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>123</b><h1>渲染开销分析</h1></div><p class="ask">同样 288 张灯牌，把绘制从 288 次合到一次，为何画掉的三角形和像素没跟着少？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"123","title":"渲染开销分析","hint":"先把四张牌叠齐，再错开两格。保持位置只切换绘制顺序，对照覆盖次数和通过测试的样本数。","knobs":[["每层错开",0,8,1,2,"px"],["牌的层数",1,6,1,4,"层"],["近处先画",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(15,15,336,330,'一堆灯牌的正交投影');panel(367,15,338,330,'完整覆盖与深度通过')
+let w=28,h=31,size=Math.min(7,238/(h+(b-1)*a)),c0=w*h,one=c0-(w-a)*(h-a),visible=c0+(b-1)*one,total=c0*b,pass=c?visible:total
+for(let j=b-1;j>=0;j--){let x=178-(w+(b-1)*a)*size/2+j*a*size,y=188-(h+(b-1)*a)*size/2+j*a*size
+box(x,y,w*size,h*size,[T,Y,R,B,K,M][j],0,K,1.5)
+if(!j){circle(x+w*size*.5,y+h*size*.5,7.6*size,R,Y,2);line(x+14*size,y+8*size,x+14*size,y+23*size,Y,1.8)}}
+for(let [j,v]of [total,visible,pass].entries()){let y=78+j*73;txt(['累加覆盖量','最终可见位置','通过测试的样本'][j],388,y,17,M);txt(v,674,y,19,K,'right',700);bar(388,y+17,285,13,v/total,[M,T,R][j])}
+txt(c?'近处先画':'远处先画',533,301,19,R,'center')
+report('每张 28×31','有效区域平均覆盖 '+fmt(total/visible)+' 层','只讨论不透明单采样')
+});standalone(window.experiment)</script></body></html>

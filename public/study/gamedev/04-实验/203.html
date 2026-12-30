@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>203　敌人与 Boss 设计</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#203">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#203/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>203</b><h1>敌人与 Boss 设计</h1></div><p class="ask">Boss 已经把锚举得很高，地上也亮了，为什么玩家还是觉得无处可逃？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/战斗/潮门.html">进入潮门 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"203","title":"敌人与 Boss 设计","hint":"锚在 F298 记下原位置。预备后第一击。拖动恢复帧，比较 F319 和 F320。末端相切仍算受击。图中假定左侧有足够空间，每步先走再判。","knobs":[["最早可移动帧",298,342,1,320,"帧"],["预备长度",28,53,1,38,"帧"],["锚半宽",40,90,1,65,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let end=298+b,n=Math.max(0,end-a+1),need=Math.floor((c+22)/5)+1,x=500,scale=1.47,p=x-n*5*scale,ok=n>=need
+txt("锁定 F298　→　落下 F"+end,21,27,20,K,"left",700)
+txt("F"+a+" 开始能走",692,27,17,M,"right")
+let X=i=>31+(i-298)*11.9
+for(let i=298;i<=351;i++){box(X(i),70,10,28,i>end?L:i<a?M:T);if((i-298)%8===0)txt(i,X(i)+5,55,13,M,"center")}
+line(X(end)+5,68,X(end)+5,112,R,3)
+txt("可移动 "+n+" 步　/　至少 "+need+" 步",28,127,17,K)
+box(32,212,655,32,L)
+box(x-c*scale,166,c*2*scale,82,"#f7c3ad",0,R,2)
+txt("锚半宽 "+c,x,184,17,K,"center",700)
+line(x,153,x,263,R,2,[3,4]);line(p,203,p,268,K,1)
+box(p-22*scale,211,44*scale,34,ok?T:R,3)
+txt("身体",p,229,15,W,"center")
+if(n>7)arr(x,277,p,277,M,2)
+tag(ok?"走出":"仍中招",104,316,ok?T:R)
+txt("移出 "+n*5+"　须严格超过 "+(c+22)+"　差值 "+(n*5-c-22),440,317,18,K,"center",600)
+report("落锚 F"+end,"能走 "+n+" 步",ok?"安全":"需要闪或调整前序动作")
+});standalone(window.experiment)</script></body></html>

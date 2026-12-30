@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>230　体验验证</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#230">← 本章</a><span>游戏交互体验策划</span><a href="../开始阅读.html#230/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>230</b><h1>体验验证</h1></div><p class="ask">第三封投错以后又漏了第四封，修两扇门，还是只改一个更早的提示？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/体验/查信.html">查信台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"230","title":"体验验证","hint":"两次上拉都保留时，观察第三站与第四站。把较早的取消，再单独取消较晚的。上下两条轨迹按相同逻辑步更新，改变了哪几封？","knobs":[["第三段上拉时长",0,70,1,48,"格"],["第四段上拉时长",0,70,1,48,"格"],["回看到",270,558,1,414,"帧"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let X=f=>68+595*(f-270)/288,sy=y=>57+y*.55
+txt('假如当时没有往上拉',23,24,21,K,'left',700)
+txt('红 原路　蓝 修改副本',690,24,16,K,'right',600)
+box(68,sy(52),595,sy(404)-sy(52),'#e0e8df')
+for(let [f,u] of [[414,320],[558,128]]){
+ let x=X(f);box(x-8,sy(u-48),16,96*.55,Y,3);line(x,58,x,284,M,1,[4,3]);txt('F'+f,x,66,14,K,'center')
+}
+function fly(h,k,col){
+ let y=319.99991673411233,v=.000014,pts=[],ys=[]
+ for(let f=270;f<=558;f++){
+  ys[f]=y;pts.push([X(f),sy(y)])
+  let want=f>=289&&f<289+h||f>=433&&f<433+k?-4:0
+  v+=.15*(want-v);y+=v;if(y<52){v=0;y=52}
+ }
+ seg(pts,col,2.6);circle(X(c),sy(ys[c]),6,col);return ys
+}
+let r=fly(48,48,R),m=fly(a,b,B)
+for(let [v,n] of [[289,a],[433,b]])box(X(v),292,X(v+n)-X(v),6,B)
+line(X(c),77,X(c),300,K,1.4,[5,5])
+let ok=[Math.abs(m[414]-320)<=48,Math.abs(m[558]-128)<=48]
+txt('F'+c+'　原 '+fmt(r[c],1)+'　副 '+fmt(m[c],1),22,330,17,K)
+txt('副本　第三 '+(ok[0]?'中':'失')+'　第四 '+(ok[1]?'中':'失'),688,330,17,T,'right',700)
+report('黄条是收信范围','第三站 '+fmt(m[414],1)+'　第四站 '+fmt(m[558],1))
+});standalone(window.experiment)</script></body></html>

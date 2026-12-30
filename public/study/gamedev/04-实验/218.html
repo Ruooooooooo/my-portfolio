@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>218　系统策划</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#218">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#218/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>218</b><h1>系统策划</h1></div><p class="ask">最早帮村子修好桥的老玩家，怎么反而拿不到修桥节的灯纹？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/点桥.html">《点桥》旧档试算台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"218","title":"系统策划","hint":"满桥带篙的存档还剩 2 票 0 钉。每次协修单价从 7 票拉到 8，观察两次协修的总需求穿过哪条线。再单独试 7 钉。","knobs":[["协修票",1,12,1,7,"票"],["协修钉",1,8,1,4,"枚"],["可得胜局",0,4,1,2,"场"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();txt('满桥带篙　·　两次协修',27,29,21,K,'left',700);txt('每胜各 +6　至少一胜',688,29,17,M,'right')
+let need=Math.max(1,Math.ceil((2*a-2)/6),Math.ceil(2*b/6))
+for(let [i,label,cost,own,col] of [[0,'票',a,2,T],[1,'钉',b,0,B]]){
+ let y=83+i*94,m=own+6*c,e=x=>103+x*20
+ txt(label,42,y+16,24,K)
+ for(let j=0;j<26;j++)box(e(j),y,18,33,j>=m?L:j<own?K:col,2)
+ line(e(2*cost)-1,y-12,e(2*cost)-1,y+42,R,3)
+ txt('需 '+cost*2+'　可得 '+m,104,y+55,16,K)
+ txt(m>=2*cost?'余 '+(m-2*cost):'缺 '+(2*cost-m),659,y+17,17,m>=2*cost?T:R,'center',700)
+}
+box(22,261,676,76,K,7);txt('最低 '+need+' 胜',45,300,24,Y,'left',700)
+txt(c>=need?'满足　·　寄存可分次取回':'预算还差 '+(need-c)+' 胜',671,300,19,W,'right')
+report('红线是需求','深绿是开幕余额','不含失败场次与等待时间')
+});standalone(window.experiment)</script></body></html>

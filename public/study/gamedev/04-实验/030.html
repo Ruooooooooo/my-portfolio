@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>030　Unity 深入开发</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#030">← 本章</a><span>计算机科学与游戏引擎</span><a href="../开始阅读.html#030/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>030</b><h1>Unity 深入开发</h1></div><p class="ask">玩家走近两盏灯，只按下左侧按钮。怎样让左边拉杆、灯光和界面一起变化，右边安静地保持原样？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"030","title":"Unity 深入开发","hint":"从第 0 步走到第 6 步。让玩家带两只碰撞体，重点停在第 4 步。先看资格，再看点亮的结果是否应该随离开而消失。","knobs":[["事件步",0,6,1,4,""],["碰撞体数量",1,2,1,2,"只"],["是否在第 3 步按下",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let active=[0,1,b,b,b-1,0,0][a],on=!!c&&a>=3,naive=[0,1,1,1,0,0,0][a],labels=['远处','脚进入',b===2?'手进入':'停留',c?'按按钮':'等候','脚退出',b===2?'手退出':'走远','远处']
+panel(15,15,690,330,'资格与结果各自变化')
+row(labels,86,a,23,674)
+let pos=[67,154,217,217,311,381,396][a];box(130,139,171,134,mix(W,T,.1),8,T,2);txt('触发区',215,159,16,T,'center')
+line(45,250,408,250,M,2);circle(pos,229,9,a>0&&a<4?T:K);if(b===2){line(pos,229,pos-42,191,M,3);circle(pos-42,191,9,a>=2&&a<=4?T:K)}
+txt('接触数　'+active,215,302,19,K,'center',600)
+box(429,125,251,197,D,8);circle(621,175,28,on?Y:M);txt(on?'灯亮':'灯灭',454,171,21,W);txt('按首个退出禁用',450,231,16,W);txt(naive?'能按':'禁用',655,231,17,naive?Y:W,'right');txt('按集合判定',450,280,16,W);txt(active?'能按':'禁用',655,280,17,active?Y:W,'right')
+report('当前 '+labels[a],'接触 '+active,on?'点亮':'熄灭',active!==naive?'两种判断出现分歧':'两种判断相同')
+});standalone(window.experiment)</script></body></html>

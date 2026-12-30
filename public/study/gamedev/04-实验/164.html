@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>164　高级特效系统</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#164">← 本章</a><span>游戏特效设计与实现</span><a href="../开始阅读.html#164/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>164</b><h1>高级特效系统</h1></div><p class="ask">三千滴潮水一起落地，调大粒子数，为什么后半段反而没了火星？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/特效/事件.html">触地事件实绘与读回表 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"164","title":"高级特效系统","hint":"先只看中间那个小圆。若把半径改成大圆的一半，水滴应该占一半还是四分之一？把样本增加到 3072，再改观察半径。","knobs":[["粒数",64,3072,64,1024,"颗"],["内径与外径比",0.1,0.9,0.05,0.5,""],["显示角度偏移",0,345,15,0,"度"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D)
+let counts=[]
+for(let j=0;j<2;j++){
+ let x=181+j*357,y=169,s=111,n=0
+ txt(j?'等面积取样':'等半径取样',x,27,18,P,'center',620)
+ circle(x,y,s,'#183945','#799998',1);circle(x,y,s*b,'#29454b')
+ for(let k=0;k<a;k++){
+  let f=(k+.5)/a,r=j?Math.sqrt(f):f,z=rad(c)+2*Math.PI*((k*40503+2999)%65536)/65536
+  if(r<b)n++
+  circle(x+r*s*Math.cos(z),y+r*s*Math.sin(z),a>1800?1.18:1.65,r<b?Y:'#83d6ce')
+ }
+ circle(x,y,s*b,null,P,1.5);counts.push(n)
+ txt('内圈 '+n+' 颗　'+fmt(n/a*100,2)+'%',x,307,17,Y,'center')
+ txt('理想比例 '+fmt((j?b*b:b)*100,2)+'%',x,334,14,P,'center')
+}
+report('内圈面积占 '+fmt(100*b*b,2)+'%','两版相差 '+(counts[0]-counts[1])+' 颗','旋转角度后应保持内圈计数')
+});standalone(window.experiment)</script></body></html>

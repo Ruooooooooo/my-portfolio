@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>174　游戏 UX</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#174">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#174/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>174</b><h1>游戏 UX</h1></div><p class="ask">玩家在油坊拿不到材料，究竟该改掉落、改背包，还是改任务引导？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/修灯引船.html">修灯引船 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"174","title":"游戏 UX","hint":"切换只看地点的四步路线与带齐材料的五步路线。再减少预算。看预算够走与条件够用能否同时满足。","knobs":[["备齐两件",0,1,1,0,""],["预算",4,8,1,6,"步"],["发信号",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let points=[[55,161],[209,80],[204,248],[380,163],[523,80],[657,220]],names=['出发','灯纸','桐油','石桥','修灯','接船'],route=a?[0,1,2,3,4,5]:[0,1,3,4,5],d=route.length-1
+for(let [i,j] of [[0,1],[0,2],[1,2],[1,3],[2,3],[3,4],[4,5]])line(...points[i],...points[j],L,4)
+for(let j=1;j<=d;j++){
+ let u=points[route[j-1]],v=points[route[j]],p=j===d&&(!a||!c)||j>b
+ line(...u,...v,p?R:T,4,p?[7,5]:[])
+}
+let ok=a&&c&&b>=d
+points.forEach(([x,y],i)=>{
+ let n=route.indexOf(i),col=n<0?M:i===5&&!ok||i===4&&!a?R:T
+ circle(x,y,19,col);txt(n<0?'—':n,x,y,16,P,'center',700);txt(names[i],x,y+36,16,K,'center')
+})
+txt('数字为计划抵达的步号',25,23,16,M);txt(c?'修好后发信号':'未安排联络',698,23,16,c?T:R,'right')
+box(17,300,686,48,K,5);txt('路线 '+d+' 步  /  预算 '+b,35,324,17,P);txt(!a?'缺桐油，修灯失败':!c?'没发信号，最后一段未开':b<d?'还差一步':'条件齐全，可靠岸',680,324,17,ok?Y:P,'right')
+report('计划 '+d+' 步','信号 '+(c?'安排发送':'未安排'),'假设按需寄存并在沿途取物')
+});standalone(window.experiment)</script></body></html>

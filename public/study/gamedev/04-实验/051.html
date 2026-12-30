@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>051　材质制作流程</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#051">← 本章</a><span>材质艺术与物理渲染</span><a href="../开始阅读.html#051/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>051</b><h1>材质制作流程</h1></div><p class="ask">绘制软件里握把很亮，进游戏反而是木板像打了蜡，应该从哪一步查？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"051","title":"材质制作流程","hint":"选择接线 0 正常，1 把粗糙度原样写进 A，2 丢弃 A 并补白。看上下两块的反光带和实际读取值。","knobs":[["接线",0,2,1,1,""],["光滑度倍率",0,1,0.01,1,""],["握把粗糙度",0,255,1,58,"级"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P);txt(["正确反相","粗糙度直接送 A","缺少 A，读取为 1"][a],30,31,21,K,"left",650);
+for(let j=0;j<2;j++){
+let r=j?207:c,al=[255-r,r,255][a],s=b*al/255,y=64+j*134;
+px(26,y,236,107,(u,v)=>{let k=Math.exp(-Math.pow((u-.55)/(.028+.3*(1-s)),2))*(.3+.7*s);return mix(mix('#1b1319',j?'#79482b':'#a9723c',.42+.44*Math.sin(Math.PI*v)),j?'#ffe2c0':'#fff6cf',k)});txt(j?"木板":"握把",282,y+13,18,K,"left",600);txt("r × 255 = "+r,282,y+51,16,M);txt("A = "+al,282,y+87,17,M);txt("最终光滑度  "+fmt(s,3),462,y+30,18,K);bar(462,y+60,220,16,s,j?R:T);line(458,y+81,686,y+81,M,1)
+}
+report("A 是独立的线性数据","演示只比较反射带宽，不模拟真实场景");
+});standalone(window.experiment)</script></body></html>

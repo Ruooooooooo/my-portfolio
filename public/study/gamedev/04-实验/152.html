@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>152　Rig 与骨骼</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#152">← 本章</a><span>动画技术与物理模拟</span><a href="../开始阅读.html#152/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>152</b><h1>Rig 与骨骼</h1></div><p class="ask">手的位置明明算对了，为什么给前臂接上父骨，搬运偶就抓不住箱子了？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/动作/骨架.html">骨架检查台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"152","title":"Rig 与骨骼","hint":"目标前臂始终相对纸面 50 度。先让父骨角归零，再加入静止折角。橘色把绝对目标直接当输入，绿色取出父角与原折角。图中角度只绕同一轴。","knobs":[["上臂角",-30,60,1,30,"°"],["原有折角",-25,25,1,0,"°"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,409,330,'纸条铰链　/　目标朝向 50°');panel(435,15,270,330,'肘部要另外转多少')
+let u=168,v=210,r=105,h=99,x=u+r*Math.cos(rad(a)),y=v-r*Math.sin(rad(a)),q=50-a-b
+line(u-72,v,u+197,v,L,1.6,[5,5]);line(u,v,x,y,K,11)
+function stick(angle,col,z,dash=[]){let xx=x+h*Math.cos(rad(angle)),yy=y-h*Math.sin(rad(angle));line(x,y,xx,yy,col,z,dash);circle(xx,yy,z*.68,col)}
+stick(50+a+b,R,9);stick(50,T,6);circle(u,v,8,K);circle(x,y,7,Y,K,2)
+txt('肩',u-22,v-1,16,M,'right');txt('肘',x+6,y+17,14,M)
+txt('橘　直接加 50°',47,314,16,R);txt('绿　扣除已转角',234,314,16,T)
+txt('父骨带来　'+a+'°',461,86,18,K);txt('原有折角　'+b+'°',461,127,18,M)
+txt('还需输入　'+q+'°',461,172,19,T,'left',650);line(460,208,675,208,L)
+txt('橘线到达　'+(50+a+b)+'°',461,252,18,R);txt('绿线到达　50°',461,293,18,T)
+report('目标 50°','有效输入 '+q+'°','错误输入多转 '+(a+b)+'°')
+});standalone(window.experiment)</script></body></html>

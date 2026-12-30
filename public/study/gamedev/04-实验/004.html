@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>004　色彩理论</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#004">← 本章</a><span>美术基础与视觉艺术</span><a href="../开始阅读.html#004/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>004</b><h1>色彩理论</h1></div><p class="ask">呼船灯从青绿换成橘红已经够鲜艳了，为什么缩小以后还是找不到它？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/借色/借色.html">《借色》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"004","title":"色彩理论","hint":"左为等待，右为可用。先切灰度，再只改右灯的颜色。增加雾量，比较状态差和灯与背景的差。示意按线性 sRGB 混合。","knobs":[["可用色向浅金",0,100,1,0,"%"],["雾贡献",0,90,5,0,"%"],["观察 0 彩色 1 灰度",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,enc=v=>255*(v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055);
+let dec=s=>s.match(/../g).map(t=>lin(parseInt(t,16)/255)),lum=u=>u[0]*.2126+u[1]*.7152+u[2]*.0722,go=(u,v,t)=>u.map((q,i)=>lerp(q,v[i],t)),fog=dec('D0D9D6'),mist=u=>go(u,fog,b/100),col=u=>{let m=mist(u);return 'rgb('+m.map(t=>Math.round(enc(c?lum(m):t))).join(',')+')'};
+let sea=dec('34565E'),v0=dec('3A938B'),v1=go(dec('E16642'),dec('EFD070'),a/100);
+bg('#eee9d9');for(let j=0;j<2;j++){
+ let u=j*346+14,z=u+173,paint=s=>col(dec(s)),v=j?v1:v0;
+ box(u,18,338,249,col(sea));circle(u+74,86,35,paint('40616A'));poly([u,130,u+64,100,u+126,137,u+196,75,u+291,127,u+338,96,u+338,206,u,206],paint('2B4855'));box(u,176,338,91,paint('233F47'));
+ for(let i=0;i<21;i++)line(u+12+noise(i)*262,188+i*3,u+30+noise(i)*262,188+i*3,paint('47646F'),1.6);
+ let iron=paint('152F36');box(z-6,169,12,90,iron);box(z-69,99,138,10,iron);box(z-53,172,106,17,iron);poly([z-63,100,z,66,z+63,100],iron);box(z-46,109,92,63,col(v));box(z-46,109,5,63,iron);box(z+41,109,5,63,iron);
+ let l=lum(mist(v));txt((j?'可用  ':'等待  ')+'Y = '+fmt(l,3),z,292,18,K,'center',700);bar(u+27,315,284,11,l,j?R:T,'#d4d1c6')}
+report('两态亮度差 '+fmt(lum(mist(v1))-lum(mist(v0)),4),'右灯与基底差 '+fmt(lum(mist(v1))-lum(mist(sea)),4),'基底取海天色')
+});standalone(window.experiment)</script></body></html>

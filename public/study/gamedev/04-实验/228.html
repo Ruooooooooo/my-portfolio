@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>228　游戏信息体验</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#228">← 本章</a><span>游戏交互体验策划</span><a href="../开始阅读.html#228/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>228</b><h1>游戏信息体验</h1></div><p class="ask">第三扇风环明明早就在画面里，玩家为什么还会抱怨没告诉他该去哪一层？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/体验/两层.html">两层风驿 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"228","title":"游戏信息体验","hint":"蓝点为玩家，右侧为寄件簿。保持跟随位置 525，试簿宽 300、280、260、255。给自己另留 12 格，再看哪个版本还能送到。","knobs":[["寄件簿宽",0,350,5,300,""],["跟随位置",170,600,5,525,""],["想后再按",0,45,1,0,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let x=v=>30+v*.66,limit=1000-a,lead=Math.min(144,Math.max(0,Math.floor((limit-b-54)/3))),latest=377-c,early=419-lead
+txt('最晚发出清楚提示的那一格',21,28,21,K,'left',700)
+txt('F'+latest,682,30,21,R,'right',700)
+box(30,66,660,136,'#cfdfd3');let p=b+3*(419-latest)
+line(x(0),159,x(1000),159,W,2,[3,5]);circle(x(b),159,10,B);txt('纸鸢',x(b),182,14,K,'center')
+box(x(p-54),82,108*.66,33,T);txt('↑ 上驿',x(p),98,15,W,'center')
+line(x(p),115,x(p),187,K,3);circle(x(p),144,8,R)
+if(a){box(x(limit),66,.66*a,136,K);if(a>120)txt('寄件簿',x(limit+a/2),129,15,P,'center')}
+line(x(limit),58,x(limit),207,R,2);txt('世界右缘 '+limit,30,227,17,K)
+txt('灯牌右缘需 '+(p+54),687,227,17,K,'right')
+box(20,266,680,74,K,6)
+txt(lead?'出现 F'+early:'过环前未出现',40,303,19,W)
+txt(lead?'等候后余量 '+(latest-early)+' 格':'时机已过',672,303,19,lead>=42+c?Y:W,'right',700)
+report('需 '+(42+c)+' 格，最多有 '+lead+' 格',lead>=42+c?'本次来得及':'本次来不及')
+});standalone(window.experiment)</script></body></html>

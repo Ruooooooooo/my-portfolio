@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>201　打击感设计</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#201">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#201/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>201</b><h1>打击感设计</h1></div><p class="ask">同一记重击，为什么加了震屏还像打空气，甚至把能接上的下一招打空了？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/战斗/两击.html">潮门 · 停住的是哪一层 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"201","title":"打击感设计","hint":"看刻度 31 的甲乙各在做什么。把半速归零，找第二击移到哪一格。色带记录每一格在播新姿势、重复接触还是拉长恢复。","knobs":[["重击额外停留",0,12,1,6,"格"],["每击后半速",0,10,1,5,"帧"],["当前刻度",0,62,1,31,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let tape=[],at=[]
+for(let i=0;i<70;i++){
+ let hit=i===6||i===23,slow=(i>6&&i<=6+b)||(i>23&&i<=23+b),n=hit?(i===6?Math.floor(a/2):a):slow?1:0
+ if(hit)at.push(tape.length)
+ for(let j=0;j<=n;j++)tape.push({f:i,col:j?(hit?R:B):hit?Y:L})
+}
+txt("挑 F6 → 崩 F23　　每格 1/60 秒",26,30,20,K,"left",700)
+let x=i=>84+i*9.6
+for(let i=0;i<=62;i++){
+ if(i%5===0)txt(i,x(i)+4,77,14,M,"center")
+ box(x(i),100,8.6,34,[6,23].includes(i)?Y:L);box(x(i),167,8.6,34,tape[i].col)
+}
+txt("甲",34,117,19,K);txt("乙",34,184,19,K)
+line(x(c)+4,88,x(c)+4,213,K,2.8)
+;[[Y,"首次接触"],[R,"额外停留"],[B,"半速重复"],[L,"普通姿势"]].forEach(([color,name],i)=>{box(69+155*i,233,18,18,color);txt(name,94+155*i,242,15,K)})
+tag("甲 F"+c,111,301,K);tag("乙 F"+tape[c].f,238,301,T)
+txt("重击首次展示　刻度 "+at[1],490,302,19,R,"center",700)
+report("重击晚 "+(at[1]-23)+" 格","当前相差 "+(c-tape[c].f)+" 个逻辑步")
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>145　程序化地形</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#145">← 本章</a><span>Houdini 与程序化内容生成</span><a href="../开始阅读.html#145/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>145</b><h1>程序化地形</h1></div><p class="ask">山谷看起来有一条入海的河，为什么给它下雨，水却会停在半山腰？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/生成/山河.html">山河实验 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"145","title":"程序化地形","hint":"中间格地面固定 10 米。把左水面从 9.8 提到 10.2，再看箭头是否改变。图只计算中格向外分水，不结算邻格向中间的来水。","knobs":[["中格水深",0,0.5,0.01,0.1,"m"],["左格水面",9.5,10.5,0.01,9.8,"m"],["右格水面",9.5,10.5,0.01,10,"m"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let h=10+a,dl=Math.max(0,h-b),dr=Math.max(0,h-c),d=dl+dr,v=Math.min(.75*a,.24*d),l=d?v*dl/d:0,r=v-l
+let yy=t=>193-147*(t-10)
+for(let [x,land,surf,title] of [[42,9.4,b,'左格'],[266,10,h,'中央'],[490,9.38,c,'右格']]){
+ box(x,yy(land),188,308-yy(land),'#a4714d');box(x,yy(surf),188,yy(land)-yy(surf),'#67bcbc');line(x,yy(surf),x+188,yy(surf),B,3)
+ txt(title+'　'+fmt(surf)+' m',x+94,30,16,K,'center',600)
+ txt('地面 '+fmt(land),x+94,292,14,W,'center')
+}
+if(l>0)arr(312,99,177,99,T,4);if(r>0)arr(406,99,540,99,T,4)
+txt('← '+fmt(l,5)+' m',203,70,16,l?T:M,'center',600);txt(fmt(r,5)+' m →',517,70,16,r?T:M,'center',600)
+txt('本步出流 '+fmt(v,5)+' m　　扣后余水 '+fmt(a-v,5)+' m',360,335,17,K,'center',650)
+report('左正差 '+fmt(dl),'右正差 '+fmt(dr),'总外流上限 '+fmt(.75*a,5)+' m')
+});standalone(window.experiment)</script></body></html>

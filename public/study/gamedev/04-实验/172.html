@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>172　原型与设计系统</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#172">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#172/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>172</b><h1>原型与设计系统</h1></div><p class="ask">一张精致的留座票面，换成长地名、两倍字号、夜间模式和过期状态，哪些地方会先坏？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/船票原型.html">船票原型 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"172","title":"原型与设计系统","hint":"保留同一个按钮底色，切换字色搭配。观察白字什么时候消失在亮底里，再试两种语义配对。","knobs":[["主题 0 纸 1 夜",0,1,1,0,""],["固定白字",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let h=a?'#9fe3d6':'#075750',s=a?'#132f39':'#fff9ed',k=a?'#fff0d0':'#14343e',f=b?'#ffffff':a?'#0f2c37':'#fff9ed'
+let lum=hex=>hex.match(/../g) && hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)).reduce((u,x,i)=>u+x*[.2126,.7152,.0722][i],0)
+let hi=Math.max(lum(h),lum(f)),lo=Math.min(lum(h),lum(f)),v=(hi+.05)/(lo+.05)
+box(25,22,372,316,s,7,L,1.5)
+txt('T07　 /　灯楼埠',53,62,16,k);txt('今晚这趟船',53,113,27,k,'left',650)
+txt('结果未确认。查询不会再次扣签。',53,160,16,k)
+box(52,216,318,72,h,6);txt('查询席位，不扣签',211,252,20,f,'center',600)
+txt('按钮底色　'+h,426,62,17,K);txt('按钮字色　'+f,426,101,17,K)
+txt('纯色对比',426,157,17,M)
+txt(fmt(v,2)+' ∶ 1',426,201,29,v>=4.5?T:R,'left',700)
+bar(426,244,243,16,v/14,v>=4.5?T:R)
+line(426+243*4.5/14,236,426+243*4.5/14,268,K,2);txt('4.5　普通文本参考线',426,295,16,K)
+report('亮 '+fmt(hi,4),'暗 '+fmt(lo,4),v>=4.5?'这一对达到 4.5':'这一对低于 4.5')
+});standalone(window.experiment)</script></body></html>

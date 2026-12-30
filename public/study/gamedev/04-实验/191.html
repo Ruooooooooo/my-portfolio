@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>191　游戏设计理论</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#191">← 本章</a><span>游戏设计与技术策划</span><a href="../开始阅读.html#191/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>191</b><h1>游戏设计理论</h1></div><p class="ask">网里只有两封信，还能放三封。眼前又漂来一封，为什么有人偏偏这时候收网？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/玩法/灯笺.html">上船玩《一网灯笺》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"191","title":"游戏设计理论","hint":"只固定第一潮兜过。甲换丙，比较第二潮两个选择各自最好的后续。再改目标，看看哪一边失去达标路线。","knobs":[["潮表 0甲 1丙",0,1,1,0,""],["入舱目标",5,12,1,9,"封"],["网容量",3,8,1,5,"封"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let wave=a?[2,1,2,1,2,1,1,1]:[2,1,3,1,2,3,1,2],best=[]
+txt('已兜 2 封　·　现在面对第 2 潮',25,30,20,K,'left',650)
+for(let j=0;j<8;j++){
+ box(26+j*83,59,77,47,j===1?Y:j===0?K:L,5)
+ txt(wave[j],65+j*83,83,21,j?K:W,'center')
+}
+for(let q=0;q<2;q++){
+ let score=[]
+ for(let m=0;m<64;m++){
+  let net=2,boat=0
+  for(let j=1;j<8;j++){
+   if(j===1?q:(m>>(j-2))&1){boat+=net;net=0}
+   else{net+=wave[j];if(net>c)net=0}
+  }
+  score.push(boat)
+ }
+ let v=Math.max(...score),ok=score.filter(h=>h>=b).length,y=163+q*89
+ best.push(v)
+ txt(['再兜','现在收'][q],30,y,18,K)
+ bar(110,y-11,363,22,v/14,ok?T:R)
+ line(110+b*363/14,y-18,110+b*363/14,y+18,K,3)
+ txt('至多 '+v+'　达标 '+ok+' / 64',496,y,16,ok?T:R)
+}
+txt('竖线为目标。每条走法都试过，没假定人会等概率选择。',27,325,16,M)
+report('再兜至多 '+best[0]+' 封','现在收至多 '+best[1]+' 封')
+});standalone(window.experiment)</script></body></html>

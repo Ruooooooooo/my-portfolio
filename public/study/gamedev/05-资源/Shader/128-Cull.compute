@@ -1,0 +1,66 @@
+#pragma kernel ResetArgs
+#pragma kernel ReadDepth
+#pragma kernel ReduceDepth
+#pragma kernel Cull
+struct Piece { int4 rect; float z; uint kind; uint row; uint col; };
+Texture2D<float> _FullDepth : register(t0);
+StructuredBuffer<Piece> _Pieces : register(t1);
+RWStructuredBuffer<float> _Pyr : register(u0);
+RWBuffer<uint> _Args : register(u1);
+RWStructuredBuffer<uint> _IDs : register(u2);
+cbuffer Params:register(b0)
+{
+    uint _Width, _Height, _Blockers, _Count;
+    uint _Level, _Mode, _MaxMip, _Limit;
+};
+uint Start(uint k)
+{
+    uint n=_Width*_Height;
+    return (n-(n>>(k*2)))*4/3;
+}
+[numthreads(1,1,1)]
+void ResetArgs()
+{
+    [unroll]for(uint j=0;j<8;j++) _Args[j]=(j%4==0?6:0);
+}
+[numthreads(8,8,1)]
+void ReadDepth(uint3 t:SV_DispatchThreadID)
+{
+    if(t.x<_Width&&t.y<_Height)
+        _Pyr[t.y*_Width+t.x]=_FullDepth.Load(int3(t.xy,0));
+}
+[numthreads(8,8,1)]
+void ReduceDepth(uint3 t:SV_DispatchThreadID)
+{
+    uint w=_Width>>_Level,h=_Height>>_Level;
+    if(t.x>=w||t.y>=h)return;
+    uint prev=Start(_Level-1)+t.y*4*w+2*t.x;
+    float a=_Pyr[prev],b=_Pyr[prev+1],c=_Pyr[prev+w*2],d=_Pyr[prev+w*2+1];
+    float farthest=max(max(a,b),max(c,d));
+    float nearest=min(min(a,b),min(c,d));
+    _Pyr[Start(_Level)+t.y*w+t.x]=(_Mode==2?nearest:farthest);
+}
+[numthreads(64,1,1)]
+void Cull(uint3 t:SV_DispatchThreadID)
+{
+    if(t.x>=_Count)return;
+    uint id=t.x+_Blockers;
+    Piece p=_Pieces[id];
+    int2 lo=max(p.rect.xy,0),hi=min(p.rect.zw,int2(_Width,_Height))-1;
+    if(any(hi<lo)&&_Mode!=0)return;
+    if(_Mode==1||_Mode==2)
+    {
+        uint k=0;
+        while(k<_MaxMip&&((1u<<k)<(uint)max(hi.x-lo.x+1,hi.y-lo.y+1)))k++;
+        uint2 a=(uint2)lo>>k,b=(uint2)hi>>k;
+        float far=0;
+        for(uint y=a.y;y<=b.y;y++)
+            for(uint x=a.x;x<=b.x;x++)
+                far=max(far,_Pyr[Start(k)+y*(_Width>>k)+x]);
+        if(p.z>far+0.00001)return;
+    }
+    uint list=(p.rect.w-p.rect.y>=(int)_Limit)?0:1;
+    uint slot;
+    InterlockedAdd(_Args[1+4*list],1,slot);
+    _IDs[list*_Count+slot]=id;
+}

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>141　程序化思维</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#141">← 本章</a><span>Houdini 与程序化内容生成</span><a href="../开始阅读.html#141/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>141</b><h1>程序化思维</h1></div><p class="ask">挪开一盏挡住船桅的灯，为什么旁边八盏都换了颜色？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/生成/挂灯.html">挂灯实验 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"141","title":"程序化思维","hint":"让缺口停在第 4 盏。先按顺序发卡，再按挂钩号查卡。比较 L04。把下垂量调大，检查它会不会影响颜色的来源。","knobs":[["缺口编号",0,11,1,3,""],["按挂钩号取色",0,1,1,0,""],["中间下垂",0,1.5,0.1,0.9,"m"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let palette=['#ed6844','#ffbf64','#61c6bb','#fff2d0'],keys=[1,0,0,0,2,1,3,0,2,0,2,1],diff=0
+bg('#112d3b')
+for(let n=0;n<2;n++){
+ let base=58+n*141;txt(['原稿　十二张色卡',b?'留空后　按挂钩取色':'留空后　按行取色'][n],26,base-32,16,P,'left',650)
+ let pts=Array.from({length:12},(_,i)=>[53+56*i,base+4*(i/11)*(1-i/11)*c*25]);seg(pts,'#8aa6a4',2)
+ for(let i=0;i<12;i++){
+ let [x,y]=pts[i],k=n&&!b&&i>a?i-1:i
+ if(n&&i===a){txt('×',x,y+21,24,R,'center');continue}
+ if(n&&keys[i]!==keys[k]){diff++;circle(x,y+20,19,null,R,2)}
+ line(x,y,x,y+9,P,1);oval(x,y+20,12,15,palette[keys[k]]);txt('L'+String(i).padStart(2,'0'),x,base+94,13,W,'center',550)
+ }}
+txt('同一挂钩被改色　'+diff+' 盏',30,334,18,Y,'left',700);txt('种子 17　·　空 L'+String(a).padStart(2,'0'),680,334,16,P,'right')
+report('保留 11 盏','改色 '+diff+' 盏','号码从 0 开始')
+});standalone(window.experiment)</script></body></html>

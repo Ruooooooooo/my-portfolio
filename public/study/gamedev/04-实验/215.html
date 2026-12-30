@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>215　游戏特效</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#215">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#215/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>215</b><h1>游戏特效</h1></div><p class="ask">火星飞得满屏都是，为什么还是看不出它从哪来、有没有接通绞盘？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/借火.html">借火工作台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"215","title":"游戏特效","hint":"这是从正面看 X、Y 的投影，第三维暂时隐去。把拱高压回直线，观察火头何时经过轮缘。再拉长尾巴，检查 F32 以后还留多久。","knobs":[["逻辑帧",0,60,1,20,""],["拱高",0,1.6,0.04,1.04,"米"],["尾长",3,24,1,14,"帧"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(D)
+let path=f=>{let t=sat((f-8)/24);return [125+260*(1.2*t+.12*Math.sin(t*Math.PI*2)),289-146*(.65*t+b*Math.sin(t*Math.PI))]}
+let x=437,y=289-.65*146
+circle(x,y,116,'#1c3945','#8e443a',8)
+for(let i=0;i<3;i++){let dx=116*Math.cos(i*Math.PI/3),dy=116*Math.sin(i*Math.PI/3);line(x-dx,y-dy,x+dx,y+dy,'#8e443a',6)}
+circle(x,y,14,'#a57941')
+box(112,268,26,39,Y,4)
+for(let f=8;f<=32;f+=.5)circle(...path(f),1.7,'#7eafa5')
+for(let f=Math.max(8,a-c);f<Math.min(a,32);f+=.2){let weight=sat(1-(a-f)/c);line(...path(f),...path(f+.2),mix(R,Y,weight),weight*12+1)}
+if(a<=32)circle(...path(a),10,W,Y,4)
+if(a>=32&&a<46)circle(x,y,(a-31)*7,null,'#95d6eb',3)
+txt('灯心',125,329,16,Y,'center');txt('轴心',x,329,16,P,'center')
+tag('F'+a,61,35,T)
+txt(a<8?'蓄力':a<32?'飞行':a===32?'接通':'接触以后',616,64,17,W,'center')
+txt('起飞 F8',607,125,15,P,'center');txt('接触 F32',607,154,15,P,'center')
+txt('尾迹归零',617,237,15,P,'center');txt('F'+(32+c),617,271,24,Y,'center')
+report('进度 '+fmt(sat((a-8)/24)),'剩余轨迹长度约 '+Math.max(0,Math.min(a,32)-Math.max(8,a-c))+' 拍')
+});standalone(window.experiment)</script></body></html>

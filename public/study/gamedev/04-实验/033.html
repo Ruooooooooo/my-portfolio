@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>033　资源管理</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#033">← 本章</a><span>计算机科学与游戏引擎</span><a href="../开始阅读.html#033/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>033</b><h1>资源管理</h1></div><p class="ask">码头页面已经关了，纸纹理还占着内存。该立刻释放、继续等待，还是去找另一个持有者？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"033","title":"资源管理","hint":"依次选择只开告示、两页同开、只留地图。再把纸张改成两包各存一份，比较同一画面的数据预算。","knobs":[["告示是否持有",0,1,1,1,""],["地图是否持有",0,1,1,1,""],["纸张各存一份",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(16,15,430,330,'使用权　/　从页面追到纸张');panel(458,15,247,330,'按驻留数据估算',D,W)
+let copies=c?a+b:Math.max(a,b),total=3*a+5*b+4*copies
+;[a,b].forEach((v,i)=>{let y=108+i*140,ty=c?y:178;box(40,y-34,127,68,v?T:L,7);txt(i?'地图 5':'告示 3',103,y,18,v?W:M,'center',650);arr(174,y,282,ty,v?R:L,3,11);if(c){box(286,y-34,127,68,v?K:L,7);txt('纸 '+(i?'B':'A')+'　4',349,y,17,v?W:M,'center')}})
+if(!c){box(286,137,127,82,copies?K:L,7);txt('纸　4',350,165,18,copies?W:M,'center');txt((a+b)+' 份使用权',350,195,15,copies?Y:M,'center')}
+txt('图中数据单位为 MiB',230,311,16,M,'center')
+txt(total+' MiB',581,123,34,Y,'center',700);bar(482,169,196,13,total/16,T,M);txt('页面　'+(3*a+5*b)+' MiB',581,226,18,W,'center');txt('纸张　'+copies+' 份 × 4',581,272,18,W,'center')
+report('请求 '+(a+b)+' 份','纸张 '+copies+' 份','合计 '+total+' MiB')
+});standalone(window.experiment)</script></body></html>

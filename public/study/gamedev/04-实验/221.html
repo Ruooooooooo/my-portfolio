@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>221　影视叙事</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#221">← 本章</a><span>游戏演出策划</span><a href="../开始阅读.html#221/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>221</b><h1>影视叙事</h1></div><p class="ask">红鹭望着船，蓝鹭也望着岸，为什么两个近景接起来，它们像在盯着同一个陌生人？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/演出/两岸.html">打开《渡灯》两岸剪辑台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"221","title":"影视叙事","hint":"两只鸟面对面。拖相机从岸前到岸后。先看哪一刻两只鸟在屏幕上重合，再看箭头换向。把两只机位的停帧相邻放，想想观众漏看了哪段过程。","knobs":[["绕行角",0,180,1,0,"°"],["鸟间距离",1,3,0.25,2,"米"],["相机距离",3,6,0.25,4,"米"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(17,14,319,332,'俯视　/　关系线');panel(347,14,355,332,'简化取景　/　水平投影',K,P)
+let t=rad(a),u=Math.sin(t),v=Math.cos(t),xx=169,yy=187,k=21
+line(36,yy,317,yy,M,1.5,[5,4]);txt('−Z 岸',86,65,14,M,'center');txt('+Z 岸',86,319,14,M,'center')
+for(let i=0;i<180;i+=4)circle(xx+c*k*Math.sin(rad(i)),yy+c*k*Math.cos(rad(i)),1.3,L)
+let x=xx+k*c*u,y=yy+k*c*v
+line(x,y,xx,yy,M,1.5)
+for(let f of [-1,1])line(x,y,x+36*(-u+f*.45*v),y+36*(-v-f*.45*u),M,1)
+circle(x,y,8,Y,K);tag(a+'°',Math.min(x+27,301),clamp(y+17,62,323),K,14)
+line(377,180,675,180,'#749096',1)
+let screen=p=>524+180*(p*v)/(c-p*u)
+for(let h of [-1,1]){
+ let co=h===-1?R:B,r=xx+h*b*k/2
+ circle(r,yy,10,co);arr(r,yy-18,r-h*18,yy-18,co,2,6)
+ let start=screen(h*b/2),end=screen(h*b*.13),Y0=179
+ circle(start,Y0,13,co,W,1.2)
+ if(Math.abs(start-end)>3)arr(start,Y0-22,end,Y0-22,co===R?Y:'#9edbe9',3,7)
+}
+txt(Math.abs(v)<.02?'轴上，空间线索少':v>0?'红在左，蓝在右':'红在右，蓝在左',525,251,18,W,'center',650)
+txt('连续绕行能看见换边过程',525,300,15,'#aed8cf','center')
+report(a===90?'正对关系轴':a<90?'从正岸看':'从对岸看','俯视图相机距离 '+c+' 米')
+});standalone(window.experiment)</script></body></html>

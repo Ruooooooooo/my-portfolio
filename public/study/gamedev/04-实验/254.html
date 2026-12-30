@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>254　内容生产生态</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#254">← 本章</a><span>UGC 与创作工具设计</span><a href="../开始阅读.html#254/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>254</b><h1>内容生产生态</h1></div><p class="ask">新版只跳一次就能放烟花，为什么今天还收到“非得跳两次”的差评？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/纸戏/放映所.html">纸戏放映所 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"254","title":"内容生产生态","hint":"盯住左侧 01 号小票，把右侧放映位置依次换掉。若今天收到旧票的回条，会进谁的记录？","knobs":[["进程 0 待审 1 通过 2 凭票 3 目录 4 撤下 5 恢复",0,5,1,2,""],["迟交 1 分回条",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#f7f2df')
+const z=['02 正在等评审','02 审过，等待放映','02 只凭票入场','02 进入目录','撤下放映','目录恢复 01'][a]
+let active=[1,1,2,2,0,1][a],visibleNo=[1,1,0,2,0,1][a]
+txt(z,33,38,22,K,'left',700)
+line(30,69,688,69,K,1.5)
+let tick=(x,y,n,what,col)=>{
+ box(x,y,300,134,col)
+ for(let k=0;k<9;k++){circle(x,y+7+k*15,4,'#f7f2df');circle(x+300,y+7+k*15,4,'#f7f2df')}
+ line(x+200,y+11,x+200,y+122,K,1.3,[4,5])
+ txt(what,x+22,y+31,17,K,'left',600)
+ txt(n?'鲸背来客':'暂无放映',x+22,y+71,25,K,'left',700)
+ txt(n?'要跳 '+(3-n)+' 次才放花':'停止新出票',x+22,y+107,15,K)
+ txt(n?'0'+n:'—',x+248,y+69,41,n?R:M,'center',650)
+}
+tick(32,90,1,'昨天带走的票','#f5c463')
+tick(390,90,active,'今天的放映位置',active?'#a6cec3':'#d6d9cd')
+txt('01 收到 '+(3+b)+' 张，均分 '+((7+b)/(2+b)).toFixed(1),32,261,18,K,'left',600)
+txt('02 仍是 0 张',389,261,18,K,'left',600)
+line(30,294,688,294,'#c2b998',1.3)
+txt(b?'迟来的回条，归到 01':'014 号回条还在路上',33,325,16,b?R:M)
+txt(visibleNo?'从目录能看到 0'+visibleNo:'从目录看不到',390,325,16,T,'left',650)
+report('手里的文件仍能放 01',active?'可出 0'+active+' 的票':'不可新出票',b?'01 的评分有 3 份':'01 的评分有 2 份')
+});standalone(window.experiment)</script></body></html>

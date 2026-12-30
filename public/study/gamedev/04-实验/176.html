@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>176　可用性研究</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#176">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#176/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>176</b><h1>可用性研究</h1></div><p class="ask">十个玩家里八个拿到了桐油，能写“八成人独立解决了满包问题”吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/可用性.html">满包以后 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"176","title":"可用性研究","hint":"十条有效尝试不变。调独立成功和得到协助后才成功的数量，比较三种分母。协助人数上限为剩余人数。","knobs":[["独立成功",0,8,1,6,"人"],["协助成功请求",0,5,1,2,"人"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let h=Math.min(10-a,b),u=a+h
+txt('10 位使用者，各一次尝试',24,27,19,K,'left',650)
+for(let i=0;i<10;i++){let x=50+68*i,col=i<a?T:i<u?B:R;circle(x,78,18,col);txt(i+1,x,78,15,W,'center');txt(i<a?'独立':i<u?'协助':'未成',x,116,14,col,'center')}
+for(let [i,label,p,n,col] of [[0,'独立完成 / 有效',a,10,T],[1,'含协助完成 / 有效',u,10,B],[2,'独立完成 / 完成者',a,u,M]]){
+ let y=165+i*56
+ txt(label,24,y,16,K);bar(203,y-10,287,20,n?p/n:0,col)
+ txt(n?p+' / '+n+'　'+fmt(100*p/n,1)+'%':'没有完成者',512,y,17,col)
+}
+txt('保留放弃和超时。第三行只看已经完成的人。',23,332,15,M)
+report('独立 '+a,'协助 '+h,'未成 '+(10-u))
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>185　环境灯光与氛围</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#185">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#185/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>185</b><h1>环境灯光与氛围</h1></div><p class="ask">窗子已经白了，为什么玩家还找不到塔？走进纸库后，屋里太黑又该动哪盏灯？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/旧埠.html">旧埠实时灯光 ↗</a><a target="_blank" rel="noopener" href="../05-资源/地编/进纸库.html">四种室内对照 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"185","title":"环境灯光与氛围","hint":"关雾看同一条显示曲线如何压缩明暗。缓慢抬高曝光，观察两点的纵向距离。再打开雾，把空气色从暗调到亮。","knobs":[["曝光补偿",-6,6,0.25,0,"EV"],["每米雾系数",0,0.15,0.005,0.015,""],["空气灰值",0,2,0.01,0.4,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+let t=Math.exp(-b*16.8),s=2**a,f=x=>x/(1+x)
+let m=[.35,6].map(x=>x*t+c*(1-t)),p=m.map(v=>f(v*s))
+panel(18,15,406,325,'同一条显示曲线　x / (1+x)')
+let x=q=>54+343*(q+10)/20,y=q=>297-q*226
+for(let u=-10;u<=10;u+=5){line(x(u),71,x(u),297,L,1);txt(u,x(u),315,14,M,'center')}
+for(let u of [0,.5,1])line(54,y(u),397,y(u),L,1)
+plot(54,71,343,226,u=>f(2**(u*20-10)),K,3)
+let diff=(p[1]-p[0])*255
+for(let j=0;j<2;j++){
+ let l=Math.log2(m[j])+a,q=clamp(x(l),54,397),k=j?R:T
+ line(54,y(p[j]),q,y(p[j]),k,1.5,[4,3]);circle(q,y(p[j]),6,k,W)
+}
+panel(437,15,265,325)
+txt('周围与窗芯',457,42,18,K,'left',600)
+let gray=u=>mix('#000000','#ffffff',u)
+box(457,68,225,119,gray(p[0]));box(522,90,38,74,gray(p[1]));box(576,90,38,74,gray(p[1]))
+txt('周围　'+fmt(p[0]*255,1),457,216,17,T)
+txt('窗芯　'+fmt(p[1]*255,1),457,248,17,R)
+txt('差值　'+fmt(diff,1),457,293,22,K,'left',650)
+report('横轴是进入曲线前的 log₂ 值','表面灰值 0.35 与 6','透过率 '+fmt(t,3))
+});standalone(window.experiment)</script></body></html>

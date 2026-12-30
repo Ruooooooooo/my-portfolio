@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>223　引擎演出</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#223">← 本章</a><span>游戏演出策划</span><a href="../开始阅读.html#223/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>223</b><h1>引擎演出</h1></div><p class="ask">时间轴从 F1149 一下走到 F1154，画面能接上，F1152 那一下扣合声该不该响？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/演出/跟帧.html">《渡灯》跟帧台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"223","title":"引擎演出","hint":"设前一格 1149、目标格 1154，观察既没停在 1152 又跨过它的情况。把起点放到 1152，再改成预览，区别是哪一个条件挡住了提示。","knobs":[["之前",1146,1158,1,1149,"帧"],["现在",1146,1158,1,1154,"帧"],["操作 0预览 1播放 2已发",0,2,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let x=t=>66+(t-1146)*49,pass=a<1152&&b>=1152,fire=c===1&&pass
+txt('显示这一帧，是否经过那一刻',24,31,22,K,'left',700)
+for(let t=1146;t<=1158;t++){let u=x(t);txt(t,u,99,14,M,'center');box(u-20,121,40,48,t===b?B:t===1152?Y:L,3);txt(t===b?'现':t===1152?'扣':'',u,145,16,t===b?W:K,'center',700)}
+line(x(1152),64,x(1152),243,R,2,[5,4]);tag('提示',x(1152),66,R,15,W)
+if(a!==b)arr(x(a),202,x(b),202,b>a?T:R,4,12)
+circle(x(a),202,7,P,T,3);txt('前',x(a),232,15,K,'center')
+box(19,259,682,76,K,7);txt('显示 F'+b,41,297,20,W,'left',700)
+txt(fire?'本轮新增一次':c===0?'预览不发':c===2?'本轮已响过':'未向前越过 1152',673,297,20,fire?Y:W,'right',700)
+report('之前 < 1152 ≤ 现在　'+(pass?'成立':'不成立'),'新增 '+Number(fire))
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>237　关卡节奏</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#237">← 本章</a><span>高级关卡策划</span><a href="../开始阅读.html#237/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>237</b><h1>关卡节奏</h1></div><p class="ask">我给玩家留了三秒休息，为什么连一件只花 1.2 秒的可选动作都做不完？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/关卡/抢纸.html">打开《抢纸》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"237","title":"关卡节奏","hint":"蓝块压着印台，绿色才是能用的时间。先切到水井，把三种起算方式各试一遍。点线相交处要确认“可按”和“已经开始预告”的区别。","knobs":[["路线 0短 1原 2井",0,2,1,1,""],["起算 0秒表 1过口 2浪退",0,2,1,1,""],["计划空档",12,60,1,30,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+const at=60*(1+a),last=at+26,go=[120+c,at+c,last+c][b],avail=Math.max(0,go-last),x=t=>106+2.18*t
+txt(['短巷','向导路','水井支线'][a]+'　·　'+['从统一秒表排','过口就计时','退完再计时'][b],20,26,20,K,'left',700)
+for(let i=0;i<=260;i+=20){let p=x(i);line(p,68,p,243,L,1);txt(i/10,p,52,14,M,'center')}
+for(let [i,s] of ['上一浪','下一轮','可用','想要晾纸'].entries())txt(s,12,95+44*i,16,K)
+box(x(at-8),82,21.8,25,Y);box(x(at+2),82,52.32,25,B)
+box(x(go),126,21.8,25,Y);line(x(go+10),124,x(go+10),154,R,4)
+line(x(at),68,x(at),206,K,2,[3,3]);line(x(go),124,x(go),202,R,2)
+if(avail)box(x(last),170,avail*2.18,25,T)
+else txt('来不及',x(at+4),183,15,R)
+box(x(last),214,12*2.18,25,null,2,avail>=12?T:R,3)
+txt('过口 '+fmt(at/10,1)+' 秒　　退完 '+fmt(last/10,1)+' 秒　　新预告 '+fmt(go/10,1)+' 秒',25,269,17,K)
+box(15,295,690,49,D,5)
+txt('实际可用 '+fmt(avail/10,1)+' 秒',30,320,18,P)
+txt(avail<12?'还缺 '+fmt((12-avail)/10,1)+' 秒':avail===12?'只能立刻按下':'最多可晚 '+fmt((avail-12)/10,1)+' 秒开始',680,320,18,avail<12?Y:'#93e9da','right')
+report('图只放过口附近两轮。新预告早于退完时，可用时间按零算。读到时间后，在试玩台查看后面的浪是否又挤到了塔下。')
+});standalone(window.experiment)</script></body></html>

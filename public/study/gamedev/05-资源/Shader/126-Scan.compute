@@ -1,0 +1,127 @@
+#pragma kernel ScanTile
+#pragma kernel ScanSums
+#pragma kernel Scatter
+#pragma kernel Sort1024
+#pragma kernel StepSparks
+
+StructuredBuffer<uint4> _Lamps : register(t0);
+StructuredBuffer<float4> _Old : register(t1);
+RWStructuredBuffer<uint> _Local : register(u0);
+RWStructuredBuffer<uint> _Base : register(u1);
+RWStructuredBuffer<uint> _Compact : register(u2);
+RWStructuredBuffer<uint> _Total : register(u3);
+RWStructuredBuffer<uint> _Order : register(u4);
+RWStructuredBuffer<float4> _Next : register(u5);
+uint _Count;     // 0..4096
+uint _MinPower;
+uint _Groups;    // ceil(_Count/64)
+float _Dt;
+groupshared uint tree[64];
+groupshared uint keys[1024];
+
+uint Prefix(uint value,uint i,out uint sum)
+{
+    tree[i]=value;
+    GroupMemoryBarrierWithGroupSync();
+    for(uint d=1;d<64;d*=2)
+    {
+        uint j=(i+1)*2*d-1;
+        if(j<64)tree[j]+=tree[j-d];
+        GroupMemoryBarrierWithGroupSync();
+    }
+    sum=tree[63];
+    GroupMemoryBarrierWithGroupSync();
+    if(i==0)tree[63]=0;
+    GroupMemoryBarrierWithGroupSync();
+    for(uint stride=32;stride>0;stride>>=1)
+    {
+        uint j=(i+1)*2*stride-1;
+        if(j<64)
+        {
+            uint s=tree[j-stride];
+            tree[j-stride]=tree[j];
+            tree[j]+=s;
+        }
+        GroupMemoryBarrierWithGroupSync();
+    }
+    return tree[i];
+}
+
+uint Keep(uint i)
+{
+    if(i>=_Count)return 0;
+    uint4 v=_Lamps[i];
+    return v.y!=0 && v.x>=_MinPower ? 1u:0u;
+}
+[numthreads(64,1,1)]
+void ScanTile(uint3 tid:SV_DispatchThreadID,uint lane:SV_GroupIndex,uint3 block:SV_GroupID)
+{
+    uint sum;
+    uint before=Prefix(Keep(tid.x),lane,sum);
+    if(tid.x<_Count)_Local[tid.x]=before;
+    if(lane==0)_Base[block.x]=sum;
+}
+[numthreads(64,1,1)]
+void ScanSums(uint lane:SV_GroupIndex)
+{
+    uint a=0,sum;
+    if(lane<_Groups)a=_Base[lane];
+    uint before=Prefix(a,lane,sum);
+    if(lane<_Groups)_Base[lane]=before;
+    if(lane==0)_Total[0]=sum;
+}
+[numthreads(64,1,1)]
+void Scatter(uint3 tid:SV_DispatchThreadID,uint3 block:SV_GroupID)
+{
+    uint i=tid.x;
+    if(Keep(i)!=0)_Compact[_Base[block.x]+_Local[i]]=i;
+}
+// Compact indices are immutable light IDs here. Only call when _Count<=1024.
+[numthreads(256,1,1)]
+void Sort1024(uint lane:SV_GroupIndex)
+{
+    uint n=_Total[0];
+    for(uint i=lane;i<1024;i+=256)
+    {
+        uint key=0xffffffffu;
+        if(i<n)
+        {
+            uint id=_Compact[i];
+            key=((1023u-_Lamps[id].x)<<12)|id;
+        }
+        keys[i]=key;
+    }
+    GroupMemoryBarrierWithGroupSync();
+    for(uint window=2;window<=1024;window<<=1)
+    {
+        for(uint gap=window/2;gap>=1;gap>>=1)
+        {
+            for(uint j=lane;j<1024;j+=256)
+            {
+                uint k=j^gap;
+                if(k>j)
+                {
+                    uint x=keys[j],y=keys[k];
+                    bool up=(j&window)==0;
+                    keys[j]=up?min(x,y):max(x,y);
+                    keys[k]=up?max(x,y):min(x,y);
+                }
+            }
+            GroupMemoryBarrierWithGroupSync();
+        }
+    }
+    for(uint z=lane;z<1024;z+=256)if(z<n)_Order[z]=keys[z]&4095u;
+}
+// x, y, vertical velocity, age. dt is constant and positive.
+[numthreads(64,1,1)]
+void StepSparks(uint3 tid:SV_DispatchThreadID)
+{
+    uint t=tid.x;
+    if(t>=_Total[0])return;
+    uint id=_Compact[t];
+    float4 s=_Old[id];
+    s.z-=4.0*_Dt;
+    s.y+=s.z*_Dt;
+    s.w+=_Dt;
+    _Next[id]=s;
+}

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>205　成长与养成系统</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#205">← 本章</a><span>战斗、系统与数值策划</span><a href="../开始阅读.html#205/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>205</b><h1>成长与养成系统</h1></div><p class="ask">先修桥还是先做装备？两条路线都能过关，养成究竟改变了什么？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/系统/工坊.html">打开栈桥工坊 ↗</a><a target="_blank" rel="noopener" href="../05-资源/战斗/镀甲.html">技能台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"205","title":"成长与养成系统","hint":"材料允许随时取回。拖到两胜，依次要求零件、一件、两件装备。看两道材料上限和三段桥的总需求哪一条先卡住。","knobs":[["已赢场数",0,8,1,2,"胜"],["额外制作",0,2,1,1,"件"],["每胜铜钉",2,8,1,6,"枚"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let cash=10+6*a,pins=4+c*a,n1=Math.floor(cash/5),n2=Math.floor(pins/4),need=3+b,able=Math.min(n1,n2)
+txt("三段桥 + "+b+" 件装备　共需 "+need+" 次消费",24,31,20,K,"left",700)
+;[["票",cash,5,n1,T],["钉",pins,4,n2,B]].forEach(([name,total,d,n,col],j)=>{let y=108+j*100
+ txt(total+" "+name,23,y,19,K)
+ for(let i=0;i<17;i++){box(117+i*32,y-20,28,39,i<n?col:L,2);if(i<n)txt(i+1,131+i*32,y,13,W,"center",650)}
+ txt("每次 "+d+"　可付 "+n+" 次，余 "+total%d,118,y+40,15,M)
+})
+line(115+32*need,61,115+32*need,237,R,3)
+tag(able>=need?"足够":"尚缺 "+(need-able)+" 次",110,308,able>=need?T:R)
+let w=Math.max(0,Math.ceil((5*need-10)/6),Math.ceil((4*need-4)/c))
+txt("最早 "+w+" 胜　·　当前最多支持 "+able+" 次材料支出",453,308,18,K,"center",650)
+report("票支持 "+n1,"钉支持 "+n2,"最早 "+w+" 胜")
+});standalone(window.experiment)</script></body></html>

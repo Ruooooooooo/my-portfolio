@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>190　关卡测试与迭代</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#190">← 本章</a><span>地编、环境艺术与关卡设计</span><a href="../开始阅读.html#190/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>190</b><h1>关卡测试与迭代</h1></div><p class="ask">北岸渡口又红又热，最后还都能过。到底要改渡口、改提示，还是保留这次停顿？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/地编/回看.html">打开《渡口回看》 ↗</a><a target="_blank" rel="noopener" href="../05-资源/地编/送灯罩.html">再玩一次送灯罩 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"190","title":"关卡测试与迭代","hint":"第 1 局北渡口的七个输入间隔。先把封顶从零改为五，再假设第三十七秒的求助提前发生。比较计时与无效输入数。","knobs":[["单段上限 0为不截",0,30,1,0,"秒"],["长间隔",1,40,1,27,"秒"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let spans=[1,1,1,b,1,1,1],events=['靠岸','返回','按错','按错','求助','撤回','撤回'],sum=0
+txt('北渡口　·　按时间先后分段',28,32,20,K,'left',650)
+for(let j=0;j<7;j++){
+ let raw=spans[j],d=a?Math.min(a,raw):raw,y=71+j*35
+ sum+=d
+ txt(events[j],30,y,15,K)
+ box(99,y-10,raw*12,20,'#e5b4a5')
+ box(99,y-10,d*12,20,T)
+ txt(d+(d===raw?' 秒':' / '+raw+' 秒'),110+raw*12,y,15,j===3?R:M)
+}
+txt('累计 '+sum+' 秒',28,329,18,K,'left',650)
+txt('原始 '+(6+b)+' 秒',226,329,18,M)
+txt('无效输入仍为 2 次',462,329,18,R)
+report('计入 '+sum+' s','剔除 '+(6+b-sum)+' s','每段单独处理')
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>103　油画与笔触</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#103">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#103/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>103</b><h1>油画与笔触</h1></div><p class="ask">让画笔顺着船舷走，为什么笔一碰到细杆就掉头，到了天空又开始乱转？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/风格/沿光.html">沿光画台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"103","title":"油画与笔触","hint":"两组梯度的箭头相反时，直接相加可能为零。再看右边由平方乘积决定的笔路。两组互相垂直且一样强时，检查是否还存在唯一方向。","knobs":[["第二组角度",0,180,1,180,"度"],["第二组强度比例",0,2,0.01,1,""],["整体强度",0,1,0.01,0.84,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+panel(15,16,328,323,'直接平均箭头');panel(358,16,347,323,'先累计方向变化能量')
+let u=Math.cos(rad(a)),v=Math.sin(rad(a)),xx=.5*c*c*(1+b*b*u*u),xy=.5*c*c*b*b*u*v,yy=.5*c*c*b*b*v*v
+let d=len(xx-yy,2*xy),tr=xx+yy,angle=.5*Math.atan2(2*xy,xx-yy),k=d/(tr+1e-8)
+circle(175,177,103,null,L);arr(175,170,175+53*c,170,B,4);arr(175,183,175+53*c*b*u,183-53*c*b*v,R,4)
+let sx=.5*c*(1+b*u),sy=.5*c*b*v;arr(175,177,175+94*sx,177-94*sy,T,4)
+circle(175,177,3,K);txt('平均长度  '+fmt(len(sx,sy),3),176,306,17,K,'center')
+let q=(tr+d)/2,r=(tr-d)/2
+oval(531,178,5+74*Math.sqrt(q),5+74*Math.sqrt(Math.max(0,r)),'#d5e6e2',T,2,-angle)
+if(k>.035&&tr>.0002){let dx=-Math.sin(angle)*96,dy=-Math.cos(angle)*96;line(531-dx,178-dy,531+dx,178+dy,R,5);txt('橙线沿着变化小的方向',531,61,15,R,'center')}else txt('等待底方向',531,174,17,R,'center')
+txt('强弱之差  '+fmt(d,3),531,306,17,K,'center')
+report('特征值 '+fmt(q,3)+' / '+fmt(r,3),'方向一致性 '+fmt(k,3),'总量 '+fmt(tr,3))
+});standalone(window.experiment)</script></body></html>

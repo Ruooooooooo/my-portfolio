@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>198　程序化玩法</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#198">← 本章</a><span>游戏设计与技术策划</span><a href="../开始阅读.html#198/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>198</b><h1>程序化玩法</h1></div><p class="ask">地图上明明有条路，为什么拿起契纸后就再也送不到？随机生成一百趟，全能过关又为何可能很糟？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/玩法/汛夜.html">打开《汛夜送契》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"198","title":"程序化玩法","hint":"第三段候选零耗 26，候选一耗 22。先减小余量，再增加干粮。小图只比较这两份已知候选，若都失败，还会继续试。","knobs":[["每段干粮",18,34,1,26,""],["要求余量",0,6,1,2,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let lim=a-b,ans=lim>=26?0:lim>=22?1:2
+txt('种子 26　·　第三段　·　候选顺序固定',29,31,20,K,'left',650)
+let x=118+lim*15
+line(x,69,x,262,R,2.7,[5,4])
+txt('验收线 '+lim,x,58,15,R,'center')
+for(let j=0;j<2;j++){
+ let d=[26,22][j],y=119+87*j
+ txt('候选 '+j,29,y,18,K)
+ box(118,y-14,510,28,L,3);box(118,y-14,d*15,28,ans===j?T:ans<j?M:R,3)
+ txt(d+' 份',133,y,16,W)
+ txt(ans===j?'入选':ans<j?'不再试':'拒绝',667,y,15,K,'center')
+}
+tag(['第一份已满足','跳过第一份，选第二份','两份都拒绝，继续找'][ans],354,309,ans===2?R:T,17)
+report('允许最多消耗 '+lim,ans===2?'还要看后续候选':'入选编号 '+ans)
+});standalone(window.experiment)</script></body></html>

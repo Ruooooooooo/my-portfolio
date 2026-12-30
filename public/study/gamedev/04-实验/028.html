@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>028　Python 与自动化</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#028">← 本章</a><span>计算机科学与游戏引擎</span><a href="../开始阅读.html#028/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>028</b><h1>Python 与自动化</h1></div><p class="ask">同一批网点图，有三张占的像素比约定多。美术只交给你一个文件夹，怎么把问题说清楚，又不改坏原图？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"028","title":"Python 与自动化","hint":"先将两端数量各设成 12，算出中间值数量。再只改过渡透明度，观察哪些计数保持不变、平均值怎样改变。","knobs":[["透明格",0,24,1,12,"个"],["实心格",0,24,1,12,"个"],["过渡透明度 A",1,254,1,128,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(16,15,335,330,'01　把 A 覆盖在棋盘上');panel(363,15,341,330,'02　按数值计数')
+let mid=48-a-b,mean=(255*b+c*mid)/48
+for(let i=0;i<48;i++){let x=41+i%8*36,y=74+Math.floor(i/8)*36,t=i<a?0:i<a+mid?c:255;for(let m=0;m<4;m++)box(x+m%2*17,y+Math.floor(m/2)*17,17,17,mix(m===1||m===2?L:W,T,t/255))}
+txt('8 × 6 ＝ 48 个像素',183,316,17,M,'center');line(392,245,678,245,M,1.5)
+let xs=[408,535,662],vals=[a,mid,b];xs.forEach((x,i)=>{let h=vals[i]*3.1;box(x-15,245-h,30,h,[M,Y,T][i],2);txt(vals[i],x,229-h,19,K,'center',700);txt(['A = 0','A = '+c,'A = 255'][i],x,265,16,M,'center')})
+txt('平均 A　'+fmt(mean,1),535,313,19,K,'center',650)
+report('透明 '+a,'过渡 '+mid,'实心 '+b,'平均 '+fmt(mean,1))
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>002　素描与透视</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#002">← 本章</a><span>美术基础与视觉艺术</span><a href="../开始阅读.html#002/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>002</b><h1>素描与透视</h1></div><p class="ask">木桩明明是等间距复制的，画到远处为什么像被越摆越开？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"002","title":"素描与透视","hint":"这台相机始终水平，示意窗焦距用图内单位。让眼高等于柱高，看所有柱顶的共同位置。再只改焦距，注意交点比例。","knobs":[["眼高",0.6,2.4,0.1,1.6,"m"],["柱高",1,3,0.1,2,"m"],["图内焦距",160,260,5,220,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+const cx=360,hz=153,proj=(x,y,z)=>[cx+c*x/z,hz+c*(a-y)/z];
+bg('#e1eae5');box(0,hz,720,360-hz,'#84aaa6');
+for(let z=32;z>=4;z-=2){
+ let f=(x,y,w)=>proj(x,y,w);
+ poly([f(-2,0,z),f(2,0,z),f(2,0,z+2),f(-2,0,z+2)],z%4===0?'#e3bb82':'#f7d49b',M,1);
+ for(let side of [-2,2]){
+ let p=f(side,0,z),e=f(side,b,z),w=0.13*c/z;
+ line(...p,...e,K,Math.max(1,w));circle(...e,Math.max(1,w*.61),R);
+ if((z===4||z===8)&&side<0)txt(z+'m',p[0]-11,p[1]+14,15,K,'right',700)
+ }
+}
+for(let side of [-2,2]){line(...proj(side,0,3),cx,hz,K,1.5,[4,5]);line(...proj(side,b,3),cx,hz,R,1.8,[4,5])}
+line(16,hz,704,hz,T,1.5,[5,4]);circle(cx,hz,5,Y,K,1.5);tag('视平线',62,hz,T,15);txt('底脚间隔随深度缩小',24,25,18,K,'left',700);txt('正中　/　平视',696,25,16,M,'right');
+let s=[4,6,8,10].map(z=>fmt(c*a*(1/z-1/(z+2)),1));panel(28,292,664,53,'');txt('相邻底脚纵距',49,319,17,M);s.forEach((v,i)=>txt(v,260+i*115,319,20,i?K:R,'center',700));report('近柱投影高 '+fmt(c*b/4,1),'视平线在柱高的 '+fmt(100*a/b,1)+'% 处',a>b?'交点高于柱顶':a===b?'柱顶齐线':'从脚往上量')
+});standalone(window.experiment)</script></body></html>

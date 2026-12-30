@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>165　离线模拟与实时转换</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#165">← 本章</a><span>游戏特效设计与实现</span><a href="../开始阅读.html#165/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>165</b><h1>离线模拟与实时转换</h1></div><p class="ask">一段已经模拟好的披风和一炉烟，怎样带进实时镜头，又知道究竟损失了什么？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/特效/缓存.html">披风与烟的缓存检查台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"165","title":"离线模拟与实时转换","hint":"把跨度固定在两米，先试零点。为什么它落在两个格子之间？提高位数，观察误差上界与当前点的实际误差。","knobs":[["位置",-1,1,0.001,0.201,"米"],["每轴位数",4,16,1,8,"位"],["中心上移",0,0.8,0.05,0,"米"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(18,15,684,144,'一条坐标轴　·　固定跨度 2 m');panel(18,173,684,169,'放大到最近编码的左右两格',D,P)
+let m=2**b-1,lo=c-1,hi=c+1,u=sat((a-lo)/2),k=Math.round(u*m),z=lo+2*k/m,step=2/m
+let to=p=>54+612*(p+1)/2.8
+line(54,96,666,96,L,4)
+line(to(lo),96,to(hi),96,T,6)
+if(m<300)for(let j=0;j<=m;j++){let x=to(lo+j*step);line(x,87,x,105,T,1)}
+circle(to(z),96,7,K);arr(to(a),58,to(a),88,R,3,8)
+txt('输入 '+fmt(a,3)+' m',51,132,16,R);txt('解码 '+fmt(z,6)+' m',666,132,16,K,'right')
+let x=f=>360+f*116
+for(let j=-2;j<=2;j++){
+ if(k+j<0||k+j>m)continue
+ line(x(j),223,x(j),265,'#73abaf',2);txt(k+j,x(j),283,15,P,'center')
+}
+let e=(a-z)/step;circle(x(0),249,7,Y);if(Math.abs(e)<2.5)arr(x(e),212,x(e),243,'#ff985b',3,8)
+else txt('输入已离开编码范围',455,221,16,Y)
+txt('本点误差 '+fmt(Math.abs(z-a)*1000,5)+' mm',47,317,16,P)
+txt('范围内最多 '+fmt(step*500,5)+' mm',674,317,16,Y,'right')
+report('码值 '+k+' / '+m,a<lo||a>hi?'超出包围盒，误差上界不再适用':'范围内四舍五入','相邻台阶 '+fmt(step*1000,6)+' mm')
+});standalone(window.experiment)</script></body></html>

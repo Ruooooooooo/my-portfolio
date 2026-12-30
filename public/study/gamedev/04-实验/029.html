@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>029　游戏引擎架构</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#029">← 本章</a><span>计算机科学与游戏引擎</span><a href="../开始阅读.html#029/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>029</b><h1>游戏引擎架构</h1></div><p class="ask">第一次走进码头，渡船准时开灯。关掉码头再开一次，倒计时为什么接着上次走，有时又完全重置？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"029","title":"游戏引擎架构","hint":"读左侧每帧开始前留下的余量，再数这一行绿色的固定步。把第三帧改成 32 毫秒，看余量能否刚好消失。","knobs":[["第三帧",1,60,1,34,"毫秒"],["固定步长",10,30,1,20,"毫秒"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,690,330,'可变画面间隔　/　固定模拟步')
+let rest=0,steps=0,scale=4.5
+txt('画面',40,72,16,M);txt('余量 + 新时间',128,72,16,M);txt('本帧可处理的模拟时间',286,72,16,M);txt('余量',651,72,16,M,'center')
+;[12,16,a].forEach((t,i)=>{let y=112+i*60,n=Math.floor((t+rest)/b);txt('第 '+(i+1)+' 帧',40,y,18,K);txt(rest+' + '+t,136,y,19,K);box(280,y-15,(rest+t)*scale,30,Y,4);for(let j=0;j<n;j++){box(280+j*b*scale,y-15,b*scale-2,30,T,3);txt(b,280+(j+.5)*b*scale,y,16,W,'center')};steps+=n;rest=rest+t-n*b;txt(rest,651,y,20,R,'center',700)})
+line(36,265,682,265,L,2);txt((28+a)+' ms   ＝   '+steps+' 步 × '+b+' ms    +    '+rest+' ms',360,302,21,K,'center',650)
+report('共 '+steps+' 步','模拟 '+steps*b+' 毫秒','余 '+rest+' 毫秒')
+});standalone(window.experiment)</script></body></html>

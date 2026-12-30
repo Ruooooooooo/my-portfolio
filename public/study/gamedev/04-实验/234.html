@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>234　策划工具研发</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#234">← 本章</a><span>技术策划与玩法工程</span><a href="../开始阅读.html#234/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>234</b><h1>策划工具研发</h1></div><p class="ask">门已经开了，技能也放了，钟封怎么一点没掉？怎样做一个策划自己就能追到读错那一拍的编辑器？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/技术策划/鸣钟台.html">鸣钟台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"234","title":"策划工具研发","hint":"只看第一次起招到第二次受理。门一直开且光不灭，第 5 拍已起招。先把新请求放在第 7 拍，比较忙和冷却两个拦截理由。","knobs":[["蓄力",1,6,1,2,"拍"],["冷却",1,6,1,3,"拍"],["第二次请求",6,12,1,7,"拍"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();const end=5+a,ready=5+b,start=Math.max(end,ready),x=i=>133+(i-5)*72,ok=c>=start
+txt('同一拍内，旧招先结算，再受理新招',25,32,21,K,'left',700)
+for(let i=5;i<=12;i++){txt(i+' 拍',x(i),76,15,i===c?R:M,'center',600);line(x(i),93,x(i),242,L,1)}
+for(let [i,t,title,col] of [[0,end,'正在蓄力',B],[1,ready,'冷却计时',T]]){
+ let y=118+i*56;txt(title,22,y,17,K);box(x(5),y-14,x(t)-x(5),28,col,5);txt((t-5)+' 拍',x(5)+(x(t)-x(5))/2,y,15,W,'center');circle(x(t),y,5,P,col,3)
+}
+line(x(c),93,x(c),251,R,2,[3,4]);circle(x(c),232,7,R);txt('再按',x(c),264,16,R,'center',600);txt('可接',18,232,17,K)
+line(x(start),232,x(12)+20,232,T,4);circle(x(start),232,6,T)
+box(18,287,685,55,D,8)
+txt('最早第 '+start+' 拍',40,315,19,P);txt(ok?'这次受理':c<end?'拒收，上次还没结束':'拒收，还差 '+(ready-c)+' 拍冷却',675,315,18,ok?'#92e7cc':Y,'right')
+report('第 '+end+' 拍先震钟，冷却到第 '+ready+' 拍。'+(c===end?'你选在结算同拍请求。':'')+'最早再次受理取两个结束拍较晚的那一个。')
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>056　PBR 工程实现</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#056">← 本章</a><span>材质艺术与物理渲染</span><a href="../开始阅读.html#056/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>056</b><h1>PBR 工程实现</h1></div><p class="ask">贴图和 GGX 都接对了，铜环下半截为什么发黑？能不能把金属度降一点救回来？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"056","title":"PBR 工程实现","hint":"左边把同一基础色在两种材料响应间分配，暂按正入射。右边把材料单独换成 F=1，在白炉中只改变 r。两项测试各控制了什么？","knobs":[["金属度 m",0,1,0.01,1,""],["感知粗糙度 r",0.2,1,0.01,0.8,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P);let C=[.871,.503,.178],f=C.map(v=>lerp(.04,v,a)),dif=C.map((v,j)=>(1-a)*v*(1-f[j]));
+panel(17,17,340,322,"门环  ·  正入射分配");panel(369,17,334,322,"白炉  ·  单次镜面保留量");
+for(let j=0;j<2;j++){let arr0=j?dif:f,yy=72+124*j;txt(j?"漫反射分配色":"F₀",37,yy,17,K);arr0.forEach((v,k)=>{bar(40,yy+21+24*k,213,12,v,[R,T,B][k]);txt(fmt(v,3),328,yy+27+k*24,15,M,"right")})}
+let integral=r=>{let a2=r**4,z=0,n=4096;for(let j=0;j<n;j++){let u=(j+.5)/n,h=(1+u)/2;z+=a2*u/((1-h+h*a2)**2*(u+Math.sqrt(a2+(1-a2)*u*u))*n)}return z};
+let en=integral(b);
+grid(395,77,277,163,40);axis(395,240,280,168);plot(395,77,277,163,t=>integral(.2+.8*t),K,3,42);
+circle(395+277*(b-.2)/.8,240-en*163,6,R,W);txt("r = 0.2",393,260,14,M);txt("1.0",672,260,14,M,"right");txt(fmt(en*100,1)+"% 留下",393,301,19,T);txt(fmt((1-en)*100,1)+"% 缺额",681,301,18,R,"right");report("白炉固定 F=1，V=N","α = r² = "+fmt(b*b,4),"左图显示线性通道值");
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,33 @@
+#pragma kernel Propagate
+
+Texture2D<float4> _Read;
+RWTexture2D<float4> _Next;
+float4 _Params; // width, squared Courant number, time step, reset
+float4 _Drop;   // centre in metres (XZ), Gaussian radius, injected height increment
+
+[numthreads(8,8,1)]
+void Propagate(uint3 tid:SV_DispatchThreadID)
+{
+    int n=(int)_Params.x;
+    int2 p=int2(tid.xy);
+    if(p.x>=n||p.y>=n)return;
+    int edge=min(min(p.x,p.y),min(n-1-p.x,n-1-p.y));
+    if(edge<1||_Params.w>.5)
+    {
+        _Next[p]=float4(0,0,0,1);
+        return;
+    }
+    float2 world=(float2(p)+.5)*(24./_Params.x)-12.;
+    float4 old=_Read.Load(int3(p,0));
+    float lap=_Read.Load(int3(p+int2(1,0),0)).r+_Read.Load(int3(p-int2(1,0),0)).r
+             +_Read.Load(int3(p+int2(0,1),0)).r+_Read.Load(int3(p-int2(0,1),0)).r-4.*old.r;
+    float2 q=(world-_Drop.xy)/max(.07,_Drop.z);
+    float r2=.5*dot(q,q);
+    float force=_Drop.w*(1.-r2)*exp(-r2);
+    float ramp=saturate(1.-edge/14.);
+    float keep=exp(-_Params.z*(.57+13.*ramp*ramp));
+    float next=old.r+(old.r-old.g)*keep+_Params.y*lap+force;
+    float source=saturate(13.*abs(force)+smoothstep(.036,.173,abs(lap)));
+    float foam=max(old.b*exp(-1.12*_Params.z),source);
+    _Next[p]=float4(next,old.r,foam,1.);
+}

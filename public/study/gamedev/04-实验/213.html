@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>213　关卡策划</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#213">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#213/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>213</b><h1>关卡策划</h1></div><p class="ask">一张能在 63 步内通关的白盒，为什么要被关卡评审退回来？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/影井.html">《影井》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"213","title":"关卡策划","hint":"先切换守板再换修法。左下门可以变，最重要的是站在侧室里能否重新打开它。图只抽取三个位置和连通关系。","knobs":[["守板　0 为 B　1 为 D",0,1,1,1,""],["摆法　0 原　1 回板　2 边道",0,2,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let alive=!a||b>0
+panel(18,20,420,318,'侧室简图　·　上北下南')
+let cell=(x,y,s,k)=>{box(x,y,90,51,k,6);txt(s,x+45,y+26,16,W,'center',600)}
+line(125,194,314,194,M,6);line(314,194,314,89,M,6);line(125,194,125,285,M,6)
+if(b===2)line(314,194,314,283,T,6)
+cell(80,169,'你在 D',K);cell(269,169,b===1?'可守 B':'侧室',b===1?B:K);cell(269,64,'珍珠',T);cell(80,265,'走廊',M)
+if(b===2)cell(269,265,'边道',T)
+tag(a?'d 开':'d 关',314,141,a?T:R,14);tag(a?'b 关':'b 开',125,241,a?R:T,14)
+panel(452,20,249,318,'能离开吗')
+txt(alive?'有路可走':'无路回家',473,93,25,alive?T:R,'left',700)
+;[a?'已关闭身后 b':'现在可走 b',a?'能进入珍珠间':'必须换到 D 才能取珠',b===1?'回板能重新开 b':b===2?'边道一直开放':'侧室内没有回板',b?'取珠后仍有退路':'换到 D 后会被困住'].forEach((s,i)=>txt(s,473,156+i*39,16,K))
+report('当前守 '+(a?'D':'B'),alive?'能离开':'已被困',b?'可带珠离开':'不能带珠离开')
+});standalone(window.experiment)</script></body></html>

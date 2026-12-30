@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>110　时域渲染</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#110">← 本章</a><span>高级渲染管线与图形学研究</span><a href="../开始阅读.html#110/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>110</b><h1>时域渲染</h1></div><p class="ask">只画四分之一的点，能靠前几帧把渡船补回来吗？木桩后刚露出的帆又该怎么办？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/管线/四相.html">四相实验 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"110","title":"时域渲染","hint":"前四个位置各只看一眼。先冻结图案，再让它每帧向右走一点，对照四个时刻拼出的格子与最后一帧真实图案。","knobs":[["参与帧数",1,4,1,4,"帧"],["每帧向右移动",0,0.8,0.05,0,"格"],["边的起始横坐标",-0.5,2.5,0.05,0.9,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let seq=[[0,0],[1,1],[1,0],[0,1]],truth=(x,y,n)=>x+.5<c+b*n+.23*(y-.5)?Y:'#143846',bad=0
+for(let j=0;j<2;j++){
+ let x=75+j*340;txt(j?'当前时刻的四个值':'原位置保留的实测值',x+108,37,18,K,'center',650)
+ for(let k=0;k<4;k++){let [u,v]=seq[k],m=k<a?truth(u,v,k):L,ref=truth(u,v,a-1),col=j?ref:m
+ if(!j&&m!==L&&m!==ref)bad++
+ box(x+110*u,75+110*v,106,106,col,5)
+ txt(j?'现在':k<a?'第 '+(k+1)+' 帧':'未知',x+110*u+53,128+110*v,16,col==='#143846'?P:K,'center',600)
+ }
+}
+arr(318,184,391,184,M,2);txt('不同的已知格 '+bad+' 个',360,329,17,bad?R:T,'center',650)
+report('已知 '+a+' / 4','没有重投影','只对照最后一帧')
+});standalone(window.experiment)</script></body></html>

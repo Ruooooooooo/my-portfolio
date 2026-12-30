@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>105　风格化渲染稳定性</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#105">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#105/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>105</b><h1>风格化渲染稳定性</h1></div><p class="ask">小船过桥，帆上的排线像在逆风跑，栏杆后还跟着一条残影。先修哪一个？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/风格/随船.html">随船 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"105","title":"风格化渲染稳定性","hint":"把周期调到一个像素，移动相位。再改为 1.2 像素，看一组很宽的条纹为何从细线里冒出来。下方每格代表一个输出像素。","knobs":[["周期",0.65,5,0.05,1.2,"像素"],["平移相位",0,1,0.01,0.15,"周期"],["每格墨量",0.05,0.95,0.01,0.43,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+let F=x=>Math.floor(x)*c+Math.min(c,frac(x)),N=64,w=640/N,tot=0,avg=0
+txt('中心采样',37,28,17,R);txt('面积平均',37,144,17,T)
+for(let i=0;i<N;i++){
+let u=i/a+b,v=(i+1)/a+b,t=(u+v)/2,ink=frac(t)<c?1:0,q=(F(v)-F(u))*a
+tot+=ink;avg+=q
+box(38+w*i,48,w+.14,64,mix('#fffaf0',K,ink));box(38+w*i,164,w+.14,64,mix('#fffaf0',K,q))
+}
+txt('近看 8 像素',37,265,16,M)
+for(let i=0;i<640;i++)box(38+i,286,1.16,37,frac((i+.5)/80/a+b)<c?K:W)
+for(let k=0;k<=8;k++)line(38+k*80,279,38+k*80,332,R,1.5)
+report('中心平均 '+fmt(tot/N,3),'面积平均 '+fmt(avg/N,3),'整周期目标 '+fmt(c,3))
+});standalone(window.experiment)</script></body></html>

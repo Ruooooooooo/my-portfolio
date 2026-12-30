@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>043　纹理采样</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#043">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#043/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>043</b><h1>纹理采样</h1></div><p class="ask">斜看码头花砖，远处为什么会冒出原图没有的波纹？手动把 UV 折回一格后，砖缝又为什么偶尔糊成灰线？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/函数/一枚像素.html">拖动一张只有四个纹素的图 ↗</a><a target="_blank" rel="noopener" href="../05-资源/刻版/对版.html">看看《青鳞》的实测差图 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"043","title":"纹理采样","hint":"四个小色块的数值是已知的。移动白色取样点，先算左右权重，再看上下混合。切换到最近点，找出画面突变的位置。","knobs":[["U",0.25,0.75,0.025,0.375,""],["V",0.25,0.75,0.025,0.625,""],["最近点",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,342,330,'纹素中心与取样位置');panel(368,15,336,330,'按线性数值混合',D,W)
+let u=2*a-.5,v=2*b-.5,up=.2+.4*u,low=u,val=c?(v>=.5?(u>=.5?.6:.2):(u>=.5?1:0)):lerp(low,up,v)
+for(let [x,y,z] of [[99,99,.2],[271,99,.6],[99,270,0],[271,270,1]]){box(x-36,y-30,72,60,mix('#000000',W,z),6,M);txt(fmt(z,1),x,y,18,z>.5?K:W,'center',650)}
+let x=99+172*u,y=270-171*v;line(x,65,x,306,R,2,[5,4]);line(46,y,328,y,R,2,[5,4]);circle(x,y,8,W,R,3)
+txt('上排 '+fmt(up,4),401,89,18,L);txt('下排 '+fmt(low,4),401,135,18,L);txt(c?'最近点，平分取右上':'上排权重 '+fmt(v,3),401,185,18,Y)
+box(401,228,93,75,mix('#000000',W,val),6,L);txt(fmt(val,4),594,268,25,W,'center',700)
+report('横向比例 '+fmt(u,3),'纵向比例 '+fmt(v,3),c?'最近点':'双线性','结果 '+fmt(val,4))
+});standalone(window.experiment)</script></body></html>

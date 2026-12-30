@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>258　非线性叙事</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#258">← 本章</a><span>叙事设计与互动叙事</span><a href="../开始阅读.html#258/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>258</b><h1>非线性叙事</h1></div><p class="ask">两条路都拍到了同一张合影，为什么还要存两份进度？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/叙事/分路纸.html">分路纸 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"258","title":"非线性叙事","hint":"先看两条路径怎么汇合。保留东门证词，再换成“取件联和手套”。仅仅顺序不同，值不值得多存一件事？","knobs":[["保留证词",0,1,1,0,""],["素材 0 招工牌与合影 1 取件联与手套",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#f7f2e7')
+const apart=a&&!b
+const num1=b?2:1,num2=b?8:4
+let u=b?'取件联':'招工牌',v=b?'旧手套':'问合影'
+let note=(x,y,t,n,f)=>{box(x-57,y-27,114,54,'#fffdf5',0,f,1.5);txt(t,x,y-7,17,f,'center',650);txt(n,x,y+13,14,K,'center')}
+txt('第一步',154,41,17,M,'center')
+txt('第二步',342,41,17,M,'center')
+txt('记住的事实',565,41,17,M,'center')
+for(let j=0;j<2;j++){
+ let y=106+j*112,Y1=apart?y:162,col=j?T:R,num=num1+num2+(apart&&!j?32:0)
+ txt(j?'B':'A',40,y,23,col,'center',700)
+ arr(65,y,95,y,col,2.5)
+ arr(213,y,284,y,col,2.5)
+ note(154,y,j?v:u,j?num2:num1,col)
+ note(342,y,j?u:v,j?num1:num2,col)
+ curve(401,y,452,y,448,Y1,501,Y1,col,2.8)
+ if(apart||j){
+   box(502,Y1-28,126,56,apart?col:K)
+   txt(num,565,Y1,26,P,'center',700)
+ }
+}
+line(27,272,693,272,'#bfb39e',1)
+txt(b?'交换顺序都得到 10。手套照与收机等后文可以共用。':a?'37 与 5　相差 32。只有 A 听过母亲亲口说起东门。':'两边都存成 5。重开相册时，已分不出谁听过那句话。',32,308,18,K,'left',600)
+report(apart?'保留两个状态':'两条路汇合',b?'当前规则允许':a?'证词仍在':'少存了一项')
+});standalone(window.experiment)</script></body></html>

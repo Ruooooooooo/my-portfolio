@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>253　创作规则</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#253">← 本章</a><span>UGC 与创作工具设计</span><a href="../开始阅读.html#253/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>253</b><h1>创作规则</h1></div><p class="ask">猫第一次跳上船，灯已经亮了，为什么非要再跳一次才肯放烟花？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/纸戏/接线本.html">接线本 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"253","title":"创作规则","hint":"先只看第一趟。把第三条线从“灯已亮”改成“有票”，左边读到的内容有没有变？再让船停偏。","knobs":[["第三条线 0 查灯 1 查票",0,1,1,0,""],["第几趟抵达",1,2,1,1,"趟"],["船的支点 X",610,900,1,826,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+const pos=(806-c)/.88,hit=pos>=-123&&pos<=133
+let lamp=hit&&b===2,bloom=hit&&a===1&&b===2,ok2=hit&&!lamp,ok3=hit&&!bloom&&(a||lamp)
+const field='#f8f3df',sand='#d4c6a5',dark='#1b3a4d'
+bg(field)
+;[['检查前',32],['这一趟的两条线',202],['提交后',563]].forEach(([s,x])=>txt(s,x,29,18,K,'left',660))
+line(30,50,690,50,sand,1.4)
+for(let i=0;i<2;i++){
+ let x=38+525*i,active=i?hit:lamp,open=i?bloom||ok3:bloom
+ txt('票在手',x,78,17,T,'left',650)
+ poly([x+29,182,x+41,108,x+68,108,x+80,182],P,K,2)
+ poly([x+35,147,x+73,135,x+77,154,x+32,163],R)
+ box(x+34,104,42,22,active?Y:dark,0,K,2);poly([x+28,104,x+54,86,x+82,104],R,K,1.5)
+ if(active){circle(x+55,114,6,W);for(let v of [-1,1])line(x+56+26*v,113,x+56+41*v,113,R,2)}
+ if(open)for(let j=0;j<13;j++){let z=j*6.28/13;line(x+90+14*Math.cos(z),84+14*Math.sin(z),x+90+23*Math.cos(z),84+23*Math.sin(z),j%2?R:T,2)}
+ txt((active?'灯亮':'灯暗')+' · '+(open?'有花':'无花'),x+54,211,16,K,'center')
+}
+for(let i=0;i<2;i++){
+ let y=100+i*82,yes=i?ok3:ok2,used=i?bloom:lamp,col=yes?T:used?M:R
+ arr(176,y,535,y,col,2)
+ box(207,y-25,133,50,field,0,col,1.5)
+ txt(!i?'02　有票':a?'03　有票':'03　灯已亮',273,y,16,col,'center',660)
+ box(377,y-25,136,50,field,0,col,1.5)
+ txt(used?'已经用完':!hit?'没接住':yes?i?'放烟花':'点灯':'条件未到',445,y,16,col,'center',650)
+}
+line(30,238,690,238,sand,1.4)
+let sx=v=>48+(v-490)*.81
+box(sx(c-123*.88),302,256*.88*.81,16,dark);line(sx(806),270,sx(806),315,hit?T:R,2)
+circle(sx(806),289,7,hit?T:R)
+txt('船顶',sx(c),337,14,K,'center')
+txt('猫脚',sx(806),257,14,K,'center')
+txt('船上 X  '+fmt(pos,1),524,281,16,M)
+txt(hit?'在甲板内':'落在船外',524,312,18,hit?T:R,'left',670)
+report('手上一直有票',hit?'脚底竖向误差 4.0':'先确认横向位置',bloom||ok3?'看见烟花':'没放花')
+});standalone(window.experiment)</script></body></html>

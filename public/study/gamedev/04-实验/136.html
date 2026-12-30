@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>136　资产标准化</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#136">← 本章</a><span>三维资产、计算几何与工具开发</span><a href="../开始阅读.html#136/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>136</b><h1>资产标准化</h1></div><p class="ask">七百个三角形还得让人认出是售票亭，红日、金边和两条浪纹怎么办？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/三维/验贴.html">验贴工具 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"136","title":"资产标准化","hint":"把金线宽固定在 5 毫米。先只改贴图边长，观察右下的屏幕宽度。再保持源图不变，拉近机位，哪一次才让金线在屏幕上跨过一整格？","knobs":[["贴图边长指数",7,11,1,9,"次方"],["屏幕直径",24,300,4,48,"px"],["线宽",1,30,1,5,"mm"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let s=2**a,k=s*.875/.744,t=c/1000*k,d=b*c/744
+txt('01　贴图　'+s+' × '+s,30,29,19,K,'left',700);txt('02　成像　'+b+' px',383,29,19,K,'left',700)
+function badge(x,y,r,w){circle(x,y,r,'#f8ecce');circle(x,y,r-w/2,null,'#bd7425',w);circle(x,y-.24*r,.31*r,R);for(let n=0;n<2;n++)seg(Array.from({length:6},(_,i)=>[x+(.23*i-.575)*r,y+(.105+n*.21+.08*(i%2))*r]),T,.06*r)}
+box(78,57,220,220,D);badge(188,167,96.25,220/s*t)
+box(385,57,301,220,D);badge(535,167,b*.34,.68*d)
+txt('约 '+fmt(k,0)+' 纹素 / 米',188,297,16,M,'center');txt('源图线宽　'+fmt(t)+' 格',188,328,18,T,'center',700)
+txt('成像大小按统一比例缩绘',535,297,15,M,'center');txt('屏幕线宽　'+fmt(d,3)+' px',535,328,18,d<1?R:T,'center',700)
+report('源图直径 '+s*.875+' 格','3 张 RGBA8 含 mip 约 '+fmt(16*s*s/1048576,2)+' MiB','一像素所需线宽 '+fmt(744/b,1)+' mm')
+});standalone(window.experiment)</script></body></html>

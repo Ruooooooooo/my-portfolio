@@ -1,0 +1,40 @@
+// One uint4 (16 bytes) per light: power in [0,1023], enabled, row, ID.
+#pragma kernel ClearBins
+#pragma kernel CountDirect
+#pragma kernel CountTiled
+StructuredBuffer<uint4> _Lamps : register(t0);
+RWStructuredBuffer<uint> _Bins : register(u0);
+uint _Count;
+groupshared uint localBins[8];
+
+[numthreads(8,1,1)]
+void ClearBins(uint3 id : SV_DispatchThreadID)
+{
+    if(id.x<8)_Bins[id.x]=0;
+}
+
+[numthreads(64,1,1)]
+void CountDirect(uint3 id : SV_DispatchThreadID)
+{
+    if(id.x>=_Count)return;
+    uint4 item=_Lamps[id.x];
+    if(item.y!=0) InterlockedAdd(_Bins[min(item.x>>7,7u)],1u);
+}
+
+[numthreads(64,1,1)]
+void CountTiled(uint3 id : SV_DispatchThreadID,uint slot : SV_GroupIndex)
+{
+    if(slot<8)localBins[slot]=0;
+    GroupMemoryBarrierWithGroupSync();
+    if(id.x<_Count)
+    {
+        uint4 item=_Lamps[id.x];
+        if(item.y!=0)InterlockedAdd(localBins[min(item.x>>7,7u)],1u);
+    }
+    GroupMemoryBarrierWithGroupSync();
+    if(slot<8)
+    {
+        uint value=localBins[slot];
+        if(value>0)InterlockedAdd(_Bins[slot],value);
+    }
+}

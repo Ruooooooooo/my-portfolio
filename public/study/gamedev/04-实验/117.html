@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>117　神经渲染</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#117">← 本章</a><span>高级渲染管线与图形学研究</span><a href="../开始阅读.html#117/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>117</b><h1>神经渲染</h1></div><p class="ask">正面像素几乎一模一样，转到侧面浮标却错了半米。模型究竟学到了什么？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/追光/校准浮标.html">校准浮标 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"117","title":"神经渲染","hint":"先让两台相机重合，再把第二台挪到 3 度和 45 度。第二张照片的偏差不变，反推的深度能差多少？","knobs":[["第二相机转角",0,90,1,3,"°"],["第二张的水平误差",-0.04,0.04,0.001,0.01,"m"],["真实深度",-0.5,0.5,0.01,0.36,"m"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();panel(15,15,405,330,"俯视　两条观测约束");panel(435,15,270,330,"固定正面水平位置")
+let s=Math.sin(rad(a)),co=Math.cos(rad(a)),z=a?c+b/s:null,xx=200,yy=t=>188-t*145
+ctx.save();ctx.beginPath();ctx.rect(28,54,382,258);ctx.clip();line(xx,34,xx,335,B,3);let off=145*(c*s+b);line(xx+co*off-s*670,188-s*off-co*670,xx+co*off+s*670,188-s*off+co*670,R,2.5)
+circle(xx,yy(c),8,T);if(a)circle(xx,yy(z),11,null,R,3);ctx.restore()
+txt('蓝线为正面约束，红线为第二台',210,324,15,M,'center')
+for(let [i,v] of ['真值　'+fmt(c,3),'估计　'+(a?fmt(z,3):'无法单独确定'),'误差　'+(a?fmt(Math.abs(z-c),3):'深度不受约束')].entries())txt(v,455,88+i*52,18,i===2?R:K,'left',600,225)
+tag(a?'放大约 '+fmt(1/s,1)+' 倍':'观测方向相同',569,272,a>10?T:R,17)
+report('绿点为真实位置，红圈为估计','偏差除以 sin θ',a&&Math.abs(z)>.85?'估计可能在画面外':'水平误差固定在第二次测量')
+});standalone(window.experiment)</script></body></html>

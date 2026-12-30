@@ -1,0 +1,93 @@
+#pragma kernel MoveFlow
+#pragma kernel Relax
+#pragma kernel SubtractGradient
+#pragma kernel MoveSmoke
+
+// q = [right face U, top face V, centre scalar, centre pressure * dt/(rho*h)].
+StructuredBuffer<float4> _Read : register(t0);
+RWStructuredBuffer<float4> _Write : register(u0);
+cbuffer FlowSettings : register(b0)
+{
+    uint _W, _H;
+    float _HCell, _Dt;
+    float _TimeNow, _Power, _Loss, _Inject;
+};
+int Index(int2 p) { return p.y*int(_W)+p.x; }
+float LoadPart(int2 p,uint k)
+{
+    if(any(p<0))return 0;
+    return _Read[Index(min(p,int2(_W,_H)-1))][k];
+}
+float Bilinear(float2 p,uint k)
+{
+    p=clamp(p,float2(k==0?-1:0,k==1?-1:0),float2(_W,_H)-1);
+    int2 a=(int2)floor(p);
+    float2 t=frac(p);
+    return lerp(lerp(LoadPart(a,k),LoadPart(a+int2(1,0),k),t.x),
+                lerp(LoadPart(a+int2(0,1),k),LoadPart(a+int2(1,1),k),t.x),t.y);
+}
+float BackTrace(int2 p,uint k)
+{
+    float2 at=p+float2(k==0?.5:0,k==1?.5:0);
+    float2 velocity=float2(Bilinear(at-float2(.5,0),0),Bilinear(at-float2(0,.5),1));
+    return Bilinear(p-_Dt*velocity/_HCell,k);
+}
+float Source(int2 p)
+{
+    float2 uv=(p+.5)/float2(_W,_H)-float2(.5+.068*sin(_TimeNow*5.3),.095);
+    return exp(-295.0*dot(uv,uv))*_Power*_Inject;
+}
+float AddedSmoke(int2 p)
+{
+    return min(1.0,LoadPart(p,2)+Source(p)*_Dt*13);
+}
+[numthreads(8,8,1)]
+void MoveFlow(uint3 id:SV_DispatchThreadID)
+{
+    if(id.x>=_W||id.y>=_H)return;
+    int2 p=id.xy;
+    float r=Source(p),s=AddedSmoke(p),u=0,v=0;
+    float y=(p.y+.5)/float(_H)-.095;
+    if(id.x+1<_W)
+        u=BackTrace(p,0)+_Dt*(1.35*cos(_TimeNow*6.3)-22*y)*r;
+    if(id.y+1<_H)
+        v=BackTrace(p,1)+_Dt*(.415*(s+AddedSmoke(p+int2(0,1)))*_Inject+6.7*r);
+    _Write[Index(p)]=float4(u,v,s,0);
+}
+[numthreads(8,8,1)]
+void Relax(uint3 id:SV_DispatchThreadID)
+{
+    if(id.x>=_W||id.y>=_H)return;
+    int2 p=id.xy;
+    int i=Index(p);
+    float4 q=_Read[i];
+    float sum=0,n=0;
+    float b=q.x-LoadPart(p-int2(1,0),0)+q.y-LoadPart(p-int2(0,1),1);
+    if(id.x>0)   {sum+=_Read[i-1].w;n+=1;}
+    if(id.x+1<_W){sum+=_Read[i+1].w;n+=1;}
+    if(id.y>0)   {sum+=_Read[i-int(_W)].w;n+=1;}
+    if(id.y+1<_H){sum+=_Read[i+int(_W)].w;n+=1;}
+    q.w=lerp(q.w,(sum-b)/n,2.0/3.0);
+    _Write[i]=q;
+}
+[numthreads(8,8,1)]
+void SubtractGradient(uint3 id:SV_DispatchThreadID)
+{
+    if(id.x>=_W||id.y>=_H)return;
+    int i=Index(int2(id.xy));
+    float4 q=_Read[i];
+    if(id.x+1<_W) q.x-=_Read[i+1].w-q.w;
+    else q.x=0;
+    if(id.y+1<_H) q.y-=_Read[i+int(_W)].w-q.w;
+    else q.y=0;
+    _Write[i]=q;
+}
+[numthreads(8,8,1)]
+void MoveSmoke(uint3 id:SV_DispatchThreadID)
+{
+    if(id.x>=_W||id.y>=_H)return;
+    int2 p=id.xy;
+    float4 q=_Read[Index(p)];
+    q.z=BackTrace(p,2)*exp(-_Dt*_Loss);
+    _Write[Index(p)]=q;
+}

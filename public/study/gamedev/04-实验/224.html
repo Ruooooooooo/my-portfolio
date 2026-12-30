@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>224　演出美术</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#224">← 本章</a><span>游戏演出策划</span><a href="../开始阅读.html#224/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>224</b><h1>演出美术</h1></div><p class="ask">两只喙都碰到了横梁，观众凭什么知道现在可以松手了？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/演出/听灯.html">听灯台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"224","title":"演出美术","hint":"声音、短闪和双喙接触分三轨摆。把声音提前 6 格，短闪推后 6 格，问第一个到最后一个提示相距多久。再检查红鹭若提前松手会怎样。","knobs":[["声音偏移",-12,12,1,-6,"帧"],["短闪偏移",-12,12,1,0,"帧"],["左端放手",1136,1200,1,1200,"帧"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let x=f=>119+(f-1136)*8.49,ua=x(1152+a),ub=x(1152+b),end=x(c)
+txt('横梁有没有人接住',24,27,22,K,'left',700)
+for(let t=1136;t<=1200;t+=8){txt(t,x(t),68,14,M,'center');line(x(t),87,x(t),245,L,1)}
+for(let [q,y] of [['双喙承重',107],['扣合声',166],['火星',222]])txt(q,23,y,16,K,'left',600)
+box(119,95,end-119,24,T);circle(end,107,6,R);box(119,163,544,5,L)
+for(let j=0;j<58;j++){let m=24*Math.exp(-j/11)*(.6+.4*noise(j));line(ua+j,166-m,ua+j,166+m,B,1)}
+line(ua,138,ua,196,B,2);for(let i=0;i<10;i++){let r=i*Math.PI*.2;line(ub,222,ub+Math.cos(r)*18,222+Math.sin(r)*18,R,2)}
+line(x(1152),77,x(1152),248,K,2,[3,3]);circle(ub,222,7,Y)
+box(22,265,676,72,K,8)
+txt('声与闪相隔 '+fmt(Math.abs(a-b)/24,3)+' 秒',41,301,18,W,'left',600)
+txt(c<1152?'锁前已松手':c<1152+Math.max(a,b)?'提示还没出齐':c===1152?'扣住即松':'锁后留 '+(c-1152)+' 格',672,301,18,Y,'right',700)
+report('声音 F'+(1152+a)+'　闪 F'+(1152+b),'从段首到声头 '+(48+a)*2000+' 个采样时刻')
+});standalone(window.experiment)</script></body></html>

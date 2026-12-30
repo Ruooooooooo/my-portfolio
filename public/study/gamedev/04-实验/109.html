@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>109　空间抗锯齿</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#109">← 本章</a><span>高级渲染管线与图形学研究</span><a href="../开始阅读.html#109/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>109</b><h1>空间抗锯齿</h1></div><p class="ask">都是一条斜边，为什么开四倍抗锯齿只救回了其中一面船帆？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/管线/看帆.html">看帆放大镜 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"109","title":"空间抗锯齿","hint":"线切过一个像素。先看四个点中几个被覆盖，再让着色器在方片内判断同一条线。下方开关为 1 时逐样本判断。","knobs":[["边沿横移",-1.4,1.4,0.01,-0.01,"px"],["斜率",-2,2,0.05,0.6,""],["每个样本着色",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let pts=[[.375,.125],[.875,.375],[.125,.625],[.625,.875]],f=(x,y)=>y-.5-(x-.5)*b+a>=0?1:0,r=pts.reduce((u,p)=>u+f(...p),0)/4,v=f(.5,.5)
+txt('一个像素',43,31,18,K,'left',650);box(37,64,232,232,D,0);ctx.save();ctx.beginPath();ctx.rect(37,64,232,232);ctx.clip();let y=x=>64+232*(.5+(x-.5)*b-a);poly([37,y(0),269,y(1),269,330,37,330],Y);line(37,y(0),269,y(1),R,2);ctx.restore()
+for(let [u,t] of pts)circle(37+232*u,64+232*t,8,f(u,t)?T:W,K,2)
+line(143,180,163,180,R,3);line(153,170,153,190,R,3)
+txt('红十字是中心',153,321,16,M,'center')
+for(let [j,label,k] of [[0,'单点中心',v],[1,'三角形覆盖',r],[2,c?'方片 · 逐样本':'方片 · 一次判断',c?r:v]]){
+ let x=351+j*127
+ txt(label,x,80,14,K,'center',600,122);box(x-51,115,102,102,mix('#122b35','#f0bd52',k),6)
+ txt(fmt(k*100,0)+'%',x,248,23,K,'center',650)
+}
+txt('颜色格用示意色表示线性权重',489,302,16,M,'center')
+report('四个位置中覆盖 '+(r*4)+' 个','方片结果 '+fmt(c?r:v),'示意不含深度遮挡')
+});standalone(window.experiment)</script></body></html>

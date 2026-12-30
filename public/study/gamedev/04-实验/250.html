@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>250　原创游戏开发</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#250">← 本章</a><span>玩法策划与游戏创新</span><a href="../开始阅读.html#250/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>250</b><h1>原创游戏开发</h1></div><p class="ask">同为一百二十条路里只有一条能赢，为什么其中一盘闭眼挑最大的就能过？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/月蚀/夜花十二帖.html">《食月蛾·夜花十二帖》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"250","title":"原创游戏开发","hint":"把手数停在 4，对照新盘的两条路。那枚 10 分的 D 是什么时候长大的，为什么偏偏轮不到你拿？","knobs":[["棋谱 0 旧抢大 1 新抢大 2 新最优",0,2,1,1,""],["已走手数",0,8,1,4,"手"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+const sets=['DFAEBHCG','AEBFCGHD','DAEHFBCG'],m=sets[a],ab='ABCDEFGH',r=a?[8,4,1,6,7,5,2,3]:[6,4,1,8,7,5,2,3]
+let sh=-1,dew=4,score=[0,0],parts=[],glow=Array(8).fill(0)
+for(let k=0;k<b;k++){
+  const i=ab.indexOf(m[k]),j=k%2
+  parts.push(r[i]);score[j]+=r[i];r[i]=0
+  if(k<6){
+    sh=i;do{sh=(sh+(j?7:1))%8}while(!r[sh])
+    if(dew>0){r[sh]+=2;dew--;glow[sh]++}
+  }else sh=-1
+}
+const h='#f6ce79',u='#86ddcf',ink='#181e35',faint='#7b89a3'
+bg(grad(0,0,0,360,['#11152c','#1b3048']))
+for(let i=0;i<120;i++)circle(noise(i,3)*360,noise(i,4)*360,.3+noise(i,6)*.8,i%5?faint:h)
+let xy=(i,d=115)=>[174+Math.sin(i*Math.PI/4)*d,180-Math.cos(i*Math.PI/4)*d]
+for(let s of [72,83,115,150])circle(174,180,s,null,'#5b6578',.8)
+for(let i=0;i<8;i++){
+ let [x,y]=xy(i)
+ let col=i===sh?u:h
+ if(r[i]){
+  circle(x,y,25,i===sh?'#33465a':'#ffde99',col,2)
+  if(i===sh)for(let z=-20;z<=20;z+=8){let w=Math.sqrt(24*24-z*z);line(x-w,y+z,x+w,y+z,'#688993',1)}
+  txt(r[i],x,y,23,i===sh?W:ink,'center',700)
+  for(let k=0;k<glow[i];k++)circle(x+7*(k-(glow[i]-1)/2),y+29,2.7,u)
+ }else{line(x-6,y,x+6,y,faint,1);line(x,y-7,x,y+7,faint,1)}
+ txt(ab[i],...xy(i,158),16,r[i]?P:faint,'center',650)
+}
+txt('余露 '+dew,174,155,17,u,'center')
+txt(sh<0?'无影':'挡住 '+ab[sh],174,190,22,P,'center',650)
+txt('已走 '+b+' 手',174,220,14,P,'center')
+txt(['旧盘　总取最亮','新盘　总取最亮','新盘　先护住 E'][a],368,44,23,P,'left',600)
+txt('金蛾 '+score[0],368,101,24,h,'left',650);txt('青蛾 '+score[1],552,101,24,u,'left',650)
+line(368,135,680,135,faint,1)
+for(let i=0;i<8;i++){
+ let x=387+40*i,j=i%2,col=j?u:h
+ txt(i+1,x,161,14,faint,'center')
+ txt(i<b?m[i]:'·',x,199,24,i<b?col:faint,'center',700)
+ if(i<b)txt('+'+parts[i],x,234,16,col,'center')
+}
+let d=score[0]-score[1]
+line(368,257,680,257,faint,1)
+txt((b===8?'终局':'此刻')+(d===0?'　平分':'　金蛾'+(d>0?'领先 ':'落后 ')+Math.abs(d)+' 分'),368,289,19,P,'left',600)
+txt('桌上 '+r.reduce((s,v)=>s+v,0)+'   余露折 '+(dew*2)+'   已得 '+(score[0]+score[1])+'   合计 44',368,327,15,'#b6c7dd')
+report('金 '+score[0]+' 比 青 '+score[1],r[3]?'D 现在值 '+r[3]+(sh===3?'，被挡':'，可取'):'D 已取',b===8?'已结束':(b%2?'青':'金')+' 下一手取 '+m[b])
+});standalone(window.experiment)</script></body></html>

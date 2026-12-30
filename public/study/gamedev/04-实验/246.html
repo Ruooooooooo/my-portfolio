@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>246　游戏机制理论</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#246">← 本章</a><span>玩法策划与游戏创新</span><a href="../开始阅读.html#246/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>246</b><h1>游戏机制理论</h1></div><p class="ask">盘里有一枚 8 分的月亮，为什么肯让对手先吃？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/月蚀/食月蛾.html">《食月蛾》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"246","title":"游戏机制理论","hint":"先把进度推到第 3 手，看两边分数接近时哪一枚正好解开。再走完。同一局撤掉影子，结局倒向谁？","knobs":[["走到第几手",0,6,1,2,"手"],["投下影子",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg('#101830')
+const cols=['#ffc662','#8bdbd5'],nums=[8,1,7,6,4,5],tails=[]
+line(360,15,360,345,'#384760',1.1)
+for(let k of [0,1]){
+ let x=178+364*k,y=175,steps=k?[2,0,3,5,4,1]:b?[0,2,5,3,1,4]:[0,2,3,5,4,1],st=steps.slice(0,a),score=[0,0],last=st.at(-1)
+ st.forEach((i,h)=>score[h%2]+=nums[i])
+ let dark=-1
+ if(b&&a>0&&a<5){dark=(last+1)%6;while(st.includes(dark))dark=(dark+1)%6}
+ const pt=(i,d)=>[x+d*Math.sin(i*Math.PI/3),y-d*Math.cos(i*Math.PI/3)]
+ for(let r of [85,107,112])circle(x,y,r,null,'#4b5065',1.2)
+ for(let i=0;i<6;i++){
+   let [u,v]=pt(i,101),h=st.indexOf(i),col=cols[h%2]
+   if(h>=0){
+      circle(u,v,20,'#101830',col,1.6)
+      txt('+'+nums[i],u,v,15,col,'center',600)
+   }else if(i===dark){
+      circle(u,v,28,'#26324a',W,1.5)
+      txt(nums[i],u,v-6,19,W,'center',650)
+      txt('影',u,v+13,13,cols[0],'center')
+   }else{
+      let r=20+nums[i]
+      circle(u,v,r,'#ffe9ae')
+      circle(u-11,v-10,4,'#eed197')
+      txt(nums[i],u,v,24,K,'center',700)
+   }
+   if(i===last)circle(u,v,24,null,col,1.7)
+ }
+ if(dark>=0){
+   let da=last*Math.PI/3-Math.PI/2,db=dark*Math.PI/3-Math.PI/2
+   ctx.beginPath();ctx.arc(x,y,66,da,db);ctx.strokeStyle=cols[(a+1)%2];ctx.lineWidth=2.2;ctx.stroke()
+   arr(...pt(dark-.2,66),...pt(dark,66),cols[(a+1)%2],2.2,9)
+ }
+ txt('先吃 '+(k?'7':'8'),x,23,18,'#eee5cf','center',600)
+ txt(score[0],x-24,y,24,cols[0],'center',700)
+ txt('/',x,y,15,'#a7b1c1','center')
+ txt(score[1],x+24,y,24,cols[1],'center',700)
+ for(let i=0;i<6;i++){
+   let u=x+40*(i-2.5),col=cols[i%2]
+   if(i<a)line(u-13,337,u+13,337,col,2)
+   txt(i<a?nums[steps[i]]:'·',u,318,18,i<a?col:'#7c8799','center',550)
+ }
+ tails.push((k?'右':'左')+'边'+(a===6?'金蛾'+(score[0]>score[1]?'赢':'输')+Math.abs(score[0]-score[1]):dark<0?'无影':'挡住 '+nums[dark]))
+}
+report('金在左，青在右',...tails)
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>210　交互设计</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#210">← 本章</a><span>独立项目、作品集与大厂求职</span><a href="../开始阅读.html#210/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>210</b><h1>交互设计</h1></div><p class="ask">玩家已经领到东西，还以为丢了两枚钉，交互设计该在哪一屏负责？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/求职/交班.html">交班 ↗</a><a target="_blank" rel="noopener" href="../05-资源/交互/瓷釉间.html">瓷釉间 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"210","title":"交互设计","hint":"先在两种断点间切换，核对前本机凭什么知道钱到没到？再把第一步改成核对，最后试补领。","knobs":[["断点　0 未送到　1 回执丢",0,1,1,1,""],["动作　0 等　1 核　2 按需补",0,2,1,0,""],["原有钉",0,8,1,4,"枚"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let actual=!!a||b===2,unc=b===0,yes=!unc&&actual,n=Math.min(8,c+6),extra=c+6-n
+bg();txt('同一次点击后',24,26,20,K,'left',700);tag(a?'丢回执':'未送达',605,26,B)
+;['终端能说什么','账本实际记录'].forEach((l,i)=>{let x=i?370:22,on=i?actual:yes,seen=i||!unc;panel(x,59,326,217,l)
+txt(!seen?'结果未知':on?'已收下':'仍可领取',x+18,127,26,!seen?R:on?T:B,'left',700)
+for(let j=0;j<8;j++)box(x+18+j*36,162,30,33,j<c?K:on&&j<n?T:L,3)
+txt('袋中 '+(on?n:c)+' / 8　寄存 '+(on?extra:0)+(seen?'':'　上次已知'),x+18,231,17,M)})
+txt(unc?'先核对　·　别从超时猜结果':yes?'账本只发一次　·　可读回这笔去向':'确认未领　·　把主动领取还给玩家',360,316,19,T,'center',600)
+report('新进袋 '+(actual?n-c:0),'转寄存 '+(actual?extra:0),unc?'本机待核':'核对完成')
+});standalone(window.experiment)</script></body></html>

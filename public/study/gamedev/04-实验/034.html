@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>034　游戏网络基础</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#034">← 本章</a><span>计算机科学与游戏引擎</span><a href="../开始阅读.html#034/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>034</b><h1>游戏网络基础</h1></div><p class="ask">自己走上跳板，松手后被拉回半步。旁边玩家却是一格一格滑过去。为什么两个问题要用不同的办法修？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"034","title":"游戏网络基础","hint":"固定当前时刻 350。把第 300 毫秒发出的快照延后，找出在哪一刻缺少右端点。再增大显示落后量，观察蓝色位置如何改变。","knobs":[["显示落后量",0,240,5,100,"毫秒"],["300 毫秒快照的传输耗时",0,160,5,40,"毫秒"],["运动速度",2,16,1,10,"米每秒"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,690,330,'服务器时刻与快照　/　现在为 350 ms')
+let target=350-a,X=t=>55+t*1.67,bound=b<=50?300:200,show=Math.min(target,bound)
+line(55,132,X(350),132,K,2)
+for(let t=0;t<=300;t+=100){let on=t<=bound;circle(X(t),132,9,on?T:W,on?T:R,3);txt(t,X(t),107,16,on?K:R,'center');txt(on?'可用':'在途',X(t),158,15,on?T:R,'center')}
+line(X(target),68,X(target),182,B,2,[5,4]);txt('目标 '+target,X(target),60,16,B,'center',600)
+line(55,237,X(350),237,M,2);circle(X(show),237,11,B);circle(X(350),237,8,W,M,2);txt('显示 '+fmt(show*c/1000,2)+' m',X(show),210,17,B,'center',650)
+txt('起点',55,263,15,M,'center');txt('当前真实位置 '+fmt(.35*c,2)+' m',636,266,16,M,'right')
+txt(target>bound?'缺少右端点，停在最后可用位置':'可由已到达的快照取样',360,309,19,target>bound?R:T,'center',650)
+report('目标 '+target+' ms','可用到 '+bound+' ms','显示 '+fmt(show*c/1000,2)+' 米')
+});standalone(window.experiment)</script></body></html>

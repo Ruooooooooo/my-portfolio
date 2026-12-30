@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>197　游戏人工智能</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#197">← 本章</a><span>游戏设计与技术策划</span><a href="../开始阅读.html#197/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>197</b><h1>游戏人工智能</h1></div><p class="ask">送货人宁可绕两步也不肯走直线，过桥遇见同事还会面面相觑。该改他的目标、眼睛、寻路，还是让路的规矩？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/玩法/快脚.html">打开《快脚送契》 ↗</a><a target="_blank" rel="noopener" href="../05-资源/玩法/鹭群.html">白鹭群体实验 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"197","title":"游戏人工智能","hint":"固定送货人在 (7,4)。改泥地费用和剩余路程的权重，找出他优先尝试东边的条件。这里只展示两个候选的排序。","knobs":[["泥地入格费用",1,9,1,5,""],["距离权重",0,8,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let east=4+a+b*3,north=5+5*b
+for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+ let x=43+i*62,y=74+j*62
+ box(x,y,59,59,j===1&&(i===1||i===2)?'#e2af74':W)
+ if(j===1&&[1,2].includes(i))txt('泥 '+a,x+29,y+30,15,K,'center')
+}
+circle(72,165,19,K);txt('人',72,165,16,W,'center')
+tag('交',320,165,T,16)
+arr(72,143,72,98,north<east?T:M,4)
+arr(90,165,113,165,east<=north?T:M,4)
+txt('已走到 (7,4)，花费 4',42,39,17,K,'left',620)
+panel(373,49,321,219,'候选优先值　g + 权重 × h')
+txt('东　'+(4+a)+' + '+b+' × 3 = '+east,391,127,18,east<=north?T:K)
+txt('北　5 + '+b+' × 5 = '+north,391,178,18,north<east?T:K)
+txt(east===north?'同分先取 h 小的东格':east<north?'东格在这两项里优先':'北格在这两项里优先',391,226,17,R)
+txt('直路总代价 '+(6+2*a)+'　·　硬地绕行总代价 10　·　局部排队顺序不等于最终路线',35,310,16,K)
+report('东 '+east,'北 '+north,'这两条路较小的费用 '+Math.min(10,6+2*a))
+});standalone(window.experiment)</script></body></html>

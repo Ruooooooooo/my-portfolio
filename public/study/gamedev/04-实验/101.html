@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>101　水彩与手绘</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#101">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#101/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>101</b><h1>水彩与手绘</h1></div><p class="ask">为什么把港口画面模糊再叠一张纸纹，山像蒙了灰，船帆却像塑料？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/风格/潮纸.html">潮纸 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"101","title":"水彩与手绘","hint":"一滴颜色从中间格流向左右。先把蒸发关掉核对质量，再让中间格干掉。每次调节都从同一滴重新计算一步。","knobs":[["每侧流出",0,0.49,0.005,0.125,""],["浮色沉积",0,1,0.01,0.2,""],["每格蒸发",0,0.9,0.01,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+txt('起始只有中间格有 1 份水、0.6 份蓝色',21,24,17,K,'left',650)
+let total=0,mobile=0,loss=0
+;[a,1-2*a,a].forEach((vol,i)=>{
+let water=Math.max(0,vol-c),ink=.6*vol,fixed=ink*(water>1e-9?b:1),live=ink-fixed,x=23+i*230
+total+=ink;mobile+=live;loss+=vol-water
+panel(x,51,212,279,['左格','中间格','右格'][i])
+box(x+27,96,156,105,'#eff3ed',2,M)
+box(x+28,200-100*water,154,100*water,mix('#bfebeb','#116785',live/Math.max(.00001,water)))
+box(x+28,200-57*fixed,154,57*fixed,'#233f58')
+txt('水　 '+fmt(water,3),x+17,229,16,T)
+txt('浮色 '+fmt(live,3),x+17,263,16,B)
+txt('沉积 '+fmt(fixed,3),x+17,297,16,K)
+})
+report('累计蒸发 '+fmt(loss,3),'能动 '+fmt(mobile,3),'留纸 '+fmt(total-mobile,3),'总色 '+fmt(total,3))
+});standalone(window.experiment)</script></body></html>

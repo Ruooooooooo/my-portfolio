@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>178　专业工具 UX</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#178">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#178/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>178</b><h1>专业工具 UX</h1></div><p class="ask">六件材质一起改，怎么让美术知道哪几件会变、哪件白调了、出错以后能否回去？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/瓷釉间.html">瓷釉间 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"178","title":"专业工具 UX","hint":"从原值出发做一次增量。加十时第四件越界。切换处理策略，分别报实际加了多少、谁没变，判断是否还符合委托。","knobs":[["提议增量",-25,20,1,10,"点"],["策略 0 拒绝 1 截断 2 跳过",0,2,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let values=[24,47,76,94,32,45],bad=values.some((x,i)=>i<5&&(x+a>100||x+a<0))
+txt(['越界整笔拒绝','越界项截到边界','越界项单独跳过'][b],22,25,19,K,'left',700)
+txt('灰线原值　绿色拟写入　朱色越界',695,25,15,M,'right')
+values.forEach((old,i)=>{
+ let y=69+i*43,q=old+a,over=q<0||q>100,skip=i===5||b===0&&bad||b===2&&over,v=skip?old:clamp(q,0,100)
+ txt('M0'+(i+1),23,y,16,K)
+ bar(90,y-11,355,8,old/100,M);bar(90,y+2,355,9,v/100,i===5?M:over?R:T)
+ txt(old+' → '+v,470,y,16,K)
+ txt(i===5?'只读':over?'提议 '+q:skip?'整笔保留':'变化 '+(v-old),690,y,16,over&&i!==5?R:M,'right')
+})
+txt('各件原值独立保留。修改的目标仍应由人检查。',24,329,16,M)
+report('越界 '+(bad?'有':'无'),'策略 '+['整笔拒绝','截断','跳过'][b])
+});standalone(window.experiment)</script></body></html>

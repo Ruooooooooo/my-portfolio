@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>222　分镜与预演</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#222">← 本章</a><span>游戏演出策划</span><a href="../开始阅读.html#222/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>222</b><h1>分镜与预演</h1></div><p class="ask">分镜上两只喙已经碰在一起，播放时为什么还像灯自己飞上了船？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/演出/画镜.html">画镜台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"222","title":"分镜与预演","hint":"先把播放头停在 F1152，只动前一镜出点。再把出点放在 F1152 和 F1153，确认恰好在切口的那张归哪一镜。","knobs":[["D10 出点",1044,1194,1,1104,"帧"],["播放头",984,1223,1,1152,"帧"],["交接草图帧",1080,1223,1,1152,"帧"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let u=t=>45+(t-984)*2.6;txt('D10　靠近　→　D11　共同持梁',26,31,20,K,'left',650)
+let y=119
+box(45,y,u(a)-45,70,T,5);box(u(a),y,u(1224)-u(a),70,B,5)
+txt('D10',(45+u(a))/2,y+20,18,W,'center',650);txt((a-984)+' 帧',(45+u(a))/2,y+47,15,W,'center')
+txt('D11',(u(1224)+u(a))/2,y+20,18,W,'center',650);txt((1224-a)+' 帧',(u(1224)+u(a))/2,y+47,15,W,'center')
+txt('984',44,102,14,M);txt(a,u(a),99,16,K,'center',700);txt('1224',674,97,14,M,'right')
+line(u(b),60,u(b),208,R,3);tag('F'+b,u(b),67,R,14,W)
+line(u(c),203,u(c),226,K,2);poly([u(c)-7,221,u(c)+7,221,u(c),231],K)
+txt('草图 F'+c,clamp(u(c),66,650),247,16,K,'center')
+box(22,274,676,65,K,6);txt('播放头在 '+(b<a?'D10':'D11'),43,306,19,W,'left',650)
+txt(c<a?'原属 D11 的图已越界':'草图还在 D11',676,306,18,c<a?Y:'#a2dfcc','right',650)
+report('D10 '+fmt((a-984)/24,3)+' s','D11 '+fmt((1224-a)/24,3)+' s','总长 10 s')
+});standalone(window.experiment)</script></body></html>

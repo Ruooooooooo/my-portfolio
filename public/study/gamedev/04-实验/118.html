@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>118　图形学研究方法</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#118">← 本章</a><span>高级渲染管线与图形学研究</span><a href="../开始阅读.html#118/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>118</b><h1>图形学研究方法</h1></div><p class="ask">论文里的曲线和自己画的看起来重合，能说复现成功吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/追光/复现台.html">复现台 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"118","title":"图形学研究方法","hint":"先看 60 度的负差，再移到 85 度观察符号。把折射率从 1.5 改到 1.05，预测两条曲线在哪段分开。","knobs":[["相对折射率",1,2.5,0.01,1.5,""],["入射角",0,90,0.1,60,"°"],["近似指数",3,7,1,5,"次"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let f=(x,mode)=>{let cs=Math.cos(x*Math.PI/2),t=Math.sqrt(Math.max(0,1-(1-cs*cs)/(a*a))),k=((a-1)/(a+1))**2;return mode?k+(1-k)*(1-cs)**c:a===1?0:.5*(((cs-a*t)/(cs+a*t))**2+((a*cs-t)/(a*cs+t))**2)}
+let i=b/90,r=f(i,0),v=f(i,1)
+bg();panel(15,14,402,332,'同一角度下的反射比例');panel(435,14,270,332,'近似减参考')
+let x=48+i*344;for(let j=0;j<=3;j++){line(48+344*j/3,66,48+344*j/3,295,L,1);txt(30*j+'°',48+344*j/3,317,15,M,'center')}
+line(48,295,392,295,L);line(x,66,x,295,B,1.5,[3,4])
+for(let j=0;j<=1;j++){let col=j?R:T;plot(48,66,344,229,q=>f(q,j),col,j?2:4,300);circle(x,295-229*f(i,j),5,col);txt((j?'近似　':'参考　')+fmt(f(i,j),6),461,95+j*45,19,col)}
+let e=v-r;tag((e>0?'+':'')+fmt(e,6),566,212,e>=0?R:T,21);txt(Math.abs(e)<1e-9?'两者相合':e>0?'近似偏高':'近似偏低',566,274,19,K,'center')
+report('参考用未偏振菲涅耳方程','相差 '+fmt(Math.abs(e)*100,3)+' 个百分点')
+});standalone(window.experiment)</script></body></html>

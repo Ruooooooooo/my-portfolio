@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>168　认知心理学</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#168">← 本章</a><span>交互设计与用户体验</span><a href="../开始阅读.html#168/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>168</b><h1>认知心理学</h1></div><p class="ask">玩家刚说出正确的码头号，回了队友一句话就走错，应该训练记忆、改提示，还是先查别的原因？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/交互/码头记事.html">码头记事 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"168","title":"认知心理学","hint":"先记四名旅客的码头，拨到算签并在纸上写答案，再到第 2 步回答问题。核对以后换题组，试试保留名单。做过一遍的题不宜再当作初见数据。","knobs":[["阶段",0,3,1,0,""],["题组",1,5,1,1,""],["答题时保留名单",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg()
+let sets=[['风雪灯山','4123',2],['杏潮水星','2314',0],['梅禾枫叶','1432',3],['萍溪石岸','3241',1],['燕波林秋','2134',0]]
+let [names,gates,id]=sets[b-1]
+txt('第 '+b+' 组　·　'+['记住配对','处理插曲','指路','核对'][a],35,34,21,K,'left',650)
+txt(c?'答题时能看名单':'答题时收起名单',681,34,16,T,'right')
+let open=a===0||a===3||(a===2&&c)
+for(let j=0;j<4;j++){
+ let x=30+167*j;box(x,75,154,132,open?W:L,6,null)
+ if(open){
+  box(x+51,90,52,46,P,2,R,2);txt(names[j],x+77,113,28,R,'center',650)
+  txt(gates[j]+' 号码头',x+77,171,18,K,'center',620)
+ }else txt('—',x+77,140,18,M,'center')
+}
+box(30,229,653,102,D,7)
+txt([ '看完再切到第 1 步。', '有 '+(b+8)+' 枚，收回 4 枚，再发 '+(b%3+2)+' 枚。还剩多少？','「'+names[id]+'」该往几号码头？','「'+names[id]+'」去 '+gates[id]+' 号。算签结果为 '+(b+10-b%3)+' 枚。'][a],356,278,21,Y,'center',600,613)
+report(a===3?'核对你写下的答案':'先作答，再切阶段','同一题反复查看会改变任务')
+});standalone(window.experiment)</script></body></html>

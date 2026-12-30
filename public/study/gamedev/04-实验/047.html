@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>047　空间映射技术</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#047">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#047/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>047</b><h1>空间映射技术</h1></div><p class="ask">同一张花砖贴地面很漂亮，爬到石柱侧面却变成长条。为什么换成三平面又会重影？落在台阶上的任务光圈该选哪一种坐标？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"047","title":"空间映射技术","hint":"先转到约 53°，法线两分量接近 0.6 与 0.8。把幂从 1 拉到 8。再停在 45°，看两张投影是否还能靠加大幂分出胜负。","knobs":[["从 X 轴转向 Y 轴",0,90,1,53,"度"],["权重幂",1,16,1,4,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(15,15,340,330,'法线在 XY 平面中的方向');panel(366,15,339,330,'两张花砖的权重',D,W)
+let t=rad(a),nx=Math.cos(t),ny=Math.sin(t),wx=nx**b/(nx**b+ny**b),wy=1-wx
+let x=172,y=183
+grid(46,64,264,240,24,L);arr(x,y,x+133,y,M,2);arr(x,y,x,64,M,2);txt('X',318,y,16,M);txt('Y',152,68,16,M)
+line(x-83*ny,y-83*nx,x+83*ny,y+83*nx,K,8)
+arr(x,y,x+103*nx,y-103*ny,R,4);txt('N = ('+fmt(nx,3)+', '+fmt(ny,3)+', 0)',185,318,17,K,'center',600)
+bar(396,80,276,23,wx,R,T);txt('X '+fmt(wx,3),396,128,17,W);txt('Y '+fmt(wy,3),674,128,17,W,'right')
+px(397,157,275,142,(u,v)=>{let f=(x,y)=>((Math.floor(x)+Math.floor(y))%2+2)%2?W:'#174253';return mix(f(u*9,v*4),f(u*9+v*2+.5,v*4+.3),wy)})
+txt('两方向采样错位时的叠影',534,320,15,L,'center')
+report('X 权重 '+fmt(wx,3),'Y 权重 '+fmt(wy,3),'总和 '+fmt(wx+wy,3))
+});standalone(window.experiment)</script></body></html>

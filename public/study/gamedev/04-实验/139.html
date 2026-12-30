@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>139　引擎编辑器开发</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#139">← 本章</a><span>三维资产、计算几何与工具开发</span><a href="../开始阅读.html#139/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>139</b><h1>引擎编辑器开发</h1></div><p class="ask">一拉拐角，为什么会多出一根柱子，撤销时还留下一片方块？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"139","title":"引擎编辑器开发","hint":"先开“重复端柱”，看看矩形位置有没有改变，再看件数。将折段清零后，拐角留下几根柱子？","knobs":[["直段",400,3600,10,2400,"mm"],["折段",0,2800,200,1800,"mm"],["重复端柱",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+if(b===200){txt('折段 200 mm 不足一跨，预览暂停。',360,157,23,R,'center');txt('输入 0 取消折段，或至少输入 400 mm。',360,201,17,K,'center');report('已阻止生成');return}let end=91+a*.105,top=271-b*.077,n1=Math.ceil(a/1200),n2=Math.ceil(b/1200),n=n1+n2,dup=b&&c?1:0
+box(25,45,480,272,W,7);grid(35,53,456,246,20);txt('01　平面　局部 X / Z',31,23,17,K,'left',650)
+line(91,271,end,271,T,10);if(b)line(end,271,end,top,B,10)
+for(let i=0;i<=n1;i++)box(85+(end-91)*i/n1,265,12,12,K)
+for(let j=1;j<=n2;j++)box(end-6,265-(271-top)*j/n2,12,12,K)
+circle(end,271,14,null,dup?R:Y,3);if(dup)circle(end,271,18,null,R,1)
+txt('起点',60,291,14,M);txt(a+' mm',(91+end)/2,297,14,K,'center')
+if(b)txt(b+' mm',end-13,(271+top)/2,14,B,'right')
+txt('02　检查数量',526,23,17,K,'left',700)
+for(let [i,key,val] of [[0,'跨数',n],[1,'柱件数',n+1+dup],[2,'盒总数',3*n+1+dup],[3,'三角形',(3*n+1+dup)*12]]){txt(key,529,77+49*i,15,M);txt(val,681,77+49*i,19,K,'right',650)}
+tag(dup?'转角重复':'柱心唯一',606,285,dup?R:T,16)
+txt('预览线能重叠，源数据仍要分别计数。',31,338,15,M)
+report('两段分别为 '+n1+' 与 '+n2+' 跨','中心位置 '+(n+1)+' 个','重复柱 '+dup+' 件')
+});standalone(window.experiment)</script></body></html>

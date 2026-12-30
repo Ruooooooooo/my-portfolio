@@ -1,0 +1,37 @@
+#pragma kernel Filter
+Texture2D<float4> _Input;
+RWTexture2D<float4> _Result;
+// Radius, spatial sigma, luma sigma, mode. Modes 5 and 6 are the two Gaussian passes.
+float4 _Options;
+float Luma(float3 v){return dot(v,float3(.2126,.7152,.0722));}
+[numthreads(8,8,1)]
+void Filter(uint3 gid:SV_DispatchThreadID)
+{
+    uint w,h;
+    _Input.GetDimensions(w,h);
+    if(gid.x>=w||gid.y>=h)return;
+    int2 p=gid.xy;
+    float4 mid=_Input[p];
+    int mode=int(_Options.w),rad=min(8,max(0,int(_Options.x)));
+    if(mode==0){_Result[p]=mid;return;}
+    float2 s=max(_Options.yz,1.e-5);
+    float2 inv=.5/(s*s);
+    int rx=mode==6?0:rad,ry=mode==5?0:rad;
+    float3 sum=0;
+    float count=0;
+    for(int y=-ry;y<=ry;++y)
+    for(int x=-rx;x<=rx;++x)
+    {
+        int2 q=clamp(p+int2(x,y),int2(0,0),int2(w,h)-1);
+        float4 val=_Input[q];
+        float weight=mode==1?1.:exp(-float(x*x+y*y)*inv.x);
+        if(mode==3){
+            float d=Luma(val.rgb-mid.rgb);
+            weight*=exp(-d*d*inv.y);
+        }
+        if(mode==4&&val.a!=mid.a)weight=0.;
+        sum+=weight*val.rgb;
+        count+=weight;
+    }
+    _Result[p]=float4(sum/count,mid.a);
+}

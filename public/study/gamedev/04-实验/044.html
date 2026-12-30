@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>044　深度与模板</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#044">← 本章</a><span>计算机图形学与 Shader 编程</span><a href="../开始阅读.html#044/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>044</b><h1>深度与模板</h1></div><p class="ask">木柱站在舷窗前，窗外的太阳却盖到了柱子上。两种不同的错误能画出同一张错图，怎么一步步区分它们？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"044","title":"深度与模板","hint":"先选择柱子和窗重叠的位置。分别独立关闭柱子写深度、开启遮罩无条件通过，找出首次不同的中间值。再看太阳与窗外。","knobs":[["位置 0柱上 1太阳 2窗外",0,2,1,0,""],["柱子写深度",0,1,1,1,""],["遮罩忽略深度",0,1,1,0,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(14,15,315,330,'最后的颜色');panel(342,15,364,330,'当前样本　/　同一个深度附件',D,W)
+let cover=b&&!c,inside=a<2,depth=a===0&&b?.2:1,keep=inside&&(c||depth>=.5),pts=[[137,159],[208,143],[64,88]]
+box(39,62,267,253,D,5);circle(171,188,105,grad(140,85,140,245,['#42627b','#df9462','#367982']),Y,5);circle(209,144,30,P)
+if(cover)box(123,62,28,253,'#743e24');else{box(123,62,28,26,'#743e24');box(123,288,28,27,'#743e24')}
+circle(...pts[a],10,null,W,3);circle(...pts[a],3,R)
+;[['步骤','深度','最低位'],['清除','1.0','0'],['柱子',fmt(depth,1),'0'],['遮罩',fmt(depth,1),keep?'1':'0'],['窗景',fmt(depth,1),keep?'1':'0']].forEach((arr,j)=>{arr.forEach((v,i)=>txt(v,414+i*106,76+j*43,17,j===0?L:j===3?Y:W,'center',600))})
+txt(keep?'放行，画窗景':a===0?'拒绝，保留柱子':'拒绝，保留舱壁',524,301,19,Y,'center',650)
+report(['柱上','太阳','窗外'][a],'深度 '+fmt(depth,1),'模板最低位 '+Number(keep),keep?'允许显示窗景':'遮罩未许可')
+});standalone(window.experiment)</script></body></html>

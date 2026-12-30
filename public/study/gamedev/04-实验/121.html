@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>121　CPU 性能优化</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#121">← 本章</a><span>GPU、性能分析与优化</span><a href="../开始阅读.html#121/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>121</b><h1>CPU 性能优化</h1></div><p class="ask">十三万盏灯同时渐亮，先拿线程池来分活，还是先把每盏灯的资料拆开？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"121","title":"CPU 性能优化","hint":"比较马上等和消费前等。把主线程独立工作调成比作业更长，观察等待、作业时长与总长各自怎样变化。","knobs":[["工作线程用时",0.5,8,0.5,4,"ms"],["独立主线程工作",0,8,0.5,3,"ms"],["调度开销",0,1,0.1,0.2,"ms"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let scale=28,X=t=>134+scale*t
+for(let i=0;i<2;i++){let y=27+i*156,z=i?Math.max(a,b)+c:a+b+c,w=i?Math.max(0,a-b):a
+panel(18,y-13,684,143,i?'消费之前等':'调度后马上等')
+txt('总长 '+fmt(z,1)+' ms　等 '+fmt(w,1),677,y+12,16,K,'right')
+txt('主线程',39,y+57,16);txt('作业',39,y+98,16)
+for(let j=0;j<=17;j++)line(X(j),y+33,X(j),y+117,L,1)
+box(X(0),y+42,scale*c,28,K);box(X(c+(i?0:a)),y+42,scale*b,28,T);box(X(c+(i?b:0)),y+42,scale*w,28,R);box(X(c),y+83,scale*a,28,B)
+line(X(z),y+34,X(z),y+117,K,1.5,[3,3])}
+txt('深色调度　绿色独立工作　橙色等待　蓝色计算',360,335,16,M,'center')
+report('理想重叠可省 '+fmt(Math.min(a,b),1)+' ms','假设作业立即开工，不争用资源')
+});standalone(window.experiment)</script></body></html>

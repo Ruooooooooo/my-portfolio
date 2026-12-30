@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>157　数字人动画</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#157">← 本章</a><span>动画技术与物理模拟</span><a href="../开始阅读.html#157/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>157</b><h1>数字人动画</h1></div><p class="ask">笑脸、眨眼单独看都对，为什么一起做，上眼缘钻到了下眼缘下面？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/动作/瓷偶.html">瓷偶 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"157","title":"数字人动画","hint":"从张嘴 0.982 开始，橙线一断就闭嘴，蓝线一直保持，绿线先等再逐渐放松。拉长丢失时间，找出各自最难看的瞬间。","knobs":[["连续丢失",1,18,1,4,"帧"],["保持时间",0,10,1,2,"帧"],["放松常数",20,300,10,100,"ms"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let n=28,x=i=>49+i*22,y=v=>268-186*v,first=4,last=first+a,ss=.982,set=[[],[],[]],p=ss
+bg();panel(13,12,694,337,'跟踪中断　·　张嘴权重');box(x(first)-10,60,22*a,209,'#f6e4cc');for(let k=0;k<=4;k++){line(48,y(k/4),670,y(k/4),L,1);txt(fmt(k/4,2),43,y(k/4),12,K,'right')}
+for(let i=0;i<=n;i++){
+let bad=i>=first&&i<last,tar=i>=last?.74:ss
+if(bad){if(i>=first+b)p*=Math.exp(-1000/(30*c))}else p+=(tar-p)*(1-Math.exp(-1/(30*.035)))
+for(let [j,v]of [bad?0:tar,bad?ss:tar,p].entries())set[j].push([x(i),y(v)])
+}
+set.forEach((v,j)=>seg(v,[R,B,T][j],j===2?4:2));txt('中断 '+a+' 帧',x(first)+11*a-10,56,14,M,'center')
+for(let [i,s] of ['直接采用','保持至恢复','等待再放松'].entries()){let xx=96+i*198;line(xx-24,308,xx+3,308,[R,B,T][i],4);txt(s,xx+14,308,17,K)}
+report('末个无效帧输出 '+fmt(ss*Math.exp(-Math.max(0,a-b)*1000/(30*c)),3),'示意恢复目标为 0.74','采样 30 Hz')
+});standalone(window.experiment)</script></body></html>

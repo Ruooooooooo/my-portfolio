@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>146　植物与生态生成</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#146">← 本章</a><span>Houdini 与程序化内容生成</span><a href="../开始阅读.html#146/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>146</b><h1>植物与生态生成</h1></div><p class="ask">同一段河岸，怎样长出两种能认出来的树，还能给树之间留出画面需要的空隙？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/生成/枝与林.html">枝与林 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"146","title":"植物与生态生成","hint":"先猜三轮需要多少段。把夹角压小，看得见的枝梢变少时，右边的三角形数量会不会跟着下降？示意树只在平面内转动。","knobs":[["展开轮数",0,5,1,3,"轮"],["侧枝夹角",8,64,1,36,"°"],["长度递减",0.45,0.8,0.01,0.72,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(14,14,362,332,'枝条和芽　/　平面示意');panel(388,14,318,332,'每多一轮的代价')
+let parts=[],tops=[]
+function grow(x,y,r,m,i){
+ let X=x+Math.sin(r)*m,Q=y-Math.cos(r)*m
+ parts.push([x,y,X,Q,i])
+ if(i>=a){tops.push([X,Q]);return}
+ for(let w of [-1,0,1])grow(X,Q,r+rad(b*w),m*c,i+1)
+}
+grow(0,0,0,1,0)
+let l=Math.max(...parts.map(p=>Math.abs(p[2]))),j=Math.min(0,...parts.map(p=>p[3])),h=Math.max(0,...parts.map(p=>p[3])),s=Math.min(144/Math.max(.001,l),220/(h-j)),start=296-h*s
+line(45,start+4,341,start+4,L)
+for(let [x,y,X,q,i] of parts)line(193+x*s,start+y*s,193+X*s,start+q*s,i===a?T:'#76513c',Math.max(.9,8*.57**i))
+for(let [x,y]of tops)circle(193+x*s,start+y*s,Math.max(2,11*.75**a),iColor())
+function iColor(){return a<5?'#d99929':'#dd8439'}
+txt('段 '+parts.length+'　末梢 '+tops.length,193,322,16,K,'center')
+for(let [s1,x] of [['轮',418],['段数',486],['叶簇',552],['三角形',647]])txt(s1,x,77,15,M,'center')
+let n=0
+for(let i=0;i<=5;i++){let t=3**i;n+=t;let u=16*n+28*t,j=110+33*i;if(a===i)box(400,j-15,291,30,K,5);else bar(401,j-12,288,24,u/12628,'#eedec3','#f7f6ed');[i,n,t,u].forEach((v,k)=>txt(v,[418,486,552,647][k],j,16,i===a?W:K,'center',600))}
+txt('段 × 16  +  叶簇 × 28',548,317,16,M,'center')
+report('末梢 '+tops.length,'总段 '+parts.length,'三角形 '+(16*parts.length+28*tops.length))
+});standalone(window.experiment)</script></body></html>

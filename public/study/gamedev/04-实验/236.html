@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>236　空间认知</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#236">← 本章</a><span>高级关卡策划</span><a href="../开始阅读.html#236/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>236</b><h1>空间认知</h1></div><p class="ask">跟着向导走到塔下，转身却找不回船。玩家究竟没认出路牌、记错了转弯，还是没有想清各处的相对位置？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/关卡/潮尺里.html">走进潮尺里 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"236","title":"空间认知","hint":"地图保持北朝上，右图永远把正前放在上方。先朝南用手指出船，再改成朝东，看船落进哪个象限。右图不表示通路。","knobs":[["朝向 0北 1东 2南 3西",0,3,1,2,""],["船在东轴",0,3,1,0,"格"],["船在北轴",0,3,1,0,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();const dx=[0,1,0,-1][a],dy=[1,0,-1,0][a],u=b-1,v=c-2,f=u*dx+v*dy,r=u*dy-v*dx,ang=Math.atan2(r,f)*180/Math.PI
+box(14,12,323,335,'#ece3c9',7);box(350,12,355,335,D,7)
+txt('地图  ·  面朝'+['北','东','南','西'][a],34,40,19,K,'left',650)
+const X=i=>76+i*67,sy=i=>277-i*64
+for(let i=0;i<4;i++){line(X(0),sy(i),X(3),sy(i),M,1);line(X(i),sy(0),X(i),sy(3),M,1)}
+for(let i=0;i<4;i++)for(let j=0;j<4;j++)circle(X(i),sy(j),5,M)
+line(X(1),sy(2),X(b),sy(c),R,3,[6,4]);circle(X(1),sy(2),12,T);txt('鱼',X(1),sy(2),15,W,'center')
+if(u||v){circle(X(b),sy(c),13,R);txt('船',X(b),sy(c),15,W,'center')}
+arr(X(1)+dx*13,sy(2)-dy*13,X(1)+dx*48,sy(2)-dy*48,T,4)
+txt('向东 '+u+'　向北 '+v,176,319,17,K,'center')
+txt('面前',529,36,16,P,'center')
+arr(529,268,529,59,'#a6c5bd',1.7);arr(392,166,658,166,'#a6c5bd',1.7)
+txt('左',374,166,15,P,'center');txt('右',676,166,15,P,'center')
+for(let i of [1,2,3])circle(529,166,i*37,null,'#4e6a77',1)
+let tx=529+r*37,ty=166-f*37
+line(529,166,tx,166,Y,3);line(tx,166,tx,ty,T,4);circle(529,166,5,W)
+if(u||v){line(529,166,tx,ty,P,2,[5,3]);circle(tx,ty,10,R);txt('船',tx,ty,13,W,'center')}
+txt(u||v?'相对正前 '+fmt(ang,1)+'°':'已经到船边',525,316,18,Y,'center')
+report('身体右方 '+r+' 格，正前 '+f+' 格。'+(!u&&!v?'已在目标点，不给方向。':f<0?'船在身后。':'转身后，地图上的位置仍然不变。'))
+});standalone(window.experiment)</script></body></html>

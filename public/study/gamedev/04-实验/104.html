@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>104　版画与东方艺术</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#104">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#104/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>104</b><h1>版画与东方艺术</h1></div><p class="ask">同一条鱼，移到套色版画上很醒目，做成剪纸为什么会掉下一轮月亮？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"104","title":"版画与东方艺术","hint":"青色从左边印过来，暖色从右边接上。正偏差让它们分开，向内扩大暖版可以补缝。最下行标出接缝放大后的实际宽度。","knobs":[["暖版向右偏",-8,8,0.25,3,"像素"],["暖版向左扩",0,9,0.25,1,"像素"],["暖色不透明度",0.1,1,0.05,0.8,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P);let delta=a-b
+txt('竖直接缝的放大截面',21,24,18,K,'left',650)
+const x=355,q=x+delta*13
+for(let i=0;i<3;i++){
+let y=54+81*i
+txt(['青版','暖版','叠印'][i],18,y+29,17,K)
+box(86,y,610,58,'#fff8e9')
+if(i!==1)box(86,y,x-86,58,'#155a65')
+if(i!==0){ctx.globalAlpha=i===1?1:c;box(q,y,696-q,58,'#dd4b21');ctx.globalAlpha=1}
+line(x,y-4,x,y+62,K,1,[4,4])
+}
+line(q,130,q,275,R,1.5,[4,3]);let label=delta>0?'露纸 '+fmt(delta)+' px':delta<0?'叠色 '+fmt(-delta)+' px':'正好接上'
+if(Math.abs(q-x)>1){line(x,284,q,284,K,2);line(x,277,x,291,K);line(q,277,q,291,K)}
+tag(label,356,322,delta>0?R:T)
+report('垂直接缝','露纸 '+fmt(Math.max(0,delta))+' px','重叠 '+fmt(Math.max(0,-delta))+' px','叠色为显示示意')
+});standalone(window.experiment)</script></body></html>

@@ -1,0 +1,28 @@
+#pragma kernel Choose
+struct Block {float4 center;float4 extent;};
+StructuredBuffer<Block> _Blocks : register(t0);
+AppendStructuredBuffer<uint> _NearIDs : register(u0);
+AppendStructuredBuffer<uint> _FarIDs : register(u1);
+float4 _Planes[6]; // dot(n,p)+d >= 0
+float4 _EyeRange;
+uint _Count;
+uint _NoCull;
+[numthreads(64,1,1)]
+void Choose(uint3 thread:SV_DispatchThreadID)
+{
+    uint id=thread.x;
+    if(id>=_Count)return;
+    Block b=_Blocks[id];
+    if(_NoCull==0)
+    {
+        [unroll]for(int k=0;k<6;k++)
+        {
+            float4 p=_Planes[k];
+            float margin=dot(abs(p.xyz),b.extent.xyz);
+            if(dot(p.xyz,b.center.xyz)+p.w+margin < -0.001)return;
+        }
+    }
+    float3 delta=b.center.xyz-_EyeRange.xyz;
+    if(dot(delta,delta)<=_EyeRange.w*_EyeRange.w)_NearIDs.Append(id);
+    else _FarIDs.Append(id);
+}

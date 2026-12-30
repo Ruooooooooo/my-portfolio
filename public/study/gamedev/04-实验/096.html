@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>096　艺术化几何与法线</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#096">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#096/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>096</b><h1>艺术化几何与法线</h1></div><p class="ask">巡灯员的鼻梁上挂着一条断开的红影，修掉它要不要把鼻子削平？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"096","title":"艺术化几何与法线","hint":"先转灯，让鼻梁附近出现孤立的小亮带或暗带。再把代理权重从零加到一，看第二排变化，剪影始终是同一条线。","knobs":[["光源方位",-86,86,1,51,"度"],["代理权重",0,1,0.01,0.83,""],["受光分界",-0.4,0.9,0.01,0.27,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+let height=x=>.61*Math.sqrt(1-.8*x*x)+.21*Math.exp(-(x*x)/.007)-.062*Math.exp(-((Math.abs(x)-.29)**2)/.011)
+let norm=(x,flat)=>{let m=flat?-.488*x/Math.sqrt(1-.8*x*x):(height(x+.0001)-height(x-.0001))/.0002;let d=len(m,1);return [-m/d,1/d]}
+let pts=[],sw=[0,0],prev=[-1,-1]
+for(let j=0;j<=300;j++){
+let x=j/150-1,u=360+x*278,v=205-184*height(x),o=norm(x,false),p=norm(x,true),q=o.map((z,i)=>lerp(z,p[i],b)),m=len(...q)
+q=q.map(t=>t/m);pts.push([u,v])
+if(j%15===0){arr(u,v,u+o[0]*32,v-o[1]*32,R,2,7);arr(u,v,u+q[0]*46,v-q[1]*46,T,2,7)}
+;[o,q].forEach(([sx,sy],k)=>{let h=sx*Math.sin(rad(a))+sy*Math.cos(rad(a))>=c?1:0;box(u,222+k*54,2.1,34,h?Y:'#874951');if(j&&prev[k]!=h)sw[k]++;prev[k]=h})
+}
+seg(pts,K,3)
+txt('原始方向',19,26,16,R);txt('交给灯光',601,26,16,T)
+txt('原始',22,239,16);txt('重塑',22,293,16)
+arr(360,172,360+Math.sin(rad(a))*61,172-Math.cos(rad(a))*61,B,3)
+txt('光',356,190,15,B)
+report('原分界 '+sw[0]+' 处','重塑后 '+sw[1]+' 处','鼻尖位置固定')
+});standalone(window.experiment)</script></body></html>

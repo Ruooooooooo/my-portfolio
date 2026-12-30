@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>099　图像空间线条</title><link rel="stylesheet" href="读图.css"><body class="solo ink"><main><nav class="way"><a href="../开始阅读.html#099">← 本章</a><span>非真实感渲染与艺术风格研发</span><a href="../开始阅读.html#099/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>099</b><h1>图像空间线条</h1></div><p class="ask">只有屏幕上的一张图，还能从金属高光里分出真正该画的零件接缝吗？</p></div><div class="lab" id="lab"></div><div class="moreWork"></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"099","title":"图像空间线条","hint":"先把细暗线收成一格，观察中心为什么会漏掉。然后改成缓坡，看一阶和二阶分别在哪里落笔。","knobs":[["形状 0台阶 1细暗线 2缓坡",0,2,1,1,""],["线宽或坡长",1,23,1,1,"格"],["左右取样距离",1,6,1,1,"格"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg(P)
+let val=x=>a===0?(x<0?.8:.2):a===1?(x>=-Math.floor(b/2)&&x<Math.ceil(b/2)?.2:.8):lerp(.8,.2,sat(x/b+.5))
+let xx=x=>354+x*12
+for(let i=-26;i<=26;i++)box(xx(i)-6,24,12.25,62,mix('#0a1823','#fff9e6',val(i)))
+txt('右邻与左邻之差',34,117,16,R);txt('右＋左−两倍中心',378,117,16,T)
+line(36,222,676,222,M,1.5);line(354,18,354,310,K,1,[3,4])
+let g0=x=>val(x+c)-val(x-c),g1=x=>val(x+c)+val(x-c)-2*val(x)
+for(let func of [g0,g1]){let pts=[];for(let x=-26;x<=26;x++)pts.push([xx(x),222-64*func(x)]);seg(pts,func===g0?R:T,3);circle(xx(0),222-64*func(0),5,func===g0?R:T)}
+txt('中心的一阶差  '+fmt(g0(0)),35,330,17,R);txt('二阶差  '+fmt(g1(0)),390,330,17,T)
+report('一维截线演示','中心亮度 '+fmt(val(0)),'间距 '+c+' 个样点','未做尺度归一')
+});standalone(window.experiment)</script></body></html>

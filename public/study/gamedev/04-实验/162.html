@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>162　粒子系统</title><link rel="stylesheet" href="读图.css"><body class="solo lightbox"><main><nav class="way"><a href="../开始阅读.html#162">← 本章</a><span>游戏特效设计与实现</span><a href="../开始阅读.html#162/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>162</b><h1>粒子系统</h1></div><p class="ask">想让落印时飞出 48 片铜屑，怎么一开碰撞，有时挤出一大团，有时什么都没有？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/特效/碎屑.html">碎屑的逐步回放 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"162","title":"粒子系统","hint":"先把步频调低，观察橙色轨迹，再把“步内相交”打开。哪一种偏差能靠插值修好，哪一种必须改运动计算？","knobs":[["更新频率",30,240,10,120,"Hz"],["竖直初速",1,5,0.01,3.24,"米/秒"],["步内相交",0,1,1,1,""]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+bg();let d=1/a,v=b,h=.026,exact=(b+Math.sqrt(b*b+36*h))/18,pts=[[0,h]],i=0
+while(h>0&&i<500){v-=18*d;h+=v*d;i++;pts.push([i*d,h])}
+let [t0,h0]=pts.at(-2),q=h0/(h0-h),cross=t0+q*d,chosen=c?cross:i*d
+let maxH=.026+b*b/36,xx=t=>39+366*t/(exact*1.08),yy=p=>252-156*p/maxH
+panel(15,15,414,318,'高度随时间改变',D,P);panel(445,15,260,318,'放大最后一步')
+for(let j=0;j<5;j++)line(39,yy(j/4*maxH),407,yy(j/4*maxH),'#344a57',1)
+line(39,252,407,252,P,2);seg(Array.from({length:81},(_,k)=>{let t=k*exact/80;return [xx(t),yy(.026+b*t-9*t*t)]}),P,3)
+let st=pts.map(([x,y])=>[xx(x),Math.min(274,yy(y))]);seg(st,R,2);st.forEach(([x,y])=>circle(x,y,2.1,Y))
+line(xx(exact),239,xx(exact),272,P,1.5,[3,3]);line(xx(chosen),228,xx(chosen),280,R,2)
+txt('连续 '+fmt(exact,5)+' s',39,300,15,P);txt('记录 '+fmt(chosen,5)+' s',404,300,15,Y,'right')
+let fy=92+126*q;line(462,fy,690,fy,M,2);line(475,92,676,218,R,3)
+circle(475,92,5,K);circle(676,218,5,K);circle(c?475+201*q:676,c?fy:218,8,c?T:R)
+txt('前 +'+fmt(h0,4)+' m',462,72,15,K);txt('后 '+fmt(h,4)+' m',686,238,15,K,'right')
+txt('本步比例 '+fmt(q,4),465,271,16,T);txt('偏差 '+fmt(1000*(chosen-exact),2)+' ms',465,302,17,R)
+report('第 '+i+' 步','步末 '+fmt(i*d,6)+' s','插值 '+fmt(cross,6)+' s','连续解 '+fmt(exact,6)+' s')
+});standalone(window.experiment)</script></body></html>

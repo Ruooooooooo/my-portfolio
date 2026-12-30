@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>147　程序化道路与城市</title><link rel="stylesheet" href="读图.css"><body class="solo survey"><main><nav class="way"><a href="../开始阅读.html#147">← 本章</a><span>Houdini 与程序化内容生成</span><a href="../开始阅读.html#147/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>147</b><h1>程序化道路与城市</h1></div><p class="ask">桥修了半截，玩家还能不能把货送到河对岸？沿街每家铺子有没有门能接到路上？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/生成/三座桥.html">三座桥 ↗</a><a target="_blank" rel="noopener" href="../05-资源/渡月/渡月.html">渡月 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"147","title":"程序化道路与城市","hint":"把巷道从同层抬高，再把交点推到主街末端之外。读右侧的两项参数，分清线段相交、平交连通和沿桥跨越。图中两层高差非零就设为不连通。","knobs":[["巷道 X",-8,52,1,15,"m"],["巷道抬高",0,6,1,0,"m"],["巷道起点 Z",-18,8,1,-9,"m"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+panel(14,15,388,330,'俯视　/　网格每格 5 米');panel(413,15,292,330,'交点能否转弯')
+let x=q=>84+5.3*q,z=v=>175+5.3*v,k=a/42,u=-c/(12-c),ok=k>=0&&k<=1&&u>=0&&u<=1,j=ok&&b===0
+grid(31,69,349,230,26.5,'#ece8db');line(x(0),z(0),x(42),z(0),B,12)
+for(let q of [0,42]){circle(x(q),175,7,B);txt(q,x(q),152,15,K,'center')}
+if(b)line(x(a),z(c),x(a),z(12),W,23)
+line(x(a),z(c),x(a),z(12),T,12);circle(x(a),z(c),6,T);circle(x(a),z(12),6,T)
+if(ok)circle(x(a),175,j?10:7,j?R:T,W,2)
+txt('蓝　主街     绿　巷道     橘　连接',208,319,15,K,'center')
+txt('主街 t = '+fmt(k,3),437,83,18,k>=0&&k<=1?B:R)
+txt('巷道 u = '+fmt(u,3),437,114,18,u>=0&&u<=1?T:R)
+line(438,149,679,149,L)
+txt('侧视　/　高差 '+b+' m',438,175,16,M)
+line(445,256,669,256,B,7);line(524,256-b*10,591,256-b*10,T,8)
+if(ok&&b)line(555,252,555,260-b*10,M,1,[3,2])
+tag(!ok?'不在两段之内':j?'共用路口':'投影相交，分层通过',558,307,j?T:R)
+report('t = '+fmt(k,3),'u = '+fmt(u,3),!ok?'延长线相交':j?'建立转向':'各走各的')
+});standalone(window.experiment)</script></body></html>

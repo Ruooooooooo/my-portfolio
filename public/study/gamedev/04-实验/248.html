@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>248　游戏品类研究</title><link rel="stylesheet" href="读图.css"><body class="solo folioLab"><main><nav class="way"><a href="../开始阅读.html#248">← 本章</a><span>玩法策划与游戏创新</span><a href="../开始阅读.html#248/1">个人速查</a></nav><div class="plate"><div class="plateName"><b>248</b><h1>游戏品类研究</h1></div><p class="ask">同一扇温室门，为什么换个品类，连玩家动手前要看的东西都变了？</p></div><div class="lab" id="lab"></div><div class="moreWork"><a target="_blank" rel="noopener" href="../05-资源/月蚀/第八温室.html">打开《第八温室》 ↗</a></div></main><script src="画台.js"></script><script>window.experiment=mountLab(document.getElementById("lab"),{"id":"248","title":"游戏品类研究","hint":"看每个圆里的和数。先收矿井那张 2，再试捡 5 或洗掉 1。新添的格子有几个真能把门打开？","knobs":[["原袋、添2、添5、洗1",0,3,1,0,""],["开门至少要",4,10,1,7,"分"]]},(a,b,c,api)=>{const {ctx,K,P,R,T,B,Y,M,W,L,D,bg,box,line,poly,circle,oval,txt,tag,arr,curve,grid,axis,seg,bar,plot,img,mix,clamp,sat,frac,lerp,rad,fmt,len,grad,noise,report,panel,row,flow,sphere,px}=api;
+let bag=[[1,2,4,5],[1,2,4,5,2],[1,2,4,5,5],[2,4,5]][a],n=bag.length
+const col='#173d37',red='#a63e20',milk='#fbfaea',green='#a5ca9d'
+bg(milk)
+box(0,0,256,360,col)
+txt(['原来的牌袋','进矿井，捡 2','上山坡，捡 5','走水渠，洗 1'][a],23,36,21,milk,'left',600)
+let count=0,total=0
+for(let i=0;i<n;i++){
+ let x=128+(i-(n-1)/2)*43,tx=350+68*i,ty=76+60*i
+ box(x-17,70,34,52,i===4?Y:milk,3)
+ txt(bag[i],x,96,22,col,'center',600)
+ txt(bag[i],tx,29,20,i===4?red:col,'center',600)
+ txt(bag[i],286,ty,20,i===4?red:col,'center',600)
+ line(312,ty,685,ty,L,1)
+}
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+ let sum=bag[i]+bag[j],x=350+68*j,y=76+60*i,good=sum>=b
+ count+=+good;total++
+ circle(x,y,23,good?col:'#e6e3cf',j===4?red:null,2)
+ txt(sum,x,y,19,good?milk:M,'center',600)
+}
+txt(count+' / '+total,26,178,39,Y,'left',700)
+txt('合计达到 '+b+' 的组合',26,219,17,milk)
+line(25,245,224,245,'#5b8174',1.2)
+txt('深色通过　浅色不足',26,278,16,milk)
+txt(a===1||a===2?'红圈含新牌':'同一对只数一遍',26,310,16,'#dbdfcc')
+report('抽到达标组合 '+fmt(100*count/total,1)+'%',n+' 张牌，'+total+' 对','同分按位置区分')
+});standalone(window.experiment)</script></body></html>

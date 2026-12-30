@@ -1,0 +1,36 @@
+#pragma kernel Skin
+// Inputs are rest positions (or an authored rest-space correction) and lower bone weights.
+// Quaternion components XYZW. Both transformations already include inverse bind.
+StructuredBuffer<float4> _Input : register(t0);
+RWStructuredBuffer<float4> _OutL : register(u0);
+RWStructuredBuffer<float4> _OutD : register(u1);
+cbuffer Bones : register(b0)
+{
+    float4 _Q0, _D0, _Q1, _D1;
+    uint _Count;
+    float3 _Reserved;
+};
+float4 QMul(float4 a,float4 b)
+{
+    return float4(a.w*b.xyz+b.w*a.xyz+cross(a.xyz,b.xyz),a.w*b.w-dot(a.xyz,b.xyz));
+}
+float3 Rigid(float4 q,float4 d,float3 p)
+{
+    float4 c=float4(-q.xyz,q.w);
+    return QMul(QMul(q,float4(p,0))+2*d,c).xyz;
+}
+[numthreads(64,1,1)]
+void Skin(uint3 id:SV_DispatchThreadID)
+{
+    if(id.x>=_Count)return;
+    float4 v=_Input[id.x];
+    float w=saturate(v.w);
+    float3 a=Rigid(_Q0,_D0,v.xyz),b=Rigid(_Q1,_D1,v.xyz);
+    _OutL[id.x]=float4(lerp(a,b,w),1);
+    float side=dot(_Q0,_Q1)<0.0 ? -1.0 : 1.0;
+    float4 q=lerp(_Q0,side*_Q1,w),d=lerp(_D0,side*_D1,w);
+    float invlen=rsqrt(max(dot(q,q),1.e-14));
+    q*=invlen; d*=invlen;
+    d-=q*dot(q,d);
+    _OutD[id.x]=float4(Rigid(q,d,v.xyz),1);
+}
