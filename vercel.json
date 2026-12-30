@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/learning", "destination": "/index.html" },
     { "source": "/mini-labs", "destination": "/index.html" },
     { "source": "/project/tea-room", "destination": "/index.html" }
   ]

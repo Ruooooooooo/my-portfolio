@@ -7,6 +7,7 @@ import Gallery from './pages/Gallery'
 import ProjectRenders from './pages/ProjectRenders'
 import WorkGallery from './pages/WorkGallery'
 import MiniGames from './pages/MiniGames'
+import Learning from './pages/Learning'
 import TeaRoom from './pages/TeaRoom'
 
 // 我们需要把 Routes 抽离出来，因为 AnimatePresence 需要感知当前的 location
@@ -24,6 +25,7 @@ function AnimatedRoutes() {
         <Route path="/project/:id/renders" element={<ProjectRenders />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/mini-labs" element={<MiniGames />} />
+        <Route path="/learning" element={<Learning />} />
         <Route path="/showcase" element={<Navigate to="/" replace />} />
         <Route path="/work/:id" element={<WorkGallery />} />
       </Routes>

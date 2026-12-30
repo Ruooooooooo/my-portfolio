@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
+import ProjectSpine from './ProjectSpine'
 import '../styles/project-card.css'
 
 // 封面之外再挑两个有差异的视角，避免同一场景连续出现。
@@ -26,12 +27,7 @@ export default function ProjectCard({ project, index }) {
   return (
     <article data-project-id={project.id} className="work-preview">
       <Link className="work-preview-link" to={project.href} aria-labelledby={titleId}>
-        <div className="work-spine" aria-hidden="true">
-          <span className="work-serial">{String(index + 1).padStart(2, '0')}</span>
-          <span className="work-axis" />
-          <span className="work-series">{series}</span>
-          <span className="work-cross" />
-        </div>
+        <ProjectSpine id={project.id} index={index} series={series} />
         <picture className="work-preview-art">
           {full && (
             <source

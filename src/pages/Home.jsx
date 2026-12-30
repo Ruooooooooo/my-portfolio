@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Mail, Linkedin, Globe, Crosshair, Camera, Gamepad2 } from 'lucide-react';
+import { ArrowDown, Github, Mail, Linkedin, Globe, Crosshair, Camera, Gamepad2, BookOpen } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import profileData from '../data/profile.json';
@@ -206,6 +206,17 @@ const Home = () => {
             <div className="absolute bottom-0 right-0 w-2 h-2 border-r border-b border-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           </Link>
         </motion.div>
+
+        <Link to="/learning" className="group mb-6 flex items-center gap-5 rounded-sm border border-zinc-300 bg-white p-5 transition-colors hover:border-zinc-900 lg:p-6">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-zinc-200 bg-zinc-50 transition-colors group-hover:bg-zinc-950 group-hover:text-white">
+            <BookOpen size={20} />
+          </span>
+          <div>
+            <h3 className="text-base font-bold tracking-tight text-zinc-950 lg:text-lg">LEARNING // 学习</h3>
+            <p className="mt-1 font-mono text-[11px] tracking-widest text-zinc-600">B-SIDE：自己学东西的时候，顺手做成了网站。</p>
+          </div>
+          <span className="ml-auto hidden pr-2 font-mono text-xs text-zinc-600 sm:block">OPEN LIBRARY -&gt;</span>
+        </Link>
 
         <nav id="project-groups" aria-label="作品分组" className="scroll-mt-8 flex flex-wrap gap-x-6 gap-y-3 border-b border-zinc-300 pb-4 mb-6 font-mono text-xs">
           {[{ id: 'all', short: '全部作品' }, ...orderedGroups].map(group => (
