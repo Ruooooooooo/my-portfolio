@@ -1,0 +1,44 @@
+.exam-block{margin:2.45em 0}
+.exam-block h2{margin-bottom:.78em;font-size:1.44em}
+.exam-block .toc-row{grid-template-columns:94px 1fr auto auto}
+.exam-caption{font-size:.93rem;color:var(--mid);line-height:1.8}
+.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.score-list{margin-top:2em}
+.log-item{padding:1.7em 0;border-top:1px solid var(--rule)}
+.log-item .kicker{margin:0}
+.log-item h3{margin:.62em 0}
+.log-item .memo,.original{white-space:pre-line}
+.log-item .memo{color:var(--rust)}
+.timer-line{border-block:1px solid var(--rule);display:flex;gap:22px;align-items:center;background:var(--paper);font-size:.89rem;position:sticky;top:0;z-index:2;padding:14px 0;margin-bottom:1.6em}
+.timer-line #clock{color:var(--blue);font-weight:550;font-variant-numeric:tabular-nums}
+.timer-line #clock.warning{color:var(--rose)}
+.timer-line span:last-child{margin-left:auto}
+.exam-text,.test .sound-excerpt p,.bank,.option,.original{font-size:calc(1.14rem * var(--zoom));line-height:1.82}
+.bank{padding:.7em .9em;margin:1.6em 0;background:var(--light);font-size:calc(1.03rem * var(--zoom))}
+.exam-text+.quiet{margin-top:1.2em}
+.exam-question{padding:0;margin:2.2em 0;min-width:0;border:0}
+.exam-question legend{font-weight:550;font-size:calc(1.1rem * var(--zoom));margin-bottom:.78em;line-height:1.64}
+.exam-question .folio{font-size:.9rem;padding-right:.54em}
+.option{display:grid;grid-template-columns:1.35em 1.4em 1fr;align-items:baseline;border-top:1px solid var(--thin);padding:.66em 0;gap:2px;cursor:pointer;font-size:calc(1rem * var(--zoom))}
+.option span:first-of-type{color:var(--blue);font-size:.95rem}
+.option input{align-self:start;margin-top:.34em}
+.option:has(:checked){background:var(--light)}
+.option:has(:disabled){cursor:auto}
+.guessed{font-size:.86rem;color:var(--faint);margin-top:.86em}
+#test-result{scroll-margin-top:80px;outline:0}
+.hand-in{padding:1em 0}
+.result-top{padding:1.65em 0;border-top:1px solid var(--rule)}
+.result-top h2,.exercise-model h2,.exercise-model h3,#test-result>h3{margin-bottom:.65em}
+.test .sound-excerpt{padding:1em 0;border-top:1px solid var(--thin)}
+.test .sound-excerpt .actions{margin-top:.55em}
+.breakdown>div{border-top:1px solid var(--rule);padding:1.65em 0;line-height:1.8}
+.breakdown .right{color:var(--green)}.breakdown .wrong{color:var(--rose)}
+.exercise-model{margin-top:1.55em}.exercise-model h3{margin-top:1.5em}
+.self-checks{display:grid;gap:14px;margin:1.25em 0}
+.self-checks .checkline{font-size:1.01rem;line-height:1.68}
+@media(max-width:710px){
+ .exam-block .toc-row{grid-template-columns:65px minmax(0,1fr) auto}
+ .timer-line{font-size:.85rem;gap:15px}.timer-line .quiet{font-size:.85rem}
+ .exam-text{font-size:calc(1.09rem * var(--zoom))}
+ .exam-question legend{font-size:calc(1.045rem * var(--zoom))}
+}
