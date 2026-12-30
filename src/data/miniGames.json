@@ -30,19 +30,19 @@
     "paper": "#cfdbde"
   },
   {
-    "id": "palm-and-spear",
+    "id": "paper-slam",
     "no": "003",
-    "title": "林冲 · 手掌和枪",
-    "subtitle": "LIN CHONG / PALM AND SPEAR",
-    "tagline": "手掌落地，枪尖跟上。",
-    "desc": "拍画片旁的空地，让掌风掀起片边。趁它还没落地，换一侧接拍。试试关掉「林冲附身」，只用手掌还能翻几张？",
-    "path": "/games/palm-and-spear/index.html",
-    "cover": "/images/mini-palm-and-spear.jpg",
+    "title": "拍画片 · 圆卡连锁",
+    "subtitle": "PAPER SLAM / CHAIN REACTION",
+    "tagline": "一巴掌下去，能翻起多少张？",
+    "desc": "按住蓄力，松手拍向卡堆边缘。飞起的圆卡落地时，还能再掀起一圈。想看满场翻飞，就选「极限爽感」，再到物理实验台打开「大规模连锁」。",
+    "path": "/games/paper-slam/index.html",
+    "cover": "/images/mini-paper-slam.jpg",
     "tags": ["Web", "物理连锁", "拍画片"],
     "status": "PLAYABLE",
     "year": "2026",
-    "accent": "#315255",
-    "paper": "#d8dfdb"
+    "accent": "#bb4029",
+    "paper": "#e9e1d2"
   },
   {
     "id": "seven-seconds",
