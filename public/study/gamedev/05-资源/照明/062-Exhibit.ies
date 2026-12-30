@@ -1,0 +1,12 @@
+IESNA:LM-63-2002
+[TEST] SIMULATION-062
+[TESTLAB] Harbor exercise, synthetic data only
+[ISSUEDATE] 2026-01-01
+[MANUFAC] Harbor Book
+[LUMINAIRE] Fictional accent lamp, not measured
+TILT=NONE
+1 -1 1 19 1 1 2 0 0 0
+1 1 10
+0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90
+0
+420 450 510 505 415 285 160 106 73 50 31 18 12 8 6 4 2 1 0

@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>挂灯　·　移走一盏，别处不变</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="planner" data-study="chart"><h1><em class="no">141</em><span class="title">挂灯</span><span class="note">移走一盏，别处不变</span></h1>
+<main><article><canvas id="nights" width=1300 height=880 aria-label="改动前后的灯串"></canvas><nav><button id="order">按生成顺序</button><button id="slot" class="primary">按地址</button><button id="toggle">恢复缺口</button><button id="save">保存参数与灯表</button></nav>
+<p>上面为同一种子下完整的十二盏灯。下方用当前规则重算。金框标出手工指定，短横线标出与原稿不同的颜色。</p></article>
+<aside><em>01</em>　摊位地址<label>随机种子<output id="seedV"></output><input id="seed" type="range" min="0" max="99" value="17"></label>
+<label>为船桅留空<output id="gapV"></output><input id="gap" type="range" min="0" max="11" value="3"></label>
+<label>绳中点下垂<output id="sagV"></output><input id="sag" type="range" min="0" max="1.5" value=".9" step=".05"></label>
+<div id="stats"></div><p><em>02</em>　指定灯色</p><nav><select id="focus" aria-label="选择地址"></select><select id="color" aria-label="指定灯色"><option value="-1">跟随规则</option><option value="0">朱砂</option><option value="1">琥珀</option><option value="2">青瓷</option><option value="3">象牙</option></select></nav>
+<p id="record"></p><small>指定颜色写入独立的覆盖表。将缺口移到这盏灯上，留意覆盖是否还在。恢复位置后再查。</small></aside></main>
+<script>
+// Rule state in; drawable rows and dormant overrides out. No clock or DOM.
+function signal(seed,slot,stream=0){
+ let x=seed|0
+ x=Math.imul(x^Math.imul(slot+11,0x9e3779b1),0x85ebca6b)
+ x=Math.imul(x^Math.imul(stream+37,0xc2b2ae35),0x27d4eb2d)
+ x=Math.imul(x^(x>>>16),0x45d9f3b)
+ return ((x^(x>>>16))>>>0)/4294967296
+}
+function strand({seed=17,n=12,blocked=[],mode='slot',overrides={},sag=.9}={}){
+ if(!Number.isInteger(n)||n<3||n>24||!Number.isInteger(seed)||seed<0||seed>9999||!(sag>=0&&sag<=1.5)||!['slot','order'].includes(mode))throw Error('input')
+ let hidden=new Set(blocked),result=[]
+ const posts=Array.from({length:n},(_,i)=>i)
+ for(let i of posts){
+  if(hidden.has(i))continue
+  const key=mode==='slot'?i:result.length,name='East/L'+String(i).padStart(2,'0'),t=i/(n-1),pin=overrides[name]
+  let raw=Math.floor(4*signal(seed,key,0)),size=.24+.12*signal(seed,key,1),color=pin??raw
+  if(!Number.isInteger(color)||color<0||color>=4)throw Error('color')
+  result.push({id:name,i,key,x:i*1.2,y:4.2-4*t*(1-t)*sag,size,raw,color,manual:pin!=null})
+ }
+ let ids=new Set(result.map(p=>p.id))
+ return {rows:result,dormant:Object.keys(overrides).filter(s=>!ids.has(s))}
+}
+function compare(original,current){
+ let map=new Map(original.map(o=>[o.id,o]))
+ let same=current.filter(o=>map.has(o.id)),different=same.filter(o=>o.color!==map.get(o.id).color)
+ let sizeChanged=same.filter(o=>o.size!==map.get(o.id).size)
+ return {removed:original.length-same.length,added:current.length-same.length,different:different.map(o=>o.i),size:sizeChanged.map(o=>o.i)}
+}
+if(typeof module==='object')module.exports={signal,strand,compare}
+const $=s=>document.querySelector(s),g=$('#nights').getContext('2d')
+const names=['朱砂','琥珀','青瓷','象牙'],colors=['#f36a42','#faba55','#5fd2be','#fff3cb']
+let mode='slot',removed=true,overrides={},result,settings,changed
+function ink(x,y,t,size=15,c='#ffe4bb'){g.fillStyle=c;g.font='500 '+size+'px Microsoft YaHei UI, sans-serif';g.textAlign='center';g.fillText(t,x,y)}
+function path(a,b,c,w=2){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function draw(){
+ let seed=+$('#seed').value,sag=+$('#sag').value,gap=+$('#gap').value
+ settings={seed,sag,n:12,blocked:removed?[gap]:[],mode,overrides:{...overrides}}
+ const original=strand({seed,sag});result=strand(settings);changed=compare(original.rows,result.rows)
+ g.setTransform(2,0,0,2,0,0);let fill=g.createLinearGradient(0,0,0,440)
+ fill.addColorStop(0,'#112338');fill.addColorStop(.73,'#293f56');fill.addColorStop(1,'#126064')
+ g.fillStyle=fill;g.fillRect(0,0,650,440)
+ for(let i=0;i<68;i++){g.fillStyle='#e1efda5c';g.fillRect(signal(6,i)*648,signal(8,i)*372,1.8,1.8)}
+ for(let i=0;i<30;i++){let v=signal(99,i)*42;g.fillStyle='#11293b';g.fillRect(i*23,406-v,21,45+v);g.fillStyle='#faaa6288';g.fillRect(i*23+6,420-v,3,5)}
+ function hang(row,base,title,two=false){
+  ink(325,base-26,title,16);g.strokeStyle='#988775';g.lineWidth=2;g.beginPath()
+  for(let j=0;j<=200;j++){let t=j/200;g.lineTo(39+572*t,base+4*t*(1-t)*sag*40)}
+  g.stroke()
+  for(let i=0;i<12;i++){
+   let x=39+52*i,l=row.find(p=>p.i===i)
+   ink(x,base+133,'L'+String(i).padStart(2,'0'),13,(two&&changed.different.includes(i))?'#ffa58e':'#bbd9d9')
+   if(!l){ink(x,base+72,'×',25,'#b4cad2');continue}
+   let y=base+25+(4.2-l.y)*40,r=l.size*46
+   path([x,y-25],[x,y], '#ada287');g.fillStyle=colors[l.color];g.shadowBlur=24;g.shadowColor=colors[l.color];g.beginPath();g.ellipse(x,y,r,1.28*r,0,0,Math.PI*2);g.fill();g.shadowBlur=0
+   g.strokeStyle='#7d4f3466';g.lineWidth=1.5;g.beginPath();g.ellipse(x,y,.5*r,1.28*r,0,0,Math.PI*2);g.stroke()
+   for(let sign of [1,-1]){g.fillStyle='#77492c';g.fillRect(x-.53*r,y+sign*1.23*r-2,1.06*r,4)}
+   path([x,y+1.25*r],[x,y+1.25*r+8],colors[l.color],3)
+   if(l.manual){g.strokeStyle='#ffbe57';g.strokeRect(x-20,y-25,40,55)}
+   if(two&&changed.different.includes(i))path([x-12,base+114],[x+12,base+114],'#ff8b69',3)
+  }
+ }
+ hang(original.rows,52,'原稿  /  12 盏')
+ hang(result.rows,245,mode==='slot'?'按地址取值':'按剩余顺序取值',true)
+ $('#order').className=mode==='order'?'primary':'';$('#slot').className=mode==='slot'?'primary':''
+ $('#seedV').textContent=seed;$('#gapV').textContent=removed?'L'+String(gap).padStart(2,'0'):'不留空';$('#sagV').textContent=sag.toFixed(2)+' m'
+ $('#toggle').textContent=removed?'恢复缺口':'留出缺口'
+ $('#stats').textContent='移除 '+changed.removed+' 盏　同址变色 '+changed.different.length+' 盏　同址变大小 '+changed.size.length+' 盏　暂存指定 '+result.dormant.length+' 条'
+ let id=$('#focus').value,p=result.rows.find(o=>o.id===id)
+ $('#color').value=overrides[id]??-1
+ $('#record').textContent=p?id+'　取值键 '+p.key+'　规则 '+names[p.raw]+'，当前 '+names[p.color]+'。位置 ('+p.x.toFixed(2)+', '+p.y.toFixed(3)+') m，半径 '+p.size.toFixed(3)+' m。':id+' 处于缺口，指定颜色将被保留。'
+}
+for(let p of strand().rows)$('#focus').add(new Option(p.id,p.id))
+$('#focus').value='East/L04'
+for(let key of ['#seed','#sag','#gap','#focus'])$(key).oninput=draw
+$('#order').onclick=()=>{mode='order';draw()};$('#slot').onclick=()=>{mode='slot';draw()}
+$('#toggle').onclick=()=>{removed=!removed;draw()}
+$('#color').onchange=()=>{let id=$('#focus').value,k=+$('#color').value;if(k<0)delete overrides[id];else overrides[id]=k;draw()}
+$('#save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({version:1,settings,result,changed},null,2)],{type:'application/json'}));a.href=url;a.download='East-Lights.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+draw()
+</script></html>

@@ -1,0 +1,7 @@
+// Attribute Wrangle · Points, input 0 from 01.
+int count = detail(0,"nslots",0);
+float t = float(i@slot)/max(1,count-1);
+@P.y = 4.2 - 0.9*4.0*t*(1.0-t);
+s@addr = sprintf("East/L%02d",i@slot);
+i@group_mast = (i@slot==3);
+f@heat = (i@slot==0) ? 1.0 : 0.0;

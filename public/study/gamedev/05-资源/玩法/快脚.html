@@ -1,0 +1,382 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>快脚　·　寻路、判断与同行</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+h2{font-size:19px;margin:0}label{margin:9px 0}#tabs{margin-top:0}#why{min-height:46px;color:#8e421e}#plan,#pair,#bt{padding:8px 10px;background:#eae8d9;line-height:1.65;margin:6px 0;font-size:14px}#bt{max-height:188px;overflow:auto}summary{cursor:pointer;color:#14665f;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:5px;border-bottom:1px solid #b4baaa}#export{margin-top:10px}#stats{padding:9px;line-height:1.75}button:disabled{opacity:.5}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="" data-study="chart"><h1><em class="no">197</em><span class="title">快脚</span><span class="note">寻路、判断与同行</span></h1>
+<nav id="tabs"><button data-tab="0" class="primary">一　找路</button><button data-tab="1">二　快脚送契</button><button data-tab="2">三　桥上相遇</button></nav>
+<main><article>
+<canvas id="board" width="1456" height="1016" aria-label="快脚送契，坐标从左上角起，数字为泥地代价。红色条栏为不可走格"></canvas>
+<nav><button id="prev">退一步</button><button id="step" class="primary">前进一步</button><button id="play">播放</button><button id="reset">回起点</button><button id="clean">恢复默认</button></nav>
+<div id="stats"></div><p id="why"></p>
+</article><aside>
+<div id="page0"><h2>纸铺到对岸　·　已放桥</h2>
+<label>扩展顺序<select id="algo"><option value="1">A*　g+h</option><option value="0">一致代价　g</option><option value="8">急着靠近　g+8h</option></select></label>
+<label>展开到 <output id="level"></output><input id="count" type="range" min="1"></label>
+<div id="compare"></div>
+</div>
+<div id="page1"><h2>接单时桥还没放下</h2>
+<label>警灯<select id="alarm"><option value="-1">无</option><option value="40">在 (1,3)</option><option value="14">在 (1,1)</option><option value="15">在 (2,1)</option><option value="42">在 (3,3)</option></select></label>
+<label>感知半径 <output id="radiusN"></output><input type="range" id="radius" min="1" max="10"></label>
+<label>赶路分 <output id="urgencyN"></output><input type="range" id="urgency" min="0" max="12"></label>
+<label>延续上次加分 <output id="stickN"></output><input type="range" id="stick" min="0" max="5"></label>
+<div id="plan"></div><details open><summary>行为树这一拍</summary><div id="bt"></div></details>
+</div>
+<div id="page2"><h2>交换位置　·　地面代价全一</h2>
+<label>调度<select id="cross"><option value="same">各走各的</option><option value="lock">逐拍保留</option><option value="both">两人一起算</option></select></label>
+<p>甲从 (4,4) 去 (8,4)，乙反过来。只许等待或走四邻。两人一起算时不可同格，不可在一拍内交换相邻位置。允许跟到刚让出的空格。</p><p id="pair"></p>
+</div>
+<div id="roads">
+<label>踏进泥格 <output id="mudN"></output><input type="range" id="mud" min="1" max="9"></label>
+<label>北道开放<input type=checkbox id="top"></label><label>南道开放<input type=checkbox id="bottom"></label>
+<label>东桥口封闭 (7,4)<input type=checkbox id="bar"></label></div>
+<details><summary>图例与约定</summary>
+<p>白地进入代价 1，泥地另标。纸在 (3,4)，摇轮在 (5,4)，交件在 (11,4)。上锁的桥与水面不可走，瓦墙与东口封板还会挡视线。警灯只传递一条警告，不占格。时间和路线代价分开计算。</p>
+<p>找路中的金色虚线是最终回溯路线，格上数字为本次展开的 g。送契时浅黄虚线为静态计划，蓝色为已走过的轨迹，警灯连线红色表示看见。行走、原地交互、等待均占一拍。</p></details>
+<button id="export">导出本页读数</button>
+</aside></main>
+<script>
+const Courier=(()=>{
+ const rows=['#############','#...........#','#.##..~..##.#','#.....~.....#','#S.P.K=.mm.D#','#..#..~..#..#','#.....~.....#','#...........#','#############']
+ const w=13,h=9,at=(x,y)=>y*w+x,X=p=>p%w,Y=p=>Math.floor(p/w),tile=p=>rows[Y(p)]?.[X(p)]||'#',xy=p=>'('+X(p)+','+Y(p)+')',len=(a,b)=>Math.abs(X(a)-X(b))+Math.abs(Y(a)-Y(b))
+ const loc={S:at(1,4),P:at(3,4),K:at(5,4),G:at(6,4),D:at(11,4),H:at(4,2)}
+ const base={mud:5,bridge:false,top:true,bottom:true,bar:-1,alarm:-1,radius:4,urgency:3,stick:1}
+ function walk(p,o){return Number.isInteger(p)&&p>=0&&p<w*h&&!['~','#'].includes(tile(p))&&(p!==loc.G||o.bridge)&&(p!==at(6,1)||o.top)&&(p!==at(6,7)||o.bottom)&&p!==o.bar}
+ function cost(p,o){return tile(p)==='m'?o.mud:1}
+ function near(p,o){return [p-w,p+1,p+w,p-1].filter(q=>walk(q,o)&&len(q,p)===1)}
+ function find(start,to,o,weight=1){
+  if(!walk(start,o)||!walk(to,o))return null
+  let dist={[start]:0},prev={},open=[{p:start,g:0,h:len(start,to)}],expanded=[]
+  while(open.length){
+   open.sort((a,b)=>(a.g+weight*a.h)-(b.g+weight*b.h)||a.h-b.h||a.p-b.p)
+   let {p,g,h}=open.shift()
+   if(dist[p]!==g)continue
+   expanded.push({p,g,h,f:g+weight*h})
+   if(p===to){
+    let path=[to]
+    while(path[0]!==start)path.unshift(prev[path[0]])
+    return {path,expanded,cost:g,steps:path.length-1}
+   }
+   for(let q of near(p,o)){
+    let d=g+cost(q,o)
+    if(!(q in dist)||d<dist[q]){
+     dist[q]=d;prev[q]=p
+     open.push({p:q,g:d,h:len(q,to)})
+    }
+   }
+  }
+  return null
+ }
+ function visible(p,q,o){
+  if(q<0||len(p,q)>o.radius)return false
+  let x=X(p),y=Y(p),dx=X(q)-x,dy=Y(q)-y
+  for(let j=0;j<w*h;j++){
+   if(j===p||j===q||tile(j)!=='#'&&j!==o.bar)continue
+   let lo=0,hi=1
+   for(let [a,b,c] of [[x,dx,X(j)],[y,dy,Y(j)]]){
+    if(!b){if(Math.abs(a-c)>.5){hi=-1;break}}
+    else{let u=(c-.5-a)/b,v=(c+.5-a)/b;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v))}
+   }
+   if(lo<=hi)return false
+  }
+  return true
+ }
+ const story={take:'在纸铺取契',open:'摇轮放桥',deliver:'交给对岸',wait:'停下观察',idle:'等路恢复',over:'任务结束'}
+ function begin(o=base){return {p:loc.S,held:false,bridge:o.bridge,done:false,t:0,spent:0,trace:[],prev:'',look:false}}
+ function plan(s,o){
+  if(s.done)return {list:[],total:0}
+  let queue=[{p:s.p,held:s.held,bridge:s.bridge,done:false,list:[],total:0}],closed=new Set()
+  while(queue.length){
+   queue.sort((a,b)=>a.total-b.total)
+   let u=queue.shift()
+   if(u.done)return {list:u.list,total:u.total}
+   let id=[u.p,u.held,u.bridge].join()
+   if(closed.has(id))continue
+   closed.add(id)
+   let opt={...o,bridge:u.bridge}
+   let tasks=[!u.held&&['take',loc.P],!u.bridge&&['open',loc.K],u.held&&['deliver',loc.D]].filter(Boolean)
+   for(let [op,p] of tasks){
+    let route=find(u.p,p,opt);if(!route)continue
+    queue.push({p,held:u.held||op==='take',bridge:u.bridge||op==='open',done:op==='deliver',list:u.list.concat([{op,...route}]),total:u.total+route.cost+1})
+   }
+  }
+  return null
+ }
+ function decide(s,o){
+  if(s.done)return {op:'over',seen:false}
+  let seen=visible(s.p,o.alarm,o),danger=seen?o.radius+1-len(s.p,o.alarm):0
+  let scores={wait:danger*2+(s.prev==='wait'?o.stick:0),go:o.urgency+(s.prev==='go'?o.stick:0)}
+  let route=plan(s,o)
+  if(seen&&scores.wait>scores.go)return {op:'wait',seen,danger,scores,route}
+  if(!route)return {op:'idle',seen,danger,scores}
+  let next=route.list[0],step=next.path.length>1
+  return {op:next.op,seen,danger,scores,route,step,to:step?next.path[1]:s.p}
+ }
+ function update(s,o){
+  if(s.done)return s
+  let d=decide(s,o),n={...s,t:s.t+1},msg=story[d.op],price=1,from=s.p
+  if(d.step){
+   n.p=d.to;price=cost(n.p,o)
+   msg=msg+'　行至 '+xy(n.p)
+  }else if(d.op==='take')n.held=true
+  else if(d.op==='open')n.bridge=true
+  else if(d.op==='deliver'){n.held=false;n.done=true}
+  n.look=d.seen;n.prev=d.op==='wait'?'wait':d.op==='idle'?'':'go';n.spent+=price
+  n.trace=s.trace.concat({t:n.t,from,to:n.p,price,op:d.op,mode:d.step?'走路':d.op==='wait'?'观察':d.op==='idle'?'阻塞':'执行',seen:d.seen,msg})
+  return n
+ }
+ function flock(pos,goals,o,t=0){
+  let proposals=pos.map((p,i)=>p===goals[i]?p:find(p,goals[i],o)?.path[1]??p)
+  let moved=pos.slice(),used=new Set(pos)
+  for(let j=0;j<pos.length;j++){
+   let i=(t+j)%pos.length,to=proposals[i]
+   if(used.has(to))continue
+   used.add(to);moved[i]=to
+  }
+  return {moved,proposals}
+ }
+ return {rows,w,h,X,Y,at,tile,xy,loc,base,story,walk,cost,near,len,find,visible,begin,plan,decide,update,flock}
+})()
+if(typeof module!=='undefined')module.exports=Courier
+const CrossTalk=(()=>{
+ const Q=Courier
+ function ok(a,b,u,v){return u!==v&&!(a===v&&b===u)}
+ function solve(pos,goals,o){
+  if([...pos,...goals].some(p=>!Q.walk(p,o))||pos[0]===pos[1]||goals[0]===goals[1])return null
+  const id=(a,b)=>a*128+b
+  let queue=[pos],prev=new Map([[id(...pos),null]])
+  for(let i=0;i<queue.length;i++){
+   let [a,b]=queue[i]
+   if(a===goals[0]&&b===goals[1]){
+    let path=[[a,b]],p=queue[i]
+    while((p=prev.get(id(...p))))path.unshift(p)
+    return {path,visited:prev.size}
+   }
+   for(let u of [a,...Q.near(a,o)])for(let v of [b,...Q.near(b,o)]){
+    if(!ok(a,b,u,v)||prev.has(id(u,v)))continue
+    prev.set(id(u,v),[a,b]);queue.push([u,v])
+   }
+  }
+  return null
+ }
+ const lane={...Q.base,bridge:true,mud:1,top:false,bottom:false}
+ const starts=[Q.at(4,4),Q.at(8,4)],goals=[...starts].reverse()
+ function test(mode){
+  if(mode==='both')return solve(starts,goals,lane).path
+  let out=[starts]
+  for(let i=0;i<10;i++){
+   let q=Q.flock(out.at(-1),goals,lane,i)
+   out.push(mode==='same'?q.proposals:q.moved)
+  }
+  return out
+ }
+ return {solve,ok,lane,starts,goals,test}
+})()
+if(typeof module!=='undefined')module.exports={Courier,CrossTalk}
+const PatrolBT=(()=>{
+ const {visible,plan,story,len}=Courier
+ function tick(s,o){
+  let bb={state:s,opt:o,log:[],mode:'待命',seen:false,op:'idle'}
+  function trace(k,status){bb.log.push(k+'　'+status);return status}
+  const predicate=(k,fn)=>()=>trace(k,fn()?'成功':'失败')
+  const action=(k,fn)=>()=>trace(k,fn())
+  const sequence=(k,...nodes)=>()=>{for(let f of nodes){let r=f();if(r!=='成功')return trace(k,r)}return trace(k,'成功')}
+  const selector=(k,...nodes)=>()=>{for(let f of nodes){let r=f();if(r!=='失败')return trace(k,r)}return trace(k,'失败')}
+  const done=predicate('送达',()=>{if(s.done)bb.op='over';return s.done})
+  const alarm=predicate('能见警灯',()=>bb.seen=visible(s.p,o.alarm,o))
+  const prefer=predicate('等待分更高',()=>{
+   let d=len(s.p,o.alarm)
+   return 2*(o.radius+1-d)+(s.prev==='wait'?o.stick:0)>o.urgency+(s.prev==='go'?o.stick:0)
+  })
+  const waiting=action('停下观察',()=>{bb.op='wait';bb.mode='观察';return '运行中'})
+  const found=predicate('存在计划',()=>bb.plan=plan(s,o))
+  const walk=action('抵达首个交互点',()=>{
+   let t=bb.plan.list[0];bb.op=t.op
+   if(t.path.length>1){bb.to=t.path[1];bb.mode='走路';return '运行中'}
+   return '成功'
+  })
+  const interact=action('提交交互指令',()=>{bb.mode='执行';return '成功'})
+  const blocked=action('原地等路',()=>{bb.mode='阻塞';return '运行中'})
+  selector('根',done,sequence('安全',alarm,prefer,waiting),sequence('工作',found,walk,interact),blocked)()
+  return bb
+ }
+ return {tick}
+})()
+if(typeof module!=='undefined')module.exports={Courier,CrossTalk,PatrolBT}
+const $=k=>document.getElementById(k),C=Courier,J=CrossTalk,g=$('board').getContext('2d')
+let tab=0,o={...C.base},i=0,timer=null,audit={},r=C.begin(),past=[r]
+const {X,Y,xy,at,loc,walk}=C
+function draw(board,{start=[],route=[],trail=[],dots=[],seen=null,show=true}){
+ g.setTransform(2,0,0,2,0,0)
+ let paper='#fff2cf',ink='#1d3039',pool='#295769',brick='#a74832',green='#16746a',amber='#fabe4a'
+ const u=p=>52+52*X(p),v=p=>48+52*Y(p)
+ function b(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function circ(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ function txt(s,x,y,n=17,c=ink){g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.font='600 '+n+'px Microsoft YaHei,sans-serif';g.fillText(s,x,y)}
+ function line(a,c,n=2,d=[]){g.lineWidth=n;g.beginPath();g.setLineDash(d);g.strokeStyle=c;for(let k=0;k<a.length;k+=2)g.lineTo(a[k],a[k+1]);g.stroke();g.setLineDash([])}
+ b(0,0,728,508,ink)
+ for(let x=0;x<13;x++)txt(x,52+x*52,12,13,paper)
+ for(let y=0;y<9;y++)txt(y,13,48+y*52,13,paper)
+ for(let k=0;k<C.w*C.h;k++){
+  let x=u(k),y=v(k),t=C.tile(k),mud=t==='m'
+  b(x-25,y-25,50,50,t==='~'?pool:t==='#'?'#4a5c5d':mud?'#bc8255':(X(k)+Y(k))%2?'#dbc299':'#e4ccab')
+  if(t==='#'){
+   for(let c=-2;c<=2;c++)b(x-23,y+c*9,46,3,c<1?'#607c79':'#3d4f55')
+   b(x-26,y-4,52,6,'#263947')
+  }
+  if(t==='~'){for(let j=0;j<3;j++)b(x-19+j*7,y-15+j*12,21,1.5,'#6197a8')}
+  if(mud)txt('泥 '+board.mud,x,y+9,14)
+  if(!walk(k,board)&&!['~','#'].includes(t)){
+   b(x-24,y-24,48,48,'#653634');for(let z=-1;z<2;z++)line([x-17,y+z*13+4,x+17,y+z*13-4],'#ce634c',6)
+  }
+  if(k===loc.G&&board.bridge){for(let z=-2;z<=2;z++)b(x+z*10-4,y-24,8,48,'#9b6847')}
+ }
+ function chain(a,c,n,d=[]){if(a.length>1)line(a.flatMap(p=>[u(p),v(p)]),c,n,d)}
+ chain(route,ink,7);chain(route,amber,4,[8,5]);chain(trail,'#214d82',4)
+ if(show)for(let [p,text] of [[loc.P,'纸'],[loc.S,'起'],[loc.K,'轮'],[loc.D,'交']]){
+  circ(u(p),v(p),17,p===loc.D?brick:ink)
+  txt(text,u(p),v(p),17,paper)
+ }
+ for(let j=0;j<dots.length;j++){
+  let p=dots[j].p,x=u(p)+14,y=v(p)-15;circ(x,y,12,j===dots.length-1?brick:green);txt(dots[j].g,x,y,13,paper)
+ }
+ if(board.alarm>=0&&seen!==null){
+  let k=board.alarm,p=start[0]
+  line([u(k),v(k)-11,u(p),v(p)],seen?brick:ink,3,[5,5])
+  circ(u(k),v(k)-15,11,brick);txt('!',u(k),v(k)-15,16,paper)
+ }
+ for(let j=0;j<start.length;j++){
+  let p=start[j],x=u(p)+(start[0]===start[1]?(j?10:-10):0),y=v(p)
+  circ(x,y+3,19,ink);circ(x,y,17,j?brick:green)
+  txt(start.length===1?'人':j?'乙':'甲',x,y,17,paper)
+ }
+ txt(tab===2?'两人互换　·　同一拍共同移动':tab===1?'起点　→　取纸　→　过河　→　交付':'P (3,4)　→　D (11,4)　·　中央桥已开',364,493,15,paper)
+}
+function setvar(){for(let k of ['mud','radius','urgency','stick']){$(k).value=o[k];$(k+'N').textContent=o[k]}
+ for(let k of ['top','bottom'])$(k).checked=o[k]
+ $('bar').checked=o.bar>=0;$('alarm').value=o.alarm}
+function halt(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function paint(){
+ setvar()
+ let end=false
+ if(tab===0){
+  let env={...o,bridge:true},box=[0,1,8].map(weight=>C.find(loc.P,loc.D,env,weight)),d=box[[0,1,8].indexOf(+$('algo').value)],max=d?.expanded.length||0
+  i=Math.min(i,max)
+  $('count').max=Math.max(1,max);$('count').value=i;$('level').textContent=i+' / '+max
+  $('compare').innerHTML='<table><tr><th>方法</th><th>路长</th><th>代价</th><th>展开</th></tr>'+box.map((b,j)=>'<tr><td>'+['g','g+h','g+8h'][j]+'</td><td>'+(b?b.steps:'—')+'</td><td>'+(b?b.cost:'—')+'</td><td>'+(b?b.expanded.length:'—')+'</td></tr>').join('')+'</table>'
+  draw(env,{route:i===max&&d?d.path:[],dots:d?.expanded.slice(0,i)})
+  let e=d?.expanded[i-1];end=i>=max
+  $('stats').textContent=e?'取出 '+xy(e.p)+'　已花 g='+e.g+'　估计还差 h='+e.h+'　优先值 '+e.f:'不可达'
+  $('why').textContent=!d?'路已断开。试着开放北道或南道。':end?'终点出队，回溯 '+d.steps+' 步。请把总代价与只用 g 的结果比较。':'先取优先值小的。并列先取 h 小，再按格号小。'
+  audit={tab,env,count:i,weights:[0,1,8],paths:box}
+ }else if(tab===1){
+  let d=C.decide(r,o),trace=PatrolBT.tick(r,o),env={...o,bridge:r.bridge}
+  let steps=d.route?.list||[]
+  draw(env,{start:[r.p],route:steps.flatMap(a=>a.path),trail:[loc.S,...r.trace.map(a=>a.to)],seen:d.seen})
+  $('plan').innerText='当前 '+trace.mode+'　下一指令 '+C.story[trace.op]+'\n'+(steps.length?steps.map(q=>C.story[q.op]+' '+q.cost+'+1').join(' → ')+'\n剩余静态代价 '+d.route.total:'已完成或没有可用计划')
+  $('bt').innerText=trace.log.join('\n')
+  $('stats').textContent='第 '+r.t+' 拍　'+xy(r.p)+'　携纸 '+(r.held?'是':'否')+'　桥 '+(r.bridge?'落':'升')+'　已花 '+r.spent
+  $('why').textContent=d.op==='over'?'送达。':('警灯 '+(d.seen?'看得见':'未见')+'　观察分 '+d.scores.wait+'　赶路分 '+d.scores.go+'　'+(d.seen?'同分时赶路。':'未见时跳过观察。')+'　上一拍 '+(r.trace.at(-1)?.msg||'未出发'))
+  end=r.done||r.t>=120
+  audit={tab,env,state:r,decision:d,tree:trace}
+ }else{
+  let mode=$('cross').value,path=J.test(mode)
+  i=Math.min(i,path.length-1)
+  let p=path[i]
+  draw(J.lane,{start:p,show:false})
+  let collide=path.slice(0,i+1).some(a=>a[0]===a[1]),arrived=p.every((a,i)=>a===J.goals[i])
+  $('pair').innerText=path.slice(0,i+1).map(([a,b],j)=>j+'　甲 '+xy(a)+'　乙 '+xy(b)).join('\n')
+  $('stats').textContent='第 '+i+' 拍　甲 '+xy(p[0])+'　乙 '+xy(p[1])
+  $('why').textContent=collide?'第 2 拍发生重叠，之后分开也不能抹去冲突。':arrived?'无同格、无对穿，两人到位。':mode==='lock'&&i>=3?'两人都想走进对方的起始格，只靠排队已经走不动了。':'同时查看两人的计划。'
+  end=i===path.length-1;audit={tab,mode,i,path}
+ }
+ $('step').disabled=$('play').disabled=end;$('prev').disabled=tab===0?i<=1:tab===1?!r.t:i===0
+ if(end)halt()
+}
+function reset(show=true){halt();i=tab===0?(show?999:1):0;r=C.begin(o);past=[r];paint()}
+function move(dir){
+ if(tab===1){
+  if(dir>0){if(r.done||r.t>=120)return;r=C.update(r,o);past.push(r)}
+  else if(past.length>1){let prev=past.at(-2);if(!C.walk(prev.p,{...o,bridge:prev.bridge})){$('why').textContent='退回位置已封闭，先恢复道路。';return}past.pop();r=prev}
+ }else i=Math.max(tab===0?1:0,i+dir)
+ paint()
+}
+$('tabs').onclick=e=>{
+ if(!e.target.dataset.tab)return
+ tab=+e.target.dataset.tab
+ for(let j=0;j<3;j++)$('page'+j).hidden=j!==tab
+ $('roads').hidden=tab===2
+ for(let a of $('tabs').children)a.className=+a.dataset.tab===tab?'primary':''
+ reset()
+}
+for(let k of ['mud','radius','urgency','stick','top','bottom','bar','alarm'])$(k).oninput=()=>{
+ let v=$(k)
+ if(k==='bar'&&v.checked&&r.p===C.at(7,4)||['top','bottom'].includes(k)&&!v.checked&&r.p===C.at(6,k==='top'?1:7)){v.checked=!v.checked;$('why').textContent='送货员正站在这里，请等他离开。';return}
+ o[k]=k==='bar'?v.checked?C.at(7,4):-1:v.type==='checkbox'?v.checked:+v.value
+ halt();if(tab===0)i=999;paint()
+}
+$('algo').onchange=$('cross').onchange=()=>reset()
+$('count').oninput=e=>{halt();i=+e.target.value;paint()}
+$('prev').onclick=()=>{halt();move(-1)}
+$('step').onclick=()=>{halt();move(1)}
+$('play').onclick=()=>{if(timer){halt();return}$('play').textContent='暂停';timer=setInterval(()=>move(1),430)}
+$('clean').onclick=()=>{o={...C.base};$('algo').value='1';$('cross').value='same';reset()}
+$('reset').onclick=()=>reset(false)
+$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(audit,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='Courier-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+$('tabs').children[0].click()
+</script></html>

@@ -1,0 +1,93 @@
+{
+  "stats": [
+    {
+      "density": 10,
+      "n": 300,
+      "attempts": 339,
+      "none": 2,
+      "over": 37,
+      "manual": 0,
+      "side": 176,
+      "unique": 300,
+      "min": 13,
+      "max": 24,
+      "seen": [
+        63,
+        87,
+        65,
+        85
+      ],
+      "actions": 10812,
+      "boots": 33,
+      "food": 160,
+      "tie": 7
+    },
+    {
+      "density": 28,
+      "n": 300,
+      "attempts": 831,
+      "none": 280,
+      "over": 254,
+      "manual": 3,
+      "side": 148,
+      "unique": 298,
+      "min": 13,
+      "max": 24,
+      "seen": [
+        78,
+        96,
+        45,
+        81
+      ],
+      "actions": 10894,
+      "boots": 48,
+      "food": 146,
+      "tie": 6
+    },
+    {
+      "density": 45,
+      "n": 300,
+      "attempts": 2552,
+      "none": 2142,
+      "over": 244,
+      "manual": 134,
+      "side": 117,
+      "unique": 168,
+      "min": 13,
+      "max": 24,
+      "seen": [
+        191,
+        69,
+        10,
+        30
+      ],
+      "actions": 9561,
+      "boots": 42,
+      "food": 158,
+      "tie": 0
+    },
+    {
+      "density": 65,
+      "n": 300,
+      "attempts": 3567,
+      "none": 3548,
+      "over": 11,
+      "manual": 292,
+      "side": 100,
+      "unique": 10,
+      "min": 15,
+      "max": 23,
+      "seen": [
+        294,
+        5,
+        0,
+        1
+      ],
+      "actions": 8608,
+      "boots": 2,
+      "food": 198,
+      "tie": 0
+    }
+  ],
+  "replays": 400
+}

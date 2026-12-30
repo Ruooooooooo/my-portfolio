@@ -1,0 +1,368 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>架屋　·　柱网和临街立面</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+nav{margin:2px 0 10px}label{margin:8px 0}nav label{margin:4px 15px 4px 0}#msg{margin:9px 0;color:#8e3d2d}button:disabled{opacity:.35;cursor:not-allowed}#stats{margin:11px 0}button{padding:5px 9px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="planner" data-study="chart"><h1><em class="no">148</em><span class="title">架屋</span><span class="note">柱网和临街立面</span></h1>
+<main><article><nav><button class="primary" id="normal">街角店铺</button><button id="test">窄地试五间</button><button id="wide">宽地货栈</button><button id="load">读 Town.json</button><input type=file id="file" accept=".json" hidden></nav>
+<canvas id="shop" width=964 height=748 aria-label="正交投影的建筑分解视图"></canvas>
+<div id="msg" role="status"></div><small>装配检查用平光。正面观察时 +X 指屏幕右方或左方，取决于临街方向。模型坐标的 Y 轴向上。爆炸图的位移不会写进导出文件。</small>
+</article><aside>
+<em>01</em>　选门址与结构
+<label>地块<select id="lot"></select></label>
+<label>开间数<select id="wanted"><option value=0>自动选</option><option>3</option><option>5</option><option>7</option><option>9</option></select></label>
+<label>两端各伸出柱心<output id="eaveV"></output><input id="eave" type=range min=.16 max=.9 step=.01 value=.42></label>
+<label>屋面坡度<output id="pitchV"></output><input id="pitch" type=range min=.22 max=.78 step=.01 value=.46></label>
+<label>色组<select id="look"><option value=0>按地址变化</option><option value=1>青灰 · 朱</option><option value=2>青绿 · 靛</option><option value=3>棕灰 · 碧</option></select></label>
+<div id="stats"></div>
+<em>02</em>　验装
+<label>水平观察角<output id="yawV"></output><input id="yaw" type=range min=-180 max=180 value=30></label>
+<label>拆开各层<output id="liftV"></output><input id="lift" type=range min=0 max=1 step=.05 value=0></label>
+<nav><label>隐藏屋面<input id="hide" type=checkbox></label><label>低细节<input id="lite" type=checkbox></label></nav>
+<nav><button id="export" class="primary">存 OBJ</button><button id="list">存构件单</button></nav>
+</aside></main>
+<script>
+const Delta=(()=>{
+function hash(x,y,s,period=0){
+ if(period){x=(x%period+period)%period;y=(y%period+period)%period}
+ let v=Math.imul(x,0x9e3779b1)^Math.imul(y,0x85ebca6b)^Math.imul(s+71,0x27d4eb2d)
+ v=Math.imul(v^(v>>>16),0x45d9f3b);v=Math.imul(v^(v>>>15),0x119de1f3)
+ return (v^(v>>>16))>>>0
+}
+const unit=(x,y,s)=>hash(x,y,s)/4294967296
+const X=[0,42,84,112,154,196],Z=[0,32,64,96,128],vw=[4,4,4,4,4,4],hw=[4,4,6,4,4]
+function road({bridges=7}={}){
+ if(!Number.isInteger(bridges)||bridges<0||bridges>7)throw Error('bridge bits')
+ let nodes=[],edges=[]
+ function edge(a,b,w,bridge){
+   let A=nodes[a],B=nodes[b],open=!bridge||!!(bridges&(1<<(A.j-1)))
+   edges.push({id:'R'+a+'-'+b,a,b,w,bridge,open,len:Math.hypot(A.x-B.x,A.z-B.z)})
+ }
+ for(let j=0;j<5;j++)for(let i=0;i<6;i++){
+  let k=j*6+i
+  nodes.push({id:k,i,j,x:X[i],z:Z[j]})
+  if(j)edge(k-6,k,vw[i],false)
+  if(i>0&&(i!==3||(j>0&&j<4)))edge(k-1,k,hw[j],i===3)
+ }
+ return {nodes,edges}
+}
+function route({nodes,edges},from=12,to=17){
+ if(!nodes[from]||!nodes[to])throw Error('bad station')
+ let d=nodes.map(()=>Infinity),pre=d.map(()=>null),todo=new Set(nodes.map(n=>n.id))
+ d[from]=0
+ while(todo.size){
+   let v=null,c=Infinity
+   for(let i of todo)if(d[i]<c){v=i;c=d[i]}
+   if(v===null||v===to)break
+   todo.delete(v)
+   for(let e of edges){
+    if(!e.open||(e.a!==v&&e.b!==v))continue
+    let j=e.a===v?e.b:e.a,k=c+e.len
+    if(k<d[j]){pre[j]=v;d[j]=k}
+   }
+ }
+ if(!Number.isFinite(d[to]))return {cost:null,path:[]}
+ let path=[]
+ for(let i=to;i!==null;i=pre[i])path.unshift(i)
+ return {cost:d[to],path}
+}
+function town({seed=18,bridges=7,desired=10}={}){
+ if(!Number.isInteger(seed)||!Number.isInteger(desired)||desired<7||desired>17)throw Error('seed / frontage')
+ const r=road({bridges}),lots=[],blocks=[]
+ for(let j=0;j<4;j++)for(let i of [0,1,3,4]){
+   let id='B'+i+'_'+j,zone=i===0||i===4?'lane':(i===1&&j===1||i===3&&j===2)?'square':i===1?'shop':'yard'
+   let x=X[i]+vw[i]/2+1,z=Z[j]+hw[j]/2+1,x1=X[i+1]-vw[i+1]/2-1,z1=Z[j+1]-hw[j+1]/2-1,w=x1-x,h=z1-z
+   blocks.push({id,i,j,x,z,w,h,zone})
+   if(zone==='square')continue
+   let n=Math.min(Math.floor(w/7),Math.max(1,Math.round(w/desired)))
+   for(let side of [0,1]){
+     let addr=(i+6*j)*2+side
+     let weights=Array.from({length:n},(_,k)=>.6+.8*unit(addr,k,seed)),sum=weights.reduce((a,b)=>a+b)
+     let used=0,prev=0
+     for(let k=0;k<n;k++){
+       used+=weights[k]
+       let line=7*k+7+Math.round((w-7*n)*1000*used/sum)/1000
+       let left=x+prev,depth=(h-2)*.5,bottom=side?z1-depth:z,front=z+(h*side)
+       let doorX=(x+line+left)*.5
+       lots.push({id:id+(side?'S':'N')+k,block:id,zone,side,x:left,z:bottom,w:line-prev,h:depth,front,n,k,
+           door:[doorX,front],street:[doorX,Z[j+side]],road:'R'+((j+side)*6+i)+'-'+((j+side)*6+i+1),addr:addr*16+k})
+       prev=line
+     }
+   }
+ }
+ return {schema:'quay-town/1',unit:'m',basis:'X east / Y up / Z south',params:{seed,bridges,desired},canal:[87,109],...r,route:route(r),blocks,lots}
+}
+return {town,route,road,hash,unit}
+})()
+if(typeof module==='object')module.exports=Delta
+const Eave=(()=>{
+const palette={
+ base:'#999188', plaster:'#f0e1c0',brick:'#b59c80',timber:'#754336',trim:'#a75237',bronze:'#cc8940',door:'#612f26',pane:'#efb967',dark:'#383e4a',slate:'#415662',jade:'#376665',old:'#746054',ridge:'#333942',lip:'#90958b',lantern:'#e25125',gold:'#ffcd57',cloth:'#af3926',blue:'#365177',fabric:'#377570'
+}
+const parts=['base','frame','wall','gate','grille','roof','finish']
+function house(t,{seed=31,wanted=0,pitch=.46,look=0,eave=.42,lod=0}={}){
+ if(!['lane','yard','shop'].includes(t.zone)||![0,1].includes(t.side)||![t.x,t.z,t.w,t.h,t.front,t.addr,pitch,eave].every(Number.isFinite))throw Error('invalid parcel')
+ if(Math.abs(t.front-(t.z+t.side*t.h))>1e-5||t.h<11.4||t.w<6.99999||t.w>22.5||pitch<.22||pitch>.78||eave<.16||eave>.9||![0,3,5,7,9].includes(wanted)||![0,1,2,3].includes(look)||![0,1].includes(lod)||!Number.isInteger(seed))throw Error('format / bounds')
+ const shop=t.zone==='shop',yard=t.zone==='yard',p=[],rand=(u)=>Delta.unit(t.addr,u,seed)
+ let span=t.w-2*(.22+eave)
+ let legal=[3,5,7,9].filter(n=>span/n>=1.85-1e-8&&span/n<=3.6+1e-8)
+ if(!legal.length||(wanted&&!legal.includes(wanted)))throw Error('柱距必须在 1.85~3.60 m 内。可选间数 '+(legal.join('、')||'为空，请调整用地或出檐'))
+ let n=wanted||legal.reduce((a,b)=>Math.abs(span/a-2.45)<=Math.abs(span/b-2.45)?a:b)
+ let bay=span/n,s=t.side?1:-1,x0=t.x+t.w*.5,z0=t.front,m=.94,depth=yard?8.5:shop?7.3:6.4
+ let zMid=m+depth*.5,cap=(yard?4.16:shop?3.64:3.26)+.35*rand(8),peak=cap+pitch*depth*.5
+ let variant=look||1+Math.floor(3*rand(5)),roof=['','slate','jade','old'][variant],cloth=['','cloth','blue','fabric'][variant]
+ const post=yard?.22:.18
+ function box(group,c,x,y,z,w,h,d,lean=0,form=0){
+   p.push([group,c,form,x0+s*x,y,z0-s*z,w,h,d,-s*lean])
+ }
+ box('base','base',0,.14,zMid,span+.24,.28,depth+.24)
+ box('base','base',0,.072,.49,bay-.28,.144,.68)
+ box('wall',yard?'brick':'plaster',0,(cap+.28)/2,zMid,span-.06,cap-.28,depth-.06)
+ box('wall','plaster',0,(peak+cap)/2,zMid,span-.06,peak-cap,depth,0,1)
+ if(!lod){
+  for(let i=0;i<=n;i++){
+   let x=-span*.5+bay*i
+   for(let z of [m,m+depth])box('frame','timber',x,(cap+.28)/2,z,post,cap-.28,post)
+   box('frame','base',x,.394,m,.255,.24,.255)
+  }
+  for(let i of [-1,1])for(let j=1;j<=2;j++)box('frame','timber',i*span*.5,(cap+.28)/2,m+j*depth/3,post,cap-.28,post)
+  for(let z of [m,m+depth]){
+    box('frame','timber',0,cap-.14,z,span+.26,.24,.27)
+    box('frame','trim',0,cap-.36,z,span+.22,.10,.30)
+  }
+ }
+ let mid=Math.floor(n/2),door=Math.min(bay-post-.16,yard?2.7:1.85)
+ for(let i=0;i<n;i++){
+   let x=(i-mid)*bay
+   if(i===mid){
+     let h=yard?3.02:2.37
+     box('gate','door',x,.28+h*.5,m-.045,door,h,.13)
+     if(!lod){
+       for(let l of [-1,1]){
+         box('gate','trim',x+l*(door*.5+.034),.28+h*.5,m-.13,.098,h,.16)
+         box('gate','gold',x+l*.1,1.42,m-.13,.044,.15,.08)
+       }
+       box('gate','timber',x,.28+h+.069,m-.08,door+.22,.16,.24)
+       box('gate','trim',x,.28+h*.5,m-.12,.048,h,.06)
+     }
+   }else{
+     let w=(bay-post)*(shop?.86:.68),h=yard?.68:1.25,y=yard?2.52:1.65
+     box('grille',yard?'dark':'pane',x,y,m-.026,w,h,.052)
+     if(!lod){
+       for(let j of [-1,1])box('grille','timber',x,y+j*h*.5,m-.07,w+.14,.089,.18)
+       for(let j of [-2,-1,0,1,2])box('grille','timber',x+j*w*.25,y,m-.069,.054,h,.08)
+       box('grille','trim',x,y+.21*h,m-.09,w,.05,.07)
+     }
+   }
+ }
+ const length=span+eave*2,a=depth*.5+.65
+ for(let l of [-1,1]){
+   let dz=l*a*.5,t=zMid+dz,sl=-l*pitch,y=peak-Math.abs(dz)*pitch
+   box('roof',roof,0,y+.094,t,length,.20,a,sl)
+   box('roof','ridge',0,peak-a*pitch+.006,zMid+l*(a-.04),length,.214,.09)
+   if(!lod){
+    for(let k of [-1,1])box('roof','lip',k*(length/2-.079),y+.22,t,.14,.15,a,sl)
+    let count=Math.ceil((length-.4)/.37)
+    for(let k=1;k<count;k++)box('roof',roof,(-.5+k/count)*(length-.4),y+.203,t,.048,.059,a,sl)
+   }
+ }
+ box('roof','ridge',0,peak+.24,zMid,length,.26,.29)
+ if(!lod)for(let l of [-1,1]){
+   box('roof','lip',l*(length*.5-.26),peak+.368,zMid,.51,.12,.27)
+   box('roof','ridge',l*(length*.5-.109),peak+.50,zMid,.21,.26,.25)
+ }
+ if(shop){
+   box('finish',cloth,0,cap-.59,m-.24,Math.min(2.13,bay-.15),.57,.12)
+   if(!lod){
+    for(let j of [-1,0,1])box('finish','gold',j*.39,cap-.59,m-.321,.24,.105,.055)
+    for(let l of [-1,1]){
+      let x=l*bay*.5
+      box('finish','timber',x,cap-.58,m-.45,.03,1.06,.03)
+      box('finish','lantern',x,cap-1.17,m-.45,.381,.49,.38)
+      for(let k of [-1,1])box('finish','gold',x,cap-1.17+.23*k,m-.45,.29,.079,.29)
+      box('finish','cloth',x,cap-1.55,m-.45,.09,.29,.09)
+    }
+   }
+ }
+ if(yard&&!lod)for(let i of [-1,1])box('finish','bronze',i*(span*.5-.33),2.12,m-.14,.24,2.36,.16)
+ return {id:t.id,zone:t.zone,n,legal,bay,span,depth,post,cap,peak,length,door,x0,z0,s,zMid,variant,lot:t,parts:p}
+}
+const frameFaces=[[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]]
+const gableFaces=[[0,1,2,3],[0,3,4],[1,5,2],[0,4,5,1],[2,5,4,3]]
+function mesh(piece){
+ let [group,mat,g,x,y,z,w,h,d,a]=piece
+ let v=(g?[[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,1,.5],[1,1,.5]]:[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]]).map(([i,j,k])=>[x+w*(i-.5),y+h*(j-.5)+a*d*(k-.5),z+d*(k-.5)])
+ return {group,mat,v,f:g?gableFaces:frameFaces}
+}
+function obj(h){
+ let out=['# Y up metres; origin at lot frontage. Game blockout.'],n=1
+ for(let p of h.parts){
+   let {group,mat,v,f}=mesh(p)
+   out.push('g '+group+'_'+mat)
+   for(let [x,y,z]of v)out.push('v '+[x-h.x0,y,z-h.z0].map(t=>t.toFixed(6)).join(' '))
+   for(let ids of f)out.push('f '+ids.map(i=>i+n).join(' '))
+   n+=v.length
+ }
+ return out.join('\n')
+}
+return {house,palette,parts,mesh,obj}
+})()
+if(typeof module==='object')module.exports={Eave,Delta}
+function showHouse(canvas,h,a,hide=false,lift=0){
+ const c=canvas.getContext('2d'),W=canvas.width,H=canvas.height
+ c.fillStyle='#efe8d7';c.fillRect(0,0,W,H)
+ const theta=a*Math.PI/180,s=Math.sin(theta),co=Math.cos(theta),cs=Math.cos(.39),sn=Math.sin(.39)
+ function view(x,y,z){
+   let u=co*x+s*z,d=s*x-co*z
+   return [u,d*sn-y*cs,d*cs+y*sn]
+ }
+ let tri=[],p=h.lot,parts=0,faces=0
+ function facesFor(m,rgb,xtra){
+   let pts=m.v.map(([x,y,z])=>[h.s*(x-h.x0),y+xtra[0],-h.s*(z-h.z0)-h.zMid+xtra[1]])
+   for(let f of m.f){
+     let A=pts[f[0]],u=pts[f[1]].map((c,i)=>c-A[i]),v=pts[f[2]].map((c,i)=>c-A[i])
+     let [x,y,z]=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+     let dot=(x*.466-y*.78+z*.42)/Math.hypot(x,y,z)
+     let light=.76+.38*Math.max(0,dot)+.08*(-y)/Math.hypot(x,y,z)
+     let col=rgb.map(t=>Math.max(0,Math.min(255,Math.round(t*light))))
+     let screen=f.map(k=>view(...pts[k]))
+     for(let j=1;j<f.length-1;j++)tri.push([screen[0],screen[j],screen[j+1],col])
+   }
+ }
+ for(let part of h.parts){
+   if(part[0]==='roof'&&hide)continue
+   let m=Eave.mesh(part),c=Eave.palette[m.mat],rgb=[1,3,5].map(k=>parseInt(c.slice(k,k+2),16))
+   let off=({base:[0,0],frame:[1.2,0],wall:[1.2,0],gate:[1.2,-1.6],grille:[1.2,-1.6],roof:[4,0],finish:[1.2,-2.6]})[m.group].map(n=>n*lift)
+   facesFor(m,rgb,off);parts++;faces+=m.f.reduce((a,t)=>a+t.length-2,0)
+ }
+ facesFor(Eave.mesh(['site','',0,h.x0,-.102,h.z0-h.s*p.h*.5,p.w,.2,p.h,0]),[188,179,149],[0,0])
+ facesFor(Eave.mesh(['site','',0,h.x0,.005,h.z0-h.s*.45,h.door+.16,.016,.9,0]),[223,199,138],[0,0])
+ let all=tri.flatMap(t=>t.slice(0,3)),xmin=Math.min(...all.map(t=>t[0])),xmax=Math.max(...all.map(t=>t[0])),ymin=Math.min(...all.map(t=>t[1])),ymax=Math.max(...all.map(t=>t[1]))
+ let k=Math.min((W-72)/(xmax-xmin),(H-150)/(ymax-ymin))
+ let X=W/2-k*(xmax+xmin)/2,Y=H/2+3-k*(ymax+ymin)/2
+ let data=c.getImageData(0,0,W,H),pix=data.data,zbuf=new Float32Array(W*H).fill(-1e6)
+ for(let [A,B,C,color]of tri){
+   let [x,y,d]=A,x0=x*k+X,y0=y*k+Y,ux=(B[0]-x)*k,uy=(B[1]-y)*k,vx=(C[0]-x)*k,vy=(C[1]-y)*k
+   let det=ux*vy-uy*vx;if(Math.abs(det)<1e-8)continue
+   let right=Math.ceil(x0+Math.max(0,ux,vx)),down=Math.ceil(y0+Math.max(0,uy,vy))
+   for(let j=Math.floor(y0+Math.min(0,uy,vy));j<=down;j++)for(let i=Math.floor(x0+Math.min(0,ux,vx));i<=right;i++){
+    let u=((i+.5-x0)*vy-(j+.5-y0)*vx)/det,v=(ux*(j+.5-y0)-uy*(i+.5-x0))/det
+    if(u< -1e-7||v< -1e-7||u+v>1.0000001)continue
+    let z=d+u*(B[2]-d)+v*(C[2]-d),idx=j*W+i
+    if(z>zbuf[idx]){zbuf[idx]=z;pix[4*idx]=color[0];pix[4*idx+1]=color[1];pix[4*idx+2]=color[2]}
+   }
+ }
+ c.putImageData(data,0,0)
+ c.fillStyle='#263e40';c.font='600 26px "Microsoft YaHei"'
+ c.fillText(h.id+'  /  '+({shop:'商铺',lane:'民居',yard:'货栈'})[h.zone]+'    '+h.n+' 间    '+(h.s===1?'朝南':'朝北'),25,45)
+ c.font='22px "Microsoft YaHei"'
+ c.fillText('当前可见组    '+parts+' 件    '+faces+' 个三角形',25,H-29)
+ c.fillText('地宽 '+p.w.toFixed(3)+' m',W-216,H-29)
+}
+const $=k=>document.querySelector('#'+k)
+let t,h
+function update(){
+ let p=t.lots.find(p=>p.id===$('lot').value)
+ for(let key of ['eave','pitch','yaw','lift'])$(key+'V').value=$(key).value+({eave:' m',pitch:'',yaw:'°',lift:''})[key]
+ try{
+   h=Eave.house(p,{wanted:+$('wanted').value,pitch:+$('pitch').value,eave:+$('eave').value,look:+$('look').value,lod:$('lite').checked?1:0})
+   showHouse($('shop'),h,+$('yaw').value,$('hide').checked,+$('lift').value)
+   $('stats').innerHTML='可选 '+h.legal.join(' / ')+' 间　当前 '+h.n+' 间<br>总柱距 '+h.span.toFixed(3)+' m　每间 '+h.bay.toFixed(3)+' m<br>脊底 '+h.peak.toFixed(3)+' m　门宽 '+h.door.toFixed(3)+' m<br>导出 '+h.parts.length+' 件　'+(12*h.parts.length-4)+' 个三角形'
+   $('msg').textContent='地块种子 '+t.params.seed+'，目标面宽 '+t.params.desired+' m。屋顶和开间按净范围重算。隐藏的屋面仍会导出。'
+   $('export').disabled=$('list').disabled=false
+ }catch(err){
+   h=null;$('export').disabled=$('list').disabled=true
+   $('stats').textContent=err.message
+   $('msg').textContent='无可用模型，调整开间数或两端伸出量。'
+   let c=$('shop').getContext('2d');c.fillStyle='#f3dfcf';c.fillRect(0,0,964,748)
+   c.fillStyle='#8f331d';c.font='bold 35px "Microsoft YaHei"';c.fillText('本次建造被拒绝',61,145)
+   c.font='28px "Microsoft YaHei"';c.fillText('地块 '+p.id+'   '+p.w.toFixed(3)+' m',61,220)
+   let w=p.w-2*(.22+ +$('eave').value),n=+$('wanted').value||3
+   c.fillText('可排 '+w.toFixed(3)+' m   /   试分 '+n+' 间   /   每间 '+(w/n).toFixed(3)+' m',61,285)
+   c.fillText(err.message,61,510,820);c.fillText('选自动间数，或减小伸出量，再试一次。',61,586)
+   for(let i=0;i<n;i++){c.strokeStyle='#913423';c.lineWidth=3;c.strokeRect(61+i*834/n,345,834/n,83)}
+ }
+}
+function select(q,id,wanted=0){
+ t=q
+ $('lot').replaceChildren(...t.lots.map(p=>new Option(p.id,p.id)))
+ $('lot').value=t.lots.some(p=>p.id===id)?id:t.lots[0].id
+ $('wanted').value=wanted
+ for(let [k,v]of Object.entries({eave:.42,pitch:.46,look:0,yaw:30,lift:0}))$(k).value=v
+ $('lite').checked=$('hide').checked=false
+ update()
+}
+for(let el of document.querySelectorAll('select,input:not([type=file])'))el.oninput=update
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ try{
+  let f=e.target.files[0];if(!f)return;if(f.size>800000)throw Error('文件超过 800 kB')
+  let o=JSON.parse(await f.text()),q=Delta.town(o.params)
+  if(o.schema!==q.schema||JSON.stringify(o.lots)!==JSON.stringify(q.lots))throw Error('需要第 147 章原样导出的 Town.json')
+  select(q,'B1_2N1')
+ }catch(err){$('msg').textContent='未导入。'+err.message+'。保留原场镇。'}
+ finally{e.target.value=''}
+}
+function out(data,ext){let u=URL.createObjectURL(new Blob([data],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download=h.id+ext;a.click();setTimeout(()=>URL.revokeObjectURL(u),500)}
+$('export').onclick=()=>out(Eave.obj(h),'.obj')
+$('list').onclick=()=>out(JSON.stringify(h,null,2),'.json')
+$('normal').onclick=()=>select(Delta.town({}),'B1_2N1')
+$('test').onclick=()=>select(Delta.town({}),'B1_2N1',5)
+$('wide').onclick=()=>select(Delta.town({seed:10,desired:15}),'B3_1N1')
+$('normal').click()
+</script></html>

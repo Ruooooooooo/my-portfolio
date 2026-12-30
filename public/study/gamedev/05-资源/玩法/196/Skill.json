@@ -1,0 +1,107 @@
+{
+  "schema": "reed-1",
+  "nodes": [
+    {
+      "id": "start",
+      "op": "start",
+      "x": 12,
+      "y": 33
+    },
+    {
+      "id": "cast",
+      "op": "delay",
+      "x": 197,
+      "y": 33,
+      "arg": 3
+    },
+    {
+      "id": "check",
+      "op": "branch",
+      "x": 379,
+      "y": 33
+    },
+    {
+      "id": "block",
+      "op": "say",
+      "x": 579,
+      "y": 33,
+      "arg": "挡住冲击"
+    },
+    {
+      "id": "harm",
+      "op": "hit",
+      "x": 579,
+      "y": 229
+    },
+    {
+      "id": "end",
+      "op": "stop",
+      "x": 775,
+      "y": 33
+    },
+    {
+      "id": "shield",
+      "op": "flag",
+      "x": 182,
+      "y": 238,
+      "arg": "guard"
+    },
+    {
+      "id": "power",
+      "op": "value",
+      "x": 380,
+      "y": 257,
+      "arg": "impact"
+    }
+  ],
+  "wires": [
+    [
+      "start",
+      "go",
+      "cast",
+      "in"
+    ],
+    [
+      "cast",
+      "go",
+      "check",
+      "in"
+    ],
+    [
+      "check",
+      "yes",
+      "block",
+      "in"
+    ],
+    [
+      "check",
+      "no",
+      "harm",
+      "in"
+    ],
+    [
+      "block",
+      "go",
+      "end",
+      "in"
+    ],
+    [
+      "harm",
+      "go",
+      "end",
+      "in"
+    ],
+    [
+      "shield",
+      "v",
+      "check",
+      "test"
+    ],
+    [
+      "power",
+      "v",
+      "harm",
+      "n"
+    ]
+  ]
+}

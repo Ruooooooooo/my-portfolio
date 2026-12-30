@@ -1,0 +1,72 @@
+newmtl base
+Kd 0.318547 0.283149 0.246201
+
+newmtl plaster
+Kd 0.871367 0.752942 0.527115
+
+newmtl brick
+Kd 0.462077 0.332452 0.215861
+
+newmtl timber
+Kd 0.177888 0.056128 0.036889
+
+newmtl trim
+Kd 0.386429 0.084376 0.038204
+
+newmtl bronze
+Kd 0.603827 0.250158 0.051269
+
+newmtl door
+Kd 0.119538 0.028426 0.019382
+
+newmtl pane
+Kd 0.863157 0.485150 0.135633
+
+newmtl dark
+Kd 0.039546 0.048172 0.068478
+
+newmtl slate
+Kd 0.052861 0.093059 0.122139
+
+newmtl jade
+Kd 0.038204 0.132868 0.130136
+
+newmtl old
+Kd 0.174647 0.116971 0.088656
+
+newmtl ridge
+Kd 0.033105 0.040915 0.054480
+
+newmtl lip
+Kd 0.278894 0.300544 0.258183
+
+newmtl lantern
+Kd 0.760525 0.082283 0.018500
+
+newmtl gold
+Kd 1.000000 0.610496 0.095307
+
+newmtl cloth
+Kd 0.428690 0.040915 0.019382
+
+newmtl blue
+Kd 0.036889 0.082283 0.184475
+
+newmtl fabric
+Kd 0.038204 0.177888 0.162029
+
+newmtl sand
+Kd 0.715694 0.533276 0.309469
+
+newmtl paver
+Kd 0.552011 0.412543 0.278894
+
+newmtl walk
+Kd 0.371238 0.371238 0.291771
+
+newmtl sea
+Kd 0.054480 0.250158 0.291771
+
+newmtl barrier
+Kd 0.456411 0.059511 0.022174
+

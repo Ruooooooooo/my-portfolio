@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一网灯笺　·　留到下一潮</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+h2{font:600 21px serif;margin:2px 0}#wave{width:126px;font:17px monospace}#note,#best{color:#99381b}#stage{background:#1d3341}#trace{font-family:monospace;overflow-wrap:anywhere}#note{min-height:28px;font-size:14px}summary{cursor:pointer;font-weight:700;color:#14595d}details{padding:12px 0;border-top:1px solid #c5c9bb;margin-top:9px}#hist{background:#eee8d5}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--text:#282824;--bg:#fffcf5;--sub:#6f6253;--line:#dad2c3;--hot:#a6371c;--fill:#9b301d;--paper:#f4eddd}
+body{max-width:1360px}
+body>h1{font:700 28px var(--book);border:0;padding-bottom:0;margin:7px 0 22px;letter-spacing:.055em;gap:20px}
+body>h1 .no{order:4;margin-left:auto;border-bottom:1px solid currentColor;padding-bottom:4px}
+body>h1 .note{font:16px/1.5 var(--book);letter-spacing:0}
+nav button,nav select,button,select{border-radius:0}
+select{background:#fffdf7}
+button:not(.primary){border-color:#c5bda9}
+#stats{background:none;color:var(--text);border-block:1px solid #c9b496;margin:.6em 0;padding:10px 0;font-weight:500}
+article small,aside small{color:#675d52}
+input[type=range]{accent-color:#8d4030}
+@media(min-width:1000px){main>aside{border:none!important;padding:0!important}main{gap:clamp(26px,3.6vw,69px)}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="print"><h1><em class="no">191</em><span class="title">一网灯笺</span><span class="note">留到下一潮</span></h1>
+<main><article>
+<canvas id="stage" width=1500 height=910 aria-label="八次潮水、渔舟、船舱、兜网与目标"></canvas>
+<nav><button class="primary" id="dip">兜住这潮　D</button><button class="primary" id="bank">收网入舱　B</button><button id="undo">悔一步</button><button id="reset">重走</button></nav>
+<div id="stats" role="status"></div>
+<p id="trace"></p><small>D 兜，B 收。用键盘时请先点画面。灰蓝格为未公开的潮水，问号不暗示数量。末潮结束尚在网里的信不计入船舱。</small>
+</article>
+<aside><h2>捞回河中的灯笺</h2>
+<p>一共八潮。每潮只能做一件事。兜，把这潮信件放进网里，超重时这一潮和整网一起丢失。收，把旧网里全部送入船舱，这潮漂走。舱里的永远安全。</p>
+<label>规则<select id="ver"></select></label>
+<label>潮表<select id="tide"><option value="0">甲</option><option value="1">乙</option><option value="2">丙</option><option value="3">自写</option></select></label>
+<label id="waveL">八潮各有几封<input id="wave" maxlength="8" value="21312312"></label>
+<label>小网容量 <output id="capN"></output><input type=range id="cap" min=3 max=8 value=5></label>
+<label>入舱目标 <output id="tarN"></output><input type=range id="tar" min=1 max=20 value=9></label>
+<div id="note">改规则、潮表或参数会从第一潮重开。</div>
+<details id="solve"><summary>推演从这里到最后的每种走法</summary><p id="future"></p>
+<canvas width=700 height=240 id="hist" aria-label="最终舱中各数量对应的动作串数"></canvas>
+<p id="best"></p>
+<small>推演能看见后续潮表，暗潮时会泄题。路线数量不代表真人概率。横轴为入舱总量，纵轴为动作串条数。</small><nav><button id="greedy">试能兜就兜</button><button id="optimal">试一条最高分</button></nav></details>
+</aside></main>
+<script>
+const DipNet=(()=>{
+ const tides=[[2,1,3,1,2,3,1,2],[1,3,1,1,2,2,3,1],[2,1,2,1,2,1,1,1]]
+ const books=['大网 · 全潮可见','小网 · 全潮可见','小网 · 只见当前']
+ function start(v=1,t=0,cap=5,target=9,custom=null){
+  let wave=custom||tides[t]
+  if(![0,1,2].includes(v)||!wave||!Array.isArray(wave)||wave.length!==8||!wave.every(i=>[1,2,3].includes(i))||!Number.isInteger(cap)||cap<3||cap>8||!Number.isInteger(target)||target<1||target>24)throw Error('潮表、容量或目标无效')
+  return {v,t,wave:[...wave],cap:v?cap:24,target,n:0,boat:0,net:0,lost:0,miss:0,last:'起网前',code:''}
+ }
+ function move(s,k){
+  if(s.n>=8||!['D','B'].includes(k))throw Error('这一步不能执行')
+  let q={...s,n:s.n+1,code:s.code+k},a=s.wave[s.n]
+  if(k==='B'){
+   q.boat+=s.net;q.net=0;q.miss+=a;q.last='收上 '+s.net+' 封，错过 '+a+' 封'
+  }else if(q.net+a>q.cap){
+   q.lost+=s.net+a;q.net=0;q.last='网翻了，失去 '+(s.net+a)+' 封'
+  }else{q.net+=a;q.last='兜到 '+a+' 封'}
+  return q
+ }
+ function run(s,code){for(let k of code)s=move(s,k);return s}
+ function survey(s){
+  let hist=Array(25).fill(0),best=-1,ways=[],success=0,first={D:-1,B:-1}
+  function dfs(q){
+   if(q.n<8){dfs(move(q,'D'));dfs(move(q,'B'));return}
+   hist[q.boat]++
+   let k=q.code[s.n]
+   if(k)first[k]=Math.max(first[k],q.boat)
+   if(q.boat>=q.target)success++
+   if(q.boat>best){best=q.boat;ways=[]}
+   if(q.boat===best)ways.push(q.code.slice(s.n))
+  }
+  dfs(s)
+  return {hist,ways,best,success,first,count:2**(8-s.n)}
+ }
+ function greedy(s){
+  while(s.n<8)s=move(s,s.n===7||s.net+s.wave[s.n]>s.cap?'B':'D')
+  return s
+ }
+ return {tides,books,start,move,run,survey,greedy}
+})()
+if(typeof module!=='undefined')module.exports=DipNet
+function DrawNet(g,s){
+ g.setTransform(2,0,0,2,0,0)
+ const black='#192731',yellow='#ffd174',cream='#fff4ce',red='#c35336',green='#18867c',blue='#335e69'
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function path(p,c,w=2,f=''){g.beginPath();for(let j=0;j<p.length;j+=2)g.lineTo(p[j],p[j+1]);if(f){g.fillStyle=f;g.fill()}g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ function disk(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ function txt(v,x,y,c=cream,n=18,align='center'){g.fillStyle=c;g.textAlign=align;g.font='600 '+n+'px Microsoft Yahei, sans-serif';g.textBaseline='middle';g.fillText(v,x,y)}
+ function letter(x,y,t=0){
+  g.save();g.translate(x,y);g.rotate(t);rect(-13,-8,26,16,cream);path([-13,-8,0,2,13,-8],'#ba8556',1.3);disk(0,0,3,red);g.restore()
+ }
+ let sky=g.createLinearGradient(0,60,0,425)
+ ;['#172838','#773e4a','#df7953','#ffc273','#226771','#163a47'].forEach((c,j)=>sky.addColorStop([0,.12,.37,.47,.48,1][j],c))
+ rect(0,0,750,455,sky);disk(529,190,32,'#ffd486')
+ for(let k=0;k<2;k++){
+  let p=[0,246]
+  for(let x=0;x<=780;x+=12)p.push(x,213+15*k+10*Math.cos(.028*x+k*8)+5*Math.sin(.12*x)-Math.max(0,330-x)*.09)
+  p.push(780,246,0,246);path(p,k?'#214150':'#73505b',1,k?'#214150':'#73505b')
+ }
+ for(let j=0;j<157;j++){
+  let y=249+(j*41)%216,x=(j*173+61)%750,l=j*47%67
+  rect(x,y,l,1.7,Math.abs(x-520)<40+(y-249)*.18?'#e6a574':'#64969560')
+ }
+ for(let j=0;j<3;j++){
+  let x=103+j*38,y=162+12*(j%2)
+  path([x-8,y,x,y+4,x+9,y-3],black,1.8)
+ }
+ rect(0,0,750,100,black);txt(s.n<8?'潮 '+(s.n+1):'潮尽',50,47,yellow,23)
+ for(let j=0;j<8;j++){
+  let x=107+78*j,done=j<s.n,now=j===s.n
+  rect(x,12,69,76,now?yellow:done?'#263c45':blue)
+  txt(done?s.code[j]==='D'?'兜':'收':now?'本潮':'第 '+(j+1)+' 潮',x+34,30,now?black:cream,14)
+  txt(s.v===2&&j>s.n?'?':s.wave[j],x+34,63,now?black:done?'#91aea6':cream,27)
+ }
+ let dy=Math.min(40,6*s.net),ny=290+dy
+ path([25,285,83,338,309,341,379,282,337,297,92,300,25,285],black,6,'#59392b')
+ path([37,290,89,317,319,316,356,291],yellow,3)
+ path([98,289,128,228,219,222,264,286,98,289],black,6,'#c18447')
+ for(let j=0;j<6;j++)path([110+23*j,284,132+15*j,232],black,3)
+ rect(144,249,70,47,black);rect(152,252,54,40,'#74382f')
+ for(let j=0;j<Math.min(s.boat,9);j++)letter(161+(j%3)*18,258+9*Math.floor(j/3),.15*(j%3-1))
+ path([288,300,288,148,430,187],black,6)
+ path([280,284,370,173],black,4)
+ disk(281,201,13,red);disk(281,201,8,yellow)
+ path([430,187,388,ny,535,ny,430,187],cream,2)
+ let netcol=s.net===s.cap?red:cream
+ path([383,ny,415,ny+47,471,ny+57,518,ny+42,540,ny,383,ny],netcol,3,'#112d3cbf')
+ for(let j=0;j<7;j++)path([390+j*21,ny,419+j*15,ny+44],netcol,1)
+ for(let j=0;j<Math.min(8,s.net);j++)letter(412+j%4*30,ny+10+20*Math.floor(j/4),Math.sin(j)*.3)
+ for(let j=0;j<(s.wave[s.n]||0);j++){
+  letter(614+36*j,288+15*Math.sin(j*5),j*.25-.3);rect(597+j*36,303+15*Math.sin(j*5),33,2,yellow)
+ }
+ rect(0,398,750,57,black)
+ txt('船舱 '+s.boat+' / '+s.target,105,427,s.boat>=s.target?'#91e7b4':cream,22)
+ txt('兜网 '+s.net+' / '+s.cap,356,427,s.net===s.cap?yellow:cream,22)
+ txt('翻网丢失 '+s.lost+'　错过 '+s.miss,606,427,cream,17)
+ if(s.n===8){rect(222,120,307,58,black);txt(s.boat>=s.target?'送回 '+s.boat+' 封，达到目标':'还差 '+(s.target-s.boat)+' 封',375,148,yellow,24)}
+}
+const $=id=>document.getElementById(id),A=DipNet,g=$('stage').getContext('2d')
+let base,s,pred
+function draw(){
+ DrawNet(g,s);let end=s.n===8
+ $('stats').textContent=s.last+'　·　'+(end?'舱内 '+s.boat+'，留在网内 '+s.net:'还可行动 '+(8-s.n)+' 次')
+ $('trace').textContent='已做 '+(s.code||'—')+'　'+(end?(s.boat>=s.target?'达标':'未达标'):'')
+ $('dip').disabled=$('bank').disabled=end
+ $('undo').disabled=!s.n
+ $('optimal').disabled=$('greedy').disabled=end
+ pred=A.survey(s)
+ $('future').textContent=(end?'已结束':'若这潮兜，最高 '+pred.first.D+'。若收，最高 '+pred.first.B+'。')+'　达标串 '+pred.success+' / '+pred.count
+ $('best').textContent='最高 '+pred.best+' 封。共 '+pred.ways.length+' 条。'+(end?'':'后续可走 '+pred.ways[0])
+ let h=$('hist').getContext('2d'),peak=Math.max(...pred.hist),n=Math.max(s.target,pred.best)
+ h.clearRect(0,0,700,240);h.font='600 21px sans-serif';h.textAlign='center'
+ for(let i=0;i<=n;i++){
+  let x=32+i*638/n,H=pred.hist[i]*150/peak
+  h.fillStyle=i>=s.target?'#177c6d':'#b76b3d';h.fillRect(x-9,194-H,18,H)
+  h.fillStyle='#243945';if(pred.hist[i])h.fillText(pred.hist[i],x,185-H,26)
+  h.fillText(i,x,224,26)
+ }
+}
+function init(){
+ let v=+$('ver').value,t=+$('tide').value
+ $('waveL').hidden=t!==3;$('waveL').style.display=t===3?'grid':'none'
+ $('cap').disabled=!v;$('capN').textContent=v?$('cap').value:'大网 24';$('tarN').textContent=$('tar').value
+ if(t===3&&!/^[123]{8}$/.test($('wave').value)){$('note').textContent='潮表须恰好 8 位，每位 1 至 3。仍显示上局。';return}
+ base=A.start(v,t,+$('cap').value,+$('tar').value,t===3?[...$('wave').value].map(Number):null)
+ $('note').textContent='改规则、潮表或参数会从第一潮重开。'
+ $('solve').open=false;s=base;draw()
+}
+function act(k){if(s.n<8){s=A.move(s,k);draw()}}
+A.books.forEach((t,i)=>$('ver').add(new Option(t,i)))
+$('ver').value=1
+for(let k of ['ver','tide','wave','tar','cap'])$(k).onchange=init
+$('dip').onclick=()=>act('D')
+$('bank').onclick=()=>act('B')
+$('undo').onclick=()=>{s=A.run(base,s.code.slice(0,-1));draw()}
+$('reset').onclick=init
+$('greedy').onclick=()=>{s=A.greedy(s);draw()}
+$('optimal').onclick=()=>{s=A.run(s,pred.ways[0]);draw()}
+$('stage').tabIndex=0
+$('stage').onkeydown=e=>{let k=e.key.toUpperCase();if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&['D','B'].includes(k))act(k)}
+init()
+</script></html>

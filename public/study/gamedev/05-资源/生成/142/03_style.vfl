@@ -1,0 +1,6 @@
+// Attribute Wrangle · Points. This table is the reference colour sequence at seed 17.
+int palette[] = array(1,0,0,0,2,1,3,0,2,0,2,1);
+vector dyes[] = array({0.92,0.14,0.05},{1.0,0.52,0.09},{0.11,0.72,0.52},{1.0,0.87,0.55});
+i@code = palette[i@slot % len(palette)];
+v@Cd = dyes[i@code];
+f@pscale = 0.24 + 0.12*rand(set(float(i@slot),17.0,1.0));

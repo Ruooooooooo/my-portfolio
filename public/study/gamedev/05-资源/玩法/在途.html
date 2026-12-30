@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>在途　·　拆开从投入到兑现的时间</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+main{margin-bottom:12px}h2{font-size:19px;margin:0 0 8px}summary{font-weight:650;cursor:pointer}label{margin:9px 0}#record{display:grid;grid-template-columns:1fr 1fr;gap:8px}#record label{display:flex;flex-direction:column;align-items:stretch;margin:3px}textarea{resize:vertical;min-height:72px;background:#fcf9e8;border:1px solid #afb0a7;font:15px/1.5 system-ui;padding:6px}#distribution td,#distribution th{padding:5px;text-align:right;border-bottom:1px solid #bbb}#distribution table{width:100%;border-collapse:collapse}#caption{color:#9e421c}#chart{background:#f6f2e3}@media(max-width:730px){#record{grid-template-columns:1fr}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">192</em><span class="title">在途</span><span class="note">拆开从投入到兑现的时间</span></h1>
+<main><article>
+<h2>添两封急件，什么时候才到手？</h2>
+<p>练习模型。先按顺序取完架上旧件，接着从均匀混洗的一整包货里取，不放回。只有新品第一次取到才计分。越过这一包不再有收益。与直接得分二选一。</p>
+<canvas id="chart" width="1440" height="930" aria-label="可取件位置、各次截止前的期望得分与达标机会"></canvas>
+<div id="stats"></div>
+<nav><button id="reset">复原</button><button id="pin">固定当前曲线</button><button id="clear">撤去对照</button><button id="export">导出对照 JSON</button></nav>
+<p id="caption"></p>
+</article><aside>
+<h2>截止前的有效机会</h2><div id="sliders"></div><details open><summary>这次能取到几件新品</summary><div id="distribution"></div></details></aside></main>
+<article><h2>留一张拆解卡　·　刷新前导出</h2><div id="record"></div>
+<nav><button id="save">导出拆解卡 Markdown</button><button id="demo">填入示范</button><button id="empty">清空卡片</button></nav>
+<small>示范是本教学模型的一次计算。拆商业游戏时另填名称、版本、规则的页码或观察时间，区别于模型数字。表单和计算器均不联网。</small></article>
+<script>
+const Transit=(()=>{
+ const bounds={n:[2,36],k:[1,6],pre:[0,18],batch:[1,8],h:[0,12],unit:[1,9],now:[1,18],target:[1,24]}
+ const labels={n:'下一包总件数 N',k:'包内新品 K',pre:'架上旧件 p',batch:'每次取件 b',h:'还能取 H 次',unit:'新品单件分',now:'立刻拿分',target:'还差几分过线'}
+ const base={n:10,k:2,pre:3,batch:5,h:2,unit:4,now:5,target:5}
+ function choose(n,k){
+  if(k<0||n<0||k>n)return 0
+  let v=1
+  for(let j=1;j<=Math.min(k,n-k);j++)v=Math.round(v*(n+1-j)/j)
+  return v
+ }
+ function row(q){
+  for(let [k,[lo,hi]] of Object.entries(bounds))if(!Number.isInteger(q[k])||q[k]<lo||q[k]>hi)throw Error('参数越界 '+k)
+  const {n,k,pre,batch,h,unit,now,target}=q
+  if(k>n)throw Error('新品不得超过总件数。')
+  let d=Math.min(n,Math.max(0,h*batch-pre)),den=choose(n,d),dist=[],mean=0,win=0
+  for(let i=0;i<=k;i++){
+   let count=choose(k,i)*choose(n-k,d-i),p=count/den,score=i*unit
+   dist.push({i,count,p,score})
+   mean+=p*score
+   if(score>=target)win+=p
+  }
+  return {h,d,den,dist,mean,win,sec:1-dist[0].p,nowWin:+(now>=target),excess:Math.max(0,h*batch-pre-n)}
+ }
+ function series(q){return Array.from({length:13},(_,h)=>row({...q,h}))}
+ function describe(q){
+  let r=row(q)
+  return {params:{...q},cut:'one shuffled parcel only',point:r,curve:series(q).map(({h,d,mean,win,sec})=>({h,d,mean,win,sec}))}
+ }
+ return {bounds,labels,base,choose,row,series,describe}
+})()
+if(typeof module!=='undefined')module.exports=Transit
+const $=k=>document.getElementById(k),A=Transit,g=$('chart').getContext('2d')
+let q={...A.base},ref=null
+const money=t=>t.toFixed(2),rate=t=>(100*t).toFixed(2)+'%',txt=(t,x,y,n=16,c='#172e36',a='left')=>{g.fillStyle=c;g.textAlign=a;g.textBaseline='middle';g.font='600 '+n+'px Microsoft YaHei, sans-serif';g.fillText(t,x,y)}
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function line(pts,c,w=2,d=[]){g.beginPath();g.strokeStyle=c;g.setLineDash(d);g.lineWidth=w;for(let p of pts)g.lineTo(...p);g.stroke();g.setLineDash([])}
+function paint(){
+ let r=A.row(q),curve=A.series(q),ink='#183440',teal='#16756d',red='#b64425',chalk='#fbf0d4',gold='#ffc968',old='#5e6197'
+ $('k').max=Math.min(6,q.n)
+ for(let k in q){$(k).value=q[k];$(k+'N').textContent=q[k]}
+ $('k').max=Math.min(6,q.n)
+ g.setTransform(2,0,0,2,0,0);box(0,0,720,465,'#f6f2e3')
+ txt('旧件 '+q.pre+'　→　一整包 '+q.n+' 件，含新品 '+q.k,23,26,18)
+ txt('本包可取 '+r.d+' 件',693,26,17,teal,'right')
+ let scale=670/(q.pre+q.n)
+ for(let i=0;i<q.pre+q.n;i++){
+  let x=24+i*scale
+  box(x,50,scale-2,32,i<q.pre?ink:'#bfcac1')
+  if(i>=q.pre&&i<q.pre+r.d)box(x,50,scale-2,32,teal)
+  if(i<q.batch*q.h)box(x,82,scale-2,6,red)
+  if(scale>19)txt(i<q.pre?'旧':'?',x+(scale-2)/2,66,14,i<q.pre+r.d?chalk:ink,'center')
+ }
+ txt('绿为本包已覆盖的位置　•　横线标记已取范围　•　位置上的内容待抽取',24,108,14)
+ let X=i=>67+50*i
+ for(let id of [0,1]){
+  let y=154+154*id,H=100,name=id?'win':'mean',top=id?1:Math.max(q.k*q.unit,q.now,ref?ref.k*ref.unit:0,ref?.now||0)
+  let Y=t=>y+H-H*t/top
+  txt(id?'达到目标的概率':'期望分',24,y-17,16)
+  txt('实线　等新品',305,y-17,14,teal)
+  txt('虚线　立刻拿',445,y-17,14,red)
+  if(ref)txt('细线　固定值',589,y-17,14,old)
+  ;[0,.5,1].forEach(v=>{let f=v*top;line([[67,Y(f)],[667,Y(f)]],'#d4d8c9',1);txt(id?Math.round(f*100)+'%':f,53,Y(f),13,ink,'right')})
+  let draw=(Q,cv,col,guide,w)=>{
+   line(cv.map(p=>[X(p.h),Y(p[name])]),col,w)
+   let y=Y(id?+(Q.now>=Q.target):Q.now)
+   line([[67,y],[667,y]],guide,w,[7,6])
+  }
+  if(ref)draw(ref,A.series(ref),old,old,1.4)
+  draw(q,curve,teal,red,3)
+  let xv=X(q.h),yv=Y(r[name])
+  line([[xv,y-1],[xv,y+H+2]],ink,1.5,[3,3])
+  g.fillStyle=teal;g.beginPath();g.arc(xv,yv,6,0,7);g.fill()
+  if(id)for(let j=0;j<=12;j++)txt(j,X(j),426,14,j===q.h?red:ink,'center')
+ }
+ txt('还可取件的次数 H',352,449,15,ink,'center')
+ $('stats').innerText='等新品　期望 '+money(r.mean)+' 分　达标 '+rate(r.win)+'　至少见到 1 件 '+rate(r.sec)+'\n立刻拿　稳得 '+q.now+' 分　达标 '+rate(r.nowWin)
+ let rows=r.dist.map(x=>'<tr><td>'+x.i+'</td><td>'+x.count+'</td><td>'+x.score+'</td><td>'+rate(x.p)+'</td></tr>').join('')
+ $('distribution').innerHTML='<table><tr><th>件数</th><th>组合</th><th>分数</th><th>概率</th></tr>'+rows+'</table><p>分母 '+r.den+'</p>'
+ $('caption').textContent=(ref?'已固定 '+Object.keys(ref).map(k=>k+'='+ref[k]).join('，')+'。':'固定一组，再只改一个量。')+(r.excess?' 本例超过一包的 '+r.excess+' 个位置不再加分。':'')
+}
+for(let [k,[lo,hi]] of Object.entries(A.bounds)){
+ let l=document.createElement('label');l.innerHTML=A.labels[k]+'<output id="'+k+'N"></output><input type="range" id="'+k+'" min="'+lo+'" max="'+hi+'">'
+ $('sliders').append(l)
+ $(k).oninput=()=>{q[k]=+$(k).value;q.k=Math.min(q.n,q.k);paint()}
+}
+$('pin').onclick=()=>{ref={...q};paint()};$('clear').onclick=()=>{ref=null;paint()}
+$('reset').onclick=()=>{q={...A.base};ref=null;$('k').max=6;paint()}
+const form=['对象、版本、规则来源','核心决策与截止点','规则明文或直接观察','资源怎样流动','简化假设与数值预测','相反证据与下一次验证']
+const demo=['教学练习《在途》，参数初始值。来自本页说明。','现在拿五分还是寄两件新品。两次取件后截止。','先取架上三件。下一包十件含两件新品，均匀无放回，每次五件。','旧件占先，包内新品首次拿到每件加四分。','覆盖七个新包位置，期望 5.6。若目标五分，等新品只有 46.67% 达标。','若新增费用或能主动找件，就要加入相应决策。先改取件次数，查反转。']
+form.forEach((v,i)=>{let l=document.createElement('label');l.innerHTML=v+'<textarea id="f'+i+'"></textarea>';$('record').append(l)})
+$('demo').onclick=()=>form.forEach((v,i)=>$('f'+i).value=demo[i])
+$('empty').onclick=()=>form.forEach((v,i)=>$('f'+i).value='')
+function download(fname,s,mime){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([s],{type:mime}));a.href=url;a.download=fname;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+$('export').onclick=()=>download('Transit.json',JSON.stringify({current:A.describe(q),reference:ref&&A.describe(ref)},null,2),'application/json')
+$('save').onclick=()=>download('拆解卡.md','# 机制拆解\n\n'+form.map((v,i)=>'## '+v+'\n\n'+$('f'+i).value).join('\n\n')+'\n','text/markdown')
+paint()
+</script></html>

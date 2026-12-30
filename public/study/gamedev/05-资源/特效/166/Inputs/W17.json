@@ -1,0 +1,391 @@
+{
+  "schema": "harbor-seal-1",
+  "logicHz": 60,
+  "cancelAt": -1,
+  "commands": [
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    }
+  ],
+  "notes": {
+    "case": "W17",
+    "recording": "generated",
+    "origin": "v1"
+  },
+  "events": [
+    {
+      "x": 2.4000000000000012,
+      "z": 0,
+      "guard": -100,
+      "f": 36,
+      "event": "hit",
+      "verdict": "hit",
+      "health": 70,
+      "hitCount": 1,
+      "active": false
+    }
+  ],
+  "outcome": "hit"
+}

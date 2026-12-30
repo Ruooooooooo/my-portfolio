@@ -1,0 +1,127 @@
+<!doctype html><html lang=zh-Hans><meta charset="utf-8"><title>翻印铺　·　纸面试验</title>
+<style>body{margin:auto;color:#173742;background:#dadaca;font:11pt/1.5 "Microsoft Yahei",sans-serif}section{box-sizing:border-box;padding:12mm 18mm;margin:6mm auto;background:white;width:210mm;min-height:285mm}h1{font:600 19pt serif;margin:0}p{margin:2mm 0}canvas{width:150mm;margin:2mm auto;display:block}table{width:100%;border-collapse:collapse}td,th{height:7mm;border:1px solid #aaa;text-align:center}button{font:inherit}small{font-size:9pt}@page{size:A4 portrait;margin:0}@media print{section{margin:0;break-after:page}section:last-child{break-after:auto}button{display:none}body{background:white}}</style>
+<div id="pages"></div>
+<script>
+const Press=(()=>{
+ const bit=p=>1<<p,mask=a=>a.reduce((v,p)=>v|bit(p),0),cells=m=>Array.from({length:25},(_,i)=>i).filter(i=>m&bit(i)),coord=p=>String.fromCharCode(65+p%5)+(1+Math.floor(p/5))
+ const axes=['V1','V2','V3','V4','H1','H2','H3','H4']
+ const presets=[{"start":[6],"goal":[7,11,12],"avoid":[0,15],"limit":3},{"start":[16,13],"goal":[12,7,11],"avoid":[17,23,24],"limit":4},{"start":[9,1],"goal":[17,7,6],"avoid":[19,22,8],"limit":4},{"start":[3,17],"goal":[2,18,24],"avoid":[13,4,5],"limit":4}]
+ function reflect(p,f){
+  if(!axes.includes(f))throw Error('无此折痕')
+  let v=f[0]==='V',k=+f[1],j=v?p%5:Math.floor(p/5),i=k*2-1-j
+  return i<0||i>4?-1:p+(i-j)*(v?1:5)
+ }
+ const maps=Object.fromEntries(axes.map(f=>[f,Array.from({length:25},(_,i)=>reflect(i,f))]))
+ function transfer(ink,f,src=-1){
+  if(!axes.includes(f))throw Error('折痕须为 V1 至 H4')
+  let a=ink,newInk=0,targets=maps[f]
+  if(src!==-1){
+   if(!Number.isInteger(src)||src<0||src>=25||!(ink&bit(src)))throw Error('须选现有印')
+   a=bit(src)
+  }
+  while(a){let b=a&-a,i=31-Math.clz32(b),j=targets[i];if(j>=0)newInk|=bit(j);a^=b}
+  return newInk&~ink
+ }
+ function create({start,goal,avoid,limit},one=false){
+  if(![start,goal,avoid].every(a=>Array.isArray(a)&&a.every(x=>Number.isInteger(x)&&x>=0&&x<25)&&a.length===new Set(a).size)||!start.length||!goal.length||mask(start)&(mask(goal)|mask(avoid))||mask(goal)&mask(avoid)||!Number.isInteger(limit)||limit<1||limit>6||typeof one!=='boolean')throw Error('印版参数错误')
+  return {ink:mask(start),goal:mask(goal),avoid:mask(avoid),left:limit,one,end:''}
+ }
+ function act(s,f,src=-1){
+  if(s.end||s.one!==(src>=0))throw Error('已结束或模式与选印不符')
+  let added=transfer(s.ink,f,src)
+  if(!added)return {s,ok:false,added}
+  let n={...s,ink:s.ink|added,left:s.left-1}
+  n.end=(n.ink&s.avoid)?'smear':(n.ink&s.goal)===s.goal?'done':!n.left?'out':''
+  return {s:n,ok:true,added}
+ }
+ function choices(s){
+  if(s.end)return []
+  let a=[]
+  for(let src of s.one?cells(s.ink):[-1])for(let f of axes){
+   let q=act(s,f,src)
+   if(q.ok)a.push({...q,f,src})
+  }
+  return a
+ }
+ const label=m=>m.f+(m.src>=0?'('+coord(m.src)+')':'')
+ function solve(s,max=60000){
+  let seen=new Set([s.ink]),a=[{s,moves:[]}]
+  for(let i=0;i<a.length;i++){
+   let u=a[i]
+   if(u.s.end==='done')return {path:u.moves,visited:seen.size,status:'done'}
+   for(let w of choices(u.s)){
+    if(w.s.end&&w.s.end!=='done'||seen.has(w.s.ink))continue
+    if(seen.size>=max)return {path:null,visited:seen.size,status:'unknown'}
+    seen.add(w.s.ink);a.push({s:w.s,moves:u.moves.concat([{f:w.f,src:w.src}])})
+   }
+  }
+  return {path:null,visited:seen.size,status:'none'}
+ }
+ return {bit,mask,cells,coord,axes,reflect,transfer,create,act,choices,solve,label,presets}
+})()
+if(typeof module!=='undefined')module.exports=Press
+function PrintBlock(g,s,opts={}){
+ const {src=-1,f=null,guide=false,stamp=0}=opts,P=Press,ink='#183744',wax='#b43924',gold='#bd8120',paper='#f5e8c8',pool='#237879'
+ const X=j=>106+j*89,Y=j=>112+j*89
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function round(x,y,r,c,lw=0){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.strokeStyle=c;if(lw){g.lineWidth=lw;g.stroke()}else g.fill()}
+ function seg(a,c,w=1,dash=[]){g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=w;g.stroke();g.setLineDash([])}
+ function label(t,x,y,c,n=18){g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.font='600 '+n+'px Microsoft YaHei, sans-serif';g.fillText(t,x,y)}
+ function seal(x,y,pale=false){
+  g.save();g.translate(x,y);g.rotate(.045)
+  let a=pale?'#d48364':wax
+  rect(-21,-21,42,42,a);rect(-18,-18,36,36,paper);rect(-16,-16,32,32,a)
+  seg([-11,-4,-8,-11,9,-11,9,-6,3,-6,3,8,9,8,9,2,13,2],paper,2.7)
+  seg([-12,0,-2,0,-2,-8,-2,7,-12,12],paper,2.5);seg([-11,-6,-8,-6,-8,4],paper,2.5)
+  g.restore()
+ }
+ let added=f&&guide&&!s.end&&(!s.one||src>=0)?P.transfer(s.ink,f,src):0
+ g.save();g.setTransform(g.canvas.width/570,0,0,g.canvas.height/556,0,0)
+ rect(0,0,570,556,paper)
+ for(let j=0;j<670;j++)rect(531*j%570,239*j%556,1+j%10,.8,'#95795227')
+ for(let j=0;j<5;j++){label('ABCDE'[j],X(j),20,ink,17);label(j+1,17,Y(j),ink,17)}
+ for(let i=0;i<=5;i++){
+  let u=X(i)-44.5,v=Y(i)-44.5
+  let axis=i>0&&i<5,vc=f==='V'+i,hc=f==='H'+i
+  seg([u,68,u,513],vc?wax:ink,vc?3:1.3,axis?[7,6]:[])
+  seg([61,v,507,v],hc?wax:ink,hc?3:1.3,axis?[7,6]:[])
+  if(axis){
+   label('V'+i,u,48,vc?wax:ink);label('H'+i,537,v,hc?wax:ink)
+  }
+ }
+ for(let p=0;p<25;p++){
+  let x=X(p%5),y=Y(Math.floor(p/5)),b=P.bit(p)
+  if(s.goal&b){round(x,y,32,gold,3.6);round(x,y,27,gold,1);label('印',x,y,gold,21)}
+  if(s.avoid&b){
+   rect(x-32,y-32,64,64,'#b5d8ce')
+   for(let j=-2;j<=2;j++){let pts=[];for(let t=-26;t<=26;t+=2)pts.push(x+t,y+j*11+3*Math.sin(.26*t));seg(pts,pool,2.3)}
+  }
+  if(s.ink&b)seal(x,y)
+  if(added&b)seal(x,y,true)
+  if(src===p||stamp&b){let c=src===p?ink:(s.avoid&b)?wax:'#56794c';seg([x-35,y-35,x+35,y-35,x+35,y+35,x-35,y+35,x-35,y-35],c,3)}
+ }
+ if(guide&&added)for(let p of P.cells(s.ink)){
+  if(src>=0&&src!==p)continue
+  let q=P.reflect(p,f)
+  if(q>=0&&added&P.bit(q)){
+   let x=X(p%5),y=Y(Math.floor(p/5)),u=X(q%5),v=Y(Math.floor(q/5))
+   seg([x,y,u,v],ink,2,[4,4])
+   round(u,v,4,ink)
+  }
+ }
+ label('金圈补印　·　青波禁沾　·　朱印只增不减',285,536,ink,16)
+ g.restore()
+}
+Press.presets.forEach((spec,i)=>{
+ let p=document.createElement('section')
+ p.innerHTML='<h1>翻印铺　/　'+['一　试印','二　潮契','三　明信','四　雨帖'][i]+'　　'+spec.limit+' 折　<button onclick="print()">打印</button></h1>'+
+ '<p>圈一个规则　□ 整面沾印　□ 只用一枚　　　轮次 _____　　□ 已见过这张纸</p>'+
+ '<p>在每个朱印处放一枚豆子。先指一条折线，记下预测。用透明纸按格子照描并对折，找出每个印的对面，展开后在新格加豆。只用一枚时先指明来源，其余印当轮盖住。只用折前已有印转印。折完原印保留。没有新印不耗次数。</p>'+
+ '<canvas width="1140" height="1112"></canvas>'+
+ '<p>金圈全亮即交活，青色水纹沾印优先判失败。只计算有纸贴住的地方。整面版两侧都要查。</p>'+
+ '<table><tr><th>折痕 / 来源</th><th>预判新增</th><th>实际新增</th><th>哪一格意外</th></tr>'+('<tr><td></td><td></td><td></td><td></td></tr>'.repeat(4))+'</table>'+
+ '<p>□ 交活　□ 沾水　□ 用尽　□ 无路　□ 停止　　提示前最后的动作 __________</p>'+
+ '<small>打印 A4 后只折描图纸，豆子放在底图上。没有描图纸就两边数格，紧挨折线的格子成一对。印前记好旧格，别让豆子滚动改变局面。</small>'
+ document.getElementById('pages').append(p);PrintBlock(p.querySelector('canvas').getContext('2d'),Press.create(spec))
+})
+</script></html>

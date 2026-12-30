@@ -1,0 +1,132 @@
+{
+  "schema": "reed-1",
+  "nodes": [
+    {
+      "id": "start",
+      "op": "start",
+      "x": 11,
+      "y": 24
+    },
+    {
+      "id": "both",
+      "op": "branch",
+      "x": 384,
+      "y": 24
+    },
+    {
+      "id": "lower",
+      "op": "set",
+      "x": 582,
+      "y": 24,
+      "arg": "down"
+    },
+    {
+      "id": "end",
+      "op": "stop",
+      "x": 776,
+      "y": 24
+    },
+    {
+      "id": "clue",
+      "op": "say",
+      "x": 584,
+      "y": 219,
+      "arg": "先找摇柄并压住两块板"
+    },
+    {
+      "id": "items",
+      "op": "and",
+      "x": 204,
+      "y": 191
+    },
+    {
+      "id": "key",
+      "op": "flag",
+      "x": 11,
+      "y": 167,
+      "arg": "key"
+    },
+    {
+      "id": "test",
+      "op": "ge",
+      "x": 211,
+      "y": 350
+    },
+    {
+      "id": "plates",
+      "op": "value",
+      "x": 10,
+      "y": 306,
+      "arg": "plates"
+    },
+    {
+      "id": "need",
+      "op": "literal",
+      "x": 10,
+      "y": 444,
+      "arg": 2
+    }
+  ],
+  "wires": [
+    [
+      "start",
+      "go",
+      "both",
+      "in"
+    ],
+    [
+      "both",
+      "yes",
+      "lower",
+      "in"
+    ],
+    [
+      "both",
+      "no",
+      "clue",
+      "in"
+    ],
+    [
+      "lower",
+      "go",
+      "end",
+      "in"
+    ],
+    [
+      "clue",
+      "go",
+      "end",
+      "in"
+    ],
+    [
+      "items",
+      "v",
+      "both",
+      "test"
+    ],
+    [
+      "key",
+      "v",
+      "items",
+      "a"
+    ],
+    [
+      "test",
+      "v",
+      "items",
+      "b"
+    ],
+    [
+      "plates",
+      "v",
+      "test",
+      "a"
+    ],
+    [
+      "need",
+      "v",
+      "test",
+      "b"
+    ]
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "schema": "harbor-seal-1",
+  "logicHz": 60,
+  "cancelAt": 36,
+  "commands": [
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": true
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    },
+    {
+      "dx": 0,
+      "dz": 0,
+      "press": false
+    }
+  ],
+  "notes": {
+    "case": "C36",
+    "recording": "generated",
+    "origin": "v1"
+  },
+  "events": [
+    {
+      "x": 0.8,
+      "z": 0,
+      "guard": 36,
+      "f": 36,
+      "event": "cancel",
+      "verdict": "cancel",
+      "health": 100,
+      "hitCount": 0,
+      "active": true
+    }
+  ],
+  "outcome": "cancel"
+}

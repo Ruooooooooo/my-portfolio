@@ -1,0 +1,468 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>枝与林　·　从一个芽到两岸</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+nav{margin-top:0}#formula{overflow-wrap:anywhere}small{display:block}label{margin:10px 0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="planner" data-study="chart"><h1><em class="no">146</em><span class="title">枝与林</span><span class="note">从一个芽到两岸</span></h1>
+<main><article><nav><button id="specimen" class="primary">单株造型</button><button id="field">山谷分布</button><button id="save">导出树形 OBJ</button></nav>
+<canvas id="stand" width=920 height=750></canvas>
+<p id="formula"></p></article><aside><em>01</em>　可重现的变化
+<label>种子<output id="seedV"></output><input id="seed" type=range min=0 max=60 value=6></label>
+<section id="tree">
+<label>展开轮数<output id="depthV"></output><input id="depth" type=range min=0 max=5 value=3></label>
+<label>分枝夹角参数<output id="angleV"></output><input id="angle" type=range min=10 max=65 value=38></label>
+<label>风偏<output id="windV"></output><input id="wind" type=range min="-.5" max=".5" step=".02" value=".12"></label>
+<label>观察旋角<output id="yawV"></output><input id="yaw" type=range min=0 max=360 value=40></label>
+<label>查看枝架<input id="bare" type=checkbox></label>
+</section>
+<section id="population" hidden>
+<label>候选接受系数<output id="densityV"></output><input id="density" type=range min=.1 max=1 value=".78" step=".01"></label>
+<label>预留半径倍率<output id="gapV"></output><input id="gap" type=range min=0 max=1.6 step=.1 value=1></label>
+<label>坡度上限<output id="slopeV"></output><input id="slope" type=range min=10 max=60 value=29></label>
+<label>湿度影响<output id="wetnessV"></output><input id="wetness" type=range min=0 max=1 step=.05 value=".8"></label>
+<label>显示被挤掉的候选<input id="crowd" type=checkbox checked></label>
+</section>
+<div id="stats"></div><p id="hint"></p><small>单株用于观察改写与网格成本。山谷给出两套固定类型的位置清单，和单株参数分开。地形沿用第 145 章基线。</small>
+</aside></main>
+<script>
+// N2. Original 2D educational implementation. x,y in lattice units. Period is an integer cell count.
+const N2=(()=>{
+const mix=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.min(1,Math.max(0,t)),fade=t=>t*t*t*(t*(t*6-15)+10)
+function smooth(a,b,t){let u=clamp((t-a)/(b-a));return u*u*(3-2*u)}
+function hash(x,y,s,period=0){
+ if(period){x=(x%period+period)%period;y=(y%period+period)%period}
+ let v=Math.imul(x,0x9e3779b1)^Math.imul(y,0x85ebca6b)^Math.imul(s+71,0x27d4eb2d)
+ v=Math.imul(v^(v>>>16),0x45d9f3b);v=Math.imul(v^(v>>>15),0x119de1f3)
+ return (v^(v>>>16))>>>0
+}
+const uniform=(i,j,s,p=0)=>hash(i,j,s,p)/4294967296,dirs=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)])
+function grad(i,j,dx,dy,s,p){
+ let d=dirs[hash(i,j,s,p)&15];return d[0]*dx+d[1]*dy
+}
+function perlin(x,y,s=1,p=0){
+ let i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=fade(a),v=fade(b)
+ return 1.45*mix(mix(grad(i,j,a,b,s,p),grad(i+1,j,a-1,b,s,p),u),
+                 mix(grad(i,j+1,a,b-1,s,p),grad(i+1,j+1,a-1,b-1,s,p),u),v)
+}
+function simplex(x,y,s=1){
+ let F=(Math.sqrt(3)-1)/2,G=(3-Math.sqrt(3))/6,k=(x+y)*F,i=Math.floor(x+k),j=Math.floor(y+k)
+ let u=x-i+(i+j)*G,v=y-j+(i+j)*G
+ function part(dx,dy){
+   let a=u-dx+(dx+dy)*G,b=v-dy+(dx+dy)*G,t=.5-a*a-b*b
+   if(t<=0)return 0
+   return t**4*grad(i+dx,j+dy,a,b,s,0)
+ }
+ return 92*(part(0,0)+(u>v?part(1,0):part(0,1))+part(1,1))
+}
+function cell(x,y,s=1,p=0,R=2){
+ let X=Math.floor(x),Y=Math.floor(y),a=Infinity,b=Infinity,id=0
+ for(let j=Y-R;j<=Y+R;j++)for(let i=X-R;i<=X+R;i++){
+   let u=i+.15+.7*uniform(i,j,s,p)-x,v=j+.15+.7*uniform(i,j,s+101,p)-y
+   let d=u*u+v*v
+   if(d<a){b=a;a=d;id=uniform(i,j,s+317,p)}
+   else if(d<b)b=d
+ }
+ return [Math.sqrt(a),Math.sqrt(b),id]
+}
+function fbm(x,y,s=1,count=5,g=.48,p=0,foot=0){
+ let f=1,amp=1,sum=0,norm=0
+ for(let k=0;k<count;k++){
+    let w=1-smooth(.23,.5,foot*f)
+    if(w>0)sum+=amp*w*perlin(x*f,y*f,s+29*k,p*f)
+    norm+=amp;amp*=g;f*=2
+ }
+ return sum/norm
+}
+function coast(x,y,o={}){
+ let {seed=9,oct=5,gain=.52,warp=.48,foot=0,tide=.57}=o
+ let dx=fbm(x*3,y*3,seed+73,3,.55,3,foot*3),dy=fbm(x*3,y*3,seed+49,3,.55,3,foot*3)
+ let X=x+warp*dx/5,Y=y+warp*dy/5
+ let [a,b,id]=cell(X*8,Y*8,seed,8)
+ let rock=fbm(X*8,Y*8,seed,oct,gain,8,foot*8),crack=b-a
+ let lip=smooth(.02,.16,crack),cleft=1-smooth(.01,.045,crack)
+ let rough=.18+.3*id+.20*lip+.13*rock-.12*cleft
+ let shore=fbm(x*3,1.7+1.6*y,seed+15,4,.5,3,foot*3)
+ let land=tide-y+.33*shore+.048*rock+.11*(rough-.47)
+ return {dx,dy,a,b,id,rock,crack,lip,cleft,rough,land}
+}
+function color(x,y,o={},mode=5){
+ let s=o.seed??9,g=v=>{let a=Math.round(255*clamp(v));return [a,a,a]}
+ if(mode===0)return g(.5+.6*perlin(x*8,y*8,s,8))
+ if(mode===1)return g(.5+.55*simplex(x*6,y*6,s))
+ if(mode===2){let [a,b]=cell(x*8,y*8,s,8);return g(1-1.8*(b-a))}
+ if(mode===3)return g(.5+.8*fbm(x*8,y*8,s,o.oct??5,o.gain??.52,8,(o.foot??0)*8))
+ let {rock,id,crack,lip,rough,land}=coast(x,y,o)
+ if(mode===4)return g(rough)
+ let rgb=(p,q,t)=>p.map((c,i)=>mix(c,q[i],clamp(t)))
+ let beach=rgb([59,57,54],[227,179,114],rough*1.45-.18)
+ let dry=smooth(.02,.13,land)
+ let stone=rgb([44,76,75],beach,.21+.79*dry)
+ stone=rgb(stone,[245,219,153],.27*smooth(.09,.16,crack)*(1-smooth(.16,.21,crack))*dry)
+ stone=rgb(stone,[51,77,52],.72*smooth(.1,.26,land)*smooth(.39,.69,id+.4*rock))
+ let water=rgb([25,62,86],[88,191,175],smooth(-.48,.06,land))
+ let wave=Math.sin(land*75+rock*3+perlin(x*18,y*7,s,18)*2)
+ let foam=(1-smooth(.008,.024,Math.abs(land)))+.38*smooth(.68,.99,wave)*smooth(-.29,-.06,land)*(1-smooth(-.01,0,land))
+ let pix=rgb(water,stone,smooth(-.012,.012,land))
+ return rgb(pix,[251,246,211],foam).map(c=>Math.round(c))
+}
+return {mix,clamp,smooth,fade,hash,uniform,perlin,simplex,cell,fbm,coast,color}
+})()
+
+const Relief=(()=>{
+const N=129,L=N*N,step=2,sea=9,range=80,blank=()=>new Float64Array(L),sum=a=>a.reduce((u,v)=>u+v,0),sat=N2.clamp
+function create(seed=19){
+ const h=blank(),river=blank(),base=blank(),mask=blank(),neighbors=[]
+ for(let z=0,i=0;z<N;z++)for(let x=0;x<N;x++,i++){
+  let u=x/(N-1),v=z/(N-1),land=N2.smooth(0,.38,1-v)
+  let mid=.48+.066*Math.sin(8*v)+.03*Math.sin(19*v)+.05*N2.perlin(v*4.3,.85,seed)
+  let d=Math.abs(u-mid),edge=N2.smooth(.013,.16,d)
+  let channel=1-N2.smooth(.004,.04+.019*v,d)
+  let big=N2.fbm(u*3.4,v*3.4,seed,4,.53)
+  let ridged=(1-Math.abs(N2.perlin(4*u+big,v*4,seed+12)))**2
+  let hill=(.16+.84*edge)*land*(1.1-.68*v)*(14+big*18+23*ridged)
+  let rough=N2.fbm(u*16,v*16,seed+31,4,.48)
+  h[i]=Math.max(.4,2+26*(1-v)+hill+rough*2.2*land*edge-4.5*channel*(1-v*.55))
+  river[i]=channel;mask[i]=land
+  base[i]=Math.max(0,h[i]-3-2*land)
+  neighbors.push([...(x?[i-1]:[]),...(x+1<N?[i+1]:[]),...(z?[i-N]:[]),...(z+1<N?[i+N]:[])])
+ }
+ return {N,h,river,base,mask,neighbors,seed,initial:h.slice(),water:blank(),load:blank(),flow:blank(),
+  dw:blank(),ds:blank(),dt:blank(),pass:0,rain:0,evap:0,source:sum(h),eroded:0,deposited:0,slipped:0}
+}
+function tick(q,opt={}){
+ let {rain=.016,wet=true,dry=true,angle=32}=opt
+ if(!Number.isFinite(rain)||rain<0||rain>.05||!Number.isFinite(angle)||angle<12||angle>60)throw Error('parameter out of range')
+ const {h,river,base,mask,water,load,flow,neighbors,dw,ds,dt}=q
+ dw.fill(0);ds.fill(0);dt.fill(0)
+ const limit=step*Math.tan(angle*Math.PI/180)
+ if(wet)for(let i=0;i<L;i++){
+   let give=rain*mask[i]*(.8+river[i]*.8);water[i]+=give;q.rain+=give
+ }
+ for(let i=0;i<L;i++){
+   let head=h[i]+water[i],down=0,maxSlope=0,talus=0
+   for(let j of neighbors[i]){
+     down+=Math.max(0,head-h[j]-water[j])
+     maxSlope=Math.max(maxSlope,(h[i]-h[j])/step)
+     talus+=Math.max(0,h[i]-h[j]-limit)
+   }
+   let outgoing=down>1e-12?Math.min(.75*water[i],.24*down):0
+   flow[i]+=outgoing
+   const cap=Math.min(.35,2.3*outgoing*Math.min(maxSlope,1.5))
+   let lost=0
+   if(load[i]>cap){
+     let m=.32*(load[i]-cap);ds[i]-=m;dt[i]+=m;q.deposited+=m
+   }else if(wet){
+     let m=Math.min(Math.max(0,h[i]-base[i]),.19*(cap-load[i]))
+     ds[i]+=m;dt[i]-=m;q.eroded+=m;lost=m
+   }
+   let slip=dry?Math.min(Math.max(0,h[i]-base[i]-lost),.10*talus):0
+   q.slipped+=slip
+   // Only suspended material that was present at the start of transport is moved.
+   // First reserve this cell's own deposit; incoming mass is not eligible until the next step.
+   let own=load[i]-Math.max(0,.32*(load[i]-cap))
+   for(let j of neighbors[i]){
+     if(outgoing>0){
+       let amount=outgoing*Math.max(0,head-h[j]-water[j])/down
+       let sediment=own*amount/water[i]
+       dw[i]-=amount;dw[j]+=amount;ds[i]-=sediment;ds[j]+=sediment
+     }
+     if(slip>0&&talus>0){
+       let delta=slip*Math.max(0,h[i]-h[j]-limit)/talus
+       dt[i]-=delta;dt[j]+=delta
+     }
+   }
+ }
+ for(let i=0;i<L;i++){
+   let a=water[i]+dw[i],v=.075*a
+   q.evap+=v;water[i]=a-v;load[i]+=ds[i];h[i]+=dt[i]
+   if(!(water[i]>=-1e-10&&load[i]>=-1e-10&&h[i]>=base[i]-1e-9))throw Error('negative or floor '+i)
+ }
+ q.pass++
+ return q
+}
+function run(o={}){
+ let q=create(o.seed??19)
+ for(let i=0;i<(o.steps??32);i++)tick(q,o)
+ return q
+}
+function budget(q){
+ const solid=sum(q.h),susp=sum(q.load),retained=sum(q.water)
+ let max=0,min=Infinity,high=-Infinity,cut=0,fill=0
+ for(let i=0;i<L;i++){
+  let d=q.h[i]-q.initial[i]
+  cut=Math.min(cut,d);fill=Math.max(fill,d);max=Math.max(max,q.flow[i])
+  high=Math.max(high,q.h[i]);min=Math.min(min,q.h[i])
+ }
+ return {rain:q.rain*4,evap:q.evap*4,retained:retained*4,waterError:4*(retained+q.evap-q.rain),
+ suspended:susp*4,solidChange:(solid-q.source)*4,solidError:4*(solid+susp-q.source),
+ eroded:q.eroded*4,deposited:q.deposited*4,slipped:q.slipped*4,cut,fill,min,high,peakFlow:max}
+}
+function read(q,x,z){
+ let i=z*N+x,h=q.h[i],v=(q.h[x===0?i:i-1]-q.h[x===N-1?i:i+1])/(step*(x===0||x===N-1?1:2)),
+ w=(q.h[z===0?i:i-N]-q.h[z===N-1?i:i+N])/(step*(z===0||z===N-1?1:2))
+ let slope=Math.atan(Math.hypot(v,w))*180/Math.PI,lit=(v*-.54+w*-.39+.75)/Math.hypot(v,w,1)
+ let wet=N2.smooth(.05,1.55,q.flow[i]),grass=N2.smooth(9,16,h)*(1-N2.smooth(22,39,slope))*(1-N2.smooth(40,58,h))
+ return {h,slope,lit,wet,grass,river:q.river[i],change:h-q.initial[i],flow:q.flow[i]}
+}
+function color(q,x,z,mode=0){
+ const a=read(q,x,z),{h,slope,lit,wet,grass,river,change,flow}=a
+ const mix=(l,r,t)=>l.map((v,i)=>v+(r[i]-v)*sat(t))
+ if(mode===1)return mix([22,33,45],[252,237,190],h/range)
+ if(mode===2)return mix([32,48,62],[236,140,66],slope/60)
+ if(mode===3)return mix([21,49,54],[244,203,91],Math.log1p(flow)*.72)
+ if(mode===4)return mix([242,238,214],change<0?[24,105,152]:[196,65,37],1-Math.exp(-Math.abs(change)*1.7))
+ if(mode===5)return mix([32,43,46],[178,207,98],grass)
+ let stone=mix([186,143,96],[165,142,123],N2.smooth(13,32,h))
+ stone=mix(stone,[242,204,135],1-N2.smooth(11,16,h))
+ stone=mix(stone,[95,134,77],grass)
+ stone=mix(stone,[232,222,189],N2.smooth(48,67,h))
+ stone=mix(stone,[64,97,87],wet*.42)
+ stone=mix(stone,[52,149,152],river**3*.88)
+ stone=stone.map(v=>v*(.55+.56*Math.max(0,lit)))
+ return mix(mix([42,98,131],[106,201,177],h/sea),stone,N2.smooth(sea-.35,sea+.3,h))
+}
+function raw(q){
+ let buf=new ArrayBuffer(2*L),dv=new DataView(buf)
+ for(let i=0;i<L;i++)dv.setUint16(i*2,Math.round(sat(q.h[i]/range)*65535),true)
+ return buf
+}
+function obj(q){
+ let lines=['# metres Y up Z row; grid 129 x 129, spacing 2','o Bank']
+ for(let z=0;z<N;z++)for(let x=0;x<N;x++)lines.push('v '+x*step+' '+q.h[z*N+x].toFixed(6)+' '+z*step)
+ for(let z=0;z<N-1;z++)for(let x=0;x<N-1;x++){
+   const i=1+z*N+x
+   lines.push('f '+i+' '+(i+N)+' '+(i+1),'f '+(i+1)+' '+(i+N)+' '+(i+N+1))
+ }
+ return lines.join('\n')
+}
+return {N,L,step,sea,range,create,tick,run,budget,read,color,raw,obj}
+})()
+
+const Grove=(()=>{
+const add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,v)=>a.map(x=>x*v),norm=a=>mul(a,1/Math.max(1e-8,Math.hypot(...a)))
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+function basis(d){
+ let ref=Math.abs(d[1])<.93?[0,1,0]:[0,0,1],a=norm(cross(ref,d))
+ return [a,cross(d,a)]
+}
+function plant({depth=3,seed=6,angle=38,wind=.12,ratio=.72}={}){
+ if(!Number.isInteger(depth)||depth<0||depth>5||angle<8||angle>65||ratio<=.3||ratio>=.98)throw Error('unsafe grammar size or parameters')
+ let word='A'
+ for(let i=0;i<depth;i++)word=word.replaceAll('A','F[+A][-A]/A')
+ const post=[],leaf=[],stack=[]
+ let p=[0,0,0],d=[0,1,0],length=1.48,radius=.145,yaw=.7,lv=0,parent=-1
+ const turn=(theta,phi)=>{
+   let [a,b]=basis(d)
+   let side=add(mul(a,Math.cos(phi)),mul(b,Math.sin(phi)))
+   let next=add(mul(d,Math.cos(theta)),mul(side,Math.sin(theta)))
+   next[0]+=wind*.45;next[1]=Math.max(.08,next[1]+.08)
+   d=norm(next)
+ }
+ for(let symbol of word){
+  if(symbol==='['){stack.push({p,d,length,radius,yaw,lv,parent});continue}
+  if(symbol===']'){({p,d,length,radius,yaw,lv,parent}=stack.pop());continue}
+  if(symbol==='+'||symbol==='-'){
+    let u=N2.uniform(parent,lv,seed)
+    yaw+=2.4+u*.4+(symbol==='-'?2.82:0)
+    turn((angle+8*(u-.5))*Math.PI/180,yaw);continue
+  }
+  if(symbol==='/'){yaw+=2.39996;turn(.105,yaw);continue}
+  if(symbol!=='F'&&symbol!=='A')throw Error('token')
+  let index=post.length,u=N2.uniform(index,17,seed)
+  let end=add(p,mul(d,length*(.92+.16*u)))
+  post.push({p,end,d,lv,parent,r:radius,tip:radius*.7})
+  if(symbol==='A')leaf.push({p:end,scale:(.36+.25*length)*(.81+.37*u),index})
+  length*=ratio;radius*=.56;lv++;parent=index;p=end
+ }
+ if(stack.length)throw Error('unbalanced')
+ return {word,post,leaf}
+}
+function geometry(tree){
+ const verts=[],faces=[],groups=[]
+ function vertex(v){verts.push(v);return verts.length-1}
+ function tri(a,b,c,k){faces.push([a,b,c]);groups.push(k)}
+ function ring(p,u,v,r,n){return Array.from({length:n},(_,i)=>{let a=2*Math.PI*i/n;return vertex(add(p,add(mul(u,r*Math.cos(a)),mul(v,r*Math.sin(a)))))})}
+ for(let s of tree.post){
+   let [u,v]=basis(s.d),n=5,a=ring(s.p,u,v,s.r,n),b=ring(s.end,u,v,s.tip,n)
+   for(let i=0;i<n;i++){
+     let j=(i+1)%n;tri(a[i],a[j],b[i],0);tri(a[j],b[j],b[i],0)
+     if(i>0&&i<n-1){tri(a[0],a[j],a[i],0);tri(b[0],b[i],b[j],0)}
+   }
+ }
+ for(let l of tree.leaf){
+    let c=l.p,r=l.scale,n=7
+    let a=ring(add(c,[0,-.22*r,0]),[.8,0,0],[0,0,-.81],r,n)
+    let b=ring(add(c,[0,.14*r,0]),[1,0,0],[0,0,-.92],r,n)
+    let u=vertex(add(c,[.08*r,.80*r,0])),v=vertex(add(c,[0,-.55*r,0]))
+    for(let i=0;i<n;i++){let j=(i+1)%n
+      tri(a[i],a[j],b[i],1);tri(a[j],b[j],b[i],1)
+      tri(v,a[j],a[i],1);tri(u,b[i],b[j],2)
+    }
+ }
+ return {verts,faces,groups}
+}
+function obj(tree){
+ let q=geometry(tree),out=['# Y-up, metres. Disconnected educational mesh.']
+ for(let v of q.verts)out.push('v '+v.map(t=>t.toFixed(6)).join(' '))
+ for(let k of [0,1,2]){
+   out.push('g '+['Bark','Crown','Tip'][k])
+   q.faces.forEach((f,i)=>{if(q.groups[i]===k)out.push('f '+f.map(i=>i+1).join(' '))})
+ }
+ return out.join('\n')
+}
+function grove(q,{seed=6,density=.78,gap=1,slopeLimit=29,wetness=.8}={}){
+ let all=[],trees=[],failed={steep:0,channel:0,shore:0,preference:0,space:0}
+ // A jittered set of addresses. Sample exact height vertices to avoid interpolation differences.
+ for(let j=0;j<31;j++)for(let i=0;i<31;i++){
+   let U=t=>N2.uniform(i,j,seed+37*t)
+   let x=2+4*i+Math.floor(4*U(1)),z=2+4*j+Math.floor(4*U(2)),a=Relief.read(q,x,z)
+   if(a.h<11.5){failed.shore++;continue}
+   if(a.river>.18){failed.channel++;continue}
+   if(a.slope>slopeLimit){failed.steep++;continue}
+   let moisture=N2.smooth(.12,1.2,a.flow)*wetness
+   let patch=.32+.68*N2.smooth(-.36,.22,N2.fbm(x/30,z/30,seed+284,3))
+   let kind=moisture>.5?'willow':'pine'
+   if(U(3)>density*patch*(.4+.6*a.grass)){failed.preference++;continue}
+   let size=.75+.65*U(4),r=(kind==='willow'?4.5:3.35)*size
+   all.push({id:i+31*j,x:x*2,z:z*2,y:a.h,kind,size,r,priority:U(8),moisture})
+ }
+ all.sort((a,b)=>b.priority-a.priority||a.id-b.id)
+ for(let p of all){
+   if(trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<gap*(t.r+p.r))){failed.space++;continue}
+   trees.push(p)
+ }
+ return {all,trees,failed}
+}
+return {plant,geometry,grove,obj}
+})()
+if(typeof module==='object')module.exports={Grove,Relief}
+const $=s=>document.querySelector(s),cv=$('#stand'),g=cv.getContext('2d'),land=Relief.run({}),deg=Math.PI/180
+let field=false,oak,pool
+function polygon(pts,color){
+ g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
+ g.closePath();g.fillStyle=g.strokeStyle=color;g.lineWidth=.77;g.fill();g.stroke()
+}
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function letter(s,x,y,col='#274334',size=24){g.font='500 '+size+'px Microsoft YaHei, sans-serif';g.fillStyle=col;g.fillText(s,x,y)}
+function draw(){
+ let o={}
+ for(let q of document.querySelectorAll('input[type=range]')){
+  o[q.id]=+q.value;$('#'+q.id+'V').textContent=q.value+(['angle','yaw','slope'].includes(q.id)?'°':'')
+ }
+ $('#tree').hidden=field;$('#population').hidden=!field
+ $('#field').className=field?'primary':'';$('#specimen').className=field?'':'primary'
+ $('#save').textContent=field?'导出林地 JSON':'导出树形 OBJ'
+ if(field){
+   let s=5.7,x=91,z=10
+   g.fillStyle='#192f36';g.fillRect(0,0,920,750)
+   for(let j=0;j<129;j++)for(let i=0;i<129;i++){
+    let c=Relief.color(land,i,j).map(t=>Math.round(t*.65+35))
+    g.fillStyle='rgb('+c.join(',')+')';g.fillRect(x+i*s,z+j*s,s+1,s+1)
+   }
+   pool=Grove.grove(land,{...o,slopeLimit:o.slope})
+   let {trees,all,failed}=pool,n=trees.filter(t=>t.kind==='willow').length,ids=new Set(trees.map(t=>t.id))
+   for(let t of all){
+     let u=x+(t.x/2+.5)*s,v=z+(t.z/2+.5)*s
+     if(!ids.has(t.id)){
+      if($('#crowd').checked){g.strokeStyle='#f48663';g.lineWidth=3;g.beginPath();g.moveTo(u-5,v-5);g.lineTo(u+5,v+5);g.moveTo(u+5,v-5);g.lineTo(u-5,v+5);g.stroke()}
+      continue
+     }
+     let r=Math.max(3,t.r*s*.45)
+     dot(u,v,r,'#163f3b');dot(u-r*.1,v-r*.12,r*.72,t.kind==='willow'?'#f1ce73':'#5aa077')
+   }
+   $('#stats').innerHTML='地址 961　入围 '+all.length+'　留存 '+trees.length+'<br>金叶 '+n+'　墨松 '+(trees.length-n)+'<br>海拔排除 '+failed.shore+'　河槽 '+failed.channel+'<br>陡坡 '+failed.steep+'　偏好 '+failed.preference+'<br>空间竞争移除 '+failed.space
+   $('#formula').textContent='金色与绿色表示两种示意植株，叉号标出间距竞争中落选的位置。这里的色点是位置标记，不代表实际冠幅。'
+   $('#hint').textContent='先将预留半径倍率改成 0，再恢复 1。观察去掉的是哪些树，改变湿度条件是否也会改变相邻植株的结果。'
+ }else{
+   oak=Grove.plant(o)
+   const t=Grove.geometry(oak),angle=o.yaw*deg,s=Math.sin(angle),c=Math.cos(angle),bare=$('#bare').checked
+   let a=t.verts.map(([x,y,z])=>[c*x-s*z,y-.13*(x*s+z*c),x*s+z*c+y*.13])
+   let minX=Math.min(...a.map(p=>p[0])),maxX=Math.max(...a.map(p=>p[0])),maxY=Math.max(...a.map(p=>p[1]))
+   let k=Math.min(812/(maxX-minX),605/maxY),center=(maxX+minX)/2
+   let pts=a.map(([x,y,d])=>[460+(x-center)*k,674-y*k,d])
+   g.fillStyle='#eee7d5';g.fillRect(0,0,920,750)
+   for(let i=0;i<=maxY;i++){g.fillStyle='#e1d7bf';g.fillRect(0,674-i*k,920,2)}
+   g.beginPath();g.fillStyle='#c4c5a8';g.ellipse(460-center*k,674,k*.53,k*.065,0,0,Math.PI*2);g.fill()
+   let faces=t.faces.map((f,j)=>{
+     let p=f.map(i=>pts[i]),area=(p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[1][1]-p[0][1])*(p[2][0]-p[0][0])
+     return {p,area,group:t.groups[j],d:(p[0][2]+p[1][2]+p[2][2])/3,j}
+   }).filter(f=>f.area<0&&(!bare||f.group===0))
+   faces.sort((a,b)=>a.d-b.d)
+   for(let f of faces){
+     let [p,q,r]=f.p,u=q.map((n,i)=>(n-p[i])*(i===2?k:1)),v=r.map((n,i)=>(n-p[i])*(i===2?k:1))
+     let nx=-(u[1]*v[2]-u[2]*v[1]),ny=-(u[2]*v[0]-u[0]*v[2]),nz=-f.area
+     let lit=Math.max(0,(-.51*nx-.72*ny+.38*nz)/Math.hypot(nx,ny,nz))
+     let color=[[115,72,44],[58,118,85],[139,163,82]][f.group].map(m=>Math.round(m*(.72+.45*lit)))
+     polygon(f.p,'rgb('+color.join(',')+')')
+   }
+   letter('每格 1 m   /   自动取景',24,718,'#6c725a',20)
+   letter('A  →  F[+A][−A]/A',24,38,'#415143',22)
+   $('#stats').innerHTML='枝段 '+oak.post.length+'　顶簇 '+oak.leaf.length+'<br>位置 '+t.verts.length+'　面 '+t.faces.length+'<br>垂直最高 '+Math.max(...t.verts.map(v=>v[1])).toFixed(3)+' m'
+   $('#formula').textContent='实际串前 80 个符号　'+oak.word.slice(0,80)+(oak.word.length>80?'…':'')
+   $('#hint').textContent='先看枝架，逐轮检查分叉，再展开叶簇旋转观察。只有留下的 A 会形成末端细枝和叶簇。'
+ }
+}
+$('#field').onclick=()=>{field=true;draw()};$('#specimen').onclick=()=>{field=false;draw()}
+for(let e of document.querySelectorAll('input'))e.oninput=draw
+$('#save').onclick=()=>{
+ const body=field?JSON.stringify(pool.trees,null,2):Grove.obj(oak)
+ let u=URL.createObjectURL(new Blob([body],{type:'text/plain'})),a=document.createElement('a')
+ a.href=u;a.download=field?'Trees.json':'Tree.obj';a.click();setTimeout(()=>URL.revokeObjectURL(u),500)
+}
+draw()
+</script></html>

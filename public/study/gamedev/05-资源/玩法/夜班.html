@@ -1,0 +1,569 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸铺夜班　·　从接活到记账</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+main{margin-bottom:12px;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}h2,h3{margin:0 0 7px;font-size:19px}#press{display:grid;grid-template-columns:minmax(0,1fr) minmax(136px,168px);gap:11px}#axes{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}#tip,#msg,#alert{color:#9c421c}#stats{padding:8px 12px}#history{height:386px;overflow:auto;background:#ede9da;padding:8px 12px;overflow-wrap:anywhere}#history p{font-size:14px;border-bottom:1px solid #ccc;padding-bottom:7px}#time{display:grid;gap:4px;grid-template-columns:1fr 1fr}#time span{background:#e5e3d7;padding:5px;text-align:center}#time .on{color:white;background:#1f695f}#job{overflow-wrap:anywhere}#order{max-width:100%}button{padding:5px 9px}nav{margin:8px 0}details{margin-top:12px}#src{max-width:100%}button:disabled{opacity:.45}@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#press{grid-template-columns:minmax(0,1fr)}#axes{grid-template-columns:repeat(4,1fr)}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--text:#282824;--bg:#fffcf5;--sub:#6f6253;--line:#dad2c3;--hot:#a6371c;--fill:#9b301d;--paper:#f4eddd}
+body{max-width:1360px}
+body>h1{font:700 28px var(--book);border:0;padding-bottom:0;margin:7px 0 22px;letter-spacing:.055em;gap:20px}
+body>h1 .no{order:4;margin-left:auto;border-bottom:1px solid currentColor;padding-bottom:4px}
+body>h1 .note{font:16px/1.5 var(--book);letter-spacing:0}
+nav button,nav select,button,select{border-radius:0}
+select{background:#fffdf7}
+button:not(.primary){border-color:#c5bda9}
+#stats{background:none;color:var(--text);border-block:1px solid #c9b496;margin:.6em 0;padding:10px 0;font-weight:500}
+article small,aside small{color:#675d52}
+input[type=range]{accent-color:#8d4030}
+@media(min-width:1000px){main>aside{border:none!important;padding:0!important}main{gap:clamp(26px,3.6vw,69px)}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="print"><h1><em class="no">195</em><span class="title">纸铺夜班</span><span class="note">从接活到记账</span></h1>
+<main><article>
+<canvas id="shop" width="1440" height="512" aria-label="纸铺柜台、印案、晾架与交件演出"></canvas>
+<nav id="spots"></nav><nav><button id="use" class="primary">就地使用</button><button id="tick">推进一拍</button><button id="skip">跳过交件</button><button id="next">示范下一步</button></nav>
+<div id="stats"></div><p id="msg" role="status"></p>
+<div id="press"><canvas id="board" width="1140" height="1112" aria-label="当局契纸"></canvas><div><h3>印案</h3><select id="src" aria-label="单枚位置"></select><div id="axes"></div><p id="tip"></p>
+<button id="retry">在印案换新纸</button>
+</div></div>
+</article><aside>
+<h2>这一单</h2><div id="job"></div><div id="time"></div>
+<nav><button id="save">暂存</button><button id="read">读回</button><button id="out">导出记录</button><button id="open">打开记录</button></nav>
+<div id="history"></div>
+<details><summary>操作口径</summary>
+<p>点地点只改变位置。到柜台接单、挂纸、交付都要用“就地使用”。仅“推进一拍”推进世界或当前演出。已挂出的纸按世界拍变干。越过演出中段时照常结账。暂存只有一个内存槽，刷新前请自行导出。</p>
+<p>“示范下一步”只在从开头严格一致的示范序列上工作。自行操作后若禁用，可另外开局。尚未印好的纸可以回印案重新领一张。尝试也写进回放。</p></details>
+</aside></main>
+<article><h2>下一单　·　换包只在新局生效</h2>
+<nav><button id="pack">导入第 194 章运行包</button><button id="default">恢复初始包</button><select id="order" aria-label="下一张纸"></select><button id="begin" class="primary">新局</button><span id="standby"></span></nav>
+<input type=file accept=".json" id="file" hidden><p id="alert" role="alert"></p>
+</article>
+<script>
+const Press=(()=>{
+ const bit=p=>1<<p,mask=a=>a.reduce((v,p)=>v|bit(p),0),cells=m=>Array.from({length:25},(_,i)=>i).filter(i=>m&bit(i)),coord=p=>String.fromCharCode(65+p%5)+(1+Math.floor(p/5))
+ const axes=['V1','V2','V3','V4','H1','H2','H3','H4']
+ const presets=[{"start":[6],"goal":[7,11,12],"avoid":[0,15],"limit":3},{"start":[16,13],"goal":[12,7,11],"avoid":[17,23,24],"limit":4},{"start":[9,1],"goal":[17,7,6],"avoid":[19,22,8],"limit":4},{"start":[3,17],"goal":[2,18,24],"avoid":[13,4,5],"limit":4}]
+ function reflect(p,f){
+  if(!axes.includes(f))throw Error('无此折痕')
+  let v=f[0]==='V',k=+f[1],j=v?p%5:Math.floor(p/5),i=k*2-1-j
+  return i<0||i>4?-1:p+(i-j)*(v?1:5)
+ }
+ const maps=Object.fromEntries(axes.map(f=>[f,Array.from({length:25},(_,i)=>reflect(i,f))]))
+ function transfer(ink,f,src=-1){
+  if(!axes.includes(f))throw Error('折痕须为 V1 至 H4')
+  let a=ink,newInk=0,targets=maps[f]
+  if(src!==-1){
+   if(!Number.isInteger(src)||src<0||src>=25||!(ink&bit(src)))throw Error('须选现有印')
+   a=bit(src)
+  }
+  while(a){let b=a&-a,i=31-Math.clz32(b),j=targets[i];if(j>=0)newInk|=bit(j);a^=b}
+  return newInk&~ink
+ }
+ function create({start,goal,avoid,limit},one=false){
+  if(![start,goal,avoid].every(a=>Array.isArray(a)&&a.every(x=>Number.isInteger(x)&&x>=0&&x<25)&&a.length===new Set(a).size)||!start.length||!goal.length||mask(start)&(mask(goal)|mask(avoid))||mask(goal)&mask(avoid)||!Number.isInteger(limit)||limit<1||limit>6||typeof one!=='boolean')throw Error('印版参数错误')
+  return {ink:mask(start),goal:mask(goal),avoid:mask(avoid),left:limit,one,end:''}
+ }
+ function act(s,f,src=-1){
+  if(s.end||s.one!==(src>=0))throw Error('已结束或模式与选印不符')
+  let added=transfer(s.ink,f,src)
+  if(!added)return {s,ok:false,added}
+  let n={...s,ink:s.ink|added,left:s.left-1}
+  n.end=(n.ink&s.avoid)?'smear':(n.ink&s.goal)===s.goal?'done':!n.left?'out':''
+  return {s:n,ok:true,added}
+ }
+ function choices(s){
+  if(s.end)return []
+  let a=[]
+  for(let src of s.one?cells(s.ink):[-1])for(let f of axes){
+   let q=act(s,f,src)
+   if(q.ok)a.push({...q,f,src})
+  }
+  return a
+ }
+ const label=m=>m.f+(m.src>=0?'('+coord(m.src)+')':'')
+ function solve(s,max=60000){
+  let seen=new Set([s.ink]),a=[{s,moves:[]}]
+  for(let i=0;i<a.length;i++){
+   let u=a[i]
+   if(u.s.end==='done')return {path:u.moves,visited:seen.size,status:'done'}
+   for(let w of choices(u.s)){
+    if(w.s.end&&w.s.end!=='done'||seen.has(w.s.ink))continue
+    if(seen.size>=max)return {path:null,visited:seen.size,status:'unknown'}
+    seen.add(w.s.ink);a.push({s:w.s,moves:u.moves.concat([{f:w.f,src:w.src}])})
+   }
+  }
+  return {path:null,visited:seen.size,status:'none'}
+ }
+ return {bit,mask,cells,coord,axes,reflect,transfer,create,act,choices,solve,label,presets}
+})()
+if(typeof module!=='undefined')module.exports=Press
+const Catalog=(()=>{
+ const sample={"type":"press-source","version":2,"sheets":[{"id":"lesson","name":"试印","mode":"all","start":["B2"],"goal":["C2","B3","C3"],"avoid":["A1","A4"],"limit":3,"reward":1},{"id":"tide","name":"潮契","mode":"all","start":["B4","D3"],"goal":["C3","C2","B3"],"avoid":["C4","D5","E5"],"limit":4,"reward":3},{"id":"tide_one","name":"潮契·单枚","base":"tide","mode":"one","reward":0},{"id":"letter","name":"明信","base":"tide","start":["E2","B1"],"goal":["C4","C2","B2"],"avoid":["E4","C5","D2"]},{"id":"rain","name":"雨帖","mode":"all","start":["D1","C4"],"goal":["C1","D4","E5"],"avoid":["D3","E1","A2"],"limit":4,"reward":4}]}
+ const columns=['id','name','base','mode','start','goal','avoid','limit','reward'],sets=['start','goal','avoid']
+ const id=/^[a-z][a-z0-9_]{0,23}$/,xy=/^[A-E][1-5]$/
+ function check(ok,where,why){if(!ok)throw Error(where+' · '+why)}
+ function only(a,keys,w){
+  check(a&&typeof a==='object'&&!Array.isArray(a),w,'需要对象')
+  for(let k of Object.keys(a))check(keys.includes(k),w+'.'+k,'未知字段')
+ }
+ const own=(a,k)=>Object.prototype.hasOwnProperty.call(a,k)
+ function readJSON(s){
+  s=s.replace(/^\uFEFF/,'')
+  check(s.length<=131072,'文件','最多 128 Ki 字符')
+  let d
+  try{d=JSON.parse(s)}catch(e){throw Error('JSON · '+e.message)}
+  let stack=[],re=/"(?:\\.|[^"\\])*"|[{}]/g,m
+  while(m=re.exec(s)){
+   let a=m[0]
+   if(a==='{')stack.push(new Set())
+   else if(a==='}')stack.pop()
+   else if(/^\s*:/.test(s.slice(re.lastIndex,re.lastIndex+256))||/^\s+$/.test(s.slice(re.lastIndex,re.lastIndex+256))&&/^\s*:/.test(s.slice(re.lastIndex))){
+    let key=JSON.parse(a),obj=stack.at(-1)
+    check(obj&&!obj.has(key),key,'同一对象有重复字段')
+    obj.add(key)
+   }
+  }
+  return d
+ }
+ function toIndex(a){return a.charCodeAt(0)-65+5*(+a[1]-1)}
+ function validate(src){
+  only(src,['type','version','sheets'],'根')
+  check(src.type==='press-source'&&src.version===2,'根','仅接受 press-source 版本 2')
+  check(Array.isArray(src.sheets)&&src.sheets.length>0&&src.sheets.length<=24,'sheets','须 1 至 24 张')
+  let rows=new Map()
+  src.sheets.forEach((r,i)=>{
+   let where='第 '+(i+1)+' 行'
+   only(r,columns,where)
+   check(typeof r.id==='string'&&id.test(r.id),where,'缺少或无效的 id')
+   let u=r.id
+   check(!rows.has(u),where,'重复 id '+u);rows.set(u,r)
+   check(typeof r.name==='string'&&r.name.trim()===r.name&&r.name.length>0&&r.name.length<=36&&!/[\x00-\x1f\x7f]/.test(r.name)&&!/^[=+\-@]/.test(r.name),u+'.name','填 1 至 36 字符的单行文本，避免公式前缀')
+   if(own(r,'base'))check(typeof r.base==='string'&&id.test(r.base),u+'.base','需要基础纸样 id')
+   if(own(r,'mode'))check(['all','one'].includes(r.mode),u+'.mode','仅 all 或 one')
+   for(let [k,lo,hi] of [['limit',1,6],['reward',0,99]])if(own(r,k))check(Number.isInteger(r[k])&&r[k]>=lo&&r[k]<=hi,u+'.'+k,'需要整数 '+lo+' 至 '+hi)
+   for(let k of sets)if(own(r,k)){
+    let a=r[k],w=u+'.'+k
+    check(Array.isArray(a)&&a.length>=(k==='avoid'?0:1)&&a.length<=(k==='start'?4:k==='goal'?6:24),w,'格子数组长度不符')
+    check(a.every(c=>typeof c==='string'&&xy.test(c)),w,'只允许 A1 至 E5')
+    check(new Set(a).size===a.length,w,'不能有重复格')
+   }
+  })
+  return rows
+ }
+ function resolve(src){
+  let rows=validate(src),busy=[],cache=new Map()
+  function visit(id){
+   if(cache.has(id))return cache.get(id)
+   let r=rows.get(id)
+   check(r,busy.join(' → '),'找不到基础纸样 '+id)
+   check(!busy.includes(id),busy.join(' → ')+' → '+id,'循环继承')
+   busy.push(id)
+   let parent=r.base?visit(r.base):null
+   let tags={},eff={id,name:r.name}
+   for(let k of columns.slice(3)){
+    tags[k]=own(r,k)?id:parent?.tags[k]
+    let owner=tags[k]
+    check(owner,id+'.'+k,'未配置且没有可继承值')
+    let value=rows.get(owner)[k]
+    eff[k]=sets.includes(k)?[...value].sort((a,b)=>toIndex(a)-toIndex(b)):value
+   }
+   let used=new Map()
+   for(let k of sets)for(let c of eff[k]){
+    check(!used.has(c),id+'.'+k,c+' 同时出现在 '+used.get(c)+' 与 '+k)
+    used.set(c,k)
+   }
+   let runtime={...eff}
+   for(let k of sets)runtime[k]=eff[k].map(toIndex)
+   let node={eff,tags,runtime}
+   busy.pop();cache.set(id,node);return node
+  }
+  return [...rows.keys()].sort().map(visit)
+ }
+ function compile(src,limit=10000){
+  let nodes=resolve(src),sheets=[]
+  for(let n of nodes){
+   let q=n.runtime,r=Press.solve(Press.create(q,q.mode==='one'),limit)
+   check(r.status!=='unknown',q.id,'检查规模超限，未定，请单独复查')
+   check(r.status==='done',q.id,'在 '+q.limit+' 折内无解')
+   n.proof=r;sheets.push(q)
+  }
+  return {nodes,pack:{type:'press-runtime',version:1,sheets}}
+ }
+ function importRuntime(pack){
+  only(pack,['type','version','sheets'],'根')
+  check(pack.type==='press-runtime'&&pack.version===1&&Array.isArray(pack.sheets)&&pack.sheets.length<=24,'运行包','类型、版本或数量不符')
+  let sheets=pack.sheets.map(s=>{
+   only(s,columns.filter(k=>k!=='base'),'运行行')
+   let r={...s}
+   for(let k of sets){
+    check(Array.isArray(s[k])&&s[k].every(c=>Number.isInteger(c)&&c>=0&&c<25),s.id+'.'+k,'运行格编号越界')
+    r[k]=s[k].map(Press.coord)
+   }
+   return r
+  })
+  return compile({type:'press-source',version:2,sheets}).pack
+ }
+ function toTSV(src){
+  validate(src)
+  return [columns.join('\t'),...src.sheets.map(r=>columns.map(k=>!own(r,k)?'':sets.includes(k)?r[k].length?r[k].join(' '):'[]':String(r[k])).join('\t'))].join('\n')
+ }
+ function fromTSV(s){
+  check(s.length<=131072,'文件','最多 128 Ki 字符')
+  let lines=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n')
+  check(lines.shift()===columns.join('\t'),'表头',columns.join(' / ')+'，制表符分隔')
+  let sheets=lines.map((line,i)=>{
+   let a=line.split('\t'),row={}
+   check(a.length===columns.length,'数据行 '+(i+1),'列数不符，末尾空列也要保留')
+   a.forEach((v,j)=>{
+    if(v==='')return
+    let k=columns[j]
+    if(sets.includes(k))row[k]=v==='[]'?[]:v.split(' ')
+    else if(['limit','reward'].includes(k)){
+     check(/^(0|[1-9]\d*)$/.test(v),'数据行 '+(i+1)+' '+k,'须十进制整数')
+     row[k]=Number(v)
+    }else row[k]=v
+   })
+   return row
+  })
+  let src={type:'press-source',version:2,sheets}
+  validate(src);return src
+ }
+ function diff(x,y){
+  let a=new Map(x.sheets.map(s=>[s.id,s])),b=new Map(y.sheets.map(s=>[s.id,s])),diffs=[]
+  for(let id of new Set([...a.keys(),...b.keys()])){
+   let p=a.get(id),q=b.get(id)
+   if(!p||!q)diffs.push(id+(p?'　删除':'　新增'))
+   else for(let k of Object.keys(p))if(JSON.stringify(p[k])!==JSON.stringify(q[k]))diffs.push(id+'.'+k+'　'+JSON.stringify(p[k])+' → '+JSON.stringify(q[k]))
+  }
+  return diffs
+ }
+ return {columns,sets,readJSON,toIndex,validate,resolve,compile,importRuntime,toTSV,fromTSV,diff,sample}
+})()
+if(typeof module!=='undefined')module.exports={Press,Catalog}
+const NightDesk=(()=>{
+ const phases={idle:'等接单',active:'翻印中',smear:'沾水',out:'折数耗尽',wet:'墨未干',hanging:'晾晒中',ready:'可交付',show:'交件演出',done:'已归档'}
+ const spots={yard:'门外',counter:'柜台',desk:'印案',rail:'晾架'}
+ const scenes=['交出契纸','看闸人盖戳','结清报酬','送客退镜']
+ const todo={idle:'到柜台接印件',active:'去印案按纸样翻印',smear:'到印案领新纸',out:'到印案领新纸',wet:'到晾架挂纸',hanging:'走过三拍晾干，可先去柜台',ready:'回柜台交件',show:'推进交件演出或跳过',done:'可以核账或另开一局'}
+ function state(id){return {id,spot:'yard',phase:'idle',job:null,turn:0,dry:0,show:0,paid:false,wallet:0,n:0}}
+ function make(s,cmd,sheet){
+  let n={...s},events=[],ok=true,why=''
+  const note=(kind,msg)=>events.push({kind,msg})
+  const refuse=msg=>{ok=false;why=msg}
+  const phase=k=>{if(n.phase!==k){note('state',phases[n.phase]+' → '+phases[k]);n.phase=k}}
+  function reset(){n.job=Press.create(sheet,sheet.mode==='one');phase('active');note('ink','领纸 '+sheet.name)}
+  function settle(){
+   if(n.paid)return
+   n.paid=true;n.wallet+=sheet.reward;note('payout','记账 +'+sheet.reward)
+  }
+  function seal(){settle();n.show=4;phase('done');note('scene','演出关闭，输入解锁')}
+  let [action,arg,which]=cmd
+  if(action==='walk'){
+   if(n.phase==='show')refuse('交件演出中，完成或跳过后才能移动。')
+   else if(n.spot===arg)refuse('已经在这里，不重发进入事件。')
+   else{
+    note('exit','离开'+spots[n.spot]);n.spot=arg;note('enter','进入'+spots[arg])
+    if(arg==='counter'&&n.phase==='ready')note('prompt','客人在等这份干纸。')
+    if(arg==='desk'&&n.phase==='active')note('prompt','对着格线开始翻印。')
+   }
+  }else if(action==='use'){
+   if(n.spot==='counter'&&n.phase==='idle')reset()
+   else if(n.spot==='desk'&&['smear','out'].includes(n.phase))reset()
+   else if(n.spot==='rail'&&n.phase==='wet'){phase('hanging');note('hang','晾架计时开始')}
+   else if(n.spot==='counter'&&n.phase==='ready'){phase('show');note('scene',scenes[0])}
+   else refuse(todo[n.phase])
+  }else if(action==='replace'){
+   if(n.spot==='desk'&&['active','smear','out'].includes(n.phase))reset()
+   else refuse('印案只能替换还没做完的纸。')
+  }else if(action==='fold'){
+   if(n.phase!=='active'||n.spot!=='desk')refuse('先拿到纸，并在印案操作。')
+   else if(n.job.one?which<0||which>=25||!(n.job.ink&Press.bit(which)):which!==-1)refuse('来源与纸样模式不符。')
+   else{
+    let w=Press.act(n.job,arg,which)
+    if(!w.ok)refuse('本折未添印。')
+    else{
+     n.job=w.s;note('print',arg+' 添 '+Press.cells(w.added).map(Press.coord).join('、'))
+     if(n.job.end)phase(n.job.end==='done'?'wet':n.job.end)
+    }
+   }
+  }else if(action==='tick'){
+   if(n.phase==='show'){
+    n.show++
+    if(n.show===4)seal()
+    else{note('scene',scenes[n.show]);if(n.show===2)settle()}
+   }else{
+    n.turn++;note('time','世界第 '+n.turn+' 拍')
+    if(n.phase==='hanging'){
+     n.dry++;note('dry','已晾 '+n.dry+' / 3')
+     if(n.dry===3){phase('ready');if(n.spot==='counter')note('prompt','手边的纸已经干了。')}
+    }
+   }
+  }else if(action==='skip'){
+   if(n.phase!=='show')refuse('当前没有交件演出。')
+   else{note('skip','跳至终态');seal()}
+  }else throw Error('未知指令')
+  if(!ok)return {s,ok,events:[{kind:'reject',msg:why}]}
+  n.n++
+  return {s:n,ok,events}
+ }
+ function valid(c){
+  return Array.isArray(c)&&typeof c[0]==='string'&&(
+   c.length===1&&['tick','use','skip','replace'].includes(c[0])||
+   c.length===2&&c[0]==='walk'&&typeof c[1]==='string'&&Object.hasOwn(spots,c[1])||
+   c.length===3&&c[0]==='fold'&&Press.axes.includes(c[1])&&Number.isInteger(c[2])&&c[2]>=-1&&c[2]<25)
+ }
+ function fromSheet(s){return {sheet:JSON.parse(JSON.stringify(s)),s:state(s.id),log:[],trace:[]}}
+ function begin(pack,id){
+  let sheet=pack.sheets.find(x=>x.id===id)
+  if(!sheet)throw Error('纸样不存在')
+  return fromSheet(sheet)
+ }
+ function dispatch(r,cmd){
+  if(!valid(cmd))throw Error('指令参数不合法')
+  if(r.log.length>=2048)throw Error('本局记录已满')
+  let w=make(r.s,cmd,r.sheet)
+  r.s=w.s;r.log.push([...cmd]);r.trace.push({cmd:[...cmd],...w})
+  return w
+ }
+ function pack(r){return {format:'desk-replay-1',sheet:JSON.parse(JSON.stringify(r.sheet)),log:r.log.map(c=>[...c])}}
+ function load(a){
+  if(a?.format!=='desk-replay-1'||!Array.isArray(a.log)||a.log.length>2048)throw Error('记录格式或长度不符')
+  let sheet=Catalog.importRuntime({type:'press-runtime',version:1,sheets:[a.sheet]}).sheets[0]
+  let r=fromSheet(sheet)
+  for(let c of a.log)dispatch(r,c)
+  return r
+ }
+ function example(sheet,skipAt=-1){
+  let steps=Press.solve(Press.create(sheet,sheet.mode==='one')).path
+  if(!steps)throw Error('纸样未解')
+  let a=[['walk','counter'],['use'],['walk','desk'],...steps.map(m=>['fold',m.f,m.src]),['walk','rail'],['use'],['tick'],['walk','counter'],['tick'],['tick'],['use']]
+  for(let i=0;i<4;i++){
+   if(skipAt===i){a.push(['skip']);break}
+   a.push(['tick'])
+  }
+  return a
+ }
+ return {spots,phases,todo,scenes,state,make,valid,begin,dispatch,pack,load,example}
+})()
+if(typeof module!=='undefined')module.exports={NightDesk,Catalog,Press}
+function PrintBlock(g,s,opts={}){
+ const {src=-1,f=null,guide=false,stamp=0}=opts,P=Press,ink='#183744',wax='#b43924',gold='#bd8120',paper='#f5e8c8',pool='#237879'
+ const X=j=>106+j*89,Y=j=>112+j*89
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function round(x,y,r,c,lw=0){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.strokeStyle=c;if(lw){g.lineWidth=lw;g.stroke()}else g.fill()}
+ function seg(a,c,w=1,dash=[]){g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=w;g.stroke();g.setLineDash([])}
+ function label(t,x,y,c,n=18){g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.font='600 '+n+'px Microsoft YaHei, sans-serif';g.fillText(t,x,y)}
+ function seal(x,y,pale=false){
+  g.save();g.translate(x,y);g.rotate(.045)
+  let a=pale?'#d48364':wax
+  rect(-21,-21,42,42,a);rect(-18,-18,36,36,paper);rect(-16,-16,32,32,a)
+  seg([-11,-4,-8,-11,9,-11,9,-6,3,-6,3,8,9,8,9,2,13,2],paper,2.7)
+  seg([-12,0,-2,0,-2,-8,-2,7,-12,12],paper,2.5);seg([-11,-6,-8,-6,-8,4],paper,2.5)
+  g.restore()
+ }
+ let added=f&&guide&&!s.end&&(!s.one||src>=0)?P.transfer(s.ink,f,src):0
+ g.save();g.setTransform(g.canvas.width/570,0,0,g.canvas.height/556,0,0)
+ rect(0,0,570,556,paper)
+ for(let j=0;j<670;j++)rect(531*j%570,239*j%556,1+j%10,.8,'#95795227')
+ for(let j=0;j<5;j++){label('ABCDE'[j],X(j),20,ink,17);label(j+1,17,Y(j),ink,17)}
+ for(let i=0;i<=5;i++){
+  let u=X(i)-44.5,v=Y(i)-44.5
+  let axis=i>0&&i<5,vc=f==='V'+i,hc=f==='H'+i
+  seg([u,68,u,513],vc?wax:ink,vc?3:1.3,axis?[7,6]:[])
+  seg([61,v,507,v],hc?wax:ink,hc?3:1.3,axis?[7,6]:[])
+  if(axis){
+   label('V'+i,u,48,vc?wax:ink);label('H'+i,537,v,hc?wax:ink)
+  }
+ }
+ for(let p=0;p<25;p++){
+  let x=X(p%5),y=Y(Math.floor(p/5)),b=P.bit(p)
+  if(s.goal&b){round(x,y,32,gold,3.6);round(x,y,27,gold,1);label('印',x,y,gold,21)}
+  if(s.avoid&b){
+   rect(x-32,y-32,64,64,'#b5d8ce')
+   for(let j=-2;j<=2;j++){let pts=[];for(let t=-26;t<=26;t+=2)pts.push(x+t,y+j*11+3*Math.sin(.26*t));seg(pts,pool,2.3)}
+  }
+  if(s.ink&b)seal(x,y)
+  if(added&b)seal(x,y,true)
+  if(src===p||stamp&b){let c=src===p?ink:(s.avoid&b)?wax:'#56794c';seg([x-35,y-35,x+35,y-35,x+35,y+35,x-35,y+35,x-35,y-35],c,3)}
+ }
+ if(guide&&added)for(let p of P.cells(s.ink)){
+  if(src>=0&&src!==p)continue
+  let q=P.reflect(p,f)
+  if(q>=0&&added&P.bit(q)){
+   let x=X(p%5),y=Y(Math.floor(p/5)),u=X(q%5),v=Y(Math.floor(q/5))
+   seg([x,y,u,v],ink,2,[4,4])
+   round(u,v,4,ink)
+  }
+ }
+ label('金圈补印　·　青波禁沾　·　朱印只增不减',285,536,ink,16)
+ g.restore()
+}
+function Shop(g,s){
+ const pos={yard:[102,165],counter:[266,176],desk:[449,145],rail:[617,164]}
+ g.setTransform(2,0,0,2,0,0)
+ let coal='#1a2b38',wood='#795137',gold='#f8b952',paper='#ffebb7',hot='#ba4329',sky='#475669'
+ function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function path(p,c,w=2,f=''){g.beginPath();for(let j=0;j<p.length;j+=2)g.lineTo(p[j],p[j+1]);if(f){g.fillStyle=f;g.fill()}g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ function word(v,x,y,col=paper,n=18){g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.font='600 '+n+'px Microsoft YaHei, sans-serif';g.fillText(v,x,y)}
+ box(0,0,720,256,coal)
+ box(17,22,141,138,sky);dot(95,42,20,paper)
+ for(let j=0;j<12;j++){box(13+j*12,92+Math.sin(j*18)*11,16,74,coal);box(22+j*12,111+j%4*9,4,5,j%3?gold:wood)}
+ box(18,145,684,59,wood)
+ for(let i=0;i<5;i++)box(18,145+i*12,684,2,'#594033')
+ for(let x of [147,214,368,535,672]){
+  box(x,11,14,170,'#50362e');box(x+5,16,4,159,'#996542')
+ }
+ box(7,13,706,14,'#4a352d')
+ for(let j=0;j<4;j++){let x=248+24*j;box(x,42,19,64,'#a66f40');for(let i=0;i<6;i++)box(x+2,44+10*i,15,4,'#dbad75')}
+ box(194,108,174,47,'#9f5931');box(192,105,184,8,'#cc8950');box(209,118,148,29,'#754735')
+ for(let j=0;j<6;j++){box(218+j*22,120,19,24,'#af7047');dot(227+j*22,133,3,coal)}
+ box(248,87,28,18,paper);box(259,92,8,8,hot)
+ dot(316,73,15,'#d69f75');box(300,56,32,11,coal);box(298,87,37,18,'#32706a')
+ box(395,68,114,42,'#ac7948')
+ path([385,112,398,78,499,78,521,112,385,112],wood,3,'#bb8a59')
+ box(418,83,57,23,paper);box(433,88,10,11,hot)
+ box(392,112,10,22,wood);box(499,112,10,22,wood)
+ for(let x of [559,655])box(x,45,6,93,wood)
+ box(553,57,118,7,gold)
+ if(s.phase==='hanging'||s.phase==='ready'){
+  for(let j=0;j<3;j++){
+   let x=569+27*j
+   box(x,61,21,45,j<s.dry?paper:'#8eaa9c');box(x+5,72,12,11,hot)
+   box(x+7,56,8,9,wood)
+  }
+ }
+ for(let x of [188,389,538,693]){
+  box(x-2,19,3,28,wood);dot(x,47,12,hot);box(x-3,38,6,18,gold);box(x-3,59,5,10,hot)
+ }
+ for(let k of Object.keys(pos)){
+  let [x,y]=pos[k],active=k===s.spot
+  if(active){
+   dot(x,y+9,19,'#4c362b');box(x-9,y-17,18,29,'#31696a');box(x-10,y-3,22,5,hot)
+   dot(x,y-22,11,'#ce936d');path([x-22,y-26,x,y-40,x+23,y-26,x-22,y-26],coal,2,gold)
+  }
+  word((active?'◆ ':'')+NightDesk.spots[k],x,228,active?gold:paper,18)
+ }
+ if(s.phase==='show'){
+  box(36,37,640,130,'#152734f5');box(65,63,72,80,paper)
+  if(s.show>=1)box(83,83,38,37,hot)
+  if(s.paid)for(let i=0;i<Math.min(8,s.wallet);i++){dot(546+12*i,99,12,'#c48940');dot(545+12*i,99,8,gold)}
+  word(NightDesk.scenes[s.show],341,85,paper,26)
+  word(s.paid?'已记账　'+s.wallet:'未记账',341,129,gold)
+ }
+}
+const $=k=>document.getElementById(k),N=NightDesk,Q=Press,C=Catalog,orders=C.compile(C.sample).pack
+let r,pending=orders,slot=null,wantPack=false,actions=[]
+function say(c){
+ let [k,f,i]=c
+ return k==='walk'?'去'+N.spots[f]:k==='fold'?Q.label({f,src:i}):({use:'使用',tick:'一拍',skip:'跳过',replace:'换纸'})[k]
+}
+function choose(pack){
+ pending=pack;let v=$('order').value||'tide'
+ $('order').replaceChildren(...pack.sheets.map(x=>new Option(x.name+'　'+x.id,x.id)))
+ if(pack.sheets.some(x=>x.id===v))$('order').value=v
+ standby()
+}
+function standby(){
+ let q=pending.sheets.find(x=>x.id===$('order').value)
+ $('standby').textContent=q.limit+' 折　奖励 '+q.reward
+}
+function paper(){
+ let j=r.s.job,b=$('src'),select=+b.value
+ $('press').style.display=j?'grid':'none'
+ if(!j)return
+ b.replaceChildren(...Q.cells(j.ink).map(p=>new Option(Q.coord(p),p)))
+ if(j.ink&Q.bit(select))b.value=select
+ b.hidden=!j.one
+ $('tip').textContent=j.end?'纸面结果 '+j.end:'余 '+j.left+' 折。只在印案可落折。'
+ PrintBlock($('board').getContext('2d'),j,{src:j.one?+b.value:-1})
+}
+function paint(){
+ let s=r.s,q=r.sheet,last=r.trace.at(-1)
+ Shop($('shop').getContext('2d'),s)
+ $('stats').textContent=N.spots[s.spot]+'　·　'+N.phases[s.phase]+'　·　'+N.todo[s.phase]
+ $('msg').textContent=last?last.events.map(z=>z.msg).join('　'):'进入柜台区域，再使用。'
+ $('job').innerText=q.name+'　'+q.id+'　'+q.limit+' 折　报酬 '+q.reward+'\n世界拍 '+s.turn+'　晾晒 '+s.dry+'/3　已付 '+(s.paid?'是':'否')+'　余额 '+s.wallet
+ $('time').replaceChildren(...N.scenes.map((t,i)=>{let a=document.createElement('span');a.textContent=(i+1)+' '+t;if(s.phase==='show'&&s.show===i)a.className='on';return a}))
+ let idx=r.log.length,can=idx<actions.length&&r.log.every((c,j)=>String(c)===String(actions[j]))
+ $('next').disabled=!can;$('next').textContent=can?'示范下一步　'+say(actions[idx]):'示范已停'
+ $('read').disabled=!slot
+ let h=$('history')
+ h.replaceChildren(...r.trace.slice(-28).reverse().map((row,i)=>{
+  let p=document.createElement('p');p.innerText=(idx-i)+' '+say(row.cmd)+'　→　'+N.phases[row.s.phase]+'\n'+row.events.map(w=>w.kind+' '+w.msg).join('　')
+  if(!row.ok)p.style.color='#a5361b';return p
+ }))
+ h.scrollTop=0;paper()
+}
+function setSession(rec){r=rec;actions=N.example(r.sheet);paint()}
+function go(cmd){
+ try{N.dispatch(r,cmd);paint();$('alert').textContent=''}catch(e){$('alert').textContent=e.message}
+}
+function start(){setSession(N.begin(pending,$('order').value))}
+for(let k in N.spots){let b=document.createElement('button');b.textContent=N.spots[k];b.id='go_'+k;b.onclick=()=>go(['walk',k]);$('spots').append(b)}
+for(let k of ['tick','use','skip'])$(k).onclick=()=>go([k])
+for(let f of Q.axes){
+ let b=document.createElement('button');b.textContent=f;b.id=f;b.onclick=()=>go(['fold',f,r.s.job?.one?+$('src').value:-1]);$('axes').append(b)
+}
+$('src').onchange=paper;$('order').onchange=standby;$('retry').onclick=()=>go(['replace'])
+$('save').onclick=()=>{slot=N.pack(r);$('read').disabled=false;$('msg').textContent='已暂存第 '+slot.log.length+' 条后的局面。'}
+$('read').onclick=()=>{if(slot)setSession(N.load(slot))}
+$('next').onclick=()=>go(actions[r.log.length])
+$('begin').onclick=start;$('default').onclick=()=>choose(orders)
+$('out').onclick=()=>{
+ let u=URL.createObjectURL(new Blob([JSON.stringify(N.pack(r),null,2)],{type:'application/json'})),a=document.createElement('a')
+ a.href=u;a.download='DeskRecord.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
+}
+function request(pack){wantPack=pack;$('file').value='';$('file').click()}
+$('pack').onclick=()=>request(true);$('open').onclick=()=>request(false)
+$('file').onchange=async()=>{
+ let file=$('file').files[0],isPack=wantPack
+ if(!file)return
+ try{
+  if(file.size>524288)throw Error('文件过大')
+  let d=C.readJSON(await file.text())
+  if(isPack){choose(C.importRuntime(d));$('alert').textContent='下局包就绪，本局不变。'}
+  else{setSession(N.load(d));$('alert').textContent='已从当局纸样重演。'}
+ }catch(e){$('alert').textContent='未加载。'+e.message}
+}
+choose(orders);start()
+</script></html>

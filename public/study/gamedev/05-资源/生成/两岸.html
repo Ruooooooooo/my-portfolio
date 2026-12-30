@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两岸　·　给植物留空间</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#coast{cursor:crosshair}#inspect{background:#dde6da;padding:10px}nav label{display:flex;margin:0 9px 0 0}nav{margin-top:0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<body class="planner" data-study="chart"><h1><em class="no">144</em><span class="title">两岸</span><span class="note">给植物留空间</span></h1>
+<main><article><nav><select id="method"><option value="disk">最小间距散布</option><option value="grid">等距格点</option><option value="jitter">每格随机一处</option><option value="random">独立随机，目标 148</option></select><button id="gaps">显示间距圈</button><button id="csv">导出坐标</button></nav><canvas id="coast" width="1280" height="800"></canvas>
+<p>左右两岸之间是四米宽的航道。绿色圆是灌木占地，橘红连线标出最近一对。橘红描边表示实体重叠。<b>点击图面</b>，检查一处到禁区的余量。</p>
+<div id="inspect"></div>
+</article><aside><em>01</em>　从位置到实体<label>种子<output id="seedV"></output><input id="seed" type=range min=0 max=99 value=31></label>
+<label>格距或目标间距<output id="rV"></output><input id="r" type=range min=".6" max="3" step=".1" value="1.4"></label>
+<label>实体半径<output id="radiusV"></output><input id="radius" type=range min=".15" max=".9" step=".05" value=".4"></label>
+<label>每轮最大尝试数<output id="kV"></output><input id="k" type=range min="1" max="48" value="22"></label>
+<nav><label><input type=checkbox checked id="restart">补充起点</label><label><input type=checkbox id="mask">密度偏好</label></nav>
+<div id="stats"></div>
+<p id="help"></p><small>点击“显示间距圈”查看半径为目标间距一半的圆。候选密度与最终数量并不成正比。</small></aside></main>
+<script>
+const Scatter=(()=>{
+const W=32,H=20
+function rng(s){let state=s|0;return ()=>{state=state+0x6d2b79f5|0;let a=state;a=Math.imul(a^(a>>>15),a|1);a^=a+Math.imul(a^(a>>>7),a|61);return ((a^(a>>>14))>>>0)/4294967296}}
+function road(x,y){
+ let a=x-18,b=y-13,dx=14,dy=-7,k=Math.min(1,Math.max(0,(a*dx+b*dy)/(dx*dx+dy*dy)))
+ return Math.hypot(a-dx*k,b-dy*k)
+}
+function gap(x,y){
+ let edge=Math.min(x,y,W-x,H-y),boat=Math.abs(x-16)-2
+ let hut=Math.hypot(Math.max(4.4-x,0,x-10.4),Math.max(7.2-y,0,y-12.4))
+ return Math.min(edge,boat,hut,road(x,y)-.85)
+}
+function density(x,y){return .05+.95*(.5+.5*Math.cos(x*.54-y*.21))**2}
+function run({mode='disk',seed=31,r=1.4,k=22,radius=.4,useMask=false,restart=true,limit=148}={}){
+ if(!(r>=.5&&r<=5&&radius>=0&&radius<=1.2&&k>=1&&k<=100&&limit<=3000))throw Error('range')
+ let R=rng(seed),list=[],active=[],grid=new Map(),cell=r/Math.SQRT2,nx=Math.ceil(W/cell),stats={outside:0,weight:0,close:0,proposals:0,checks:0,starters:0}
+ function accept(x,y,avoid){
+  stats.proposals++
+  if(gap(x,y)<radius){stats.outside++;return false}
+  if(useMask&&R()>density(x,y)){stats.weight++;return false}
+  let u=Math.floor(x/cell),v=Math.floor(y/cell)
+  if(avoid){
+   for(let b=Math.max(0,v-2);b<=v+2;b++)for(let a=Math.max(0,u-2);a<=Math.min(nx-1,u+2);a++){
+    let old=grid.get(a+b*nx)
+    if(old===undefined)continue
+    let [X,Y]=list[old];stats.checks++
+    if((x-X)**2+(y-Y)**2<r*r){stats.close++;return false}
+   }
+   grid.set(u+v*nx,list.length);active.push(list.length)
+  }
+  list.push([x,y]);return true
+ }
+ if(mode==='disk'){
+  function start(){for(let m=0;m<256;m++)if(accept(R()*W,R()*H,true)){stats.starters++;return true}return false}
+  for(let valid=start();valid;valid=restart&&start()){
+   while(active.length){
+    let i=Math.floor(R()*active.length),p=list[active[i]],made=false
+    for(let j=0;j<k;j++){
+     let radius=r*Math.sqrt(1+3*R()),a=R()*2*Math.PI
+     if(accept(p[0]+radius*Math.cos(a),p[1]+radius*Math.sin(a),true)){made=true;break}
+    }
+    if(!made){active[i]=active[active.length-1];active.pop()}
+   }
+  }
+ }else if(mode==='random'){
+    for(let i=0;i<limit*20&&list.length<limit;i++)accept(W*R(),H*R(),false)
+ }else{
+    for(let i=0;i<W/r;i++)for(let j=0;j<H/r;j++){
+     let x=(i+(mode==='jitter'?R():.5))*r,y=(j+(mode==='jitter'?R():.5))*r
+     accept(x,y,false)
+    }
+ }
+ return {list,stats}
+}
+function measure(points,r,physical=.4){
+ let min=Infinity,pair=null,close=0,overlap=0,bad=0,left=0
+ for(let i=0;i<points.length;i++){
+    let [x,y]=points[i]
+    if(gap(x,y)<physical-1e-8)bad++
+    if(x<16)left++
+    for(let j=0;j<i;j++){
+      let d=Math.hypot(x-points[j][0],y-points[j][1])
+      if(d<min){min=d;pair=[i,j]}
+      if(d<r-1e-8)close++
+      if(d<2*physical-1e-8)overlap++
+    }
+ }
+ return {count:points.length,left,right:points.length-left,min:Number.isFinite(min)?min:null,pair,close,overlap,bad}
+}
+return {W,H,rng,gap,road,density,run,measure}
+})()
+if(typeof module==='object')module.exports=Scatter
+const $=s=>document.querySelector(s),cn=$('#coast'),g=cn.getContext('2d')
+let reveal=false,at=[10.8,9],sample,metrics,cfg
+function disk(x,y,r,fill,stroke,w=.04){
+ g.beginPath();g.arc(x,y,r,0,Math.PI*2)
+ if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.lineWidth=w;g.strokeStyle=stroke;g.stroke()}
+}
+function draw(){
+ let mode=$('#method').value
+ cfg={mode,seed:+$('#seed').value,k:+$('#k').value,r:+$('#r').value,radius:+$('#radius').value,restart:$('#restart').checked,useMask:$('#mask').checked}
+ for(let k of ['seed','r','radius','k'])$('#'+k+'V').textContent=cfg[k]+(['r','radius'].includes(k)?' m':'')
+ for(let k of ['restart','k'])$('#'+k).disabled=mode!=='disk'
+ sample=Scatter.run(cfg);let pts=sample.list,r=cfg.radius
+ metrics=Scatter.measure(pts,cfg.r,r)
+ g.setTransform(40,0,0,40,0,0)
+ g.fillStyle='#e6d6af';g.fillRect(0,0,32,20)
+ if(cfg.useMask)for(let j=0;j<100;j++)for(let i=0;i<160;i++){
+ g.fillStyle='rgba(70,132,92,'+Scatter.density(i/5,j/5)*.56+')';g.fillRect(i/5,j/5,.205,.205)
+ }
+ for(let x=0;x<32;x+=2){g.fillStyle='#57382118';g.fillRect(x,0,.02,20)}
+ for(let y=0;y<20;y+=2){g.fillStyle='#57382118';g.fillRect(0,y,32,.02)}
+ g.beginPath();g.moveTo(18,13);g.lineTo(32,6);g.strokeStyle='#fff8e3';g.lineWidth=1.7;g.lineCap='round';g.stroke()
+ g.fillStyle='#478990';g.fillRect(14,0,4,20)
+ g.fillStyle='#ab5d3d';g.fillRect(4.4,7.2,6,5.2)
+ g.fillStyle='white';g.textBaseline='middle';g.textAlign='center';g.font='600 0.62px Microsoft YaHei'
+ g.fillText('售票区',7.4,9.8);g.fillText('航道',16,9.8)
+ if(reveal)for(let [x,y] of pts)disk(x,y,cfg.r/2,'#17464911','#28484a',.025)
+ for(let i=0;i<pts.length;i++){
+    let [x,y]=pts[i],bad=pts.some(([a,b],j)=>i!==j&&(x-a)*(x-a)+(y-b)*(y-b)<(2*r-1e-8)**2)
+    disk(x,y,r,'#1c6551d9',bad?'#ed3d25':'#155844',bad ? .1 : .02);disk(x-r*.22,y-r*.22,.45*r,'#9db960')
+ }
+ if(metrics.pair){
+   let [a,b]=metrics.pair.map(i=>pts[i]);g.strokeStyle='#e64327';g.lineWidth=.105;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()
+   for(let p of [a,b])disk(...p,r+.065,null,'#ec6028',.058)
+ }
+ disk(...at,.21,'white','#15454b',.07)
+ let s=sample.stats
+ $('#stats').innerHTML='总数 '+metrics.count+'　西 '+metrics.left+'　东 '+metrics.right+'<br>最近两点 '+(metrics.min?.toFixed(4)??'—')+' m<br>间距不合格 '+metrics.close+' 对　实体相交 '+metrics.overlap+' 对<br>越界 '+metrics.bad+'　起点 '+s.starters+'　候选 '+s.proposals+'<br>拒绝　禁区 '+s.outside+' · 密度 '+s.weight+' · 过近 '+s.close
+ $('#help').textContent=mode==='disk'?(!cfg.restart?'试着加回起点，检查两岸是否都有植物。':2*r>cfg.r?'间距小于直径，即使算法正确也可能重叠。':'比较两岸计数，再修改尝试次数。'):'此模式不检查邻近实体，统计在生成后完成。'
+ let gap=Scatter.gap(...at)
+ $('#inspect').textContent='探针　('+at.map(t=>t.toFixed(2)).join(', ')+') m　离禁放区的余量 '+gap.toFixed(3)+' m　扣除半径后 '+(gap-r).toFixed(3)+' m'
+}
+cn.onpointerdown=e=>{let b=cn.getBoundingClientRect();at=[(e.clientX-b.left)*32/b.width,(e.clientY-b.top)*20/b.height];draw()}
+for(let t of document.querySelectorAll('input,select'))t.oninput=draw
+$('#gaps').onclick=e=>{reveal=!reveal;e.target.textContent=reveal?'隐藏间距圈':'显示间距圈';draw()}
+$('#csv').onclick=()=>{
+ let raw=['row,x,z,radius',...sample.list.map(([x,y],i)=>[i,x,y,cfg.radius].join(','))].join('\n')
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([raw],{type:'text/csv'}));a.href=url;a.download='Bank-'+cfg.mode+'-'+cfg.seed+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)
+}
+draw()
+</script></html>

@@ -1,0 +1,423 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校样　·　改数据、查来源、换入试玩</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+h2{font-size:19px;margin:0 0 8px}main{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);margin-bottom:14px}#src{display:block;width:100%;min-height:410px;height:55vh;resize:vertical;tab-size:9;font:15px/1.6 Consolas,monospace;white-space:pre;padding:12px;background:#102e3c;color:#f4efd6;border:0}#controls{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}label{margin:5px 0}#alert,#solve{color:#9a3e20;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 monospace}table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}th,td{border-bottom:1px solid #b2bbb3;padding:5px;text-align:left;overflow-wrap:anywhere}#board{max-height:430px;object-fit:contain}#sheet{max-width:235px}main>*{min-width:0}#stats{padding:8px}@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--text:#282824;--bg:#fffcf5;--sub:#6f6253;--line:#dad2c3;--hot:#a6371c;--fill:#9b301d;--paper:#f4eddd}
+body{max-width:1360px}
+body>h1{font:700 28px var(--book);border:0;padding-bottom:0;margin:7px 0 22px;letter-spacing:.055em;gap:20px}
+body>h1 .no{order:4;margin-left:auto;border-bottom:1px solid currentColor;padding-bottom:4px}
+body>h1 .note{font:16px/1.5 var(--book);letter-spacing:0}
+nav button,nav select,button,select{border-radius:0}
+select{background:#fffdf7}
+button:not(.primary){border-color:#c5bda9}
+#stats{background:none;color:var(--text);border-block:1px solid #c9b496;margin:.6em 0;padding:10px 0;font-weight:500}
+article small,aside small{color:#675d52}
+input[type=range]{accent-color:#8d4030}
+@media(min-width:1000px){main>aside{border:none!important;padding:0!important}main{gap:clamp(26px,3.6vw,69px)}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="print"><h1><em class="no">194</em><span class="title">校样</span><span class="note">改数据、查来源、换入试玩</span></h1>
+<nav><button id="import">打开源数据</button><input type="file" id="file" accept=".json,.tsv" hidden><button id="toggle">改用 TSV</button><button class="primary" id="publish">检查并换入</button><button id="pin">固定当前包</button><button id="roll">还原固定包</button></nav>
+<main><article>
+<h2>源数据　·　<span id="kind">JSON</span></h2>
+<textarea id="src" spellcheck="false" aria-label="纸样源数据"></textarea>
+<nav><button id="add">加一个变体</button><button id="good">改潮契为三折</button><button id="bad">故意改成两折</button><button id="loop">制造循环</button><button id="example">初始稿</button></nav>
+<p id="alert" role="status"></p>
+<p id="help"></p>
+<nav><button id="save">导出编辑区文本</button><button id="ship" class="primary">导出已通过的运行包</button></nav>
+<small>草稿与右侧运行包分开。快捷改动从已换入版本生成新草稿，覆盖编辑区。固定只保留一份内存快照。换格式时，解析成功才会改写编辑区。离开前自行下载。</small>
+</article><aside>
+<h2>已换入　·　实玩校对</h2><label>纸样<select id="sheet"></select></label>
+<canvas id="board" width="1140" height="1112" aria-label="编译后的纸样"></canvas>
+<div id="controls"></div><nav><select id="start" aria-label="单枚起点"></select><button id="reset">重置本张</button><button id="step">跟一折</button></nav>
+<div id="stats"></div><p id="solve"></p>
+</aside></main>
+<main><article><h2>生效值与来源　·　当前纸样</h2><div id="owners"></div></article><aside><h2>与固定运行包的差异</h2><pre id="diff"></pre></aside></main>
+<script>
+const Press=(()=>{
+ const bit=p=>1<<p,mask=a=>a.reduce((v,p)=>v|bit(p),0),cells=m=>Array.from({length:25},(_,i)=>i).filter(i=>m&bit(i)),coord=p=>String.fromCharCode(65+p%5)+(1+Math.floor(p/5))
+ const axes=['V1','V2','V3','V4','H1','H2','H3','H4']
+ const presets=[{"start":[6],"goal":[7,11,12],"avoid":[0,15],"limit":3},{"start":[16,13],"goal":[12,7,11],"avoid":[17,23,24],"limit":4},{"start":[9,1],"goal":[17,7,6],"avoid":[19,22,8],"limit":4},{"start":[3,17],"goal":[2,18,24],"avoid":[13,4,5],"limit":4}]
+ function reflect(p,f){
+  if(!axes.includes(f))throw Error('无此折痕')
+  let v=f[0]==='V',k=+f[1],j=v?p%5:Math.floor(p/5),i=k*2-1-j
+  return i<0||i>4?-1:p+(i-j)*(v?1:5)
+ }
+ const maps=Object.fromEntries(axes.map(f=>[f,Array.from({length:25},(_,i)=>reflect(i,f))]))
+ function transfer(ink,f,src=-1){
+  if(!axes.includes(f))throw Error('折痕须为 V1 至 H4')
+  let a=ink,newInk=0,targets=maps[f]
+  if(src!==-1){
+   if(!Number.isInteger(src)||src<0||src>=25||!(ink&bit(src)))throw Error('须选现有印')
+   a=bit(src)
+  }
+  while(a){let b=a&-a,i=31-Math.clz32(b),j=targets[i];if(j>=0)newInk|=bit(j);a^=b}
+  return newInk&~ink
+ }
+ function create({start,goal,avoid,limit},one=false){
+  if(![start,goal,avoid].every(a=>Array.isArray(a)&&a.every(x=>Number.isInteger(x)&&x>=0&&x<25)&&a.length===new Set(a).size)||!start.length||!goal.length||mask(start)&(mask(goal)|mask(avoid))||mask(goal)&mask(avoid)||!Number.isInteger(limit)||limit<1||limit>6||typeof one!=='boolean')throw Error('印版参数错误')
+  return {ink:mask(start),goal:mask(goal),avoid:mask(avoid),left:limit,one,end:''}
+ }
+ function act(s,f,src=-1){
+  if(s.end||s.one!==(src>=0))throw Error('已结束或模式与选印不符')
+  let added=transfer(s.ink,f,src)
+  if(!added)return {s,ok:false,added}
+  let n={...s,ink:s.ink|added,left:s.left-1}
+  n.end=(n.ink&s.avoid)?'smear':(n.ink&s.goal)===s.goal?'done':!n.left?'out':''
+  return {s:n,ok:true,added}
+ }
+ function choices(s){
+  if(s.end)return []
+  let a=[]
+  for(let src of s.one?cells(s.ink):[-1])for(let f of axes){
+   let q=act(s,f,src)
+   if(q.ok)a.push({...q,f,src})
+  }
+  return a
+ }
+ const label=m=>m.f+(m.src>=0?'('+coord(m.src)+')':'')
+ function solve(s,max=60000){
+  let seen=new Set([s.ink]),a=[{s,moves:[]}]
+  for(let i=0;i<a.length;i++){
+   let u=a[i]
+   if(u.s.end==='done')return {path:u.moves,visited:seen.size,status:'done'}
+   for(let w of choices(u.s)){
+    if(w.s.end&&w.s.end!=='done'||seen.has(w.s.ink))continue
+    if(seen.size>=max)return {path:null,visited:seen.size,status:'unknown'}
+    seen.add(w.s.ink);a.push({s:w.s,moves:u.moves.concat([{f:w.f,src:w.src}])})
+   }
+  }
+  return {path:null,visited:seen.size,status:'none'}
+ }
+ return {bit,mask,cells,coord,axes,reflect,transfer,create,act,choices,solve,label,presets}
+})()
+if(typeof module!=='undefined')module.exports=Press
+const Catalog=(()=>{
+ const sample={"type":"press-source","version":2,"sheets":[{"id":"lesson","name":"试印","mode":"all","start":["B2"],"goal":["C2","B3","C3"],"avoid":["A1","A4"],"limit":3,"reward":1},{"id":"tide","name":"潮契","mode":"all","start":["B4","D3"],"goal":["C3","C2","B3"],"avoid":["C4","D5","E5"],"limit":4,"reward":3},{"id":"tide_one","name":"潮契·单枚","base":"tide","mode":"one","reward":0},{"id":"letter","name":"明信","base":"tide","start":["E2","B1"],"goal":["C4","C2","B2"],"avoid":["E4","C5","D2"]},{"id":"rain","name":"雨帖","mode":"all","start":["D1","C4"],"goal":["C1","D4","E5"],"avoid":["D3","E1","A2"],"limit":4,"reward":4}]}
+ const columns=['id','name','base','mode','start','goal','avoid','limit','reward'],sets=['start','goal','avoid']
+ const id=/^[a-z][a-z0-9_]{0,23}$/,xy=/^[A-E][1-5]$/
+ function check(ok,where,why){if(!ok)throw Error(where+' · '+why)}
+ function only(a,keys,w){
+  check(a&&typeof a==='object'&&!Array.isArray(a),w,'需要对象')
+  for(let k of Object.keys(a))check(keys.includes(k),w+'.'+k,'未知字段')
+ }
+ const own=(a,k)=>Object.prototype.hasOwnProperty.call(a,k)
+ function readJSON(s){
+  s=s.replace(/^\uFEFF/,'')
+  check(s.length<=131072,'文件','最多 128 Ki 字符')
+  let d
+  try{d=JSON.parse(s)}catch(e){throw Error('JSON · '+e.message)}
+  let stack=[],re=/"(?:\\.|[^"\\])*"|[{}]/g,m
+  while(m=re.exec(s)){
+   let a=m[0]
+   if(a==='{')stack.push(new Set())
+   else if(a==='}')stack.pop()
+   else if(/^\s*:/.test(s.slice(re.lastIndex,re.lastIndex+256))||/^\s+$/.test(s.slice(re.lastIndex,re.lastIndex+256))&&/^\s*:/.test(s.slice(re.lastIndex))){
+    let key=JSON.parse(a),obj=stack.at(-1)
+    check(obj&&!obj.has(key),key,'同一对象有重复字段')
+    obj.add(key)
+   }
+  }
+  return d
+ }
+ function toIndex(a){return a.charCodeAt(0)-65+5*(+a[1]-1)}
+ function validate(src){
+  only(src,['type','version','sheets'],'根')
+  check(src.type==='press-source'&&src.version===2,'根','仅接受 press-source 版本 2')
+  check(Array.isArray(src.sheets)&&src.sheets.length>0&&src.sheets.length<=24,'sheets','须 1 至 24 张')
+  let rows=new Map()
+  src.sheets.forEach((r,i)=>{
+   let where='第 '+(i+1)+' 行'
+   only(r,columns,where)
+   check(typeof r.id==='string'&&id.test(r.id),where,'缺少或无效的 id')
+   let u=r.id
+   check(!rows.has(u),where,'重复 id '+u);rows.set(u,r)
+   check(typeof r.name==='string'&&r.name.trim()===r.name&&r.name.length>0&&r.name.length<=36&&!/[\x00-\x1f\x7f]/.test(r.name)&&!/^[=+\-@]/.test(r.name),u+'.name','填 1 至 36 字符的单行文本，避免公式前缀')
+   if(own(r,'base'))check(typeof r.base==='string'&&id.test(r.base),u+'.base','需要基础纸样 id')
+   if(own(r,'mode'))check(['all','one'].includes(r.mode),u+'.mode','仅 all 或 one')
+   for(let [k,lo,hi] of [['limit',1,6],['reward',0,99]])if(own(r,k))check(Number.isInteger(r[k])&&r[k]>=lo&&r[k]<=hi,u+'.'+k,'需要整数 '+lo+' 至 '+hi)
+   for(let k of sets)if(own(r,k)){
+    let a=r[k],w=u+'.'+k
+    check(Array.isArray(a)&&a.length>=(k==='avoid'?0:1)&&a.length<=(k==='start'?4:k==='goal'?6:24),w,'格子数组长度不符')
+    check(a.every(c=>typeof c==='string'&&xy.test(c)),w,'只允许 A1 至 E5')
+    check(new Set(a).size===a.length,w,'不能有重复格')
+   }
+  })
+  return rows
+ }
+ function resolve(src){
+  let rows=validate(src),busy=[],cache=new Map()
+  function visit(id){
+   if(cache.has(id))return cache.get(id)
+   let r=rows.get(id)
+   check(r,busy.join(' → '),'找不到基础纸样 '+id)
+   check(!busy.includes(id),busy.join(' → ')+' → '+id,'循环继承')
+   busy.push(id)
+   let parent=r.base?visit(r.base):null
+   let tags={},eff={id,name:r.name}
+   for(let k of columns.slice(3)){
+    tags[k]=own(r,k)?id:parent?.tags[k]
+    let owner=tags[k]
+    check(owner,id+'.'+k,'未配置且没有可继承值')
+    let value=rows.get(owner)[k]
+    eff[k]=sets.includes(k)?[...value].sort((a,b)=>toIndex(a)-toIndex(b)):value
+   }
+   let used=new Map()
+   for(let k of sets)for(let c of eff[k]){
+    check(!used.has(c),id+'.'+k,c+' 同时出现在 '+used.get(c)+' 与 '+k)
+    used.set(c,k)
+   }
+   let runtime={...eff}
+   for(let k of sets)runtime[k]=eff[k].map(toIndex)
+   let node={eff,tags,runtime}
+   busy.pop();cache.set(id,node);return node
+  }
+  return [...rows.keys()].sort().map(visit)
+ }
+ function compile(src,limit=10000){
+  let nodes=resolve(src),sheets=[]
+  for(let n of nodes){
+   let q=n.runtime,r=Press.solve(Press.create(q,q.mode==='one'),limit)
+   check(r.status!=='unknown',q.id,'检查规模超限，未定，请单独复查')
+   check(r.status==='done',q.id,'在 '+q.limit+' 折内无解')
+   n.proof=r;sheets.push(q)
+  }
+  return {nodes,pack:{type:'press-runtime',version:1,sheets}}
+ }
+ function importRuntime(pack){
+  only(pack,['type','version','sheets'],'根')
+  check(pack.type==='press-runtime'&&pack.version===1&&Array.isArray(pack.sheets)&&pack.sheets.length<=24,'运行包','类型、版本或数量不符')
+  let sheets=pack.sheets.map(s=>{
+   only(s,columns.filter(k=>k!=='base'),'运行行')
+   let r={...s}
+   for(let k of sets){
+    check(Array.isArray(s[k])&&s[k].every(c=>Number.isInteger(c)&&c>=0&&c<25),s.id+'.'+k,'运行格编号越界')
+    r[k]=s[k].map(Press.coord)
+   }
+   return r
+  })
+  return compile({type:'press-source',version:2,sheets}).pack
+ }
+ function toTSV(src){
+  validate(src)
+  return [columns.join('\t'),...src.sheets.map(r=>columns.map(k=>!own(r,k)?'':sets.includes(k)?r[k].length?r[k].join(' '):'[]':String(r[k])).join('\t'))].join('\n')
+ }
+ function fromTSV(s){
+  check(s.length<=131072,'文件','最多 128 Ki 字符')
+  let lines=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n')
+  check(lines.shift()===columns.join('\t'),'表头',columns.join(' / ')+'，制表符分隔')
+  let sheets=lines.map((line,i)=>{
+   let a=line.split('\t'),row={}
+   check(a.length===columns.length,'数据行 '+(i+1),'列数不符，末尾空列也要保留')
+   a.forEach((v,j)=>{
+    if(v==='')return
+    let k=columns[j]
+    if(sets.includes(k))row[k]=v==='[]'?[]:v.split(' ')
+    else if(['limit','reward'].includes(k)){
+     check(/^(0|[1-9]\d*)$/.test(v),'数据行 '+(i+1)+' '+k,'须十进制整数')
+     row[k]=Number(v)
+    }else row[k]=v
+   })
+   return row
+  })
+  let src={type:'press-source',version:2,sheets}
+  validate(src);return src
+ }
+ function diff(x,y){
+  let a=new Map(x.sheets.map(s=>[s.id,s])),b=new Map(y.sheets.map(s=>[s.id,s])),diffs=[]
+  for(let id of new Set([...a.keys(),...b.keys()])){
+   let p=a.get(id),q=b.get(id)
+   if(!p||!q)diffs.push(id+(p?'　删除':'　新增'))
+   else for(let k of Object.keys(p))if(JSON.stringify(p[k])!==JSON.stringify(q[k]))diffs.push(id+'.'+k+'　'+JSON.stringify(p[k])+' → '+JSON.stringify(q[k]))
+  }
+  return diffs
+ }
+ return {columns,sets,readJSON,toIndex,validate,resolve,compile,importRuntime,toTSV,fromTSV,diff,sample}
+})()
+if(typeof module!=='undefined')module.exports={Press,Catalog}
+function PrintBlock(g,s,opts={}){
+ const {src=-1,f=null,guide=false,stamp=0}=opts,P=Press,ink='#183744',wax='#b43924',gold='#bd8120',paper='#f5e8c8',pool='#237879'
+ const X=j=>106+j*89,Y=j=>112+j*89
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function round(x,y,r,c,lw=0){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.strokeStyle=c;if(lw){g.lineWidth=lw;g.stroke()}else g.fill()}
+ function seg(a,c,w=1,dash=[]){g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=w;g.stroke();g.setLineDash([])}
+ function label(t,x,y,c,n=18){g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.font='600 '+n+'px Microsoft YaHei, sans-serif';g.fillText(t,x,y)}
+ function seal(x,y,pale=false){
+  g.save();g.translate(x,y);g.rotate(.045)
+  let a=pale?'#d48364':wax
+  rect(-21,-21,42,42,a);rect(-18,-18,36,36,paper);rect(-16,-16,32,32,a)
+  seg([-11,-4,-8,-11,9,-11,9,-6,3,-6,3,8,9,8,9,2,13,2],paper,2.7)
+  seg([-12,0,-2,0,-2,-8,-2,7,-12,12],paper,2.5);seg([-11,-6,-8,-6,-8,4],paper,2.5)
+  g.restore()
+ }
+ let added=f&&guide&&!s.end&&(!s.one||src>=0)?P.transfer(s.ink,f,src):0
+ g.save();g.setTransform(g.canvas.width/570,0,0,g.canvas.height/556,0,0)
+ rect(0,0,570,556,paper)
+ for(let j=0;j<670;j++)rect(531*j%570,239*j%556,1+j%10,.8,'#95795227')
+ for(let j=0;j<5;j++){label('ABCDE'[j],X(j),20,ink,17);label(j+1,17,Y(j),ink,17)}
+ for(let i=0;i<=5;i++){
+  let u=X(i)-44.5,v=Y(i)-44.5
+  let axis=i>0&&i<5,vc=f==='V'+i,hc=f==='H'+i
+  seg([u,68,u,513],vc?wax:ink,vc?3:1.3,axis?[7,6]:[])
+  seg([61,v,507,v],hc?wax:ink,hc?3:1.3,axis?[7,6]:[])
+  if(axis){
+   label('V'+i,u,48,vc?wax:ink);label('H'+i,537,v,hc?wax:ink)
+  }
+ }
+ for(let p=0;p<25;p++){
+  let x=X(p%5),y=Y(Math.floor(p/5)),b=P.bit(p)
+  if(s.goal&b){round(x,y,32,gold,3.6);round(x,y,27,gold,1);label('印',x,y,gold,21)}
+  if(s.avoid&b){
+   rect(x-32,y-32,64,64,'#b5d8ce')
+   for(let j=-2;j<=2;j++){let pts=[];for(let t=-26;t<=26;t+=2)pts.push(x+t,y+j*11+3*Math.sin(.26*t));seg(pts,pool,2.3)}
+  }
+  if(s.ink&b)seal(x,y)
+  if(added&b)seal(x,y,true)
+  if(src===p||stamp&b){let c=src===p?ink:(s.avoid&b)?wax:'#56794c';seg([x-35,y-35,x+35,y-35,x+35,y+35,x-35,y+35,x-35,y-35],c,3)}
+ }
+ if(guide&&added)for(let p of P.cells(s.ink)){
+  if(src>=0&&src!==p)continue
+  let q=P.reflect(p,f)
+  if(q>=0&&added&P.bit(q)){
+   let x=X(p%5),y=Y(Math.floor(p/5)),u=X(q%5),v=Y(Math.floor(q/5))
+   seg([x,y,u,v],ink,2,[4,4])
+   round(u,v,4,ink)
+  }
+ }
+ label('金圈补印　·　青波禁沾　·　朱印只增不减',285,536,ink,16)
+ g.restore()
+}
+const $=k=>document.getElementById(k),C=Catalog,Q=Press
+let fmt='json',base=clone(C.sample),active=clone(base),app=C.compile(active),snap=app.pack,scene,current,hint,actions=[],edited=false
+function clone(a){return JSON.parse(JSON.stringify(a))}
+function draft(src){
+ $('src').value=fmt==='json'?JSON.stringify(src,null,2):C.toTSV(src)
+ $('kind').textContent=fmt.toUpperCase()
+ $('toggle').textContent=fmt==='json'?'改用 TSV':'改用 JSON'
+ $('help').textContent=fmt==='json'?'改 limit（折数）、reward（报酬）或纸面格。name 和 id 必填。':'制表符隔列。空单元沿用基础值，[] 清空水纹，格子以一个空格隔开。'
+ dirty()
+}
+function dirty(){edited=true;$('alert').textContent='编辑区已改变，实玩仍用上一次通过的包。'}
+function err(e){$('alert').textContent='未换入。'+e.message}
+function read(){return fmt==='json'?C.readJSON($('src').value):C.fromTSV($('src').value)}
+function play(){
+ let s=current.runtime
+ scene=Q.create(s,s.mode==='one');actions=[];paint('从此纸样的起点开始。')
+ let t=document.createElement('table')
+ function row(a){let tr=document.createElement('tr');for(let v of a){let td=document.createElement(t.rows.length?'td':'th');td.textContent=v;tr.append(td)}t.append(tr)}
+ row(['字段','生效值','来自'])
+ for(let k of C.columns.slice(3))row([k,JSON.stringify(current.eff[k]),current.tags[k]])
+ $('owners').replaceChildren(t)
+}
+function paint(msg){
+ let b=$('start'),one=current.runtime.mode==='one',sel=+b.value
+ b.replaceChildren(...Q.cells(scene.ink).map(c=>new Option(Q.coord(c),c)))
+ if(scene.ink&Q.bit(sel))b.value=sel
+ b.hidden=!one
+ PrintBlock($('board').getContext('2d'),scene,{src:one?+b.value:-1})
+ if(msg)$('stats').textContent=msg+'　余 '+scene.left+' 折　·　奖励 '+current.runtime.reward
+ hint=Q.solve(scene)
+ $('solve').textContent=(actions.join(' ')||'未落折')+'　'+(scene.end?({done:'完成',out:'次数用完',smear:'碰到水纹'})[scene.end]:hint.path?'可走 '+hint.path.map(Q.label).join(' '):hint.status==='none'?'已无解':'未查完')
+ for(let btn of $('controls').children)btn.disabled=!!scene.end
+ $('step').disabled=!hint.path?.length
+}
+function fold(f,src){
+ let w=Q.act(scene,f,src);scene=w.s
+ if(w.ok)actions.push(Q.label({f,src}))
+ paint(w.ok?'新增 '+Q.cells(w.added).map(Q.coord).join(' '):'没有新印。')
+}
+function showDiff(){$('diff').textContent=C.diff(snap,app.pack).join('\n')||'没有运行数据变化。'}
+function pick(){
+ current=app.nodes.find(n=>n.runtime.id===$('sheet').value)
+ play()
+}
+function attach(src,id=$('sheet').value||'tide'){
+ let next=C.compile(src)
+ active=clone(src);app=next
+ $('sheet').replaceChildren(...app.nodes.map(({runtime:q})=>new Option(q.name+'　'+q.id,q.id)))
+ if(app.nodes.some(n=>n.runtime.id===id))$('sheet').value=id
+ pick();showDiff()
+ edited=false;$('alert').textContent='已换入 '+app.nodes.length+' 张。全部通过结构、继承与可解检查。'
+}
+for(let f of Q.axes){
+ let b=document.createElement('button');b.textContent=f;b.onclick=()=>fold(f,scene.one?+$('start').value:-1)
+ $('controls').append(b)
+}
+$('sheet').onchange=pick;$('start').onchange=()=>paint()
+$('reset').onclick=play
+$('step').onclick=()=>{let {f,src}=hint.path[0];fold(f,src)}
+$('src').oninput=dirty
+$('publish').onclick=()=>{try{attach(read())}catch(e){err(e)}}
+$('toggle').onclick=()=>{
+ try{let src=read();C.validate(src);fmt=fmt==='json'?'tsv':'json';draft(src)}catch(e){err(e)}
+}
+$('pin').onclick=()=>{snap=app.pack;base=clone(active);showDiff();$('alert').textContent='已固定实玩包，编辑区未换入。'}
+$('roll').onclick=()=>{draft(base);attach(base)}
+$('example').onclick=()=>draft(C.sample)
+for(let key of ['add','good','bad','loop'])$(key).onclick=()=>{
+ try{
+  let d=clone(active),t=d.sheets.find(r=>r.id==='tide')
+  if(key==='add'){
+   let i=1;while(d.sheets.some(q=>q.id==='new_'+i))i++
+   d.sheets.push({id:'new_'+i,name:'自写 '+i,base:current.runtime.id,reward:0})
+  }else{
+   if(!t)throw Error('缺少 tide，试用初始稿。')
+   if(key==='loop')t.base='tide_one'
+   else t.limit=key==='good'?3:2
+  }
+  draft(d)
+ }catch(e){err(e)}
+}
+$('import').onclick=()=>{$('file').value='';$('file').click()}
+$('file').onchange=async()=>{
+ let f=$('file').files[0];if(!f)return
+ try{if(f.size>524288)throw Error('请选小于 512 KiB 的源表。')
+ let raw=await f.text(),tsv=f.name.toLowerCase().endsWith('.tsv'),d=tsv?C.fromTSV(raw):C.readJSON(raw)
+ C.validate(d);fmt=tsv?'tsv':'json';draft(d)}catch(e){err(e)}
+}
+function write(name,txt){let link=document.createElement('a'),url=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+$('save').onclick=()=>write('PrintSource.'+fmt,$('src').value)
+$('ship').onclick=()=>write('PrintPack.json',JSON.stringify(app.pack,null,2))
+draft(active);attach(active)
+</script></html>

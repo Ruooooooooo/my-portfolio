@@ -1,0 +1,746 @@
+[
+ {
+  "n": 0,
+  "limit": 0,
+  "mode": "Zero",
+  "area": true,
+  "strength": 7,
+  "worst": 0,
+  "history": [
+   {
+    "tick": 0,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 24,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 25,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 36,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 48,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 60,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   }
+  ]
+ },
+ {
+  "n": 1,
+  "limit": 0,
+  "mode": "NoRoom",
+  "area": true,
+  "strength": 7,
+  "worst": 3.1276140688429876e-07,
+  "history": [
+   {
+    "tick": 0,
+    "active": 1,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 24,
+    "active": 1,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 25,
+    "active": 1,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 36,
+    "active": 1,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 48,
+    "active": 0,
+    "sent": 1,
+    "stored": 0,
+    "overflow": 1,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 60,
+    "active": 0,
+    "sent": 1,
+    "stored": 0,
+    "overflow": 1,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 1,
+    "stored": 0,
+    "overflow": 1,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 1,
+    "stored": 0,
+    "overflow": 1,
+    "stars": 0,
+    "insideHalf": 0
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 1,
+    "stored": 0,
+    "overflow": 1,
+    "stars": 0,
+    "insideHalf": 0
+   }
+  ]
+ },
+ {
+  "n": 65,
+  "limit": 63,
+  "mode": "Remainder",
+  "area": true,
+  "strength": 7,
+  "worst": 2.0081834588570047e-06,
+  "history": [
+   {
+    "tick": 0,
+    "active": 65,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 16
+   },
+   {
+    "tick": 24,
+    "active": 65,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 4
+   },
+   {
+    "tick": 25,
+    "active": 64,
+    "sent": 1,
+    "stored": 1,
+    "overflow": 0,
+    "stars": 2,
+    "insideHalf": 3
+   },
+   {
+    "tick": 36,
+    "active": 49,
+    "sent": 16,
+    "stored": 16,
+    "overflow": 0,
+    "stars": 32,
+    "insideHalf": 2
+   },
+   {
+    "tick": 48,
+    "active": 33,
+    "sent": 32,
+    "stored": 32,
+    "overflow": 0,
+    "stars": 50,
+    "insideHalf": 2
+   },
+   {
+    "tick": 60,
+    "active": 17,
+    "sent": 48,
+    "stored": 48,
+    "overflow": 0,
+    "stars": 50,
+    "insideHalf": 2
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 65,
+    "stored": 63,
+    "overflow": 2,
+    "stars": 48,
+    "insideHalf": 2
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 65,
+    "stored": 63,
+    "overflow": 2,
+    "stars": 26,
+    "insideHalf": 2
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 65,
+    "stored": 63,
+    "overflow": 2,
+    "stars": 0,
+    "insideHalf": 2
+   }
+  ]
+ },
+ {
+  "n": 3072,
+  "limit": 3072,
+  "mode": "Full",
+  "area": true,
+  "strength": 7,
+  "worst": 1.9557105908063477e-06,
+  "history": [
+   {
+    "tick": 0,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 768,
+    "file": "Spray-Full-000.png"
+   },
+   {
+    "tick": 24,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 167,
+    "file": "Spray-Full-024.png"
+   },
+   {
+    "tick": 25,
+    "active": 3008,
+    "sent": 64,
+    "stored": 64,
+    "overflow": 0,
+    "stars": 128,
+    "insideHalf": 158
+   },
+   {
+    "tick": 36,
+    "active": 2304,
+    "sent": 768,
+    "stored": 768,
+    "overflow": 0,
+    "stars": 1536,
+    "insideHalf": 73,
+    "file": "Spray-Full-036.png"
+   },
+   {
+    "tick": 48,
+    "active": 1536,
+    "sent": 1536,
+    "stored": 1536,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 37,
+    "file": "Spray-Full-048.png"
+   },
+   {
+    "tick": 60,
+    "active": 768,
+    "sent": 2304,
+    "stored": 2304,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 36,
+    "file": "Spray-Full-060.png"
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 36,
+    "file": "Spray-Full-072.png"
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 1408,
+    "insideHalf": 36,
+    "file": "Spray-Full-080.png"
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 36,
+    "file": "Spray-Full-096.png"
+   }
+  ]
+ },
+ {
+  "n": 3072,
+  "limit": 384,
+  "mode": "Small",
+  "area": true,
+  "strength": 7,
+  "worst": 1.9557105908063477e-06,
+  "history": [
+   {
+    "tick": 0,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 768
+   },
+   {
+    "tick": 24,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 167
+   },
+   {
+    "tick": 25,
+    "active": 3008,
+    "sent": 64,
+    "stored": 64,
+    "overflow": 0,
+    "stars": 128,
+    "insideHalf": 158
+   },
+   {
+    "tick": 36,
+    "active": 2304,
+    "sent": 768,
+    "stored": 384,
+    "overflow": 384,
+    "stars": 768,
+    "insideHalf": 73,
+    "file": "Spray-Small-036.png"
+   },
+   {
+    "tick": 48,
+    "active": 1536,
+    "sent": 1536,
+    "stored": 384,
+    "overflow": 1152,
+    "stars": 128,
+    "insideHalf": 37,
+    "file": "Spray-Small-048.png"
+   },
+   {
+    "tick": 60,
+    "active": 768,
+    "sent": 2304,
+    "stored": 384,
+    "overflow": 1920,
+    "stars": 0,
+    "insideHalf": 36,
+    "file": "Spray-Small-060.png"
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 3072,
+    "stored": 384,
+    "overflow": 2688,
+    "stars": 0,
+    "insideHalf": 36,
+    "file": "Spray-Small-072.png"
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 3072,
+    "stored": 384,
+    "overflow": 2688,
+    "stars": 0,
+    "insideHalf": 36
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 3072,
+    "stored": 384,
+    "overflow": 2688,
+    "stars": 0,
+    "insideHalf": 36
+   }
+  ]
+ },
+ {
+  "n": 3072,
+  "limit": 3072,
+  "mode": "Core",
+  "area": false,
+  "strength": 7,
+  "worst": 1.5878617100062442e-06,
+  "history": [
+   {
+    "tick": 0,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 1536,
+    "file": "Spray-Core-000.png"
+   },
+   {
+    "tick": 24,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 694
+   },
+   {
+    "tick": 25,
+    "active": 3008,
+    "sent": 64,
+    "stored": 64,
+    "overflow": 0,
+    "stars": 128,
+    "insideHalf": 661
+   },
+   {
+    "tick": 36,
+    "active": 2304,
+    "sent": 768,
+    "stored": 768,
+    "overflow": 0,
+    "stars": 1536,
+    "insideHalf": 368
+   },
+   {
+    "tick": 48,
+    "active": 1536,
+    "sent": 1536,
+    "stored": 1536,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 227,
+    "file": "Spray-Core-048.png"
+   },
+   {
+    "tick": 60,
+    "active": 768,
+    "sent": 2304,
+    "stored": 2304,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 205
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 200
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 1408,
+    "insideHalf": 200
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 200
+   }
+  ]
+ },
+ {
+  "n": 3072,
+  "limit": 3072,
+  "mode": "Calm",
+  "area": true,
+  "strength": 0,
+  "worst": 1.7226620449006802e-06,
+  "history": [
+   {
+    "tick": 0,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 768
+   },
+   {
+    "tick": 24,
+    "active": 3072,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 177
+   },
+   {
+    "tick": 25,
+    "active": 3008,
+    "sent": 64,
+    "stored": 64,
+    "overflow": 0,
+    "stars": 128,
+    "insideHalf": 162
+   },
+   {
+    "tick": 36,
+    "active": 2304,
+    "sent": 768,
+    "stored": 768,
+    "overflow": 0,
+    "stars": 1536,
+    "insideHalf": 73
+   },
+   {
+    "tick": 48,
+    "active": 1536,
+    "sent": 1536,
+    "stored": 1536,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 43,
+    "file": "Spray-Calm-048.png"
+   },
+   {
+    "tick": 60,
+    "active": 768,
+    "sent": 2304,
+    "stored": 2304,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 41
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 2432,
+    "insideHalf": 41
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 1408,
+    "insideHalf": 41
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 3072,
+    "stored": 3072,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 41
+   }
+  ]
+ },
+ {
+  "n": 12001,
+  "limit": 12001,
+  "mode": "Wide",
+  "area": true,
+  "strength": 7,
+  "worst": 1.6581356402367575e-06,
+  "history": [
+   {
+    "tick": 0,
+    "active": 12001,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 3000
+   },
+   {
+    "tick": 24,
+    "active": 12001,
+    "sent": 0,
+    "stored": 0,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 678
+   },
+   {
+    "tick": 25,
+    "active": 11751,
+    "sent": 250,
+    "stored": 250,
+    "overflow": 0,
+    "stars": 500,
+    "insideHalf": 612
+   },
+   {
+    "tick": 36,
+    "active": 9001,
+    "sent": 3000,
+    "stored": 3000,
+    "overflow": 0,
+    "stars": 6000,
+    "insideHalf": 242
+   },
+   {
+    "tick": 48,
+    "active": 6000,
+    "sent": 6001,
+    "stored": 6001,
+    "overflow": 0,
+    "stars": 9502,
+    "insideHalf": 145,
+    "file": "Spray-Wide-048.png"
+   },
+   {
+    "tick": 60,
+    "active": 3000,
+    "sent": 9001,
+    "stored": 9001,
+    "overflow": 0,
+    "stars": 9500,
+    "insideHalf": 130
+   },
+   {
+    "tick": 72,
+    "active": 0,
+    "sent": 12001,
+    "stored": 12001,
+    "overflow": 0,
+    "stars": 9500,
+    "insideHalf": 129
+   },
+   {
+    "tick": 80,
+    "active": 0,
+    "sent": 12001,
+    "stored": 12001,
+    "overflow": 0,
+    "stars": 5500,
+    "insideHalf": 129
+   },
+   {
+    "tick": 96,
+    "active": 0,
+    "sent": 12001,
+    "stored": 12001,
+    "overflow": 0,
+    "stars": 0,
+    "insideHalf": 129
+   }
+  ]
+ }
+]

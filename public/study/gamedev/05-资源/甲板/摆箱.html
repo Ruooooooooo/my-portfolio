@@ -1,0 +1,689 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>甲板上摆箱子 · 斜轴和拖拽</title><style>
+:root{--paper:#fcfaf5;--ink:#1b3434;--verm:#b0331a;--sea:#126b6e;--line:#bdc5b9;--low:#55635d;--type:"Source Han Serif SC","STSong",SimSun,serif;background:var(--paper);color:var(--ink);font:16px/1.75 'Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}body{margin:0 auto;width:min(90vw,1536px);padding-bottom:4vh}
+[hidden]{display:none!important}h1,h2,p{margin:0}
+button,input{min-width:0;background:none;border:0;border-radius:0;color:inherit;font:inherit;cursor:pointer;padding:0;accent-color:var(--verm)}
+button{padding:4px 0;min-height:38px;color:var(--sea)}
+button:hover:not(:disabled),button[aria-pressed=true]{color:var(--verm);text-decoration:underline;text-underline-offset:7px}
+button:disabled{opacity:.38;cursor:auto}
+:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+nav,.actions,header,h1,.bottom,#key,#light,#inputs,#photo,.pair,#presets,.row,label,.numbers{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap}
+header,#key,#inputs,.bottom,.numbers{justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--ink);font-size:15px}
+h1{font:600 23px/1.5 var(--type);gap:13px}
+h1 svg{width:33px;color:var(--verm)}
+nav{gap:34px}nav button{color:var(--ink)}
+main{display:grid;grid-template-columns: minmax(0,1fr) minmax(300px,27%);gap:clamp(42px,5.2vw,93px);margin:clamp(30px,7vh,94px) 0 0;align-items:start}
+#plate{display:block;width:100%;height:auto;touch-action:none}
+#key{font-size:14px;margin-top:9px;color:var(--low);min-height:34px}
+#motion{max-width:72%}
+#error,#warn{color:var(--verm)}
+#light,#inputs,#photo,#thin,#axes{margin-top:13px;font-size:15px}
+label{gap:11px;color:var(--low)}
+input[type=number]{color:var(--sea);font:17px/1.75 Consolas,monospace;width:72px;padding:2px 0 1px 5px;border-bottom:1px solid var(--line);cursor:text}
+.row{width:100%;gap:13px;margin-bottom:4px}.row label{flex:1;min-width:0}.row input{flex:1;min-width:48px;height:31px;width:0}
+.row output{font-variant-numeric:tabular-nums;width:59px}
+summary{cursor:pointer;color:var(--sea);width:fit-content}
+#axes .pair{margin:13px 0}
+#presets{gap:8px 29px}#presets button{min-width:28px}
+#thin+#axes:not([hidden]){margin-top:11px}
+#photo #back{color:var(--low)}
+article{display:flex;flex-direction:column;min-width:0}
+#step{color:var(--verm);font:15px/1.8 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:.04em}
+h2{font:600 clamp(25px,2.15vw,37px)/1.45 var(--type);margin:17px 0 16px;text-wrap:pretty}
+article p{font-size:clamp(16px,1.24vw,20px);line-height:1.96;text-wrap:pretty}
+#calc{margin:22px 0}
+.numbers{border-top:1px solid var(--line);padding:10px 0;gap:4px 14px}
+.numbers:last-child{border-bottom:1px solid var(--line)}
+.numbers span{font-size:14px;color:var(--low)}.numbers b{font-variant-numeric:tabular-nums;font-size:17px;letter-spacing:.005em;font-weight:500;color:var(--sea)}
+.numbers.bad b{color:var(--verm)}
+.bottom{margin-top:clamp(26px,4.5vh,60px);font-size:15px}
+button.main{padding:10px 19px;background:var(--ink);color:var(--paper)}
+button.main:hover:not(:disabled){color:white;background:var(--sea);text-decoration:none}
+#prev{color:var(--low)}
+@media(max-width:1110px){body{width:93%}main{gap:30px}.actions,nav{gap:18px}.bottom{gap:8px}#motion{max-width:100%}#play{position:sticky;top:18px}}
+@media(max-width:915px){body{width:min(90%,755px)}header{min-height:67px;gap:8px 11px}h1{font-size:19px;gap:8px}h1 svg{width:26px}header,.actions button,nav button{font-size:14px}nav,.actions{gap:14px}main{display:flex;flex-direction:column;gap:12px;margin-top:14px}#play{width:100%;position:static}article{display:contents}#step{order:-3;margin-top:7px}h2{margin:-4px 0 0;order:-2}#context{order:-1}#calc{margin:8px 0 0;width:100%}#read{width:100%}.bottom{width:100%;margin:9px 0 10px}#key{margin-top:5px;min-height:0}#light,#inputs,#thin,#photo,#axes{margin-top:8px}article p{line-height:1.78}.numbers{padding:6px 0}}
+@media(max-width:665px){header{display:grid;grid-template-columns:1fr auto;padding-top:9px;row-gap:0}header .actions{justify-content:end}nav{grid-row:2;grid-column:1/-1;gap:28px}h1{font-size:18px;gap:5px}h1 svg{width:23px}.actions{gap:12px}#inputs{gap:4px 16px}#inputs input,#axes input{width:56px}.row{gap:8px}#key,.pair,#inputs,#light,#thin,#photo,#axes{font-size:14px}#key{gap:3px 10px}h2{font-size:23px}#presets{gap:4px 22px}#step{font-size:14px}#photo{column-gap:24px}#light{justify-content:space-between;gap:6px 10px}#plate{width:100%}}
+@media(max-width:393px){body{width:93%}.actions{gap:9px}header .actions button{font-size:13px}h1{font-size:16px}h1 svg{width:19px}.pair{gap:6px 13px}.row label,label{gap:5px}.row output{width:50px}#presets{gap:4px 17px}#read,#context{font-size:15px}button.main{padding:9px 12px}}
+@media print{header nav,.actions,.bottom,button{display:none}}
+#export{font-size:14px;color:var(--low);margin-top:12px}#warn{font-size:14px;color:var(--verm)}@media(max-width:915px){#export{margin-top:0}#play{position:relative}#export{position:absolute;bottom:0;right:0}#play:has(#axes[open]) #export,#play:has(#inputs:not([hidden])) #export{position:static}#play:has(#light:not([hidden])) #export{position:static}}@media(max-width:585px){#export{position:static}#play:has(#axes:not([hidden])) #axes:not([open]){display:inline-block}#play:has(#axes:not([hidden])) #axes:not([open])+#photo+#export{float:right}header .actions{gap:8px}}@media(max-width:390px){.actions button{font-size:12.5px}header h1{font-size:15px}header h1 svg{width:18px}header{gap:0 4px}}@media(max-width:345px){header .actions{gap:6px}header h1 svg{display:none}header h1{font-size:15px}.actions button{min-height:32px}}
+</style></head><body>
+<header>
+ <h1><svg viewBox="0 0 50 49" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 12L25 2L47 12L25 22ZM3 12V36L25 47L47 36V12M25 47V22M10 15L32 5M39 16L17 6M7 35L21 27M30 35L42 29M30 40L42 34"/></svg>甲板上摆箱子</h1>
+ <nav><button data-station="0">两根尺</button><button data-station="4">一像素</button><button data-station="5">换镜头</button></nav>
+ <div class="actions"><button id="reset">复位</button><button id="load">读记录</button><button id="write">存记录　↓</button><input type="file" hidden accept=".json" id="source"></div>
+</header>
+<main>
+<section id="play">
+ <canvas id="plate" width="1720" height="1052" tabindex="0" aria-label="示意图。方向键平移目标，按住 Shift 可大步移动。"></canvas>
+ <div id="key"><span id="motion"></span><span id="error"></span></div>
+ <div id="light">
+   <button id="xOnly">只走 A</button><button id="yOnly">只走 B</button><button id="xy">各走一格</button>
+ </div>
+ <div id="inputs" hidden>
+  <div class="pair"><label>向右 <input id="dx" type="number" step="1" min="-180" max="180"></label><label>向上 <input id="dy" type="number" step="1" min="-130" max="130"></label></div>
+  <button id="moveTo">试一组斜拖</button>
+ </div>
+ <div id="thin" hidden>
+   <div class="row"><label>夹角 <input type="range" min="0" max="90" step=".1" value="30" id="opening"></label><output id="degree"></output><button id="noise">多抖 1 px</button></div>
+   <div id="presets"><button data-deg="90">90°</button><button data-deg="30">30°</button><button data-deg="5">5°</button><button data-deg="1">1°</button><button data-deg="0">重合</button></div>
+ </div>
+ <details id="axes" hidden>
+  <summary>改标定值</summary>
+  <div class="pair"><label>A 向右 <input id="ax" type="number" min="-180" max="180"></label><label>向上 <input id="ay" type="number" min="-180" max="180"></label></div>
+  <div class="pair"><label>B 向右 <input id="bx" type="number" min="-200" max="200"></label><label>向上 <input id="by" type="number" min="-200" max="200"></label></div>
+ </details>
+ <div id="photo" hidden>
+  <div class="row"><label>俯角 <input id="tilt" type="range" min="12" max="90" value="35"></label><output id="pitch"></output><button id="mode">换成正交</button></div>
+  <button id="push">把箱子推到远处</button><button id="back">撤销拖动</button>
+ </div>
+ <button id="export" class="small">另存图像　↓</button><p role="alert" id="warn"></p>
+</section>
+<article aria-live="polite">
+ <p id="step"></p>
+ <h2 id="ask"></h2>
+ <p id="context"></p>
+ <div id="calc"></div>
+ <p id="read"></p>
+ <div class="bottom"><button id="prev">← 上一步</button><button class="main" id="next"></button></div>
+</article>
+</main>
+<script>
+const Jetty=(()=>{
+ const add=(p,q)=>p.map((x,k)=>x+q[k]),sub=(p,q)=>p.map((x,k)=>x-q[k]),mul=(p,t)=>p.map(x=>x*t),dot=(p,q)=>p.reduce((s,x,k)=>s+x*q[k],0),len=p=>Math.hypot(...p)
+ const cross=(p,q)=>p[0]*q[1]-p[1]*q[0]
+ const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+ const unit=p=>len(p)?mul(p,1/len(p)):null
+ const cap=(v,a,b)=>Math.min(Math.max(v,a),b)
+ const point=(a,b,f)=>add(mul(a,f[0]),mul(b,f[1]))
+ function analyse(a,b,d){
+   let u=dot(a,a),v=dot(b,b),w=dot(a,b),det=cross(a,b)
+   // σmax 来自 Gram 的较大特征值。用乘积 |det| 避免小特征值的相减消去。
+   let hi=Math.sqrt((u+v+Math.hypot(u-v,2*w))*.5),lo=hi?Math.abs(det)/hi:0
+   let rank=!hi?0:lo<=hi*1e-12?1:2
+   const old=u&&v?[dot(a,d)/u,dot(b,d)/v]:null
+   const misplaced=old?point(a,b,old):null
+   const rows=rank===2?[[b[1]/det,-b[0]/det],[-a[1]/det,a[0]/det]]:null
+   let solve=rows?rows.map(r=>dot(r,d)):null
+   // 恰好秩一时 M⁺ = Mᵀ / ||M||²_F。仅供解释最小范数，不作为拖动指令。
+   const least=solve||(rank===1?[dot(a,d)/(u+v),dot(b,d)/(u+v)]:[0,0])
+   const result=point(a,b,least)
+   return {a,b,d,old,misplaced,wrong:old?len(sub(d,misplaced)):null,rank,rows,solve,least,result,residual:len(sub(d,result)),det,hi,lo,condition:rank===2?hi/lo:null,maxStep:rank===2?1/lo:null}
+ }
+ function protect(q,last={hold:false,uv:[0,0]}){
+   // 1 px 抖动最多 1/4 格。已暂停时，回到每格至少 6 px 才重开。
+   const hold=q.rank!==2||q.lo<(last.hold?6:4)
+   const uv=hold?last.uv.slice():q.solve.slice()
+   return {hold,uv,screen:point(q.a,q.b,uv)}
+ }
+ function axis(angle,span=100){
+   let t=angle*Math.PI/180
+   return [Math.cos(t),Math.sin(t)].map(x=>Math.abs(x)<1e-14?0:Math.abs(x-1)<1e-14?span:span*x)
+ }
+ function rig(deg=35,ortho=false,yaw=23,width=860,height=526){
+   const t=deg*Math.PI/180,m=yaw*Math.PI/180
+   const distance=9.5
+   const eye=[distance*Math.cos(t)*Math.sin(m),distance*Math.sin(t),distance*Math.cos(t)*Math.cos(m)]
+   const fwd=unit(mul(eye,-1)),right=[Math.cos(m),0,-Math.sin(m)],up=cross3(right,fwd)
+   const f=height/(2*Math.tan(43*Math.PI/360)),center=[width/2,height/2+9]
+   function project(p){
+     let t=sub(p,eye),w=ortho?distance:dot(t,fwd)
+     if(w<=1e-6)return null
+     return [center[0]+f*dot(t,right)/w,center[1]-f*dot(t,up)/w]
+   }
+   function beam(s){
+     let offset=add(mul(right,(s[0]-center[0])/f),mul(up,(center[1]-s[1])/f))
+     return ortho?{o:add(eye,mul(offset,distance)),n:fwd}:{o:eye,n:unit(add(fwd,offset))}
+   }
+   function intersect(s,h=.78){
+     let {o,n}=beam(s)
+     if(Math.abs(n[1])<1e-6)return {reason:'平行'}
+     let k=(h-o[1])/n[1]
+     if(k<0)return {reason:'背向'}
+     return {world:add(o,mul(n,k)),k}
+   }
+   // 同一张平面上，投影关于 X、Z 的偏导。给错误对照用。
+   function tangent(p){
+     let t=sub(p,eye),w=ortho?distance:dot(t,fwd)
+     const d=x=>{
+       let z=ortho?0:dot(x,fwd)
+       return [right,up].map((u,k)=>(k?-1:1)*f*(dot(x,u)*w-dot(t,u)*z)/(w*w))
+     }
+     return [d([1,0,0]),d([0,0,1])]
+   }
+   function drag(spawn,offset,where,extent=[3.86,2.46]){
+      let initial=add(spawn,offset),s=project(initial)
+      if(!s)return {reason:'在相机后'}
+      let aim=intersect(where,initial[1])
+      if(!aim.world)return {reason:aim.reason}
+      let exact=sub(aim.world,offset)
+      if(Math.abs(exact[0])>extent[0]||Math.abs(exact[2])>extent[1])return {reason:'出界'}
+      exact[1]=spawn[1]
+      let [a,b]=tangent(initial),q=analyse(a,b,sub(where,s))
+      let fixed=q.solve?add(spawn,[q.solve[0],0,q.solve[1]]):null
+      const miss=p=>p&&project(add(p,offset))?len(sub(where,project(add(p,offset)))):null
+      return {initial,where,offset,exact,fixed,error:miss(exact),drift:miss(fixed)}
+   }
+   return {project,intersect,beam,drag,tangent,eye,fwd,up,right,ortho,deg,yaw,width,height,center}
+ }
+ return {add,sub,mul,dot,cross,cross3,len,unit,cap,analyse,point,protect,axis,rig}
+})()
+if(typeof module!=='undefined')module.exports=Jetty
+const DeckArt=(()=>{
+ const J=Jetty,{add,sub,len,cap,unit,mul}=J
+ const red='#b53821',jade='#117376',ink='#183636',wood='#daa059',paper='#fbf8ed'
+ const serif='STSong,SimSun,serif'
+ function maker(canvas){
+   const ctx=canvas.getContext('2d',{alpha:false}),W=860,H=526
+   ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+   ctx.lineJoin='round';ctx.lineCap='round'
+   const begin=points=>{ctx.beginPath();ctx.moveTo(...points[0]);for(let p of points.slice(1))ctx.lineTo(...p)}
+   function line(pts,c=ink,w=2,dash=[]){begin(pts);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+   function poly(pts,c,stroke=null,w=1.3){
+     begin(pts);ctx.closePath()
+     ctx.fillStyle=c;ctx.fill()
+     if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}
+   }
+   function dot([x,y],r,c,b,w=2){
+     ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI)
+     if(c){ctx.fillStyle=c;ctx.fill()}
+     if(b){ctx.lineWidth=w;ctx.strokeStyle=b;ctx.stroke()}
+   }
+   function word(t,[x,y],c=ink,w=21,align='center',style=serif,halo=null){
+     ctx.font='600 '+w+'px '+style;ctx.fillStyle=c;ctx.textAlign=align;ctx.textBaseline='middle'
+     if(halo){ctx.strokeStyle=halo;ctx.lineWidth=6;ctx.strokeText(t,x,y)}
+     ctx.fillText(t,x,y)
+   }
+   function arrow(a,b,c,w=3,dash=[],sz=12){
+      if(len(sub(b,a))<.35)return
+      const dir=unit(sub(b,a)),t=mul(dir,Math.min(sz,len(sub(b,a))*.4)),n=[-.46*t[1],.46*t[0]],v=sub(b,t)
+      line([a,sub(b,mul(t,.68))],c,w,dash)
+      poly([b,add(v,n),sub(v,n)],c)
+   }
+   function box(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
+   function cross(p,r=13,c=jade){
+      dot(p,r,null,paper,6);dot(p,r,null,c,2.5)
+      for(let k of [-1,1])for(let t of [[1,0],[0,1]]){
+         let a=add(p,mul(t,k*(r-5))),b=add(p,mul(t,k*(r+7)))
+         line([a,b],paper,5);line([a,b],c,2.5)
+      }
+      dot(p,3,c)
+   }
+   function grid(o,s){
+     box(0,0,W,H,'#f4f0e5')
+     let tiny=canvas.clientWidth<555,font=tiny?25:16
+     for(let i=-35;i<=35;i++){
+       const x=o[0]+i*s*10,y=o[1]+i*s*10,c=i===0?'#aeb8b1':i%5===0?'#cbd1c8':'#dedfd3'
+       line([[x,0],[x,H]],c,i===0?1.55:1)
+       line([[0,y],[W,y]],c,i===0?1.55:1)
+       if(i%(tiny?10:5)===0&&i){
+          line([[x,H-12],[x,H]],ink,1.25)
+          if(x>36&&x<W-30)word(i*10,[x,H-29],'#5d7169',font,'center','Consolas,monospace',paper)
+          line([[0,y],[6,y]],'#778e83',1.25)
+          if(y>20&&y<H-45)word(-i*10,[17,y],'#5d7169',font,'left','Consolas,monospace',paper)
+       }
+     }
+   }
+   function crate(p,alpha=1,scale=1,neutral=false){
+     const [x,y]=p
+     ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.globalAlpha=alpha
+     const q=(a,b,w,h,c)=>box(a,b,w,h,c)
+     const outline=[[0,-46],[46,-23],[46,23],[0,46],[-46,23],[-46,-23]]
+     poly([[0,47],[-46,24],[-13,13],[71,22],[30,52]],'#193b3e38')
+     poly([[-46,-23],[0,0],[0,46],[-46,23]],'#a6683d')
+     poly([[0,0],[46,-23],[46,23],[0,46]],'#704a32')
+     poly([[-46,-23],[0,-46],[46,-23],[0,0]],'#e1aa62')
+     let P=(i,j)=>[-46+46*i+46*j,-23-23*i+23*j],Q=(i,j,t)=>[t*46*i,-23*i+46*j]
+     for(let j=0;j<5;j++){
+       let d=j*.2
+       poly([P(.01,d+.015),P(.99,d+.015),P(.99,d+.2),P(.01,d+.2)],['#edb66a','#e6ab5a','#f2c383','#eeb567','#d59950'][j], '#ae6a3a',.55)
+       for(let t of [-1,1])line([Q(0,d,t),Q(1,d,t)],'#47322388',1.3)
+     }
+     for(let t of [-1,1]){
+        const Z=(i,j)=>Q(i,j,t)
+        for(let [a,b] of [[0,.092],[.91,1]]){
+          poly([Z(a,0),Z(b,0),Z(b,1),Z(a,1)],t===1?'#b47a42':'#e5a15a','#774b2e',.9)
+          poly([Z(0,a),Z(1,a),Z(1,b),Z(0,b)],t===1?'#aa733f':'#f7ba6a','#744122',1)
+        }
+        poly([Z(.08,.91),Z(.08,.79),Z(.81,.07),Z(.95,.07),Z(.95,.18),Z(.18,.95)],t>0?'#b47e4b':'#e6a05d','#664229',1)
+     }
+     for(let k of [.17,.8]){
+       poly([P(k,0),P(k+.07,0),P(k+.07,1),P(k,1)],'#2f4c48')
+       poly([Q(k,0,1),Q(k+.07,0,1),Q(k+.07,1,1),Q(k,1,1)],'#223630')
+       poly([Q(1-k,0,-1),Q(1-k-.07,0,-1),Q(1-k-.07,1,-1),Q(1-k,1,-1)],'#273d36')
+     }
+     line(outline.concat([outline[0]]),'#613825',1.8)
+     poly([[10,4],[35,-8],[35,13],[10,25]],paper)
+     line([[14,9],[30,1]],ink,1)
+     for(let i=0;i<5;i++)line([[14+3*i,14-i*1.5],[14+3*i,18-i*1.5]],ink,i%2===0?2:1)
+     for(let s of [0,1]){
+       ctx.save();ctx.translate(-23+11*s,9-5.5*s);ctx.transform(1,.5,0,1,0,0)
+       arrow([0,9],[0,-6],neutral?ink:'#fff4bb',2.3,[],7);ctx.restore()
+     }
+     ctx.restore()
+   }
+   function rigView(opt){
+     const {cam,origin,base,off,showOld,error,bad,active}=opt
+     const proj=cam.project
+     const V=(arr,c,s,w)=>{const z=arr.map(proj);if(z.every(Boolean))poly(z,c,s,w)}
+     const L=(a,b,c,w,d)=>{let p=proj(a),q=proj(b);if(p&&q)line([p,q],c,w,d)}
+     const quad=(x,y,z,w,h,d,t,b,r)=>{
+       let p=(u,v,k)=>[x+u*w,y+v*h,z+k*d]
+       if(cam.eye[2]>z+d)V([p(0,0,1),p(1,0,1),p(1,1,1),p(0,1,1)],b,'#473627',.8)
+       else if(cam.eye[2]<z)V([p(1,0,0),p(0,0,0),p(0,1,0),p(1,1,0)],b)
+       if(cam.eye[0]>x+w)V([p(1,0,0),p(1,1,0),p(1,1,1),p(1,0,1)],r,'#59432e',1)
+       else if(cam.eye[0]<x)V([p(0,0,0),p(0,1,0),p(0,1,1),p(0,0,1)],r)
+       V([p(0,1,0),p(1,1,0),p(1,1,1),p(0,1,1)],t,'#64462b',1)
+     }
+     box(0,0,W,H,'#20535a')
+     for(let j=0;j<460;j++){
+       let x=((j*174.743)%1)*W,y=((j*j*91.4231)%1)*H,t=5+(j*39.31)%17
+       line([[x,y],[x+t*.6,y+1.6*Math.sin(j)],[x+t*1.5,y]],['#276269','#356c6c','#21515a','#1c4c51'][j%4],j%4*.7+1)
+     }
+     for(let i=0;i<4;i++)quad(-4.49+i*2.99,-.48,-3.03,.12,.29,6.23,'#ab7847','#703e2c','#5e382a')
+     quad(-4.55,-.24,-3.07,9.1,.2,6.14,'#9c6537','#754322','#6d4427')
+     for(let j=0;j<18;j++){
+        let z=-3+j/3
+        for(let i=0;i<3;i++){
+           let x=-4.5+i*3
+           let hue=['#e8bd83','#edc284','#d9ac73','#e6b275','#eaba7c'][(i*13+7*j)%5]
+           quad(x,-.052,z,2.986,.052,.329,hue,'#8a6238','#79553a')
+           for(let k of [0,1,2]){let r=(i+j+k*.09)*.34
+             let a=x+.1+.55*(.6+.6*Math.sin(r*88+13*k)),p=z+.06+.08*k
+             L([a,0,p],[a+1.2+.59*Math.cos(j),0,p+.018*Math.sin(r)],'#ad7a4388',.9)
+           }
+           for(let k of [.08,2.9]){let p=proj([x+k,0,z+.159]);if(p)dot(p,1.2,'#705035')}
+        }
+     }
+     for(let i=-4;i<=4;i++)L([i,0,-3],[i,0,3],'#f9efd1a8',1.2,[5,6])
+     for(let j=-3;j<=3;j++)L([-4.5,0,j],[4.5,0,j],'#fff5ceb5',1.3,[5,6])
+     for(let z of [-2.96,2.96]){
+       for(let i=0;i<28;i++)L([-4.44+i*.32,.01,z],[-4.14+i*.32,.01,z],i%2?'#e9532c':'#fff8dd',4)
+     }
+     let [x,y,z]=base,st=.55,h=.78
+     let shadow=[[x-.55,0,z+.44],[x+.55,0,z+.44],[x+.95,0,z-.08],[x+.95,0,z-.88],[x-.18,0,z-.88],[x-.55,0,z-.44]]
+     V(shadow,'#78442155')
+     for(let i=0;i<4;i++)quad(x-st,.195*i,z-.44,1.10,.194,.88,i===3?'#ffdc8d':'#c48838',i%2?'#b45c2d':'#bc6933','#83431f')
+     for(let i of [-.36,.36]){
+       L([x+i,h,z-.44],[x+i,h,z+.44],ink,5)
+       L([x+i,h,z+.44],[x+i,0,z+.44],ink,5)
+     }
+     let a0=proj(add(origin,off)),hot=proj(add(base,off))
+     if(a0&&len(sub(hot,a0))>16){
+       dot(a0,7,null,ink,2);line([a0,hot],ink,1.8,[5,6])
+     }
+     if(showOld&&error?.fixed){
+       let p=proj(add(error.fixed,off))
+       if(p&&len(sub(hot,p))>2){
+          arrow(hot,p,red,3);dot(p,6,red,paper,2)
+       }
+     }
+     cross(hot,active?10:12,bad?red:jade)
+   }
+   return {ctx,W,H,grid,line,arrow,dot,box,poly,word,cross,crate,rigView}
+ }
+ return {maker,red,jade,ink,paper,wood}
+})()
+const J=Jetty,{add,sub,mul,dot,len,cap,unit}=J
+const $=s=>document.getElementById(s),D=DeckArt.maker($('plate'))
+const {ink,red,jade,paper,wood}=DeckArt
+const places=['标一格','拿旧办法量','送回去试','换一种画线法','轻轻抖一下','把手放到箱角']
+const fmt=(v,k=3)=>v===null?'—':String(+v.toFixed(k))
+const pair=(a,k=3)=>a?'('+a.map(x=>fmt(x,k)).join(', ')+')':'—'
+const clone=x=>JSON.parse(JSON.stringify(x))
+let s,down=null,archive=[],mapping,lastGeo={}
+function at(id,t){$(id).textContent=t}
+function show(id,yes){$(id).hidden=!yes}
+function pressed(id,yes){$(id).setAttribute('aria-pressed',String(!!yes))}
+function start(j=0){
+ return {v:'jetty/1',page:j,a:[100,0],b:j===4?J.axis(30):[60,80],d:[100,0],deg:30,
+    hold:false,uv:[1,0],pitch:35,flat:false,origin:[-.95,0,1.17],offset:[.29,.78,.19],goal:[-.95,0,1.17]}
+}
+function change(j,keep=false){
+ down=null;archive=[];at('warn','')
+ s=keep&&j>0&&j<4&&s.page<4?{...s,page:j}:start(j)
+ $('axes').open=false
+ render()
+ if(innerWidth<916)window.scrollTo(0,0)
+}
+function row(title,val,wrong=false){
+ let r=document.createElement('div'),l=document.createElement('span'),n=document.createElement('b')
+ r.className='numbers'+(wrong?' bad':'');l.textContent=title;n.textContent=val;r.append(l,n);$('calc').append(r)
+}
+function shape(q){
+ const {a,b,d,old,solve,misplaced,wrong}=q,j=s.page
+ const rich=j===4
+ const candidates=[a,b,d,misplaced||d]
+ if(j<=3)candidates.push(add(a,b))
+ let mx=Math.max(103,...candidates.map(v=>v[0])),nx=Math.min(-38,...candidates.map(v=>v[0]))
+ let my=Math.max(88,...candidates.map(v=>v[1])),ny=Math.min(-34,...candidates.map(v=>v[1]))
+ // 近重合时不为很远的平行辅助线缩小主视图。
+ let k=Math.min(3.3,670/(mx-nx),347/(my-ny)),o=[430-(nx+mx)*.5*k,259+(my+ny)*.5*k]
+ if(down&&down.kind==='d'&&mapping){k=mapping.k;o=mapping.o}
+ let P=v=>[o[0]+v[0]*k,o[1]-v[1]*k]
+ mapping={o,k,P}
+ D.grid(o,k)
+ const A=P(a),B=P(b),T=P(d)
+ const narrow=$('plate').clientWidth<540
+ let f=narrow?35:21
+ const text=(t,p,c=ink,size=f)=>D.word(t,[cap(p[0],59,800),cap(p[1],23,474)],c,size,'center',undefined,paper)
+ const line=(a,b,c,w=2,da=[7,6])=>D.line([a,b],c,w,da)
+ const arrow=(a,b,c=ink,w=3)=>D.arrow(a,b,c,w,[],15)
+ const colors=['#324e50','#147777']
+ let reachB=null,O=null,R=null,Z=null
+ if(j===0){
+   let T2=P(add(a,b))
+   line(A,T2,'#628b81');line(B,T2,'#628b81')
+   for(let p of [o,A,B,T2])D.dot(p,6,paper,ink)
+ }
+ if(j===1&&old){
+    const h=P(mul(b,old[1]))
+    reachB=h
+    line(T,h,red,2.75)
+    if(len(sub(T,h))>28&&len(sub(B,o))>4){
+      const u=mul(unit(sub(B,o)),13),v=mul(unit(sub(T,h)),13)
+      D.line([add(h,u),add(add(h,u),v),add(h,v)],red,2)
+    }
+ }
+ if(j===2&&old){
+    O=P(misplaced);const U=P(mul(a,old[0]))
+    line(U,O,red,3.8);line(P(mul(b,old[1])),O,'#c27562',2)
+    if(len(sub(U,o))>2)arrow(o,U,red,4)
+ }
+ if(j===3&&solve){
+   R=P(mul(a,solve[0]));Z=P(mul(b,solve[1]))
+   line(T,Z,'#177575',3);line(T,R,'#177575',3)
+   if(len(sub(Z,o))>4)arrow(o,Z,jade,5)
+   if(len(sub(R,o))>4)arrow(o,R,ink,5)
+ }
+ if(j===4){
+    const y0=P([100,0]),y1=P([100,1]),q0=J.analyse(a,b,[100,0]),q1=J.analyse(a,b,[100,1])
+    const c=[688,140]
+    D.dot(c,111,paper,'#638277',2)
+    text('放大 24 倍',[c[0],c[1]-68],ink,narrow?26:17)
+    const m=24*k
+    D.line([[602,c[1]+m*.5],[774,c[1]+m*.5]],'#b4b2a4',1.6)
+    let m0=add(c,[-28,m*.5]),m1=add(c,[-28,-m*.5])
+    D.dot(m0,6,jade);D.dot(m1,6,red);D.arrow(m0,m1,red,2,[],9)
+    text('1 px',add(c,[29,0]),red,narrow?24:20)
+    if(q0.solve&&q1.solve)text('ΔB = '+fmt(q1.solve[1]-q0.solve[1],3),add(c,[0,73]),red,narrow?27:17)
+    line(y0,[c[0]-64,c[1]+84],'#856e54',1.3,[4,6])
+ }
+ if(j!==4&&j!==2&&len(d)>0&&j>0)D.arrow(o,T,'#a77534',3,[7,5],12)
+ if(j===1||j===2||j===3)D.crate(o,.16,.78)
+ const axisLabel=(p,ax,color)=>{
+   let u=unit(sub(p,o))||[1,0]
+   const b=ax==='B'
+   let point=add(p,mul(u,32))
+   if(len(sub(p,T))<74)point=add(p,b?[-33,-60]:[64,32])
+   if(ax==='B'&&len(sub(B,A))<65)point=add(B,[-42,-69])
+   if(j===4&&p[0]>492&&p[1]<264)point=add(p,[-22,-30])
+   if(O&&len(sub(point,O))<61)point=add(p,[0,64])
+   text(ax,point,color,f+5)
+ }
+ arrow(o,A,colors[0],3.5)
+ arrow(o,B,colors[1],3.5)
+ if(reachB){
+    arrow(o,reachB,red,5)
+    D.dot(reachB,7,paper,red,3.5)
+    let v=unit(sub(B,o))||[1,0],normal=[v[1],-v[0]]
+    let tag=fmt(dot(d,unit(b)),2)+' px'
+    text(tag,add(mul(add(o,reachB),.5),mul(normal,44)),red)
+ }
+ if(j===0){
+    D.crate(T,1,1.18)
+    D.dot(T,4.5,paper,ink,2)
+ }
+ if(j===2&&O){
+    D.crate(O,1,1.04);D.dot(O,5,paper,red,2.5)
+    if(wrong>.01){
+       D.arrow(T,O,red,3.8,[],14)
+       let midway=mul(add(O,T),.5)
+       let dir=unit(sub(O,T)),n=[-dir[1],dir[0]]
+       text(fmt(wrong,1)+' px',add(midway,mul(n,53)),red)
+    }
+ }
+ if(j===3&&solve){
+    if(len(sub(Z,o))>5)D.dot(Z,5,paper,jade,2.5)
+    if(len(sub(R,o))>5)D.dot(R,5,paper,ink,2.5)
+    D.crate(T,.89,1.025)
+ }
+ if(j===4){
+    let h=P(J.point(a,b,s.uv))
+    D.crate(h,.72,1.03)
+    if(s.hold&&len(sub(h,T))>16)line(T,h,red)
+ }
+ D.dot(o,6,ink,paper,1.5)
+ text('O',add(o,[-25,32]),ink,f)
+ axisLabel(A,'A',colors[0]);axisLabel(B,'B',colors[1])
+ if(j>0)D.cross(T,12,j===4&&s.hold?red:jade)
+}
+
+function render(){
+ const j=s.page,q=J.analyse(s.a,s.b,s.d)
+ const [u,v]=s.d
+ const exact=q.solve,old=q.old
+ const normal=q.rank===2&&Math.abs(J.dot(s.a,s.b))<1e-8
+ const standard=pair(s.a)==='(100, 0)'&&pair(s.b)==='(60, 80)'&&pair(s.d)==='(100, 0)'
+ for(let el of document.querySelectorAll('[data-station]'))el.setAttribute('aria-pressed',String(+el.dataset.station===(j<4?0:j)))
+ for(let el of document.querySelectorAll('[data-deg]'))el.setAttribute('aria-pressed',String(+el.dataset.deg===s.deg))
+ at('step',String(j+1).padStart(2,'0')+' / 06　'+places[j])
+ $('calc').replaceChildren();$('prev').disabled=j===0
+ show('light',j===0);show('inputs',j>0&&j<4);show('axes',j>0&&j<4);show('thin',j===4);show('photo',j===5)
+ at('next',['反过来算　→','填回面板　→','消掉多算的一步　→','试一像素　→','换镜头　→','回到开头　↺'][j])
+ at('motion',j===0?'木箱中心的白点是抓取点。每小格 10 px。':j>0&&j<4?'拖动绿圈。每小格 10 px，向右、向上为正。':j===4?'圆内对照 y = 0 和 y = 1 像素。':'从箱顶任一点抓起。按 Esc 取消。')
+ at('error','')
+ if(j<5){
+    $('plate').style.cursor=j===0?'default':'crosshair'
+    const names=['ax','ay','bx','by','dx','dy']
+    ;[...s.a,...s.b,...s.d].forEach((v,k)=>{if(document.activeElement!==$(names[k])||Number($(names[k]).value)!==v)$(names[k]).value=fmt(v,4)})
+    if(j===4){
+       const live=J.protect(q,s)
+       s.hold=live.hold;s.uv=live.uv
+    }
+    shape(q)
+ }
+ if(j===0){
+    let b=+!!v,a=+(u-60*b===100)
+    for(let key of ['xOnly','yOnly','xy'])pressed(key,key===(a&&b?'xy':a?'xOnly':'yOnly'))
+    at('ask','先让箱子走一格。')
+    at('context','甲板上有两条木缝。沿 A 走一格，画面向右移 100 像素。沿 B 走一格，会同时向右移 60、向上移 80。')
+    row('面板里的命令','A × '+a+'　B × '+b)
+    row('画面走了多远',pair(s.d)+' px')
+    at('read',a&&b?'两段位移相加，右边走了 160，上面走了 80。把这两个数交给程序，能倒推出两格吗？':b?'斜着走的一格也长 100 像素。知道这次只动了 B，正好用来检查倒推的结果。':'只动了 A。现在把面板遮住，只给程序看这 100 像素。它能把 B 算成零吗？')
+ }
+ if(j===1){
+    at('ask','为什么会想到点积？')
+    at('context','上一次做小地图，我们把位移沿前、右两根轴各量一次，就能读出走了几格。现在手上也有两根轴，先试试同一把尺。')
+    if(old){
+       let b=s.b,h=len(b),unitB=unit(b)
+       row('B 的单位方向',pair(unitB))
+       row('沿 B 的有向投影',fmt(dot(s.d,unitB))+' px')
+       row('除以一格的长度',fmt(dot(s.d,unitB))+' ÷ '+fmt(h)+' = '+fmt(old[1]))
+       at('read',standard?'向右走 100 像素。往 B 上落一条垂线，沿斜轴的红色实线长 100 × 0.6 = 60。可我们明明没动过 B。这 0.6 格能填进面板吗？':normal?'现在两把尺互相垂直。沿 A 走，不会在 B 上留下长度。把两次读数都填回去看看。':'点积量出了斜尺上的投影。想知道它是不是 B 实际走的格数，把 A、B 两个读数都填回去。')
+    }else{row('标定','有一根轴没有长度',true);at('read','一格没有长度，无法除。先改标定值。')}
+ }
+ if(j===2){
+    at('ask','把两个读数都填回去。')
+    at('context','绿圈是鼠标要求的终点。箱子用两次独立投影读出的格数移动。看它有没有走回绿圈。')
+    row('面板读数 A、B',pair(old))
+    row('要求的终点',pair(s.d)+' px')
+    row('箱子真正走到',old?pair(q.misplaced)+' px':'无法换算',q.wrong>.001)
+    at('error',old?'相差 '+fmt(q.wrong,2)+' px':'一根轴长度为零')
+    at('read',standard?'A 已经走完 100 像素。B 又把同一段路在斜尺上的影子算了一次，多走了 (36,48)。红箭头就长 60 像素。':!old?'一根轴读不出长度。先恢复原来的标定。':q.wrong<.001?normal?'回到了目标。两根轴互相垂直时，一次移动不会影响另一个读数。':'本次地点重合。换个拖动方向试试，一次相等还不够。':'多出的位移是 '+pair(sub(q.misplaced,s.d))+'。这包含了另一根轴带来的投影。先找一种能消掉另一根轴贡献的量法。')
+ }
+ if(j===3){
+    at('ask','想量 B，沿 A 退回去。')
+    at('context','从绿圈沿平行于 A 的线退到 B 轴。A 走过多少都能被消掉。交点到原点的那一段才由 B 自己贡献。')
+    if(exact){
+       row('实际走过的 B',fmt(exact[1])+' 格')
+       row('剩给 A 的位移',pair(mul(s.a,exact[0]))+' px')
+       row('实际走过的 A',fmt(exact[0])+' 格')
+       at('error','回代误差 '+fmt(q.residual,3)+' px')
+       at('read',standard?'沿水平线一退，交点就在原点，B 是零。试一组斜拖，看看哪根轴能独自解释新增的高度。':pair(s.a)==='(100, 0)'&&pair(s.b)==='(60, 80)'?'高度 '+fmt(v)+' 只由 B 提供。除以 80 得 '+fmt(exact[1])+' 格。B 还捎带了 '+fmt(60*exact[1])+' 像素的横移，扣除以后才能算 A。':'把两段加回去，得到 '+pair(q.result)+'。这次用的是平行线，上一回用的是垂线。试试把两轴调成直角。')
+       if(q.lo<4)at('error','可以求解，拖动会放大抖动')
+    }else{
+       row('还能独立移动的方向',String(q.rank))
+       row('离目标最近',pair(q.result)+' px')
+       at('read',q.residual<1e-8?'能到达目标，但命令不唯一。试着让鼠标朝另一个方向挪一格。':'没有一组命令能走到这里。把两条轴分开，再看交点。')
+       at('error','没有唯一解')
+    }
+ }
+ if(j===4){
+    $('opening').value=s.deg;at('degree',fmt(s.deg,1)+'°');at('noise',v?'去掉 1 px':'多抖 1 px')
+    at('ask','这一像素值几格？')
+    at('context','先点「多抖 1 px」，再把 B 轴压到 1°。即使终点能精确还原，箱子沿甲板也可能走得很远。')
+    row('直接求出的 A、B',pair(q.solve),s.hold)
+    row('1 px 最多扰动',q.rank===2?fmt(q.maxStep,4)+' 格':'无唯一解')
+    row('实际采用的 A、B',pair(s.uv))
+    at('error',s.hold?'暂停更新，保留上次格数':'跟随指针')
+    at('read',q.rank<2?v?'两条轴都只有水平方向。再多一像素高度也走不到。':'两轴重合。(1,0)、(0,1) 都能到。试着再多抖一下。':s.hold?'最不灵敏方向每格只剩 '+fmt(q.lo,2)+' 像素。把它抬回至少 6 像素，工具才会重新跟手。':'最不灵敏方向每格还有 '+fmt(q.lo,2)+' 像素。这里要求任意方向抖动 1 像素，两个格数合起来最多变四分之一格。')
+ }
+ if(j===5){
+    $('plate').style.cursor=down?'grabbing':'grab'
+    $('tilt').value=s.pitch;at('pitch',s.pitch+'°');at('mode',s.flat?'换成透视':'换成正交')
+    $('back').disabled=!archive.length
+    let cam=J.rig(s.pitch,s.flat),pos=cam.project(add(s.goal,s.offset)),e=cam.drag(s.origin,s.offset,pos)
+    lastGeo={cam,pos,e}
+    D.rigView({cam,origin:s.origin,base:s.goal,off:s.offset,showOld:true,error:e,bad:false,active:!!down})
+    at('ask',s.flat?'正交镜头下再试。':'远处的一格缩短了。')
+    at('context','把箱子从近处推向远处。红点按抓起时的比例换算。绿圈沿鼠标视线，找到与箱顶同高的交点。')
+    row('按起点比例走偏',e.drift===null?'超出画面':fmt(e.drift,2)+' px',e.drift>.01)
+    row('按交点走偏',fmt(e.error,4)+' px')
+    row('抓取点相对箱底',pair(s.offset,2)+' m')
+    at('read',s.flat?'正交镜头的比例处处一样，两种方法重合。换回透视，比较相同的一次拖动。':s.pitch===90?'视线垂直于平面，整个箱顶深度相同。换成低俯角再比。':'拿住箱角时，让那个角跟着鼠标。用交点减去刚按下时的偏移，才是箱底中心应该去的地方。')
+ }
+}
+const chart=$('plate')
+function remember(q){
+ archive.push(clone(q))
+ if(archive.length>40)archive.shift()
+}
+function redraw(){
+ at('warn','');render()
+}
+$('prev').onclick=()=>change(Math.max(0,s.page-1),s.page>1&&s.page<4)
+$('next').onclick=()=>change((s.page+1)%6,s.page<3)
+$('reset').onclick=()=>change(s.page)
+for(let el of document.querySelectorAll('[data-station]'))el.onclick=()=>change(+el.dataset.station)
+for(let [key,d] of Object.entries({xOnly:[100,0],yOnly:[60,80],xy:[160,80],moveTo:[110,40]})){
+ $(key).onclick=()=>{s.d=d.slice();redraw()}
+}
+for(let k of ['ax','ay','bx','by','dx','dy']){
+   let e=$(k)
+   e.onchange=()=>{
+     let v=Number(e.value)
+     if(!e.value||!Number.isFinite(v))v=s[k[0]][+(k[1]==='y')]
+     s[k[0]][+(k[1]==='y')]=cap(v,+e.min,+e.max);e.value=s[k[0]][+(k[1]==='y')]
+     redraw()
+   }
+}
+function turn(deg){s.deg=deg;s.b=J.axis(deg);redraw()}
+for(let el of document.querySelectorAll('[data-deg]'))el.onclick=()=>turn(+el.dataset.deg)
+$('opening').oninput=e=>turn(+e.target.value)
+$('noise').onclick=()=>{s.d[1]=1-s.d[1];redraw()}
+$('push').onclick=()=>{
+   remember(s)
+   s.origin=[-.95,0,1.17];s.offset=[.29,.78,.19];s.goal=[1.6,0,-1.55]
+   redraw()
+}
+$('tilt').oninput=e=>{s.pitch=+e.target.value;redraw()}
+$('back').onclick=()=>{if(archive.length){s=archive.pop();redraw()}}
+$('mode').onclick=()=>{s.flat=!s.flat;redraw()}
+const coords=e=>{
+ let r=chart.getBoundingClientRect()
+ return [(e.clientX-r.left)*860/r.width,(e.clientY-r.top)*526/r.height]
+}
+function follow(e){
+ if(!down||e.pointerId!==down.pid)return
+ let [x,y]=coords(e)
+ if(down.kind==='d'){
+    let {o,k}=mapping;s.d=[cap(Math.round((x-o[0])/k),-180,180),cap(Math.round((o[1]-y)/k),-130,130)]
+    redraw()
+    return
+ }
+ let v=lastGeo.cam.drag(s.origin,s.offset,[x,y])
+ if(!v.exact){at('warn','已停在甲板内。'+v.reason+'，移回甲板可继续。');return}
+ s.goal=v.exact
+ redraw()
+}
+chart.addEventListener('pointerdown',e=>{
+ if(down||e.button!==0||!e.isPrimary||s.page===0||s.page===4)return
+ chart.focus({preventScroll:true})
+ const before=clone(s)
+ if(s.page===5){
+   let p=lastGeo.cam.intersect(coords(e),.78)
+   let delta=p.world&&sub(p.world,s.goal)
+   if(!p.world||Math.abs(delta[0])>.55||Math.abs(delta[2])>.44){at('warn','抓箱顶的木板。也可以按下方的“把箱子推到远处”。');return}
+   s.origin=s.goal.slice();s.offset=[delta[0],.78,delta[2]]
+ }
+ chart.setPointerCapture(e.pointerId)
+ down={pid:e.pointerId,before,kind:s.page===5?'box':'d'}
+ follow(e)
+})
+chart.addEventListener('pointermove',follow)
+chart.addEventListener('pointerup',e=>{
+ if(!down||down.pid!==e.pointerId)return
+ follow(e)
+ if(down.kind==='box')remember(down.before)
+ down=null
+ if(chart.hasPointerCapture(e.pointerId))chart.releasePointerCapture(e.pointerId)
+ render()
+})
+function cancel(){
+ if(!down)return
+ let {before,pid}=down
+ down=null;s=before
+ if(chart.hasPointerCapture(pid))chart.releasePointerCapture(pid)
+ render();at('warn','拖动已撤销。')
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel()})
+window.addEventListener('blur',cancel)
+chart.addEventListener('pointercancel',cancel);chart.addEventListener('lostpointercapture',cancel)
+chart.onkeydown=e=>{
+ const map={ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowRight:[1,0],ArrowDown:[0,-1]}
+ if(down||!map[e.key])return
+ e.preventDefault()
+ let [x,y]=mul(map[e.key],e.shiftKey?10:1)
+ if(s.page===5){
+    remember(s)
+    s.goal=[cap(s.goal[0]+x*.04,-3.86,3.86),0,cap(s.goal[2]-y*.04,-2.46,2.46)]
+ }else if(s.page===4)turn(Math.round(cap(s.deg+(x+y)*.1,0,90)*10)/10)
+ else if(s.page===0)s.d=y?[60,80]:[100,0]
+ else s.d=[cap(Math.round(s.d[0]+x),-180,180),cap(Math.round(s.d[1]+y),-130,130)]
+ redraw()
+}
+function validated(q){
+ const ok=b=>{if(!b)throw Error('请使用本实验导出的原始记录。')}
+ const finite=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b
+ const fixed=(v,b)=>Array.isArray(v)&&v.length===b.length&&v.every((x,i)=>finite(x,-b[i],b[i]))
+ ok(q&&q.v==='jetty/1'&&Number.isInteger(q.page)&&finite(q.page,0,5))
+ ok(fixed(q.a,[180,180])&&fixed(q.b,[200,200])&&fixed(q.d,[180,130])&&fixed(q.uv,[1000,1000]))
+ ok(finite(q.deg,0,90)&&finite(q.pitch,12,90)&&typeof q.flat==='boolean'&&typeof q.hold==='boolean')
+ ok(fixed(q.origin,[3.86,0,2.46])&&fixed(q.goal,[3.86,0,2.46])&&fixed(q.offset,[.55,.78,.44])&&q.offset[1]===.78)
+ if(q.page===0)ok(pair(q.a)==='(100, 0)'&&pair(q.b)==='(60, 80)'&&['100,0','60,80','160,80'].includes(q.d.join()))
+ if(q.page===4)ok(q.a.join()==='100,0'&&len(sub(q.b,J.axis(q.deg)))<1e-6&&['100,1','100,0'].includes(q.d.join()))
+ return Object.fromEntries(Object.keys(start()).map(k=>[k,q[k]]))
+}
+$('load').onclick=()=>$('source').click()
+$('source').onchange=async e=>{
+ let f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+   if(f.size>30000)throw Error('文件过大')
+   let v=JSON.parse((await f.text()).replace(/^\uFEFF/,''))
+   let data=validated(v.input)
+   cancel();s=data;archive=[];redraw()
+ }catch(error){at('warn','原状态保留。'+String(error.message).slice(0,94))}
+}
+$('write').onclick=()=>{
+ let wh=chart.getBoundingClientRect()
+ let output=s.page===5?lastGeo.e:J.analyse(s.a,s.b,s.d)
+ const receipt={input:s,coordinates:s.page===5?'Y up, meters, screen y down, 43 deg vertical':'x right, y up, pixels per step',logical:[860,526],display:[wh.width,wh.height],pixels:devicePixelRatio,output}
+ const a=document.createElement('a'),link=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}))
+ a.href=link;a.download='甲板-'+(s.page+1)+(s.page===4?'-'+fmt(s.deg,2)+'度':'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(link),3000)
+}
+$('export').onclick=()=>{let a=document.createElement('a');a.href=chart.toDataURL();a.download='甲板-'+(s.page+1)+'.png';a.click()}
+window.addEventListener('resize',()=>{cancel();render()})
+change()
+</script></body></html>

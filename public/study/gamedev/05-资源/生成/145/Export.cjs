@@ -1,0 +1,6 @@
+const fs=require('node:fs'),path=require('node:path'),Q=require('./Rules.cjs')
+let x=Q.run({})
+const target=path.resolve(process.argv[2]||'Baseline');fs.mkdirSync(target,{recursive:true})
+for(let [name,data] of Object.entries({'Bank.raw':Buffer.from(Q.raw(x)),'Bank.obj':Q.obj(x),'Budget.json':JSON.stringify(Q.budget(x),null,2)}))
+ fs.writeFileSync(path.join(target,name),data,{flag:'wx'})
+console.log('Saved',target)

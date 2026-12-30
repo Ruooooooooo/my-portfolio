@@ -1,0 +1,6 @@
+// Attribute Wrangle · Detail (only once), separate branch from 02 BEFORE the Blast.
+int lineid = addprim(0,"polyline");
+for (int slot=0; slot<detail(0,"nslots",0); slot++) {
+    int pt = findattribval(0,"point","slot",slot);
+    if (pt>=0) addvertex(0,lineid,pt);
+}

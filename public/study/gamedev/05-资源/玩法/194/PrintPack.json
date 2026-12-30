@@ -1,0 +1,109 @@
+{
+  "type": "press-runtime",
+  "version": 1,
+  "sheets": [
+    {
+      "id": "lesson",
+      "name": "试印",
+      "mode": "all",
+      "start": [
+        6
+      ],
+      "goal": [
+        7,
+        11,
+        12
+      ],
+      "avoid": [
+        0,
+        15
+      ],
+      "limit": 3,
+      "reward": 1
+    },
+    {
+      "id": "letter",
+      "name": "明信",
+      "mode": "all",
+      "start": [
+        1,
+        9
+      ],
+      "goal": [
+        6,
+        7,
+        17
+      ],
+      "avoid": [
+        8,
+        19,
+        22
+      ],
+      "limit": 4,
+      "reward": 3
+    },
+    {
+      "id": "rain",
+      "name": "雨帖",
+      "mode": "all",
+      "start": [
+        3,
+        17
+      ],
+      "goal": [
+        2,
+        18,
+        24
+      ],
+      "avoid": [
+        4,
+        5,
+        13
+      ],
+      "limit": 4,
+      "reward": 4
+    },
+    {
+      "id": "tide",
+      "name": "潮契",
+      "mode": "all",
+      "start": [
+        13,
+        16
+      ],
+      "goal": [
+        7,
+        11,
+        12
+      ],
+      "avoid": [
+        17,
+        23,
+        24
+      ],
+      "limit": 4,
+      "reward": 3
+    },
+    {
+      "id": "tide_one",
+      "name": "潮契·单枚",
+      "mode": "one",
+      "start": [
+        13,
+        16
+      ],
+      "goal": [
+        7,
+        11,
+        12
+      ],
+      "avoid": [
+        17,
+        23,
+        24
+      ],
+      "limit": 4,
+      "reward": 0
+    }
+  ]
+}

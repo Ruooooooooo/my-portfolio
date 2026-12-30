@@ -1,0 +1,107 @@
+{
+  "schema": "reed-1",
+  "nodes": [
+    {
+      "id": "start",
+      "op": "start",
+      "x": 12,
+      "y": 30
+    },
+    {
+      "id": "later",
+      "op": "delay",
+      "x": 196,
+      "y": 30,
+      "arg": 2
+    },
+    {
+      "id": "ready",
+      "op": "branch",
+      "x": 381,
+      "y": 30
+    },
+    {
+      "id": "post",
+      "op": "cash",
+      "x": 578,
+      "y": 30
+    },
+    {
+      "id": "end",
+      "op": "stop",
+      "x": 776,
+      "y": 30
+    },
+    {
+      "id": "dry",
+      "op": "flag",
+      "x": 177,
+      "y": 222,
+      "arg": "dry"
+    },
+    {
+      "id": "fee",
+      "op": "value",
+      "x": 391,
+      "y": 200,
+      "arg": "amount"
+    },
+    {
+      "id": "wet",
+      "op": "say",
+      "x": 578,
+      "y": 244,
+      "arg": "再等一会儿"
+    }
+  ],
+  "wires": [
+    [
+      "start",
+      "go",
+      "later",
+      "in"
+    ],
+    [
+      "later",
+      "go",
+      "ready",
+      "in"
+    ],
+    [
+      "ready",
+      "yes",
+      "post",
+      "in"
+    ],
+    [
+      "ready",
+      "no",
+      "wet",
+      "in"
+    ],
+    [
+      "post",
+      "go",
+      "end",
+      "in"
+    ],
+    [
+      "wet",
+      "go",
+      "end",
+      "in"
+    ],
+    [
+      "dry",
+      "v",
+      "ready",
+      "test"
+    ],
+    [
+      "fee",
+      "v",
+      "post",
+      "n"
+    ]
+  ]
+}

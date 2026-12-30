@@ -1,0 +1,1801 @@
+[
+ {
+  "name": "苇口",
+  "count": 1,
+  "bonus": 1,
+  "best": {
+   "s": 0,
+   "path": [
+    0
+   ],
+   "r": {
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "hits": [
+     0,
+     1
+    ],
+    "mask": 3,
+    "exit": "东",
+    "reach": true,
+    "seal": true
+   }
+  },
+  "plus": {
+   "s": 0,
+   "path": [
+    0
+   ],
+   "r": {
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "hits": [
+     0,
+     1
+    ],
+    "mask": 3,
+    "exit": "东",
+    "reach": true,
+    "seal": true
+   }
+  },
+  "total": 4,
+  "checks": [
+   {
+    "state": 1,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 0,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 3,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 2,
+    "toLight": 1,
+    "toBird": 1
+   }
+  ]
+ },
+ {
+  "name": "双汊",
+  "count": 8,
+  "bonus": 4,
+  "best": {
+   "s": 44,
+   "path": [
+    1,
+    2
+   ],
+   "r": {
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "hits": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "mask": 15,
+    "exit": "东",
+    "reach": true,
+    "seal": false
+   }
+  },
+  "plus": {
+   "s": 19,
+   "path": [
+    0,
+    3,
+    4
+   ],
+   "r": {
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "hits": [
+     0,
+     4,
+     5,
+     3
+    ],
+    "mask": 57,
+    "exit": "东",
+    "reach": true,
+    "seal": true
+   }
+  },
+  "total": 32,
+  "checks": [
+   {
+    "state": 34,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 35,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 36,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 37,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 42,
+    "toLight": 1,
+    "toBird": 4
+   },
+   {
+    "state": 43,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 44,
+    "toLight": 0,
+    "toBird": 3
+   },
+   {
+    "state": 45,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 50,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 51,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 52,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 53,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 58,
+    "toLight": 1,
+    "toBird": 3
+   },
+   {
+    "state": 59,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 60,
+    "toLight": 0,
+    "toBird": 2
+   },
+   {
+    "state": 61,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 2,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 3,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 4,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 5,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 10,
+    "toLight": 1,
+    "toBird": 3
+   },
+   {
+    "state": 11,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 12,
+    "toLight": 0,
+    "toBird": 2
+   },
+   {
+    "state": 13,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 18,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 19,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 20,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 21,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 26,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 27,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 28,
+    "toLight": 0,
+    "toBird": 1
+   },
+   {
+    "state": 29,
+    "toLight": 0,
+    "toBird": 0
+   }
+  ]
+ },
+ {
+  "name": "回澜",
+  "count": 8,
+  "bonus": 6,
+  "best": {
+   "s": 204,
+   "path": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "r": {
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "hits": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9
+    ],
+    "mask": 975,
+    "exit": "东",
+    "reach": true,
+    "seal": false
+   }
+  },
+  "plus": {
+   "s": 221,
+   "path": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "r": {
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "hits": [
+     0,
+     4,
+     5,
+     3,
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9
+    ],
+    "mask": 1023,
+    "exit": "东",
+    "reach": true,
+    "seal": true
+   }
+  },
+  "total": 256,
+  "checks": [
+   {
+    "state": 808,
+    "toLight": 4,
+    "toBird": 6
+   },
+   {
+    "state": 809,
+    "toLight": 5,
+    "toBird": 5
+   },
+   {
+    "state": 810,
+    "toLight": 5,
+    "toBird": 6
+   },
+   {
+    "state": 811,
+    "toLight": 5,
+    "toBird": 5
+   },
+   {
+    "state": 812,
+    "toLight": 3,
+    "toBird": 5
+   },
+   {
+    "state": 813,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 814,
+    "toLight": 4,
+    "toBird": 6
+   },
+   {
+    "state": 815,
+    "toLight": 5,
+    "toBird": 5
+   },
+   {
+    "state": 800,
+    "toLight": 5,
+    "toBird": 5
+   },
+   {
+    "state": 801,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 802,
+    "toLight": 5,
+    "toBird": 5
+   },
+   {
+    "state": 803,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 804,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 805,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 806,
+    "toLight": 5,
+    "toBird": 5
+   },
+   {
+    "state": 807,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 824,
+    "toLight": 4,
+    "toBird": 5
+   },
+   {
+    "state": 825,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 826,
+    "toLight": 5,
+    "toBird": 5
+   },
+   {
+    "state": 827,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 828,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 829,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 830,
+    "toLight": 4,
+    "toBird": 5
+   },
+   {
+    "state": 831,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 816,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 817,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 818,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 819,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 820,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 821,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 822,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 823,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 904,
+    "toLight": 3,
+    "toBird": 5
+   },
+   {
+    "state": 905,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 906,
+    "toLight": 4,
+    "toBird": 5
+   },
+   {
+    "state": 907,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 908,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 909,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 910,
+    "toLight": 3,
+    "toBird": 5
+   },
+   {
+    "state": 911,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 896,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 897,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 898,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 899,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 900,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 901,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 902,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 903,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 920,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 921,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 922,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 923,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 924,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 925,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 926,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 927,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 912,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 913,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 914,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 915,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 916,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 917,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 918,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 919,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 872,
+    "toLight": 3,
+    "toBird": 5
+   },
+   {
+    "state": 873,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 874,
+    "toLight": 4,
+    "toBird": 5
+   },
+   {
+    "state": 875,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 876,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 877,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 878,
+    "toLight": 3,
+    "toBird": 5
+   },
+   {
+    "state": 879,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 864,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 865,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 866,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 867,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 868,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 869,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 870,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 871,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 888,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 889,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 890,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 891,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 892,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 893,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 894,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 895,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 880,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 881,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 882,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 883,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 884,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 885,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 886,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 887,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 968,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 969,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 970,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 971,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 972,
+    "toLight": 1,
+    "toBird": 3
+   },
+   {
+    "state": 973,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 974,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 975,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 960,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 961,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 962,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 963,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 964,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 965,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 966,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 967,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 984,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 985,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 986,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 987,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 988,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 989,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 990,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 991,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 976,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 977,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 978,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 979,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 980,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 981,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 982,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 983,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 40,
+    "toLight": 3,
+    "toBird": 5
+   },
+   {
+    "state": 41,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 42,
+    "toLight": 4,
+    "toBird": 5
+   },
+   {
+    "state": 43,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 44,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 45,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 46,
+    "toLight": 3,
+    "toBird": 5
+   },
+   {
+    "state": 47,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 32,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 33,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 34,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 35,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 36,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 37,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 38,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 39,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 56,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 57,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 58,
+    "toLight": 4,
+    "toBird": 4
+   },
+   {
+    "state": 59,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 60,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 61,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 62,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 63,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 48,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 49,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 50,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 51,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 52,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 53,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 54,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 55,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 136,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 137,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 138,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 139,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 140,
+    "toLight": 1,
+    "toBird": 3
+   },
+   {
+    "state": 141,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 142,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 143,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 128,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 129,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 130,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 131,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 132,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 133,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 134,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 135,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 152,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 153,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 154,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 155,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 156,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 157,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 158,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 159,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 144,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 145,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 146,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 147,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 148,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 149,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 150,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 151,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 104,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 105,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 106,
+    "toLight": 3,
+    "toBird": 4
+   },
+   {
+    "state": 107,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 108,
+    "toLight": 1,
+    "toBird": 3
+   },
+   {
+    "state": 109,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 110,
+    "toLight": 2,
+    "toBird": 4
+   },
+   {
+    "state": 111,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 96,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 97,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 98,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 99,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 100,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 101,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 102,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 103,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 120,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 121,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 122,
+    "toLight": 3,
+    "toBird": 3
+   },
+   {
+    "state": 123,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 124,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 125,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 126,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 127,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 112,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 113,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 114,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 115,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 116,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 117,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 118,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 119,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 200,
+    "toLight": 1,
+    "toBird": 3
+   },
+   {
+    "state": 201,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 202,
+    "toLight": 2,
+    "toBird": 3
+   },
+   {
+    "state": 203,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 204,
+    "toLight": 0,
+    "toBird": 2
+   },
+   {
+    "state": 205,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 206,
+    "toLight": 1,
+    "toBird": 3
+   },
+   {
+    "state": 207,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 192,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 193,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 194,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 195,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 196,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 197,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 198,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 199,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 216,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 217,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 218,
+    "toLight": 2,
+    "toBird": 2
+   },
+   {
+    "state": 219,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 220,
+    "toLight": 0,
+    "toBird": 1
+   },
+   {
+    "state": 221,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 222,
+    "toLight": 1,
+    "toBird": 2
+   },
+   {
+    "state": 223,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 208,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 209,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 210,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 211,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 212,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 213,
+    "toLight": 0,
+    "toBird": 0
+   },
+   {
+    "state": 214,
+    "toLight": 1,
+    "toBird": 1
+   },
+   {
+    "state": 215,
+    "toLight": 0,
+    "toBird": 0
+   }
+  ]
+ }
+]

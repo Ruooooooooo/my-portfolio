@@ -1,0 +1,8 @@
+// Point Wrangle. Run on unmerged points before fusing the separate components.
+int ids[] = pointprims(0,@ptnum);
+if (len(ids) > 0){
+    string lot = prim(0,"name",ids[0]);
+    string part = prim(0,"build_part",ids[0]);
+    if (lot == "B1_2N1" && part == "roof")
+        v@Cd = set(1.0,0.23,0.04);
+}

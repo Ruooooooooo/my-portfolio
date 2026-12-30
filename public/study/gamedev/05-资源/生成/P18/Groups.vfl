@@ -1,0 +1,4 @@
+// Primitive Wrangle. Connect the HDA to input 0. Inspect the groups after the cook.
+i@group_facade = (s@zone == "shop" && (s@build_part == "gate" || s@build_part == "finish"));
+i@group_site = s@zone == "site";
+i@group_review = s@name == "B1_2N1" && s@build_part == "roof";

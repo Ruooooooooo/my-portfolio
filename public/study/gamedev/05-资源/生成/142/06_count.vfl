@@ -1,0 +1,10 @@
+// Attribute Wrangle · Detail (only once). Read after the Blast.
+int active = 0;
+float peak = -1.0;
+for (int p=0; p<npoints(0); p++) {
+    float h = point(0,"heat",p);
+    if (h>0.0) active++;
+    peak = max(peak,h);
+}
+i@active_count = active;
+f@peak_heat = peak;

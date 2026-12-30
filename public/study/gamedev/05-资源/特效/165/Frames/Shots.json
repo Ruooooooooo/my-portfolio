@@ -1,0 +1,227 @@
+[
+ {
+  "frame": 0,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-00-0.png",
+  "covered": 100226
+ },
+ {
+  "frame": 6,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-01-6.png",
+  "covered": 90146
+ },
+ {
+  "frame": 12,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-02-12.png",
+  "covered": 55249
+ },
+ {
+  "frame": 18,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-03-18.png",
+  "covered": 51862
+ },
+ {
+  "frame": 20,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-04-20.png",
+  "covered": 57002
+ },
+ {
+  "frame": 21,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-05-21.png",
+  "covered": 58983
+ },
+ {
+  "frame": 22,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-06-22.png",
+  "covered": 59495
+ },
+ {
+  "frame": 24,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-07-24.png",
+  "covered": 60091
+ },
+ {
+  "frame": 30,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-08-30.png",
+  "covered": 59643
+ },
+ {
+  "frame": 36,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-09-36.png",
+  "covered": 76583
+ },
+ {
+  "frame": 42,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-10-42.png",
+  "covered": 93268
+ },
+ {
+  "frame": 48,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-11-48.png",
+  "covered": 84668
+ },
+ {
+  "frame": 54,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-12-54.png",
+  "covered": 87735
+ },
+ {
+  "frame": 60,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-13-60.png",
+  "covered": 87838
+ },
+ {
+  "frame": 21,
+  "mode": 8,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-14-21.png",
+  "covered": 58884
+ },
+ {
+  "frame": 21,
+  "mode": 16,
+  "shift": 1,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-15-21.png",
+  "covered": 62559
+ },
+ {
+  "frame": 21,
+  "mode": 16,
+  "shift": 0,
+  "stride": 2,
+  "cam": 0,
+  "file": "Vat-16-21.png",
+  "covered": 58045
+ },
+ {
+  "frame": 20.5,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-17-20.5.png",
+  "covered": 57930
+ },
+ {
+  "frame": 20.5,
+  "mode": 8,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-18-20.5.png",
+  "covered": 57892
+ },
+ {
+  "frame": 49,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-19-49.png",
+  "covered": 84480
+ },
+ {
+  "frame": 49,
+  "mode": 8,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-20-49.png",
+  "covered": 84446
+ },
+ {
+  "frame": 4,
+  "mode": 16,
+  "shift": 1,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-21-4.png",
+  "covered": 99951
+ },
+ {
+  "frame": 4,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 0,
+  "file": "Vat-22-4.png",
+  "covered": 98716
+ },
+ {
+  "frame": 18,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 1.1,
+  "file": "Vat-23-18.png",
+  "covered": 52396
+ },
+ {
+  "frame": 36,
+  "mode": 16,
+  "shift": 0,
+  "stride": 1,
+  "cam": 1.1,
+  "file": "Vat-24-36.png",
+  "covered": 55130
+ }
+]

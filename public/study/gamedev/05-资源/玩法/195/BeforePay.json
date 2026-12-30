@@ -1,0 +1,78 @@
+{
+  "format": "desk-replay-1",
+  "sheet": {
+    "id": "tide",
+    "name": "潮契",
+    "mode": "all",
+    "start": [
+      13,
+      16
+    ],
+    "goal": [
+      7,
+      11,
+      12
+    ],
+    "avoid": [
+      17,
+      23,
+      24
+    ],
+    "limit": 4,
+    "reward": 3
+  },
+  "log": [
+    [
+      "walk",
+      "counter"
+    ],
+    [
+      "use"
+    ],
+    [
+      "walk",
+      "desk"
+    ],
+    [
+      "fold",
+      "V4",
+      -1
+    ],
+    [
+      "fold",
+      "V3",
+      -1
+    ],
+    [
+      "fold",
+      "H2",
+      -1
+    ],
+    [
+      "walk",
+      "rail"
+    ],
+    [
+      "use"
+    ],
+    [
+      "tick"
+    ],
+    [
+      "walk",
+      "counter"
+    ],
+    [
+      "tick"
+    ],
+    [
+      "tick"
+    ],
+    [
+      "use"
+    ],
+    [
+      "tick"
+    ]
+  ]
+}

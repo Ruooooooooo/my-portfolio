@@ -1,0 +1,1033 @@
+{
+  "version": "delta/1.0",
+  "params": {
+    "seed": 18,
+    "desired": 10,
+    "style": 31,
+    "bridges": 7,
+    "lod": 0,
+    "look": 0,
+    "pitch": 0.46,
+    "block": "",
+    "paint": "",
+    "anchor": ""
+  },
+  "objects": [
+    {
+      "id": "B0_0N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B0_0N0\",\"lane\",\"R0-1\",0,3000,3000,9116,12000]"
+    },
+    {
+      "id": "B0_0N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B0_0N1\",\"lane\",\"R0-1\",0,12116,3000,9213,12000]"
+    },
+    {
+      "id": "B0_0N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_0N2\",\"lane\",\"R0-1\",0,21329,3000,8727,12000]"
+    },
+    {
+      "id": "B0_0N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_0N3\",\"lane\",\"R0-1\",0,30056,3000,8944,12000]"
+    },
+    {
+      "id": "B0_0S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B0_0S0\",\"lane\",\"R6-7\",1,3000,17000,9214,12000]"
+    },
+    {
+      "id": "B0_0S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B0_0S1\",\"lane\",\"R6-7\",1,12214,17000,8546,12000]"
+    },
+    {
+      "id": "B0_0S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_0S2\",\"lane\",\"R6-7\",1,20760,17000,9448,12000]"
+    },
+    {
+      "id": "B0_0S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_0S3\",\"lane\",\"R6-7\",1,30208,17000,8792,12000]"
+    },
+    {
+      "id": "B1_0N0",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_0N0\",\"shop\",\"R1-2\",0,45000,3000,9115,12000]"
+    },
+    {
+      "id": "B1_0N1",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_0N1\",\"shop\",\"R1-2\",0,54115,3000,9265,12000]"
+    },
+    {
+      "id": "B1_0N2",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_0N2\",\"shop\",\"R1-2\",0,63380,3000,9135,12000]"
+    },
+    {
+      "id": "B1_0N3",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 116,
+      "faces": 695,
+      "triangles": 1388,
+      "address": "[\"B1_0N3\",\"shop\",\"R1-2\",0,72515,3000,8485,12000]"
+    },
+    {
+      "id": "B1_0S0",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 116,
+      "faces": 695,
+      "triangles": 1388,
+      "address": "[\"B1_0S0\",\"shop\",\"R7-8\",1,45000,17000,8551,12000]"
+    },
+    {
+      "id": "B1_0S1",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 118,
+      "faces": 707,
+      "triangles": 1412,
+      "address": "[\"B1_0S1\",\"shop\",\"R7-8\",1,53551,17000,8811,12000]"
+    },
+    {
+      "id": "B1_0S2",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 116,
+      "faces": 695,
+      "triangles": 1388,
+      "address": "[\"B1_0S2\",\"shop\",\"R7-8\",1,62362,17000,8485,12000]"
+    },
+    {
+      "id": "B1_0S3",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 126,
+      "faces": 755,
+      "triangles": 1508,
+      "address": "[\"B1_0S3\",\"shop\",\"R7-8\",1,70847,17000,10153,12000]"
+    },
+    {
+      "id": "B3_0N0",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B3_0N0\",\"yard\",\"R3-4\",0,115000,3000,8266,12000]"
+    },
+    {
+      "id": "B3_0N1",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_0N1\",\"yard\",\"R3-4\",0,123266,3000,8837,12000]"
+    },
+    {
+      "id": "B3_0N2",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_0N2\",\"yard\",\"R3-4\",0,132103,3000,9136,12000]"
+    },
+    {
+      "id": "B3_0N3",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 112,
+      "faces": 671,
+      "triangles": 1340,
+      "address": "[\"B3_0N3\",\"yard\",\"R3-4\",0,141239,3000,9761,12000]"
+    },
+    {
+      "id": "B3_0S0",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_0S0\",\"yard\",\"R9-10\",1,115000,17000,9056,12000]"
+    },
+    {
+      "id": "B3_0S1",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_0S1\",\"yard\",\"R9-10\",1,124056,17000,8691,12000]"
+    },
+    {
+      "id": "B3_0S2",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_0S2\",\"yard\",\"R9-10\",1,132747,17000,9221,12000]"
+    },
+    {
+      "id": "B3_0S3",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_0S3\",\"yard\",\"R9-10\",1,141968,17000,9032,12000]"
+    },
+    {
+      "id": "B4_0N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_0N0\",\"lane\",\"R4-5\",0,157000,3000,8992,12000]"
+    },
+    {
+      "id": "B4_0N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B4_0N1\",\"lane\",\"R4-5\",0,165992,3000,8292,12000]"
+    },
+    {
+      "id": "B4_0N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_0N2\",\"lane\",\"R4-5\",0,174284,3000,9057,12000]"
+    },
+    {
+      "id": "B4_0N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_0N3\",\"lane\",\"R4-5\",0,183341,3000,9659,12000]"
+    },
+    {
+      "id": "B4_0S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_0S0\",\"lane\",\"R10-11\",1,157000,17000,9550,12000]"
+    },
+    {
+      "id": "B4_0S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_0S1\",\"lane\",\"R10-11\",1,166550,17000,9007,12000]"
+    },
+    {
+      "id": "B4_0S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_0S2\",\"lane\",\"R10-11\",1,175557,17000,8715,12000]"
+    },
+    {
+      "id": "B4_0S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_0S3\",\"lane\",\"R10-11\",1,184272,17000,8728,12000]"
+    },
+    {
+      "id": "B0_1N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B0_1N0\",\"lane\",\"R6-7\",0,3000,35000,8554,11500]"
+    },
+    {
+      "id": "B0_1N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_1N1\",\"lane\",\"R6-7\",0,11554,35000,9613,11500]"
+    },
+    {
+      "id": "B0_1N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B0_1N2\",\"lane\",\"R6-7\",0,21167,35000,9221,11500]"
+    },
+    {
+      "id": "B0_1N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_1N3\",\"lane\",\"R6-7\",0,30388,35000,8612,11500]"
+    },
+    {
+      "id": "B0_1S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_1S0\",\"lane\",\"R12-13\",1,3000,48500,8644,11500]"
+    },
+    {
+      "id": "B0_1S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_1S1\",\"lane\",\"R12-13\",1,11644,48500,9488,11500]"
+    },
+    {
+      "id": "B0_1S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B0_1S2\",\"lane\",\"R12-13\",1,21132,48500,8479,11500]"
+    },
+    {
+      "id": "B0_1S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_1S3\",\"lane\",\"R12-13\",1,29611,48500,9389,11500]"
+    },
+    {
+      "id": "B3_1N0",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 110,
+      "faces": 659,
+      "triangles": 1316,
+      "address": "[\"B3_1N0\",\"yard\",\"R9-10\",0,115000,35000,9603,11500]"
+    },
+    {
+      "id": "B3_1N1",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B3_1N1\",\"yard\",\"R9-10\",0,124603,35000,8340,11500]"
+    },
+    {
+      "id": "B3_1N2",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_1N2\",\"yard\",\"R9-10\",0,132943,35000,9265,11500]"
+    },
+    {
+      "id": "B3_1N3",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_1N3\",\"yard\",\"R9-10\",0,142208,35000,8792,11500]"
+    },
+    {
+      "id": "B3_1S0",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_1S0\",\"yard\",\"R15-16\",1,115000,48500,8756,11500]"
+    },
+    {
+      "id": "B3_1S1",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B3_1S1\",\"yard\",\"R15-16\",1,123756,48500,8566,11500]"
+    },
+    {
+      "id": "B3_1S2",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 110,
+      "faces": 659,
+      "triangles": 1316,
+      "address": "[\"B3_1S2\",\"yard\",\"R15-16\",1,132322,48500,9366,11500]"
+    },
+    {
+      "id": "B3_1S3",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_1S3\",\"yard\",\"R15-16\",1,141688,48500,9312,11500]"
+    },
+    {
+      "id": "B4_1N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B4_1N0\",\"lane\",\"R10-11\",0,157000,35000,8439,11500]"
+    },
+    {
+      "id": "B4_1N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_1N1\",\"lane\",\"R10-11\",0,165439,35000,9563,11500]"
+    },
+    {
+      "id": "B4_1N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_1N2\",\"lane\",\"R10-11\",0,175002,35000,9645,11500]"
+    },
+    {
+      "id": "B4_1N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B4_1N3\",\"lane\",\"R10-11\",0,184647,35000,8353,11500]"
+    },
+    {
+      "id": "B4_1S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_1S0\",\"lane\",\"R16-17\",1,157000,48500,9363,11500]"
+    },
+    {
+      "id": "B4_1S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_1S1\",\"lane\",\"R16-17\",1,166363,48500,9105,11500]"
+    },
+    {
+      "id": "B4_1S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_1S2\",\"lane\",\"R16-17\",1,175468,48500,9251,11500]"
+    },
+    {
+      "id": "B4_1S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B4_1S3\",\"lane\",\"R16-17\",1,184719,48500,8281,11500]"
+    },
+    {
+      "id": "B0_2N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_2N0\",\"lane\",\"R12-13\",0,3000,68000,8954,11500]"
+    },
+    {
+      "id": "B0_2N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_2N1\",\"lane\",\"R12-13\",0,11954,68000,9358,11500]"
+    },
+    {
+      "id": "B0_2N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_2N2\",\"lane\",\"R12-13\",0,21312,68000,8757,11500]"
+    },
+    {
+      "id": "B0_2N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_2N3\",\"lane\",\"R12-13\",0,30069,68000,8931,11500]"
+    },
+    {
+      "id": "B0_2S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B0_2S0\",\"lane\",\"R18-19\",1,3000,81500,8513,11500]"
+    },
+    {
+      "id": "B0_2S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B0_2S1\",\"lane\",\"R18-19\",1,11513,81500,9200,11500]"
+    },
+    {
+      "id": "B0_2S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_2S2\",\"lane\",\"R18-19\",1,20713,81500,8902,11500]"
+    },
+    {
+      "id": "B0_2S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_2S3\",\"lane\",\"R18-19\",1,29615,81500,9385,11500]"
+    },
+    {
+      "id": "B1_2N0",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_2N0\",\"shop\",\"R13-14\",0,45000,68000,9262,11500]"
+    },
+    {
+      "id": "B1_2N1",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 118,
+      "faces": 707,
+      "triangles": 1412,
+      "address": "[\"B1_2N1\",\"shop\",\"R13-14\",0,54262,68000,8841,11500]"
+    },
+    {
+      "id": "B1_2N2",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 122,
+      "faces": 731,
+      "triangles": 1460,
+      "address": "[\"B1_2N2\",\"shop\",\"R13-14\",0,63103,68000,9548,11500]"
+    },
+    {
+      "id": "B1_2N3",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 116,
+      "faces": 695,
+      "triangles": 1388,
+      "address": "[\"B1_2N3\",\"shop\",\"R13-14\",0,72651,68000,8349,11500]"
+    },
+    {
+      "id": "B1_2S0",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 122,
+      "faces": 731,
+      "triangles": 1460,
+      "address": "[\"B1_2S0\",\"shop\",\"R19-20\",1,45000,81500,9462,11500]"
+    },
+    {
+      "id": "B1_2S1",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_2S1\",\"shop\",\"R19-20\",1,54462,81500,8987,11500]"
+    },
+    {
+      "id": "B1_2S2",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 116,
+      "faces": 695,
+      "triangles": 1388,
+      "address": "[\"B1_2S2\",\"shop\",\"R19-20\",1,63449,81500,8412,11500]"
+    },
+    {
+      "id": "B1_2S3",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_2S3\",\"shop\",\"R19-20\",1,71861,81500,9139,11500]"
+    },
+    {
+      "id": "B4_2N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_2N0\",\"lane\",\"R16-17\",0,157000,68000,9251,11500]"
+    },
+    {
+      "id": "B4_2N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_2N1\",\"lane\",\"R16-17\",0,166251,68000,8655,11500]"
+    },
+    {
+      "id": "B4_2N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_2N2\",\"lane\",\"R16-17\",0,174906,68000,8715,11500]"
+    },
+    {
+      "id": "B4_2N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_2N3\",\"lane\",\"R16-17\",0,183621,68000,9379,11500]"
+    },
+    {
+      "id": "B4_2S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_2S0\",\"lane\",\"R22-23\",1,157000,81500,8833,11500]"
+    },
+    {
+      "id": "B4_2S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_2S1\",\"lane\",\"R22-23\",1,165833,81500,8960,11500]"
+    },
+    {
+      "id": "B4_2S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_2S2\",\"lane\",\"R22-23\",1,174793,81500,9160,11500]"
+    },
+    {
+      "id": "B4_2S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_2S3\",\"lane\",\"R22-23\",1,183953,81500,9047,11500]"
+    },
+    {
+      "id": "B0_3N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_3N0\",\"lane\",\"R18-19\",0,3000,99000,9678,12000]"
+    },
+    {
+      "id": "B0_3N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B0_3N1\",\"lane\",\"R18-19\",0,12678,99000,8529,12000]"
+    },
+    {
+      "id": "B0_3N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B0_3N2\",\"lane\",\"R18-19\",0,21207,99000,9001,12000]"
+    },
+    {
+      "id": "B0_3N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B0_3N3\",\"lane\",\"R18-19\",0,30208,99000,8792,12000]"
+    },
+    {
+      "id": "B0_3S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_3S0\",\"lane\",\"R24-25\",1,3000,113000,9524,12000]"
+    },
+    {
+      "id": "B0_3S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B0_3S1\",\"lane\",\"R24-25\",1,12524,113000,8445,12000]"
+    },
+    {
+      "id": "B0_3S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B0_3S2\",\"lane\",\"R24-25\",1,20969,113000,8542,12000]"
+    },
+    {
+      "id": "B0_3S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B0_3S3\",\"lane\",\"R24-25\",1,29511,113000,9489,12000]"
+    },
+    {
+      "id": "B1_3N0",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 116,
+      "faces": 695,
+      "triangles": 1388,
+      "address": "[\"B1_3N0\",\"shop\",\"R19-20\",0,45000,99000,8596,12000]"
+    },
+    {
+      "id": "B1_3N1",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_3N1\",\"shop\",\"R19-20\",0,53596,99000,9305,12000]"
+    },
+    {
+      "id": "B1_3N2",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 122,
+      "faces": 731,
+      "triangles": 1460,
+      "address": "[\"B1_3N2\",\"shop\",\"R19-20\",0,62901,99000,9484,12000]"
+    },
+    {
+      "id": "B1_3N3",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 118,
+      "faces": 707,
+      "triangles": 1412,
+      "address": "[\"B1_3N3\",\"shop\",\"R19-20\",0,72385,99000,8615,12000]"
+    },
+    {
+      "id": "B1_3S0",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_3S0\",\"shop\",\"R25-26\",1,45000,113000,9012,12000]"
+    },
+    {
+      "id": "B1_3S1",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 118,
+      "faces": 707,
+      "triangles": 1412,
+      "address": "[\"B1_3S1\",\"shop\",\"R25-26\",1,54012,113000,8875,12000]"
+    },
+    {
+      "id": "B1_3S2",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 118,
+      "faces": 707,
+      "triangles": 1412,
+      "address": "[\"B1_3S2\",\"shop\",\"R25-26\",1,62887,113000,8900,12000]"
+    },
+    {
+      "id": "B1_3S3",
+      "zone": "shop",
+      "bays": 3,
+      "pieces": 120,
+      "faces": 719,
+      "triangles": 1436,
+      "address": "[\"B1_3S3\",\"shop\",\"R25-26\",1,71787,113000,9213,12000]"
+    },
+    {
+      "id": "B3_3N0",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_3N0\",\"yard\",\"R21-22\",0,115000,99000,9091,12000]"
+    },
+    {
+      "id": "B3_3N1",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_3N1\",\"yard\",\"R21-22\",0,124091,99000,9199,12000]"
+    },
+    {
+      "id": "B3_3N2",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_3N2\",\"yard\",\"R21-22\",0,133290,99000,8749,12000]"
+    },
+    {
+      "id": "B3_3N3",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_3N3\",\"yard\",\"R21-22\",0,142039,99000,8961,12000]"
+    },
+    {
+      "id": "B3_3S0",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_3S0\",\"yard\",\"R27-28\",1,115000,113000,9261,12000]"
+    },
+    {
+      "id": "B3_3S1",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_3S1\",\"yard\",\"R27-28\",1,124261,113000,8795,12000]"
+    },
+    {
+      "id": "B3_3S2",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B3_3S2\",\"yard\",\"R27-28\",1,133056,113000,8696,12000]"
+    },
+    {
+      "id": "B3_3S3",
+      "zone": "yard",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B3_3S3\",\"yard\",\"R27-28\",1,141752,113000,9248,12000]"
+    },
+    {
+      "id": "B4_3N0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_3N0\",\"lane\",\"R22-23\",0,157000,99000,8619,12000]"
+    },
+    {
+      "id": "B4_3N1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_3N1\",\"lane\",\"R22-23\",0,165619,99000,9385,12000]"
+    },
+    {
+      "id": "B4_3N2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_3N2\",\"lane\",\"R22-23\",0,175004,99000,9127,12000]"
+    },
+    {
+      "id": "B4_3N3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_3N3\",\"lane\",\"R22-23\",0,184131,99000,8869,12000]"
+    },
+    {
+      "id": "B4_3S0",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 102,
+      "faces": 611,
+      "triangles": 1220,
+      "address": "[\"B4_3S0\",\"lane\",\"R28-29\",1,157000,113000,8427,12000]"
+    },
+    {
+      "id": "B4_3S1",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 104,
+      "faces": 623,
+      "triangles": 1244,
+      "address": "[\"B4_3S1\",\"lane\",\"R28-29\",1,165427,113000,8954,12000]"
+    },
+    {
+      "id": "B4_3S2",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 108,
+      "faces": 647,
+      "triangles": 1292,
+      "address": "[\"B4_3S2\",\"lane\",\"R28-29\",1,174381,113000,9468,12000]"
+    },
+    {
+      "id": "B4_3S3",
+      "zone": "lane",
+      "bays": 3,
+      "pieces": 106,
+      "faces": 635,
+      "triangles": 1268,
+      "address": "[\"B4_3S3\",\"lane\",\"R28-29\",1,183849,113000,9151,12000]"
+    },
+    {
+      "id": "Site",
+      "zone": "site",
+      "bays": 0,
+      "pieces": 220,
+      "faces": 1320,
+      "triangles": 2640
+    }
+  ]
+}
