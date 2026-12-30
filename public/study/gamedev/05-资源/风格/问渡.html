@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隔江 · 问渡</title>
+<style>
+*{box-sizing:border-box}body{background:#243436;color:#1c302f;margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;padding:clamp(0px,3vh,30px) 1.2vw;display:grid;justify-content:center}
+article{width:min(1180px,96vw,136vh);background:#f9f4e8;box-shadow:0 10px 64px #0003;overflow:hidden}
+main{position:relative;aspect-ratio:5/3;isolation:isolate}
+img{width:100%;display:block;position:absolute;inset:0;z-index:-1}
+aside{position:absolute;left:4%;top:5%;display:flex;align-items:flex-start;gap:1em}
+h1{font:normal clamp(24px,4vw,66px)/1.1 "STKaiti","KaiTi",serif;letter-spacing:.07em;margin:0}
+aside small{display:block;color:#86513b;letter-spacing:.22em;margin-top:4px;font-size:clamp(11px,1vw,15px)}
+aside span{writing-mode:vertical-rl;border:1.6px solid #9c3926;color:#9c3926;font:600 clamp(12px,1.1vw,18px) serif;letter-spacing:.19em;line-height:1.23;padding:4px 1px;border-radius:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{font:inherit;background:transparent;border:1px solid #233f40;padding:9px 16px;border-radius:3px;color:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid #bb5f13;outline-offset:3px}
+button:hover{background:#e9e3d6}
+#boat{position:absolute;top:71%;left:47.4%;width:19%;height:17%;min-width:76px;min-height:44px;transform:translate(-50%,-50%);border:none}
+#boat:hover{background:transparent}
+#boat:after{content:"";position:absolute;width:83%;height:17%;left:10%;bottom:3%;border-bottom:3px solid #a83a1c;border-radius:50%;transform:scale(.45);opacity:0;transition:.32s}
+#boat:hover:after,#boat:focus-visible:after,#boat[aria-expanded=true]:after{opacity:1;transform:scale(1)}
+#boat[data-test=true]{border:1px dashed #167c8d;background:#138baa18}
+footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px clamp(14px,3vw,39px) 23px;border-top:1px solid #d1c7b2}
+p{margin:0}#lead{font:600 clamp(18px,2vw,25px)/1.52 "KaiTi",serif}
+#sub{font-size:14px;opacity:.85;max-width:38em}
+.hot{background:#903821;color:#fff9ec;border-color:#903821}.hot:hover{background:#73301d}
+#others{position:absolute;right:3%;top:3%;font-size:13px;background:#faf5e5eb;border:1px solid #7c806f;padding:4px 10px;min-height:36px}
+#stamp[hidden]{display:none}#stamp{position:absolute;left:64%;bottom:16%;color:#983720;border:3px double;padding:4px 12px;transform:rotate(-12deg);font:600 clamp(16px,2.2vw,35px) KaiTi,serif;letter-spacing:.11em}
+details{width:min(1180px,96vw,136vh);color:#f0e9db;padding:14px 2px;font-size:14px}summary{cursor:pointer}
+pre{font-size:13px;white-space:pre-wrap;margin:6px 0}
+@media(max-width:810px){footer{flex-direction:column;align-items:start;gap:13px}body{padding-top:10px}#others{font-size:12px}aside{gap:6px}button{padding:9px 11px}nav{width:100%}nav button{flex:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><article>
+<main>
+<img alt="空山间，撑船人正提灯等候" src="../Shader/图/102-0.png">
+<aside><div><h1>隔江</h1><small>薄暮 · 候渡</small></div><span>汐灯渡</span></aside>
+<button id="boat" aria-label="向撑船人问渡" aria-expanded="false"></button>
+<button id="others" aria-pressed="false">看命中区</button><div id="stamp" hidden>已验</div>
+</main>
+<footer><div role="status" aria-live="polite"><p id="lead"></p><p id="sub"></p></div><nav id="routes" aria-label="渡船操作"></nav></footer>
+</article>
+<details><summary>练习记录 · Tab 移动，Enter 确定，Esc 返回上一步</summary>
+<p>这是可独立运行的交互样例。没有联网或支付。记录留在当前页，刷新清空。</p>
+<pre id="log"></pre></details>
+<script>
+const $=id=>document.getElementById(id)
+let stage=0,goTo=null,log=[],origin='boat',trips=0
+let places=[['青崖','沿江向西，过一处石桥。','一壶茶的工夫'],['白鹭湾旧渡口','穿过芦荡，循左岸三盏灯。','天黑前靠岸']]
+let start=performance.now()
+function write(s){log.push(((performance.now()-start)*.001).toFixed(2)+' s   '+s);$('log').textContent=log.join('\n')}
+function show(n,focus){
+ stage=n
+ $('boat').setAttribute('aria-expanded',n===1||n===2?'true':'false')
+ $('boat').disabled=n===3
+ $('routes').replaceChildren()
+ function action(id,name,fn,hot=false){
+  let b=document.createElement('button');b.id=id;b.textContent=name;if(hot)b.className='hot'
+  b.onclick=()=>{write(name);fn()};$('routes').append(b)
+ }
+ let title,sub
+ if(n===0){
+   title='灯还亮着，末班船没走。';sub='点小船，问问今天还到哪儿。'
+   action('ask','问渡',()=>{origin='ask';show(1,'port0')},true)
+ }
+ if(n===1){
+   title='客人，去哪一岸？';sub='先选去处，听过水路再上船。'
+   places.forEach((p,i)=>action('port'+i,p[0],()=>{goTo=i;show(2,'back')}))
+   action('wait','再等等',()=>show(0,origin))
+ }
+ if(n===2){
+   title='往'+places[goTo][0]+'去';sub=places[goTo][1]+places[goTo][2]+'。'
+   action('back','改去别处',()=>show(1,'port'+goTo))
+   action('sail','上船',()=>{trips++;show(3,'restart')},true)
+ }
+ if(n===3){
+   title=places[goTo][0]+' · 船票已验';sub='撑船人收起灯。'+places[goTo][1]+' 本次演示到此结束。'
+   action('restart','再走一遍',()=>{goTo=null;show(0,'boat')})
+ }
+ $('lead').textContent=title;$('sub').textContent=sub;$('stamp').hidden=n!==3
+ if(focus)$(focus).focus({preventScroll:true})
+ write(['候船','问路','复核','已上船'][n]+'   本页确认次数 '+trips)
+}
+$('boat').onclick=()=>{write('点小船');if(stage===0){origin='boat';show(1,'port0')}else if(stage<3)show(0,'boat')}
+$('others').onclick=()=>{let show=$('boat').dataset.test!=='true';$('boat').dataset.test=String(show);$('others').textContent=show?'隐藏命中区':'看命中区';$('others').setAttribute('aria-pressed',String(show))}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.repeat)return;if(stage===2){write('撤回目的地');show(1,'port'+goTo)}else if(stage===1){write('关掉问路');show(0,origin)}})
+show(0)
+</script></html>

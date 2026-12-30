@@ -1,0 +1,259 @@
+{
+  "adapter": {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "vendor": 4318,
+    "device": 9632,
+    "vramMiB": 3962,
+    "software": false,
+    "level": "0xb000"
+  },
+  "size": [
+    1280,
+    720
+  ],
+  "sparks": 21819,
+  "repeat": 3,
+  "warm": 6,
+  "cycles": 10,
+  "seed": 2504,
+  "sha256": "168f250737395ab4125e4e066fca057508ffb2fc5a9d2e1314c6b2bc39d43804",
+  "frozen": true,
+  "beginUTC": "2026-12-30T09:23:34.293220+00:00",
+  "endUTC": "2026-12-30T09:23:35.857875+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.16",
+  "stats": {
+    "direct": {
+      "vertices": 3,
+      "primitives": 1,
+      "vs": 3,
+      "gs": 0,
+      "gsprims": 0,
+      "clipin": 1,
+      "clipout": 1,
+      "ps": 921600,
+      "hs": 0,
+      "ds": 0,
+      "cs": 0
+    },
+    "separate": {
+      "vertices": 6,
+      "primitives": 2,
+      "vs": 6,
+      "gs": 0,
+      "gsprims": 0,
+      "clipin": 2,
+      "clipout": 2,
+      "ps": 1843200,
+      "hs": 0,
+      "ds": 0,
+      "cs": 0
+    },
+    "linear": {
+      "vertices": 6,
+      "primitives": 2,
+      "vs": 6,
+      "gs": 0,
+      "gsprims": 0,
+      "clipin": 2,
+      "clipout": 2,
+      "ps": 1843200,
+      "hs": 0,
+      "ds": 0,
+      "cs": 0
+    },
+    "half": {
+      "vertices": 12,
+      "primitives": 4,
+      "vs": 12,
+      "gs": 0,
+      "gsprims": 0,
+      "clipin": 4,
+      "clipout": 4,
+      "ps": 1612800,
+      "hs": 0,
+      "ds": 0,
+      "cs": 0
+    },
+    "groups": {
+      "vertices": 0,
+      "primitives": 0,
+      "vs": 0,
+      "gs": 0,
+      "gsprims": 0,
+      "clipin": 0,
+      "clipout": 0,
+      "ps": 0,
+      "hs": 0,
+      "ds": 0,
+      "cs": 0
+    }
+  },
+  "operations": {
+    "Vert": {},
+    "View": {
+      "sample_l_indexable": 2
+    },
+    "Isolate": {
+      "ld_indexable": 1
+    },
+    "Direct": {
+      "ld_indexable": 289
+    },
+    "Row": {
+      "ld_indexable": 17
+    },
+    "Column": {
+      "ld_indexable": 17
+    },
+    "PairX": {
+      "sample_l_indexable": 9
+    },
+    "PairY": {
+      "sample_l_indexable": 9
+    },
+    "Reduce": {
+      "sample_l_indexable": 1
+    },
+    "HalfX": {
+      "ld_indexable": 9
+    },
+    "HalfY": {
+      "ld_indexable": 9
+    },
+    "Expand": {
+      "sample_l_indexable": 1
+    },
+    "Groups": {
+      "dcl_tgsm_structured": 2,
+      "ld_indexable": 4,
+      "ld_structured": 68,
+      "store_structured": 6,
+      "store_uav_typed": 1,
+      "sync_g_t": 2
+    }
+  },
+  "time": {
+    "empty": {
+      "n": 120,
+      "med": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.001024
+    },
+    "direct": {
+      "n": 120,
+      "med": 1.2267519999999998,
+      "p95": 1.5612586666666666,
+      "min": 1.087488,
+      "max": 1.8643626666666666
+    },
+    "separate": {
+      "n": 120,
+      "med": 0.14506666666666668,
+      "p95": 0.36317866666666665,
+      "min": 0.13550933333333334,
+      "max": 0.718848
+    },
+    "linear": {
+      "n": 120,
+      "med": 0.13841066666666668,
+      "p95": 0.31982933333333335,
+      "min": 0.132096,
+      "max": 0.365568
+    },
+    "half": {
+      "n": 120,
+      "med": 0.07543466666666666,
+      "p95": 0.3003733333333333,
+      "min": 0.07133866666666666,
+      "max": 0.5236053333333334
+    },
+    "groups": {
+      "n": 120,
+      "med": 0.237056,
+      "p95": 0.519488,
+      "min": 0.22391466666666668,
+      "max": 0.8226133333333333
+    }
+  },
+  "source_max": 8.4609375,
+  "metrics": {
+    "direct": {
+      "replay_verified": true,
+      "linear_max": 0.0,
+      "linear_rms": 0.0,
+      "display_max": 0,
+      "at": [
+        0,
+        0
+      ],
+      "changed": 0,
+      "above2": 0,
+      "above5": 0,
+      "field_max": 0,
+      "field_above2": 0
+    },
+    "separate": {
+      "replay_verified": true,
+      "linear_max": 0.00048828125,
+      "linear_rms": 1.757407373849354e-05,
+      "display_max": 1,
+      "at": [
+        371,
+        2
+      ],
+      "changed": 7967,
+      "above2": 0,
+      "above5": 0,
+      "field_max": 1,
+      "field_above2": 0
+    },
+    "linear": {
+      "replay_verified": true,
+      "linear_max": 0.0009765625,
+      "linear_rms": 2.3623304178491515e-05,
+      "display_max": 1,
+      "at": [
+        89,
+        0
+      ],
+      "changed": 10661,
+      "above2": 0,
+      "above5": 0,
+      "field_max": 1,
+      "field_above2": 0
+    },
+    "half": {
+      "replay_verified": true,
+      "linear_max": 0.06103515625,
+      "linear_rms": 0.0015338026897200828,
+      "display_max": 21,
+      "at": [
+        603,
+        162
+      ],
+      "changed": 386286,
+      "above2": 39560,
+      "above5": 2159,
+      "field_max": 34,
+      "field_above2": 96535
+    },
+    "groups": {
+      "replay_verified": true,
+      "linear_max": 0.000244140625,
+      "linear_rms": 3.820845514224799e-07,
+      "display_max": 1,
+      "at": [
+        410,
+        241
+      ],
+      "changed": 2,
+      "above2": 0,
+      "above5": 0,
+      "field_max": 1,
+      "field_above2": 0
+    }
+  }
+}

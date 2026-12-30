@@ -1,0 +1,413 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>花火　·　五种光晕的实测开销</title><script src="A14/Read/Table.js"></script><style>
+*{box-sizing:border-box}
+:root{--paper:#fbfaf6;--ink:#231d21;--fade:#645d5d;--line:#d9d6d1;--accent:#b52a19;--jade:#216469;--s:"Noto Serif CJK SC","Source Han Serif CN","Songti SC","STSong",SimSun,serif;--d:Consolas,"Cascadia Mono",monospace}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft Yahei","PingFang SC",sans-serif;padding:18px clamp(18px,4.6vw,76px) 66px;max-width:1520px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent);min-width:0}
+button,select,summary{cursor:pointer}
+select{background:var(--paper);max-width:100%;border:0;border-bottom:1px solid var(--line);padding:4px 0}
+button{padding:4px 0;border:0;background:none}
+button:hover,summary:hover,select:hover,a:hover,button[aria-pressed=true]{color:var(--accent)}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+header,.switch,nav,.rank,.scanHead,.choice,.scale,.foot,.foot div,.rail{display:flex;align-items:center;flex-wrap:wrap;gap:0 23px}
+header{justify-content:space-between;margin-bottom:14px;row-gap:9px}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3,.desc{font-family:var(--s);font-weight:400}
+h1{font-size:clamp(32px,3vw,48px);line-height:1.36;letter-spacing:5px;display:flex;align-items:center}
+h1 svg{height:1.14em;width:1.14em;margin-right:10px;color:var(--accent)}
+h2{font-size:24px}h3{font-size:20px}
+.switch{color:var(--ink);font-size:15px;gap:12px 24px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,26vw,362px);gap:0 clamp(23px,3.1vw,56px)}
+figure{min-width:0}
+.screen{position:relative;isolation:isolate;background:#1a1726}
+.screen canvas{display:block;aspect-ratio:16 / 9;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+#note{position:absolute;inset:18px auto auto 18px;font-size:14px;color:white;max-width:80%;background:#161423e6;padding:5px 10px;pointer-events:none}
+nav{font-size:14px;gap:2px 18px;border-bottom:1px solid var(--line);padding:9px 0;color:var(--fade)}
+nav button[aria-pressed=true],.choice button[aria-pressed=true]{color:var(--accent)}
+nav button:last-child{margin-left:auto;touch-action:none;user-select:none}
+#board{display:block}
+.rank{border-bottom:1px solid var(--ink);justify-content:space-between;padding-bottom:8px}
+.rank p,.minor,.legend,figcaption,.foot{color:var(--fade);font-size:14px}
+.rank h2{font-size:22px}
+.titleRow,.candidate{display:grid;grid-template-columns:1fr 5.2em 4.7em;width:100%;text-align:right;align-items:baseline;line-height:1.45}
+.titleRow{font-size:14px;color:var(--fade);padding:10px 0 3px}
+.titleRow span:first-child,.candidate span:first-child{text-align:left}
+.candidate{font-size:16px;padding:clamp(8px,1vw,16px) 0;border-bottom:1px solid var(--line)}
+.candidate span:nth-child(n+2){font:17px var(--d);font-variant-numeric:tabular-nums}
+.candidate span:first-child{position:relative;padding-left:16px}
+.candidate[aria-pressed=true]{border-color:var(--accent)}
+.candidate[aria-pressed=true] span:first-child:before{content:"";position:absolute;left:0;top:50%;border-left:7px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent;transform:translateY(-50%)}
+.desc{font-size:clamp(18px,1.42vw,22px);line-height:1.63;padding-top:13px}
+#caption{padding-top:9px}
+#stat{margin-top:8px}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,26vw,362px);gap:24px clamp(23px,3.1vw,56px);margin-top:28px;padding-top:18px;border-top:1px solid var(--ink)}
+.scanHead{justify-content:space-between;align-items:baseline;gap:6px 18px}
+.choice{gap:4px 15px;font-size:14px;color:var(--fade)}
+#pairs{display:block;width:100%;height:158px;margin-top:8px;touch-action:pan-y;cursor:crosshair}
+#seek{appearance:none;background:none;width:100%;cursor:pointer;margin:0;height:18px}
+#seek::-webkit-slider-runnable-track{height:1px;background:var(--line)}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--accent);width:11px;height:11px;border-radius:50%;margin-top:-5px}
+#seek::-moz-range-track{height:1px;background:var(--line)}
+#seek::-moz-range-thumb{background:var(--accent);width:11px;height:11px;border-radius:50%}
+#round{font-variant-numeric:tabular-nums;font-size:15px;margin:3px 0}
+.scale{margin:10px 0 0;flex-wrap:nowrap;gap:0 12px}
+.scale figure{flex:1}
+.scale canvas{width:100%;height:auto;display:block;aspect-ratio:1.5}
+.scale figcaption{margin-top:2px}
+.rail{justify-content:space-between;font:15px/1.6 var(--d);margin:8px 0}
+#settings{margin-top:26px}
+details{border-top:1px solid var(--line)}
+summary{display:block;list-style:none;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--fade)}
+details[open] summary::after{content:"−"}
+.copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 42px;padding-bottom:24px}
+.copy p+p{margin-top:9px}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.copy img{display:block;width:100%}
+.foot{padding-top:14px;border-top:1px solid var(--line);justify-content:space-between;gap:6px 28px}
+#bug img{aspect-ratio:16/9}
+.copy,.minor,.rank,.desc,.foot{overflow-wrap:anywhere}
+@media(max-width:1180px){.candidate{padding:9px 0}.rank h2{font-size:21px}.desc{padding-top:10px}nav{gap:1px 13px}}
+@media(max-width:944px){.spread,.meter{display:block}.spread>section{margin-top:14px}.rank p{margin-left:auto}.candidate{grid-template-columns:1fr 5.2em 4.7em;padding:6px 0}.meter{margin-top:19px}.meter>div+div{margin-top:19px;padding-top:13px;border-top:1px solid var(--line)}.scale{max-width:480px}.rail{max-width:480px}h2{font-size:21px}#caption{padding-top:7px}}
+@media(max-width:683px){.copy{display:block}.copy>div+div,.copy>figure+div{margin-top:16px}.switch{gap:3px 10px;font-size:14px}header{gap:9px 17px;margin-bottom:12px}body{padding-top:14px}nav{gap:0 15px}nav button:last-child{margin-left:0}#pairs{height:148px}}
+@media(max-width:532px){.screen{margin:0 calc(-1 * max(18px,4.6vw))}.switch{justify-content:space-between;width:100%}nav{padding:4px 0;gap:1px 14px}#device{max-width:60%}#size{max-width:40%}body{font-size:15px}#caption,.minor,figcaption,.choice,.titleRow,nav,.rank p{font-size:13px}.meter>div+div{margin-top:14px}.candidate{font-size:15px}.candidate span:nth-child(n+2){font-size:16px}.desc{font-size:18px;line-height:1.55}.foot div{gap:0 14px}}
+@media(max-width:352px){.switch{font-size:13px;gap:2px 8px}nav{gap:0 11px}.scale{gap:8px}}
+
+.copy img{height:auto}
+#other{padding:2px 0}
+
+@media (max-width:532px){.switch{width:auto;flex:1;justify-content:flex-end;gap:1px 12px}.switch select{font-size:13px}header{gap:8px 12px}}
+@media (max-width:432px){.switch{width:100%;flex-basis:100%;justify-content:space-between}.switch select{font-size:14px}}
+@media (max-width:345px){.switch select{font-size:13px}}
+
+</style></head><body>
+<main>
+<header>
+<h1><svg viewBox="-29 -29 58 58" fill="currentColor" aria-hidden="true"><g transform="rotate(0)"><path d="M0 -3Q-1 -10 -0.25 -14Q1 -12 0 -3"/><circle cy="-17" r="1.36"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(14.4)"><path d="M0 -3Q-1 -10 -0.25 -19Q1 -12 0 -3"/><circle cy="-22" r="0.97"/></g><g transform="rotate(28.8)"><path d="M0 -3Q-1 -10 -0.25 -17Q1 -12 0 -3"/><circle cy="-20" r="1.36"/></g><g transform="rotate(43.2)"><path d="M0 -3Q-1 -10 -0.25 -15Q1 -12 0 -3"/><circle cy="-18" r="0.97"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(57.6)"><path d="M0 -3Q-1 -10 -0.25 -20Q1 -12 0 -3"/><circle cy="-23" r="1.36"/></g><g transform="rotate(72)"><path d="M0 -3Q-1 -10 -0.25 -18Q1 -12 0 -3"/><circle cy="-21" r="0.97"/></g><g transform="rotate(86.4)"><path d="M0 -3Q-1 -10 -0.25 -16Q1 -12 0 -3"/><circle cy="-19" r="1.36"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(100.8)"><path d="M0 -3Q-1 -10 -0.25 -14Q1 -12 0 -3"/><circle cy="-17" r="0.97"/></g><g transform="rotate(115.2)"><path d="M0 -3Q-1 -10 -0.25 -19Q1 -12 0 -3"/><circle cy="-22" r="1.36"/></g><g transform="rotate(129.6)"><path d="M0 -3Q-1 -10 -0.25 -17Q1 -12 0 -3"/><circle cy="-20" r="0.97"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(144)"><path d="M0 -3Q-1 -10 -0.25 -15Q1 -12 0 -3"/><circle cy="-18" r="1.36"/></g><g transform="rotate(158.4)"><path d="M0 -3Q-1 -10 -0.25 -20Q1 -12 0 -3"/><circle cy="-23" r="0.97"/></g><g transform="rotate(172.8)"><path d="M0 -3Q-1 -10 -0.25 -18Q1 -12 0 -3"/><circle cy="-21" r="1.36"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(187.20000000000002)"><path d="M0 -3Q-1 -10 -0.25 -16Q1 -12 0 -3"/><circle cy="-19" r="0.97"/></g><g transform="rotate(201.6)"><path d="M0 -3Q-1 -10 -0.25 -14Q1 -12 0 -3"/><circle cy="-17" r="1.36"/></g><g transform="rotate(216)"><path d="M0 -3Q-1 -10 -0.25 -19Q1 -12 0 -3"/><circle cy="-22" r="0.97"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(230.4)"><path d="M0 -3Q-1 -10 -0.25 -17Q1 -12 0 -3"/><circle cy="-20" r="1.36"/></g><g transform="rotate(244.8)"><path d="M0 -3Q-1 -10 -0.25 -15Q1 -12 0 -3"/><circle cy="-18" r="0.97"/></g><g transform="rotate(259.2)"><path d="M0 -3Q-1 -10 -0.25 -20Q1 -12 0 -3"/><circle cy="-23" r="1.36"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(273.6)"><path d="M0 -3Q-1 -10 -0.25 -18Q1 -12 0 -3"/><circle cy="-21" r="0.97"/></g><g transform="rotate(288)"><path d="M0 -3Q-1 -10 -0.25 -16Q1 -12 0 -3"/><circle cy="-19" r="1.36"/></g><g transform="rotate(302.40000000000003)"><path d="M0 -3Q-1 -10 -0.25 -14Q1 -12 0 -3"/><circle cy="-17" r="0.97"/><circle cx="1.1" cy="-26" r=".84"/></g><g transform="rotate(316.8)"><path d="M0 -3Q-1 -10 -0.25 -19Q1 -12 0 -3"/><circle cy="-22" r="1.36"/></g><g transform="rotate(331.2)"><path d="M0 -3Q-1 -10 -0.25 -17Q1 -12 0 -3"/><circle cy="-20" r="0.97"/></g><g transform="rotate(345.6)"><path d="M0 -3Q-1 -10 -0.25 -15Q1 -12 0 -3"/><circle cy="-18" r="1.36"/><circle cx="1.1" cy="-26" r=".84"/></g><circle r="1.45"/></svg>花火</h1>
+<div class="switch"><select aria-label="查看哪块显卡的记录" id="device"><option value="NV">RTX 3050 Ti Laptop</option><option value="UHD">Intel UHD Graphics</option></select><select aria-label="实测尺寸" id="size"><option value="960">960 × 540</option><option value="1280" selected>1280 × 720</option><option value="1920">1920 × 1080</option></select></div>
+</header>
+<div class="spread">
+<figure>
+<div class="screen"><canvas width="1280" height="720" id="film" tabindex="0" aria-label="火花画面。点按取样，方向键逐格移动。按住空格看原算法。"></canvas><span id="note" role="status">正在读入这一张画…</span></div>
+<nav aria-label="对照画面"><button data-image="composite">合成画面</button><button data-image="field">只看光晕</button><button data-image="diff">放大差异</button><button data-image="clear">关光晕</button><button id="hold">按住看原版</button></nav>
+<figcaption id="caption"></figcaption>
+</figure>
+<section id="board">
+<div class="rank"><h2>光晕耗时</h2><p>GPU · 毫秒</p></div>
+<div class="titleRow"><span>点选算法</span><span>中位数</span><span>P95</span></div>
+<div id="rows"></div>
+<p class="desc" id="desc"></p>
+<p id="stat" class="minor"></p>
+</section>
+</div>
+<div class="meter">
+<div>
+<div class="scanHead"><h2 id="sets">逐组对照</h2><div class="choice"><span>与</span><select id="other" aria-label="耗时对照算法"></select><span>相比</span></div></div>
+<canvas id="pairs" width="1600" height="320" aria-label="同组中两种算法的耗时差值"></canvas>
+<input type="range" min="1" value="1" max="120" id="seek" aria-label="查看哪一组">
+<div id="round"></div>
+<p id="stats" class="minor"></p>
+</div>
+<div>
+<div class="scanHead"><h2>取一处看</h2><button id="worst" class="minor">移到最大差异 ↗</button></div>
+<div class="scale"><figure><canvas id="left" width="360" height="240" aria-label="原版合成画面局部像素"></canvas><figcaption id="base"></figcaption></figure>
+<figure><canvas id="right" width="360" height="240" aria-label="所选合成画面局部像素"></canvas><figcaption id="version"></figcaption></figure>
+</div>
+<div class="rail"><span id="coord"></span><span id="gap"></span></div>
+<p id="policy" class="minor"></p>
+</div>
+</div>
+<div id="settings">
+<details id="method"><summary>这个数包括什么</summary>
+<div class="copy"><div><h3>同尺寸共用一份输入</h3>
+<p>这是两块显卡在这台 Windows 笔记本上留下的离线记录。每种分辨率先固定一张线性半精度发光图，再拿它测五种滤波。切换上方选择，会读入对应设备与分辨率的画面和时间表。浏览器只负责看图和算差值。</p>
+<p id="budget"></p>
+<p>只计滤波本身。画星火、绘制远山、合成、回读、屏幕显示都在计时段外。显卡时钟没有锁定。不同分辨率仍按像素设半径，光晕在整幅图中的相对大小会变。</p></div>
+<div><h3>把慢的一次也留下</h3>
+<p>每组打乱五种算法和空测的先后位置。执行顺序经过轮换和平衡。预热 72 组，之后采 120 组。每条滤波记录连做三次，时间除以三。空测只有两个时间戳。P95 取排序后第 114 个值。</p>
+<p id="empty"></p>
+<p id="counter"></p>
+<p><a id="csv" download>逐次时间戳 ↓</a>　<a id="json" download>配置与读数 ↓</a>　<a id="save" download>原始合成图 ↓</a></p>
+</div></div></details>
+<details id="bug"><summary>找错　山背后怎么还有火星</summary>
+<div class="copy"><figure><img id="bad" src="A14/Incident/Wrong.png" width="1280" height="720" loading="lazy" alt="观察塔和山脊的遮光区域"><figcaption>用同一个内核和软件设备重现。<button id="mask">补传参数</button></figcaption></figure>
+<div><h3>先盯住塔的正面</h3><p>山和塔挡住了火焰本身。为什么还有大块亮斑穿进塔身？发光图也有自己的遮挡步骤，计算每一点位置时需要知道屏幕尺寸。</p><p>第一次只把尺寸缓冲绑到顶点着色器的 b0。像素着色器虽然也写着 b0，读取的却是自己的绑定位置。改完后到第 560 行及以下（y ≥ 559），发光图已没有火星。这里查的是合成前的输入，最后的倒影会另外画上去。</p><p><a href="A14/Incident.py">复现实验</a>　<a href="A14/Incident/Incident.json">看出错坐标</a></p></div></div></details>
+</div>
+<footer class="foot"><div><a href="A14/Blur.hlsl">五种 HLSL 实现</a><a href="A14/Measure.py">重新计时</a><a href="A14/Audit.py">核对数据</a></div><a href="A14/Sky.hlsl">看烟花怎么画</a></footer>
+</main>
+<script>
+const $=k=>document.getElementById(k),$$=q=>Array.from(document.querySelectorAll(q))
+const names=['empty','direct','separate','linear','half','groups']
+const cn={direct:'逐点原版',separate:'横竖两遍',linear:'合并采样',half:'半尺寸',groups:'组共享'}
+let active='half',against='direct',key='',stats=null,panel='composite',point=[0,0],record=1,ready=false,showing=false,mark=false
+let pixels={},photo={},W,H,revision=0,waiting={},pending=false
+const film=$('film'),ctx=film.getContext('2d',{willReadFrequently:true}),fmt=v=>v.toFixed(3),count=x=>x.toLocaleString('zh-CN')
+function canvas(w,h){
+ let c=document.createElement('canvas');c.width=w;c.height=h;return c
+}
+function bits(key){
+ const s='A14/Read/'+key+'.js'
+ return new Promise((resolve,reject)=>{
+   if(waiting[key]){waiting[key].push([resolve,reject]);return}
+   waiting[key]=[[resolve,reject]]
+   let tag=document.createElement('script')
+   tag.onload=()=>tag.remove()
+   tag.onerror=()=>{for(let [,fail] of waiting[key])fail(Error('没有找到 '+s));delete waiting[key];tag.remove()}
+   tag.src=s;document.head.append(tag)
+ })
+}
+window.Receive=(id,obj)=>{
+ const tasks=waiting[id]||[]
+ delete waiting[id]
+ for(let [ok] of tasks)ok(obj)
+}
+async function decode(data,w,h){
+ const source=new Image()
+ source.src='data:image/png;base64,'+data
+ await source.decode()
+ if(source.naturalWidth!==w||source.naturalHeight!==h)throw Error('图像与记录的尺寸不一致')
+ const c=canvas(w,h),a=c.getContext('2d',{willReadFrequently:true})
+ a.drawImage(source,0,0)
+ return {canvas:c,pixels:a.getImageData(0,0,w,h).data}
+}
+async function patch(b64,base,w,h){
+ const s=atob(b64),b=new Uint8Array(s.length)
+ for(let i=0;i<s.length;++i)b[i]=s.charCodeAt(i)
+ const raw=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())
+ if(raw.length!==w*h*3)throw Error('对照片未读完整')
+ let c=canvas(w,h),a=c.getContext('2d',{willReadFrequently:true}),im=a.createImageData(w,h)
+ const v=im.data
+ for(let i=0,k=0;i<v.length;i+=4){
+   v[i]=(base[i]+raw[k++])&255
+   v[i+1]=(base[i+1]+raw[k++])&255
+   v[i+2]=(base[i+2]+raw[k++])&255
+   v[i+3]=255
+ }
+ a.putImageData(im,0,0)
+ return {canvas:c,pixels:v}
+}
+function difference(a,b,scale){
+ const c=canvas(W,H),out=c.getContext('2d'),im=out.createImageData(W,H),d=im.data
+ for(let i=0;i<a.length;i+=4){
+   const x=Math.abs(a[i]-b[i])*scale,y=Math.abs(a[i+1]-b[i+1])*scale,z=Math.abs(a[i+2]-b[i+2])*scale
+   d[i]=x;d[i+1]=y;d[i+2]=z;d[i+3]=255
+ }
+ out.putImageData(im,0,0);return c
+}
+async function read(){
+ const tag=$('device').value+'-'+$('size').value,id=++revision
+ ready=false;showing=false;key=tag;stats=studies[tag];[W,H]=stats.size
+ photo={};pixels={};film.width=W;film.height=H
+ $('note').hidden=false;$('note').textContent='读入实测画面…'
+ $('worst').disabled=true;$('hold').disabled=true
+ $('film').setAttribute('aria-busy','true')
+ $('caption').textContent='原片与差值按显卡、尺寸分别保存。'
+ $('left').getContext('2d').clearRect(0,0,360,240)
+ $('right').getContext('2d').clearRect(0,0,360,240)
+ for(let k of ['base','version','coord','gap','policy'])$(k).textContent=''
+ info()
+ try{
+   if(!window.DecompressionStream)throw Error('请使用当前版本的 Edge、Chrome、Safari 或 Firefox。')
+   let data=await bits(key)
+   if(id!==revision)return
+   for(let n of ['direct','direct-field','clear']){
+     let part=await decode(data[n],W,H)
+     if(id!==revision)return
+     photo[n]=part.canvas;pixels[n]=part.pixels
+     if(n==='direct'){ctx.drawImage(photo[n],0,0);$('note').textContent='原版 · 正在核对其他画面…'}
+   }
+   for(let a of names.slice(2))for(let t of ['','-field']){
+     let n=a+t,part=await patch(data[n],pixels['direct'+t],W,H)
+     if(id!==revision)return
+     photo[n]=part.canvas;pixels[n]=part.pixels
+   }
+   ready=true;mark=false
+   $('note').hidden=true;$('hold').disabled=false
+   $('film').setAttribute('aria-busy','false')
+   resetPoint();info()
+ }catch(e){
+   if(id!==revision)return
+   $('film').setAttribute('aria-busy','false')
+   $('note').textContent=e.message+' 也可直接查阅原始合成图。'
+ }
+}
+function pixel(view,k,p,label,title){
+ let c=$(view),g=c.getContext('2d'),[x,y]=p
+ g.fillStyle='#141221';g.fillRect(0,0,360,240)
+ g.imageSmoothingEnabled=false
+ g.drawImage(photo[k],x-22,y-14,45,30,0,0,360,240)
+ g.lineWidth=1.3;g.strokeStyle='#18191c';g.strokeRect(174,110,12,12)
+ g.strokeStyle='#faf8ea';g.strokeRect(175.5,111.5,9,9)
+ let rgb=pixels[k].slice((y*W+x)*4,(y*W+x)*4+3)
+ $(label).textContent=title+'　'+rgb.join(' ')
+ return rgb
+}
+function locate(){
+ if(!ready)return
+ const r=pixel('left','direct',point,'base','原版'),u=pixel('right',active,point,'version','所选')
+ $('coord').textContent='x '+point[0]+'　y '+point[1]
+ let d=Array.from(u,(v,i)=>v-r[i])
+ $('gap').textContent='Δ '+d.map(v=>v>0?'+'+v:v).join(' ')
+ $('policy').textContent='取自两张合成图的 RGB 读数。Δ 为所选减原版。可点画面，再按方向键微调。'
+}
+function paint(){
+ if(!ready)return
+ let name=active
+ if(panel==='field')name+='-field'
+ if(panel==='clear')name='clear'
+ const scale=stats.metrics[active].display_max<=2?128:12
+ if(panel==='diff'){
+   name=active+'-diff'
+   if(!photo[name])photo[name]=difference(pixels.direct,pixels[active],scale)
+ }
+ const left=panel==='field'?'direct-field':'direct'
+ ctx.drawImage(photo[showing?left:name],0,0)
+ $('note').hidden=!showing
+ if(showing)$('note').textContent='逐点原版'
+ const max=stats.metrics[active].display_max
+ let msg=panel==='composite'?'点画面取样。两张合成图的单通道最大差为 '+max+' / 255。':panel==='field'?'只显示滤波后的发光层，已作显示映射。这里不叠加原始火星。':panel==='clear'?'暂时移除光晕。表中仍列出五种滤波的实测开销。':'合成图绝对差 × '+scale+'，过亮处截到白。下方读数仍取自未放大的原片。'
+ $('caption').textContent=msg
+ if(mark&&!showing){
+    const [x,y]=point,m=W/900
+    ctx.lineWidth=1.6*m
+    ctx.beginPath();ctx.arc(x+.5,y+.5,10*m,0,Math.PI*2)
+    ctx.strokeStyle='#fcf8e6';ctx.stroke();ctx.beginPath();ctx.arc(x+.5,y+.5,12*m,0,Math.PI*2);ctx.strokeStyle='#171124';ctx.stroke()
+ }
+ locate()
+}
+function resetPoint(){
+ point=active==='direct'?[Math.floor(W*.33),Math.floor(H*.29)]:stats.metrics[active].at.slice()
+}
+
+const ink='#211e20',pale='#c7c4c0',jade='#216469',clay='#b53724'
+function median(a){
+ let s=a.slice().sort((x,y)=>x-y),k=s.length>>1
+ return s.length%2?s[k]:(s[k-1]+s[k])/2
+}
+function plot(){
+ if(!stats||!against)return
+ const sc=$('pairs'),dpi=Math.min(devicePixelRatio||1,2)
+ let w=sc.clientWidth,h=sc.clientHeight
+ if(w<20||h<20)return
+ sc.width=Math.round(w*dpi);sc.height=Math.round(h*dpi)
+ const c=sc.getContext('2d');c.scale(dpi,dpi)
+ const i=names.indexOf(active),j=names.indexOf(against)
+ const seq=stats.samples,delta=seq.map(p=>+(p[j]-p[i]).toFixed(12))
+ let n=seq.length,k=record-1,m=median(delta)
+ let ub=Math.max(.00001,...delta),lb=Math.min(0,...delta)
+ const axis=w<420?52:60
+ let x=q=>axis+(q+.5)*(w-axis-9)/n
+ let y=v=>12+(h-28)*(ub-v)/(ub-lb)
+ function rule(y,col,dotted=false){
+   c.beginPath();c.lineWidth=.9;c.strokeStyle=col;c.setLineDash(dotted?[2,4]:[])
+   c.moveTo(axis,y);c.lineTo(w-5,y);c.stroke();c.setLineDash([])
+ }
+ rule(y(0),pale)
+ rule(y(m),jade,true)
+ let sw=Math.max(.75,(w-axis-16)/n*.57)
+ for(let [l,z] of delta.entries()){
+    let a=y(0),b=y(z)
+    c.fillStyle=z===0?'#7d8184':z>0?(l===k?jade:'#64a59c'):(l===k?clay:'#d58d79')
+    c.fillRect(x(l)-sw/2,Math.min(a,b),sw,Math.max(Math.abs(a-b),1))
+ }
+ c.lineWidth=1;c.strokeStyle=ink;c.beginPath();c.moveTo(x(k),5);c.lineTo(x(k),h-6);c.stroke()
+ c.beginPath();c.arc(x(k),y(delta[k]),3.5,0,2*Math.PI);c.fillStyle=ink;c.fill()
+ c.font='12px Consolas,monospace';c.textBaseline='middle';c.textAlign='right'
+ c.fillStyle=ink;c.fillText('0',axis-7,y(0))
+ if(y(0)-y(ub)>15){c.fillStyle=jade;c.fillText('+'+fmt(ub),axis-7,y(ub))}
+ if(y(lb)-y(0)>15){c.fillStyle=clay;c.fillText(fmt(lb),axis-7,y(lb))}
+ const label=Math.abs(m)<.01?m.toFixed(5):fmt(m)
+ $('sets').textContent=n+' 组耗时差'
+ $('round').textContent='第 '+record+' 组　'+cn[active]+' '+fmt(seq[k][i])+'，'+cn[against]+' '+fmt(seq[k][j])+' 毫秒。'
+ let wins=delta.filter(d=>d>0).length
+ $('stats').textContent='绿向上为节省，红向下为增加。'+cn[active]+'更快 '+wins+' 组，持平 '+delta.filter(d=>d===0).length+' 组。虚线为每组节省时间的中位数 '+label+' 毫秒。'
+}
+function info(){
+ const t=stats.time[active],s=stats.stats[active],m=stats.metrics[active]
+ const layers={
+   direct:'逐点读取 17 × 17 个位置，一次画完。把这张当作对照。',
+   separate:'先沿一行扫过，再沿一列扫过。多写一张中间图。',
+   linear:'把相邻的两次读取交给线性过滤。每个方向从 17 次降到 9 次。',
+   half:'先把宽和高各减半，滤完再放大。仔细看细小火星的边缘。',
+   groups:'每组 256 个线程共用一块邻域。看少读的纹理能否抵过同步开销。'
+ }
+ $('desc').textContent=layers[active]
+ $('stat').textContent=active==='direct'?count(s.ps)+' 次像素着色器调用。':count(m.changed)+' 个像素有变化，'+count(m.above2)+' 个像素的最大通道差超过 2 级。'
+ if(active===against)against=active==='direct'?'separate':'direct'
+ $('other').replaceChildren()
+ for(let k of names.slice(1))if(k!==active)$('other').append(new Option(cn[k],k,false,k===against))
+ for(let b of $$('.candidate')){
+   const name=b.dataset.name
+   b.setAttribute('aria-pressed',name===active)
+   b.children[1].textContent=fmt(stats.time[name].med)
+   b.children[2].textContent=fmt(stats.time[name].p95)
+ }
+ for(let b of $$('[data-image]'))b.setAttribute('aria-pressed',b.dataset.image===panel)
+ $('worst').disabled=!ready||active==='direct'
+ $('seek').max=stats.samples.length
+ record=Math.min(record,stats.samples.length);$('seek').value=record
+ let cost=t.med/(1000/60)*100
+ $('budget').textContent='假设一帧用时目标为 16.67 毫秒，'+cn[active]+'的中位耗时相当于这笔预算的 '+cost.toFixed(1)+'%。实际能省的整帧时间还得回到游戏里测。'
+ const empty=stats.time.empty
+ $('empty').textContent='本组空测中位数 '+empty.med.toFixed(6)+' 毫秒。有效 '+stats.samples.length+' 组。没有从耗时中强行扣除空测。时间很接近时请查每组差值。'
+ const th=Math.ceil(W/16)*Math.ceil(H/16)*256,seen=stats.stats.groups.cs
+ $('counter').textContent= '按派发尺寸，组共享版应发出 '+count(th)+' 个线程。管线计数器这次报告 '+count(seen)+'。'+(seen===th?'两者相符。':'记录与派发量不符。输出已经逐字节复核，不能据这个零断定没有执行。')
+ const root='A14/Records/'+key+'/'
+ $('csv').href=root+'Samples.csv';$('json').href=root+'Study.json';$('save').href=root+active+'.png'
+ plot();paint()
+}
+function take(v){
+ mark=false;active=v
+ if(panel==='clear'||(v==='direct'&&panel==='diff'))panel='composite'
+ resetPoint();info()
+}
+for(let key of names.slice(1)){
+ let b=document.createElement('button')
+ b.className='candidate';b.dataset.name=key
+ b.innerHTML='<span>'+cn[key]+'</span><span></span><span></span>'
+ b.onclick=()=>take(key)
+ $('rows').append(b)
+}
+for(let el of $$('[data-image]'))el.onclick=()=>{panel=el.dataset.image;info()}
+$('device').onchange=$('size').onchange=read
+$('other').onchange=e=>{against=e.target.value;plot()}
+$('seek').oninput=e=>{record=+e.target.value;plot()}
+function visit(x){
+ const rect=$('pairs').getBoundingClientRect(),a=rect.width<420?52:60
+ record=Math.min(stats.samples.length,Math.max(1,Math.floor((x-rect.left-a)/(rect.width-a-9)*stats.samples.length)+1))
+ $('seek').value=record;plot()
+}
+$('pairs').onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons===1)visit(e.clientX)}
+$('pairs').onpointerdown=e=>visit(e.clientX)
+window.addEventListener('resize',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;plot()})}})
+function choose(x,y){
+ point=[Math.min(W-1,Math.max(0,x)),Math.min(H-1,Math.max(0,y))]
+ mark=true;paint()
+}
+film.onclick=e=>{
+ const r=film.getBoundingClientRect()
+ choose(Math.floor(W*(e.clientX-r.left)/r.width),Math.floor(H*(e.clientY-r.top)/r.height))
+}
+function compare(on){if(showing===on)return;showing=on;paint()}
+for(let el of [film,$('hold')]){
+ el.onkeydown=e=>{
+   if(e.key===' '||e.key==='Enter'){e.preventDefault();compare(true);return}
+   let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+   if(d){e.preventDefault();choose(point[0]+d[0],point[1]+d[1])}
+ }
+ el.onkeyup=e=>{if(e.key===' '||e.key==='Enter')compare(false)}
+ el.onblur=()=>compare(false)
+}
+$('hold').onpointerdown=e=>{$('hold').setPointerCapture(e.pointerId);compare(true)}
+$('hold').onpointerup=$('hold').onpointercancel=$('hold').onlostpointercapture=()=>compare(false)
+$('hold').oncontextmenu=e=>e.preventDefault()
+$('worst').onclick=()=>{panel='composite';mark=true;resetPoint();info()}
+$('mask').onclick=()=>{
+ let yes=$('bad').src.endsWith('Wrong.png')
+ $('bad').src='A14/Incident/'+(yes?'Correct':'Wrong')+'.png'
+ $('mask').textContent=yes?'再现漏光':'补传参数'
+}
+read()
+</script></body></html>

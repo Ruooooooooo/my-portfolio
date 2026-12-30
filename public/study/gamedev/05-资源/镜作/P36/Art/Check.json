@@ -1,0 +1,19 @@
+{
+  "blender": "5.0.1",
+  "roundtrip": true,
+  "negative_scale": "rejected",
+  "glb": [
+    {
+      "id": "Mira_plain",
+      "exportedVertices": 2814,
+      "unique_mm": 854,
+      "triangles": 1464
+    },
+    {
+      "id": "Mira_wing",
+      "exportedVertices": 3406,
+      "unique_mm": 1046,
+      "triangles": 1768
+    }
+  ]
+}

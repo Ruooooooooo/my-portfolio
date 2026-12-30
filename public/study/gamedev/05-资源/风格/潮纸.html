@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮纸 · 颜料与笔锋试验台</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.58 "Microsoft YaHei",sans-serif;background:#eef0eb;color:#18333b;max-width:1200px;margin:auto;padding:19px}header{display:flex;gap:20px;align-items:baseline;margin:3px 0 10px;border-bottom:1px solid}h1{font:600 25px "KaiTi",serif;margin:3px 0 12px}em{font-family:Georgia;color:#ae4729}button,select{font:inherit;padding:6px 9px;border:1px solid #bfc9c5;background:#fffdf3;border-radius:5px;color:inherit;cursor:pointer}button.primary{background:#155a62;border-color:#155a62;color:white}nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}main{display:grid;grid-template-columns:minmax(0,2fr) minmax(278px,1fr);gap:17px}aside,article{background:#fbfaf4;padding:15px}canvas{width:100%;display:block;box-shadow:0 3px 8px #18333b20;cursor:crosshair;touch-action:none}label{display:grid;grid-template-columns:1fr auto;gap:3px;margin:8px 0}input[type=range]{accent-color:#17656c;grid-column:1/3;width:100%;margin:0}output{color:#994023;font-weight:600}small{color:#416064;font-size:13px}#numbers{font:14px/1.76 "Cascadia Mono","Microsoft YaHei",sans-serif;background:#17353a;color:#faf3d7;border-radius:4px;padding:9px 13px;margin:12px 0 0}h3{margin:10px 0 0;font-size:16px}p{margin:6px 0}.chip{display:inline-block;padding:4px 7px;background:#ebead9;font-size:12px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}body{padding:11px}aside,article{padding:10px}header{display:block}header span{font-size:13px}}
+</style>
+<header><h1><em>101—102</em>　潮纸</h1><span>同一张纸上，分开看水、能移动的颜色与留下的墨迹</span></header>
+<main><article>
+<nav><select id="preset" aria-label="样纸"><option>干纸 · 两色</option><option>预湿 · 两色</option><option>墨刷 · 提锋</option><option>单色 · 水滴</option></select><button id="reset">重铺样纸</button><button id="clear">空白纸</button><button id="save">存图</button></nav>
+<canvas id="paper" width="900" height="600" aria-label="落笔试验画布"></canvas>
+<nav><button id="go" class="primary">开始晕染</button><button id="one">走 1 步</button><button id="next">走 15 步</button><select id="view" aria-label="观察图"><option>合成结果</option><option>水层</option><option>可移动色</option><option>已沉积色</option><option>纸纹</option></select></nav>
+<div id="numbers"></div>
+<p><small>鼠标、笔或手指可直接在纸上画。停下后用“走 1 步”检查。换样纸将重置画布，保留当前参数。水分蒸发，已经沉积的色不会重新溶开。</small></p>
+</article><aside>
+<label>手中画笔<select id="brush"><option>靛青</option><option>橘红</option><option>清水</option><option>墨笔</option></select></label>
+<small>墨笔会把靛青通道一起显示成墨色，建议先铺空白纸。</small>
+<div id="knobs"></div>
+<nav><button id="restore">恢复参数</button><span class="chip">300 × 200 格</span></nav>
+<small>扩散是格子间的近似交换。工具用于比较因果关系，步数没有秒的单位。统计误差为水、两路颜料各自误差的最大值除以总输入。</small></aside></main>
+<script>// A two-colour conservative teaching model. Unit square cells with closed walls.
+// One tick is one explicit step. Field units are arbitrary and do not specify real materials.
+function Wash101(w=300,h=200,seed=13){
+const n=w*h,{sin,cos,exp,min,max,sqrt,hypot,abs}=Math
+const unit=x=>min(1,max(0,x)),buf=()=>new Float64Array(n)
+let water=buf(),a=buf(),b=buf(),dryA=buf(),dryB=buf(),paper=buf(),dw=buf(),da=buf(),db=buf()
+let tick=0,putA=0,putB=0,putW=0,lost=0
+const options={flow:.149,evap:.004,edge:.084,bind:.019,grain:.67,tilt:0,mix:.055}
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0
+  paper[i+w*j]=unit(.09+.63*seed/4294967296+.105*sin(.571*i+.783*j)+.093*cos(.362*i-.257*j)+.134*sin(.221*j+cos(i*.32)))
+}
+function clear(){
+ for(let f of [water,a,b,dryA,dryB])f.fill(0)
+ tick=putA=putB=putW=lost=0
+}
+function dab(x,y,r,wet,mass,colour=0,dry=0,angle=0,ratio=1){
+ r=max(1,r);ratio=max(.08,min(1,ratio))
+ for(let j=max(0,Math.floor(y-r));j<=min(h-1,Math.ceil(y+r));j++)
+ for(let i=max(0,Math.floor(x-r));i<=min(w-1,Math.ceil(x+r));i++){
+    let u=(i-x)*cos(angle)+(j-y)*sin(angle),v=(j-y)*cos(angle)-(i-x)*sin(angle)
+    let d=hypot(u,v/ratio)/r;if(d>=1)continue
+    let k=i+j*w
+    let cover=unit((1-d)*4.7),comb=.51+.46*sin(v*3.04+.7*sin(u*.43+v))
+    let imprint=unit(cover*3.2-1.18*dry-1.9*dry*paper[k]-1.18*dry*comb)
+    let pigment=mass*cover*imprint
+    water[k]+=wet*cover;putW+=wet*cover
+    if(colour===0){a[k]+=pigment;putA+=pigment}
+    if(colour===1){b[k]+=pigment;putB+=pigment}
+ }
+}
+// Only a single signed flux per undirected pair. Positive means i to j.
+function edge(i,j,vertical){
+ let k=options.flow*(1-options.grain*.53*abs(paper[i]-paper[j]))
+ let f=k*(water[i]-water[j]+(vertical?options.tilt:0)*min(water[i],water[j]))
+ f=min(.19*water[i],max(-.19*water[j],f))
+ let src=f>=0?i:j
+ if(water[i]+water[j]<1e-11)return
+ let ratio=f/max(1.e-14,water[src])
+ let exchange=min(.056,options.mix)*min(water[i],water[j])
+ let ua=exchange/max(1.e-14,water[i]),ub=exchange/max(1.e-14,water[j])
+ let qa=ratio*a[src]+ua*a[i]-ub*a[j],qb=ratio*b[src]+ua*b[i]-ub*b[j]
+ dw[i]-=f;dw[j]+=f;da[i]-=qa;da[j]+=qa;db[i]-=qb;db[j]+=qb
+}
+function step(nSteps=1){
+ for(let it=0;it<nSteps;it++){
+   dw.fill(0);da.fill(0);db.fill(0)
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      let v=i+w*j
+      if(i+1<w)edge(v,v+1,false)
+      if(j+1<h)edge(v,v+w,true)
+   }
+   for(let i=0;i<n;i++){
+     let wet=water[i]+dw[i],ev=min(wet,options.evap*(.8+.38*paper[i]))
+     water[i]=wet-ev;lost+=ev
+     let bite=options.bind*(1+options.grain*(paper[i]*2.8-1))
+     let rim=options.edge*(1-unit(water[i]*5))
+     let rate=water[i]<1e-7?1:unit(bite+rim)
+     let x=a[i]+da[i],y=b[i]+db[i]
+     dryA[i]+=rate*x;dryB[i]+=rate*y
+     a[i]=x*(1-rate);b[i]=y*(1-rate)
+   }
+   tick++
+ }
+}
+function stats(){
+ let wa=0,m=0,p=0,s=0,floor=1e20,maxW=0
+ for(let i=0;i<n;i++){
+  wa+=water[i];maxW=max(water[i],maxW)
+  m+=a[i]+b[i];p+=dryA[i]+dryB[i];s+=a[i]+dryA[i]
+  floor=min(floor,a[i],b[i],dryA[i],dryB[i],water[i])
+ }
+ return {tick,added:putA+putB,wet:wa,mobile:m,fixed:p,peak:maxW,floor,
+  error:max(abs(putA-s),abs(putB-(m+p-s)),abs(wa+lost-putW))/max(1,putA+putB+putW)}
+}
+let pigments=[[1.78,.613,.369],[.184,1.153,1.777]]
+function pixel(i,mode=0,ink=false){
+ let g=paper[i],u=a[i]+dryA[i],v=b[i]+dryB[i]
+ if(mode===1){let q=1-exp(-1.91*water[i]);return [31+67*q,41+163*q,61+180*q,255]}
+ if(mode===2||mode===3){
+   let p=mode===2?a[i]:dryA[i],r=mode===2?b[i]:dryB[i]
+   return [249*exp(-1.5*p-.1*r),245*exp(-.63*p-.89*r),231*exp(-.13*p-1.72*r),255]
+ }
+ if(mode===4)return [255*g,255*g,255*g,255]
+ let p=ink?[1.66,1.62,1.4]:pigments[0],r=pigments[1]
+ let t=.991-.046*g
+ return [250,245,225].map((x,c)=>x*t*exp(-.79*(p[c]*u+r[c]*v))).concat(255)
+}
+function setup(id){
+ clear();let dim=min(w,h)
+ if(id<2){
+   if(id===1)dab(.5*w,.5*h,.425*dim,.42,0,2)
+   dab(.396*w,.5*h,.178*dim,.84,1.45,0)
+   dab(.604*w,.5*h,.178*dim,.84,1.12,1)
+ }else if(id===2){
+   for(let k=0;k<30;k++){let t=k/29;dab(w*(.14+.69*t),h*(.66-.257*t-.129*sin(t*6.28)),dim*(.04+.156*sin(t*3.14)),.034,.7,0,t*.95, -.18+.22*sin(5*t),.33)}
+ }else{
+   dab(.51*w,.5*h,dim*.24,.77,1.31,0)
+ }
+}
+return {w,h,options,water,a,b,dryA,dryB,paper,dab,clear,step,stats,pixel,setup}
+}
+if(typeof module!=="undefined")module.exports=Wash101
+const $=x=>document.getElementById(x),field=Wash101(),cv=$('paper'),ctx=cv.getContext('2d'),paint=document.createElement('canvas')
+paint.width=300;paint.height=200;let brush=paint.getContext('2d'),frame=brush.createImageData(300,200)
+let controls=[['r','笔头半径',2,48,1,16],['wet','水量',0,1,.01,.23],['mass','颜色用量',0,1.6,.01,.33],['dry','飞白',0,1,.01,.16],['flow','水流速度',0,.6,.001,.149],['mix','湿区混色',0,.056,.001,.055],['evap','每步蒸发',0,.015,.0005,.004],['edge','薄水层沉积',0,.35,.001,.084],['grain','颗粒差异',0,1,.01,.67],['tilt','向下倾斜',-1,1,.01,0]]
+$('knobs').innerHTML=controls.map(([id,name,a,b,s,m])=>'<label>'+name+'<output id="'+id+'v"></output><input type="range" min="'+a+'" max="'+b+'" step="'+s+'" id="'+id+'" value="'+m+'"></label>').join('')
+function update(){for(let [id] of controls){let v=+$(id).value;$(id+'v').textContent=v;if(id in field.options)field.options[id]=v}}
+let run=false,ink=false
+function render(){
+ let mode=$('view').selectedIndex
+ for(let i=0;i<60000;i++)frame.data.set(field.pixel(i,mode,ink),4*i)
+ brush.putImageData(frame,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(paint,0,0,900,600)
+ let s=field.stats(),f=x=>x.toFixed(2)
+ $('numbers').innerHTML='第 '+s.tick+' 步　水 '+f(s.wet)+'　加入颜色 '+f(s.added)+'<br>移动 '+f(s.mobile)+'　沉积 '+f(s.fixed)+'　相对误差 '+s.error.toExponential(1)
+}
+function toggle(q){run=q;$('go').textContent=run?'暂停':'开始晕染'}
+function advance(n){toggle(false);field.step(n);render()}
+function loadSheet(){toggle(false);let s=$('preset').selectedIndex;field.setup(s);ink=s>=2;$('brush').selectedIndex=ink?3:0;render()}
+function animate(){if(run){field.step(1);render();if(field.stats().wet<1e-5)toggle(false)}requestAnimationFrame(animate)}
+for(let [id] of controls)$(id).oninput=update
+$('go').onclick=()=>toggle(!run);$('one').onclick=()=>advance(1);$('next').onclick=()=>advance(15)
+$('clear').onclick=()=>{toggle(false);field.clear();render()};$('preset').onchange=$('reset').onclick=loadSheet
+$('brush').onchange=()=>{let b=$('brush').selectedIndex;if(b===3||b===0)ink=b===3;render()}
+$('view').onchange=render;$('restore').onclick=()=>{for(let [id,n,a,b,s,m] of controls)$(id).value=m;update()}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=cv.toDataURL();a.download='潮纸-'+field.stats().tick+'.png';a.click()}
+let prev=null
+function stroke(e){
+ const box=cv.getBoundingClientRect(),x=(e.clientX-box.left)*300/box.width,y=(e.clientY-box.top)*200/box.height
+ let b=$('brush').selectedIndex,pen=b===3,weight=e.pointerType==='pen'?Math.max(.12,e.pressure):.73
+ let r=+$('r').value*weight,dry=+$('dry').value
+ let dx=prev?x-prev[0]:0,dy=prev?y-prev[1]:0,len=Math.hypot(dx,dy)
+ let angle=len>.01?Math.atan2(dy,dx):prev?prev[2]:0
+ if(prev&&len<.2)return
+ let steps=Math.max(1,Math.ceil(len/Math.max(1,r*.38)))
+ for(let j=1;j<=steps;j++){
+   let u=j/steps
+   field.dab(x+(u-1)*dx,y+(u-1)*dy,r,+$('wet').value,+$('mass').value,pen?0:b,dry,angle,pen?.34:1)
+ }
+ prev=[x,y,angle];render()
+}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);prev=null;stroke(e)}
+cv.onpointermove=e=>{if(prev)stroke(e)}
+cv.onpointerup=cv.onlostpointercapture=()=>{prev=null}
+update();loadSheet();animate()
+</script></html>

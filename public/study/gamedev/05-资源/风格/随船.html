@@ -1,0 +1,250 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>随船 · 纹理与历史检查台</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:pixelated}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">105</em><span class="title">随船</span><span class="note">纹理与历史</span></h1>
+<main><article>
+<canvas id="art" aria-label="镜头中经过栏杆的小船" width="640" height="360"></canvas>
+<nav><button id="run" class="primary">播放</button><button id="step">下一帧</button><button id="reset">还原</button><button id="save">保存 PNG</button></nav>
+<label>记录中的帧号<output id="frameV"></output><input id="frame" type="range" min="0" max="114" step="1" value="37"></label>
+<div id="stats"></div>
+<footer><small>按帧定位会从最多七帧前重建历史。连续播放沿用全部上一帧结果，时间按步推进。暂停再定位可复查同一段。输出 320 × 180，放大两倍。</small></footer>
+</article>
+<aside><nav><button id="slip">滑动</button><button id="alias">闪烁</button><button id="leak">拖影</button><button id="good">修正</button></nav>
+<label>观察<select id="view"><option>合成画面</option><option>本帧原色</option><option>运动向量</option><option>历史不适用区</option><option>船帆墨量</option><option>合成改变量</option><option>墨量误差</option></select></label>
+<label>纹路锚点<select id="anchor"><option>屏幕</option><option>水面所在世界</option><option selected>船体局部</option></select></label>
+<label>历史<select id="mode"><option>不用</option><option>原地混合</option><option>只按运动</option><option selected>按运动并查邻居</option></select></label>
+<label>积分像素内墨量<input type="checkbox" id="filter" checked></label>
+<div id="knobs"></div>
+<small>历史图里橙色不可用。运动图以中灰为零，红通道看水平，绿通道看竖直。墨量误差与船体局部的解析覆盖比较。合成改变量还包含正常平滑。</small></aside></main>
+<script>// 105 • Directly evaluable layers, exact translation + uniform scale correspondence.
+// Canvas origin at the top left, pixel centres at (x+.5,y+.5). No half-texel guessing.
+function Motion105(W=320,H=180){
+const {cos,sin,abs,min,max,exp,floor,hypot,sqrt,PI}=Math,tau=2*PI,num=W*H
+const clamp=(x,a,b)=>min(max(x,a),b),sat=x=>clamp(x,0,1)
+const colors=[[0,0,0],[.536,.725,.76],[.945,.844,.599],[.145,.372,.401],[.056,.293,.345],[.771,.156,.076],[.035,.082,.115],[.019,.046,.067],[.912,.733,.385],[.881,.559,.143]]
+function frame(n,mag=1){
+ const t=n/60,x=18.52*sin(t*1.63)+.93*n
+ let z=mag*(1.+.19*cos(1.83*t))
+ return {n,z,x,sky:x*.117,land:x*.34,water:x,post:x*1.41,
+         boat:67.+2.36*n-.67*x,high:111+2.47*sin(.083*n)}
+}
+function projection(data,t){
+ let {z,boat,high}=data
+ if(t===5||t===6||t===8||t===9)return [boat,high,z]
+ if(t===7)return [226-data.post,0,1]
+ return [-(t===4?data.water:(t===3?data.land:data.sky)),0,1]
+}
+function coord(s,x,y){
+ let u=x+s.sky
+ let r=x-s.boat,v=(y-s.high)/s.z,h=r/s.z
+ let post=x+s.post-226
+ if((abs(post)<7&&y>36)||(abs(post)<10&&y>29&&y<46)
+       || (y>126&&y<134)||(abs(post+115)<5&&y>67)||(abs(post-114)<5&&y>48)){
+    return 7
+ }
+ if(v>0&&v<17&&abs(h)<53-v*.86)return 6
+ 
+ if(abs(h)<1.62&&v> -79&&v<2)return 6
+ if(v< -6&&v> -76&&h>2&&h<2+(v+76)*.64)return 5
+ if(v< -8&&v> -67&&h< -2&&h> -2-(v+67)*.59)return 8
+ if(y>99)return 4
+ let m=x+s.land
+ if(y>83+12*sin(m*.052)+3*sin(.12*m)+2*cos(.27*m))return 3
+ if((u-239)**2+(y-46)**2<21*21)return 2
+ return 1
+}
+function hatching(u,k,foot){
+ if(foot<.00001)return u-floor(u)<k?1:0
+ const a=u-.5*foot,b=u+.5*foot,A=floor(a),B=floor(b)
+ return (B*k+min(k,b-B)-A*k-min(k,a-A))/foot
+}
+function build(n,options={}){
+ let {period=3.7,anchor=2,filter=true,mag=1}=options
+ const s=frame(n,mag),locals=Array.from({length:10},(_,i)=>projection(s,i))
+ const id=new Uint8Array(num),mask=new Float32Array(num),raw=new Float32Array(num*3)
+ const base=new Float32Array(num)
+ const z=new Float32Array(num)
+ for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){
+    let X=x+.5,Y=y+.5,t=id[k]=coord(s,X,Y),a=locals[t]
+    let u=(X-a[0])/a[2],v=(Y-a[1])/a[2],color=colors[t]
+    let factor=1,m=0
+    if(t===5||t===8){
+       let pos=anchor===0?X:(anchor===1?X+s.water:u)
+       let step=1/(period*(anchor===2?s.z:1))
+       m=hatching(pos/period+.17,.43,filter?step:0)
+       factor=1.-.626*m
+    }
+    if(t===1){factor=.71+.32*Y/100+.09*sin(Y*.31+u*.013)}
+    if(t===4){factor=.86+.18*sin(.09*u+floor(Y*.47)*1.37)
+       let light=sat(1-abs(u-235)/37)
+       if(sin(u*.147+floor(Y*.57)*4.16)>.67-light*.54)color=[.326+.56*light,.499+.26*light,.487+.063*light]
+    }
+    if(t===3)factor=.88+.14*cos(u*.08)
+    if(t===7)factor=.77+.19*cos(u*2.18)
+    if(t===6&&v>3&&v<6)color=colors[9]
+    mask[k]=m
+    z[k]=[99,95,95,55,22,12,12,3,12,12][t]
+    for(let c=0;c<3;c++)raw[k*3+c]=color[c]*factor
+    let test=hatching(u/period+.17,.43,1/(period*s.z))
+    base[k]=test
+ }
+ return {n,s,locals,id,z,mask,raw,base}
+}
+function process(scene,last,options={}){
+ let {history=.84,mode=3,mag=1}=options
+ let out=new Float32Array(num*3),flag=new Uint8Array(num),mx=new Float32Array(num),my=new Float32Array(num)
+ let count=0,errors=0,leaks=0,invalid=0,used=0,alias=0,aliasN=0,wrong=0
+ let {s,id,raw,z}=scene
+ for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){
+   let t=id[k],a=scene.locals[t],b=last?last.locals[t]:a
+   let oldX=((x+.5)-a[0])*b[2]/a[2]+b[0]-.5
+   let oldY=((y+.5)-a[1])*b[2]/a[2]+b[1]-.5
+   let X=mode===1?x:oldX,Y=mode===1?y:oldY
+   mx[k]=x-oldX;my[k]=y-oldY
+   let p=floor(X),q=floor(Y),near=p+q*W,u=X-p,v=Y-q
+   let within=last&&p>=0&&p+1<W&&q>=0&&q+1<H,valid=!!within
+   if(within){
+     for(let r of [near,near+1,near+W,near+W+1]){
+        if(last.id[r]!==t||abs(last.z[r]-z[k])>.25)valid=false
+     }
+   }
+   if(t===5||t===8){
+     alias+=abs(scene.base[k]-scene.mask[k]);aliasN++
+   }
+   let accept=mode>0&&within&&(mode!==3||valid),h=accept?history:0
+   if(!valid)invalid++
+   if(accept&&!valid)wrong++
+   if(accept)used++
+   flag[k]=valid?1:0
+   let e=0
+   for(let j=0;j<3;j++){
+      let col=raw[k*3+j]
+      if(accept){
+         let g=last.out
+         let o=near*3+j
+         let sample=(g[o]*(1-u)+g[o+3]*u)*(1-v)+(g[o+3*W]*(1-u)+g[o+3*W+3]*u)*v
+         col=col*(1-h)+h*sample
+      }
+      e+=abs(col-raw[k*3+j])/3
+      out[k*3+j]=col
+   }
+   if(!valid){leaks+=e;count++}
+   errors+=e
+ }
+ return Object.assign(scene,{out,flag,mx,my,stats:{invalid,used,wrong,edgeError:leaks/max(1,count),mean:errors/num,
+    sailArea:aliasN,hatchError:alias/max(1,aliasN)}})
+}
+function render(n,options={},steps=7){
+ let last=null
+ for(let j=max(0,n-steps);j<=n;j++)last=process(build(j,options),last,options)
+ return last
+}
+function picture(s,view=0){
+ let result=new Uint8ClampedArray(num*4)
+ for(let k=0;k<num;k++){
+    let t=s.id[k]
+    for(let j=0;j<3;j++){
+       let i=k*3+j,c=s.out[i]
+       if(view===1)c=s.raw[i]
+       if(view===2)c=Math.pow(sat([.5+s.mx[k]/11,.5+s.my[k]/11,.28][j]),2.2)
+       if(view===3)c=s.flag[k]?.048:[.98,.286,.054][j]
+       if(view===4)c=s.mask[k]
+       if(view===5)c=abs(s.out[i]-s.raw[i])*4
+       if(view===6)c=(t===5||t===8)?abs(s.mask[k]-s.base[k]):.009
+       result[k*4+j]=round255(c)
+    }
+    result[k*4+3]=255
+ }
+ return result
+}
+function round255(v){return 255*(v<=.0031308?12.92*sat(v):1.055*sat(v)**(1/2.4)-.055)}
+return {W,H,frame,build,process,render,picture,hatching}
+}
+if(typeof module!=='undefined')module.exports=Motion105
+const $=id=>document.getElementById(id),lab=Motion105(),c=$('art'),ctx=c.getContext('2d'),image=document.createElement('canvas')
+image.width=320;image.height=180;let g=image.getContext('2d'),last=null,running=false,ref=0
+const knobs=[['period','线周期',.8,10,.05,3.7],['mag','船体倍率',.5,1.6,.01,1],['history','历史权重',0,.99,.01,.84]]
+$('knobs').innerHTML=knobs.map(([k,n,min,max,step,value])=>'<label>'+n+'<output id="'+k+'V"></output><input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join('')
+function opts(){
+ let v={filter:$('filter').checked,mode:$('mode').selectedIndex,anchor:$('anchor').selectedIndex}
+ for(let [k] of knobs){v[k]=+$(k).value;$(k+'V').textContent=v[k].toFixed(2)}
+ return v
+}
+function paint(){
+ let out=lab.picture(last,$('view').selectedIndex)
+ g.putImageData(new ImageData(out,320),0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(image,0,0,640,360)
+ $('frame').value=last.n;$('frameV').textContent=last.n
+ let s=last.stats
+ $('stats').innerHTML='不可用 '+s.invalid+'　采用历史 '+s.used+'　误用历史 '+s.wrong+'<br>帆面墨量误差 '+s.hatchError.toFixed(5)+'　不可用区平均改变量 '+s.edgeError.toFixed(5)
+}
+function play(value){running=value;$('run').textContent=value?'暂停':'播放'}
+function seek(){play(false);last=lab.render(+$('frame').value,opts());paint()}
+function step(){let n=last.n>=114?0:last.n+1,o=opts();last=lab.process(lab.build(n,o),n===0?null:last,o);paint()}
+function loop(t){if(running&&t-ref>40){step();ref=t}requestAnimationFrame(loop)}
+function preset(k){
+ $('view').selectedIndex=0;$('anchor').selectedIndex=k===0?0:2;$('mode').selectedIndex=k===2?2:k===3?3:0
+ $('filter').checked=k!==1;$('frame').value=37
+ for(let [n,label,a,b,s,v] of knobs)$(n).value=v
+ if(k===1)$('period').value=1.25
+ seek()
+}
+for(let e of document.querySelectorAll('select,input'))e.oninput=seek
+$('view').oninput=paint
+$('run').onclick=()=>play(!running);$('step').onclick=()=>{play(false);step()}
+$('reset').onclick=()=>preset(3)
+;['slip','alias','leak','good'].forEach((k,j)=>$(k).onclick=()=>preset(j))
+$('save').onclick=()=>{play(false);let a=document.createElement('a');a.href=c.toDataURL();a.download='随船-'+last.n+'.png';a.click()}
+seek();requestAnimationFrame(loop)
+</script></html>

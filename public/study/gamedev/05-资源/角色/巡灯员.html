@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>观察室 07 · 巡灯员</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#172f35;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1240px;margin:auto;padding:clamp(14px,3vw,38px)}header{margin-bottom:18px;display:flex;align-items:end;gap:22px;justify-content:space-between}h1{font:700 27px/1.3 "Songti SC",serif;letter-spacing:.05em;margin:.2em 0}.cap{letter-spacing:.13em;font-size:12px;color:#157369;font-weight:700}section{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:24px}canvas{background:#ded8c5;display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:grab;max-height:calc(100vh - 132px);height:auto;object-fit:contain}canvas:active{cursor:grabbing}article{background:#fffdf7;border-radius:6px;padding:20px}h2{font-size:16px;margin:10px 0}button,select{font:inherit;border:1px solid #c8cabe;border-radius:5px;padding:7px 10px;cursor:pointer;color:#17343c;background:white}select{width:100%}button:hover,button.active{background:#176e64;color:white}label{display:block;margin-top:10px}output{float:right;color:#167469;font-variant-numeric:tabular-nums}input{accent-color:#19736a;width:100%;margin:6px 0}label span{font-weight:600}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1 0 auto;font-size:14px}p{font-size:14px;margin:10px 0}aside{padding:10px 0;font-size:13px;color:#475e63}#prompt{border-left:3px solid #c65839;padding:4px 0 4px 12px}#err{color:#982818;white-space:pre-wrap}figure{margin:0;min-width:0}figcaption{height:40px;background:#17383f;color:#fff;padding:8px 14px;font-size:13px}a{color:#176f67}
+@media(max-width:780px){section{grid-template-columns:1fr;gap:12px}header{align-items:center}canvas{max-height:none}article{padding:14px}h1{font-size:23px}#save{min-width:69px}#sliders{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+</style>
+<main>
+<header><div><div class="cap">游戏研发知识全书　/　角色渲染</div><h1>巡灯员　形体与光</h1></div><div class="row"><button id="reset">还原</button><button id="save">存图</button></div></header>
+<section>
+<figure><canvas width="1000" height="1000" id="view" tabindex="0" aria-label="三维巡灯员，拖动查看不同朝向，方向键也可旋转"></canvas><div id="err" role="alert"></div><figcaption id="legend">准备网格</figcaption><aside>拖动转视角，滚轮改变景别。也可以将焦点移到画面，用方向键微调。此页用 WebGL 2 独立着色，观察的网格与随书 Shader 相同。颜色和光照为本页的简化实现。</aside></figure>
+<article>
+<div class="row" id="angles"><button data-x="0">正面</button><button data-x="-35">斜侧</button><button data-x="-90">侧面</button><button data-x="-160">背面</button></div>
+<label><span>观察方式</span><select id="mode"><option>设色</option><option>剪影</option><option>三档明度</option><option>素模</option><option>局部法线</option><option>材质编号</option><option>明暗分界</option><option>印刷网点</option></select></label>
+<label><span>显示部位</span><select id="parts"><option>完整半身</option><option>脸部结构</option><option>隐藏头发</option><option>只看发块</option><option>只看服装</option></select></label>
+<div id="sliders"></div>
+<div class="row"><button id="bust">半身</button><button id="face">脸部</button><button id="ear">眼部</button></div>
+<h2>观察挑战</h2><p id="prompt"></p>
+</article>
+</section>
+<p>若本机无法开启 WebGL 2，请看<a href="../Shader/图/073-0.png">正面</a>、<a href="../Shader/图/073-1.png">斜侧</a>、<a href="../Shader/图/073-2.png">侧面</a>及<a href="../Shader/图/073-8.png">素模</a>。随书网格为独立部件拼接的教学半身像，没有骨架或动画。</p>
+</main>
+<script src="KeeperData.js"></script>
+<script>
+"use strict";
+const $=k=>document.getElementById(k),canvas=$("view");
+const err=$("err"),gl=canvas.getContext("webgl2",{antialias:true,preserveDrawingBuffer:true,alpha:false});
+const vs=`#version 300 es
+precision highp float;
+layout(location=0)in vec3 pos;
+layout(location=1)in vec2 uv;
+layout(location=2)in vec3 normal;
+layout(location=3)in vec4 color;
+out vec3 n,p,nv;
+out vec2 tc;
+out vec4 info;
+uniform vec4 view;
+mat2 rot(float a){float c=cos(radians(a)),s=sin(radians(a));return mat2(c,s,-s,c);}
+vec3 orient(vec3 v){v.xz=rot(-view.x)*v.xz;v.yz=rot(-view.y)*v.yz;return v;}
+void main(){
+ vec3 q=orient(pos);
+ n=normal;p=pos;tc=uv;info=color;nv=orient(n);
+ gl_Position=vec4((q.xy-vec2(0,view.w))*view.z,-q.z*.43,1.);
+}`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 n,p,nv;
+in vec2 tc;
+in vec4 info;
+uniform vec4 light;
+uniform int mode,parts;
+out vec4 outC;
+float G(vec2 q,vec2 r){vec2 a=q/r;return exp(-dot(a,a));}
+float band(float x,float v,float w){return 1.-smoothstep(w*.65,w,abs(x-v));}
+vec3 albedo(int k){
+ if(k==1){
+   vec2 q=vec2(abs(p.x),p.y);
+   float f=G(q-vec2(.3,.144),vec2(.14,.074))+.85*G(q-vec2(.24,.344),vec2(.17,.119))+.52*G(q-vec2(0,.098),vec2(.11,.08));
+   return mix(vec3(.982,.626,.438),vec3(.85,.21,.173),.52*f);
+ }
+ if(k==2)return vec3(.83,.412,.247);
+ if(k==3)return vec3(.42,.118,.092);
+ if(k==4){
+   vec2 q=p.xy-vec2(sign(p.x)*.233,.339);
+   float r=length(q),a=atan(q.y,q.x);
+   vec3 iris=mix(vec3(.021,.013,.033),vec3(.027,.44,.46),smoothstep(-.01,.077,-q.y));
+   iris+=vec3(.017,.17,.172)*(.72+.28*sin(47.*a+r*122.))*band(r,.064,.023);
+   iris=mix(iris,vec3(.009,.005,.015),max(smoothstep(.066,.079,r),1.-smoothstep(.032,.039,r)));
+   iris=mix(iris,vec3(.91,.85,.74)*mix(.59,1.,smoothstep(.04,.55,1.-tc.y)),smoothstep(.081,.085,r));
+   return iris+vec3(1.45)*(1.-smoothstep(.012,.017,length(q-vec2(-.031,.034))))+vec3(.5)*(1.-smoothstep(.005,.008,length(q-vec2(.036,.029))));
+ }
+ if(k==5)return vec3(.032,.009,.023);
+ if(k==6)return vec3(.96,.48,.109);
+ if(k==7)return vec3(.015,.365,.386);
+ if(k==8)return vec3(.113,.013,.027);
+ if(k==9)return vec3(.686,.116,.1);
+ if(k==10)return vec3(1,.691,.453);
+ if(k<13)return mix(vec3(.025,.018,.051),vec3(.067,.059,.131),info.y);
+ if(k==13)return vec3(.022,.074,.104);
+ if(k==14)return vec3(.784,.601,.349);
+ return vec3(.706,.068,.04);
+}
+void main(){
+ int k=int(round(info.x*64.));
+ if(parts==1&&(k>=11||k==6||k==7))discard;
+ if(parts==2&&(k==11||k==12))discard;
+ if(parts==3&&(k<11||k>12))discard;
+ if(parts==4&&k<13)discard;
+ float a=radians(light.x),e=radians(light.y);
+ vec3 L=vec3(sin(a)*cos(e),sin(e),cos(a)*cos(e));
+ vec3 N=normalize(n),Vn=normalize(nv),base=albedo(k);
+ float d=dot(N,L),rim=pow(1.-clamp(Vn.z,0.,1.),3.);
+ float w=smoothstep(light.z-light.w,light.z+light.w,d);
+ vec3 col=base*mix(vec3(.45,.249,.37),vec3(1.08,.973,.87),w)*(.76+.43*max(0.,d));
+ if(k==1)col*=1.-.27*smoothstep(.47,.73,p.y)-.22*smoothstep(.376,.644,abs(p.x));
+ if(k==4)col=base;
+ if(k==11||k==12)col+=vec3(.033,.049,.081)*band(p.y+.04*sin(8.*p.x),.813+.05*info.y,.1)*(.8+.2*cos(102.*tc.x))*max(0.,d);
+ if(k==6||k==7)col+=vec3(1.9)*pow(max(0.,dot(Vn,normalize(vec3(-.5,.6,1.)))),43.)+base*(.23+rim);
+ col+=vec3(.98,.52,.186)*rim*max(0.,dot(N,vec3(.6,.78,0)))*.74;
+ float y=dot(col,vec3(.2126,.7152,.0722));
+ if(mode==1)col=vec3(.015);
+ if(mode==2)col=vec3(y<.085?.035:(y<.45?.29:.72));
+ if(mode==3)col=vec3(.095+.67*max(0.,d));
+ if(mode==4)col=N*.5+.5;
+ if(mode==5)col=fract(float(k)*vec3(.414,.621,.36));
+ if(mode==6)col=vec3(.08+.78*w);
+ if(mode==7){
+   vec2 xy=mat2(.866,.5,-.5,.866)*gl_FragCoord.xy/9.;
+   float mask=smoothstep(.52-y*.36-.07,.52-y*.36+.07,length(fract(xy)-.5));
+   col=mix(col*vec3(.55,.53,.61),col+.07,mask);
+ }
+ col=col*(1.15+.73*col)/(1.+.89*col+.65*col*col);
+ outC=vec4(pow(max(col,vec3(0)),vec3(1./2.2)),1.);
+}`;
+const defs=[['yaw','水平转角',-180,180,1,-32,'°'],['pitch','仰俯',-35,35,1,0,'°'],['zoom','取景倍率',.4,3,.01,.71,''],['offset','取景高度',-1,1,.01,0,''],['sun','灯的方位',-180,180,1,-42,'°'],['rise','灯的高度',-45,85,1,35,'°'],['edge','分界位置',-.8,.8,.01,-.03,''],['width','过渡半宽',.001,.5,.001,.13,'']];
+const hints=['先在 96 像素宽的预览里找出三个辨认线索，再放大确认它们分别来自形体、明度还是装饰。','只看发髻、领口和肩线。换成侧面，还能看出她朝哪里吗？','观察眉眼是否和脸侧阴影粘成一片，找到最容易丢失的一处。','选择脸部结构，轻轻转动灯光。找出鼻梁到颧面之间，明暗交界最先转弯的位置。','灯不动只转视角，再锁视角转灯。此处显示模型局部法线，同一个顶点应该什么时候变色？','每个颜色来自一个编号。头发、衣服和扣子边缘是否应该使用同一套明暗规则？','固定过渡半宽，只改分界位置，看看鼻影、耳坠和红巾何时连成一块。','先改变取景倍率，再转动头部。网点钉在屏幕上时，角色的哪部分最容易出现游动感？'];
+for(let [id,label,min,max,step,val] of defs){
+ let box=document.createElement("label");
+ box.innerHTML=label+'<output id="v'+id+'"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
+ $("sliders").append(box);
+}
+function init(){
+ if(!gl)throw Error("浏览器未提供 WebGL 2。可先使用下方静态对照。");
+ if(!window.keeperMesh)throw Error("请将 KeeperData.js 与本页放在一起。");
+ let bytes=Uint8Array.from(atob(window.keeperMesh),c=>c.charCodeAt(0)),header=new Uint32Array(bytes.buffer,0,2);
+ window.keeperMesh="";
+ let [nv,ni]=header,off=8+nv*48;
+ if(bytes.length!==off+4*ni)throw Error("网格数据不完整。");
+ let program=gl.createProgram();
+ for(let [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+    gl.attachShader(program,s);
+ }
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,bytes.subarray(8,off),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,bytes.subarray(off),gl.STATIC_DRAW);
+ [[3,0],[2,12],[3,20],[4,32]].forEach(([size,offset],k)=>{gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,size,gl.FLOAT,false,48,offset)});
+ gl.enable(gl.DEPTH_TEST);
+ const loc=key=>gl.getUniformLocation(program,key),value=k=>+$(k).value;
+ function draw(){
+   let settings=defs.map(([id,,,,,,unit])=>{$("v"+id).value=$(id).value+unit;return value(id)});
+   let mode=$("mode").selectedIndex,part=$("parts").selectedIndex;
+   gl.uniform4fv(loc("view"),settings.slice(0,4));
+   gl.uniform4fv(loc("light"),settings.slice(4));
+   gl.uniform1i(loc("mode"),mode);gl.uniform1i(loc("parts"),part);
+   gl.viewport(0,0,canvas.width,canvas.height);
+   gl.clearColor(.879,.852,.782,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.drawElements(gl.TRIANGLES,ni,gl.UNSIGNED_INT,0);
+   $("legend").textContent=nv.toLocaleString()+' 顶点　'+(ni/3).toLocaleString()+' 三角形　·　'+$("mode").selectedOptions[0].text;
+   $("prompt").textContent=hints[mode];
+ }
+ function update(values){for(let k in values)$(k).value=values[k];draw()}
+ for(let node of document.querySelectorAll('input,select'))node.addEventListener('input',draw);
+ for(let node of document.querySelectorAll('[data-x]'))node.onclick=()=>update({yaw:node.dataset.x,pitch:0});
+ $("reset").onclick=()=>{$('mode').selectedIndex=$('parts').selectedIndex=0;update(Object.fromEntries(defs.map(q=>[q[0],q[5]])))};
+ $("save").onclick=()=>{draw();let a=document.createElement("a");a.href=canvas.toDataURL();a.download="巡灯员-"+$("mode").selectedIndex+".png";a.click()};
+ $('face').onclick=()=>update({zoom:1.12,offset:.345});
+ $('ear').onclick=()=>update({zoom:2.06,offset:.34});
+ $('bust').onclick=()=>update({zoom:.71,offset:0});
+ let p;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);p=[e.clientX,e.clientY,value('yaw'),value('pitch')]};
+ canvas.onpointermove=e=>{if(p)update({yaw:p[2]+(e.clientX-p[0])*.55,pitch:p[3]-(e.clientY-p[1])*.33})};
+ canvas.onlostpointercapture=()=>p=null;
+ canvas.onwheel=e=>{e.preventDefault();update({zoom:value('zoom')-Math.sign(e.deltaY)*.08})};
+ canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();update({yaw:value('yaw')+3*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),pitch:value('pitch')+3*((e.key==='ArrowUp')-(e.key==='ArrowDown'))})};
+ draw();
+}
+try{init()}catch(e){err.textContent=e.message;$('legend').textContent='请检查浏览器和数据文件'}
+</script></html>
