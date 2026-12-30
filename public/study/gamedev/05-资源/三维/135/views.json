@@ -1,0 +1,650 @@
+[
+  {
+    "ppm": 12,
+    "az": 0,
+    "lod": 0,
+    "union": 1008,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 0,
+    "lod": 1,
+    "union": 1008,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 3.0079365079365212
+  },
+  {
+    "ppm": 12,
+    "az": 0,
+    "lod": 2,
+    "union": 1008,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 20.024140211640216
+  },
+  {
+    "ppm": 12,
+    "az": 32,
+    "lod": 0,
+    "union": 1234,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 32,
+    "lod": 1,
+    "union": 1236,
+    "coverage": 3,
+    "lostOrAdded": 0.0024271844660194173,
+    "insideMAE": 2.5204109218707806
+  },
+  {
+    "ppm": 12,
+    "az": 32,
+    "lod": 2,
+    "union": 1237,
+    "coverage": 8,
+    "lostOrAdded": 0.0064672594987873885,
+    "insideMAE": 18.1247626796854
+  },
+  {
+    "ppm": 12,
+    "az": 65,
+    "lod": 0,
+    "union": 1164,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 65,
+    "lod": 1,
+    "union": 1166,
+    "coverage": 4,
+    "lostOrAdded": 0.003430531732418525,
+    "insideMAE": 3.047332185886406
+  },
+  {
+    "ppm": 12,
+    "az": 65,
+    "lod": 2,
+    "union": 1169,
+    "coverage": 15,
+    "lostOrAdded": 0.01283147989734816,
+    "insideMAE": 15.328711727325242
+  },
+  {
+    "ppm": 12,
+    "az": 90,
+    "lod": 0,
+    "union": 974,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 90,
+    "lod": 1,
+    "union": 974,
+    "coverage": 1,
+    "lostOrAdded": 0.001026694045174538,
+    "insideMAE": 4.403562863994517
+  },
+  {
+    "ppm": 12,
+    "az": 90,
+    "lod": 2,
+    "union": 996,
+    "coverage": 42,
+    "lostOrAdded": 0.04216867469879518,
+    "insideMAE": 12.068483577917522
+  },
+  {
+    "ppm": 12,
+    "az": 140,
+    "lod": 0,
+    "union": 1292,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 140,
+    "lod": 1,
+    "union": 1292,
+    "coverage": 1,
+    "lostOrAdded": 0.0007739938080495357,
+    "insideMAE": 1.8931061192873773
+  },
+  {
+    "ppm": 12,
+    "az": 140,
+    "lod": 2,
+    "union": 1296,
+    "coverage": 24,
+    "lostOrAdded": 0.018518518518518517,
+    "insideMAE": 9.29848008385745
+  },
+  {
+    "ppm": 12,
+    "az": 180,
+    "lod": 0,
+    "union": 1066,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 180,
+    "lod": 1,
+    "union": 1066,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0.24984365228267702
+  },
+  {
+    "ppm": 12,
+    "az": 180,
+    "lod": 2,
+    "union": 1066,
+    "coverage": 8,
+    "lostOrAdded": 0.0075046904315197,
+    "insideMAE": 3.8223062381852593
+  },
+  {
+    "ppm": 12,
+    "az": 226,
+    "lod": 0,
+    "union": 1289,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 226,
+    "lod": 1,
+    "union": 1291,
+    "coverage": 2,
+    "lostOrAdded": 0.001549186676994578,
+    "insideMAE": 2.6139125937419263
+  },
+  {
+    "ppm": 12,
+    "az": 226,
+    "lod": 2,
+    "union": 1294,
+    "coverage": 18,
+    "lostOrAdded": 0.013910355486862442,
+    "insideMAE": 8.39811912225709
+  },
+  {
+    "ppm": 12,
+    "az": 315,
+    "lod": 0,
+    "union": 1249,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 12,
+    "az": 315,
+    "lod": 1,
+    "union": 1250,
+    "coverage": 3,
+    "lostOrAdded": 0.0024,
+    "insideMAE": 3.0820636193531263
+  },
+  {
+    "ppm": 12,
+    "az": 315,
+    "lod": 2,
+    "union": 1251,
+    "coverage": 5,
+    "lostOrAdded": 0.003996802557953637,
+    "insideMAE": 15.230604601391127
+  },
+  {
+    "ppm": 30,
+    "az": 0,
+    "lod": 0,
+    "union": 6493,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 0,
+    "lod": 1,
+    "union": 6493,
+    "coverage": 7,
+    "lostOrAdded": 0.0010780840905590637,
+    "insideMAE": 2.7738205365402684
+  },
+  {
+    "ppm": 30,
+    "az": 0,
+    "lod": 2,
+    "union": 6493,
+    "coverage": 67,
+    "lostOrAdded": 0.010318804866779609,
+    "insideMAE": 23.40979354704862
+  },
+  {
+    "ppm": 30,
+    "az": 32,
+    "lod": 0,
+    "union": 7674,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 32,
+    "lod": 1,
+    "union": 7678,
+    "coverage": 9,
+    "lostOrAdded": 0.0011721802552748112,
+    "insideMAE": 3.0133872299734574
+  },
+  {
+    "ppm": 30,
+    "az": 32,
+    "lod": 2,
+    "union": 7694,
+    "coverage": 64,
+    "lostOrAdded": 0.008318170002599427,
+    "insideMAE": 18.4453473132372
+  },
+  {
+    "ppm": 30,
+    "az": 65,
+    "lod": 0,
+    "union": 7243,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 65,
+    "lod": 1,
+    "union": 7267,
+    "coverage": 37,
+    "lostOrAdded": 0.005091509563781478,
+    "insideMAE": 2.807929921622841
+  },
+  {
+    "ppm": 30,
+    "az": 65,
+    "lod": 2,
+    "union": 7266,
+    "coverage": 88,
+    "lostOrAdded": 0.01211120286264795,
+    "insideMAE": 15.48797250859097
+  },
+  {
+    "ppm": 30,
+    "az": 90,
+    "lod": 0,
+    "union": 6038,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 90,
+    "lod": 1,
+    "union": 6046,
+    "coverage": 8,
+    "lostOrAdded": 0.0013231888852133643,
+    "insideMAE": 2.111350336756127
+  },
+  {
+    "ppm": 30,
+    "az": 90,
+    "lod": 2,
+    "union": 6043,
+    "coverage": 88,
+    "lostOrAdded": 0.014562303491643223,
+    "insideMAE": 14.498292751189371
+  },
+  {
+    "ppm": 30,
+    "az": 140,
+    "lod": 0,
+    "union": 8036,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 140,
+    "lod": 1,
+    "union": 8043,
+    "coverage": 23,
+    "lostOrAdded": 0.0028596294914832775,
+    "insideMAE": 2.241313383208635
+  },
+  {
+    "ppm": 30,
+    "az": 140,
+    "lod": 2,
+    "union": 8059,
+    "coverage": 140,
+    "lostOrAdded": 0.017371882367539396,
+    "insideMAE": 9.30403670497112
+  },
+  {
+    "ppm": 30,
+    "az": 180,
+    "lod": 0,
+    "union": 6857,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 180,
+    "lod": 1,
+    "union": 6857,
+    "coverage": 7,
+    "lostOrAdded": 0.0010208546011375237,
+    "insideMAE": 1.166715328467147
+  },
+  {
+    "ppm": 30,
+    "az": 180,
+    "lod": 2,
+    "union": 6857,
+    "coverage": 136,
+    "lostOrAdded": 0.019833746536386174,
+    "insideMAE": 6.23925011159055
+  },
+  {
+    "ppm": 30,
+    "az": 226,
+    "lod": 0,
+    "union": 8025,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 226,
+    "lod": 1,
+    "union": 8032,
+    "coverage": 19,
+    "lostOrAdded": 0.0023655378486055778,
+    "insideMAE": 1.4134947377179126
+  },
+  {
+    "ppm": 30,
+    "az": 226,
+    "lod": 2,
+    "union": 8044,
+    "coverage": 122,
+    "lostOrAdded": 0.015166583789159622,
+    "insideMAE": 8.332618025751199
+  },
+  {
+    "ppm": 30,
+    "az": 315,
+    "lod": 0,
+    "union": 7750,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 30,
+    "az": 315,
+    "lod": 1,
+    "union": 7768,
+    "coverage": 26,
+    "lostOrAdded": 0.0033470648815653965,
+    "insideMAE": 3.1078532678893547
+  },
+  {
+    "ppm": 30,
+    "az": 315,
+    "lod": 2,
+    "union": 7771,
+    "coverage": 65,
+    "lostOrAdded": 0.008364431862051215,
+    "insideMAE": 15.33056492776167
+  },
+  {
+    "ppm": 68,
+    "az": 0,
+    "lod": 0,
+    "union": 33491,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 0,
+    "lod": 1,
+    "union": 33508,
+    "coverage": 29,
+    "lostOrAdded": 0.0008654649635907842,
+    "insideMAE": 3.435228053406392
+  },
+  {
+    "ppm": 68,
+    "az": 0,
+    "lod": 2,
+    "union": 33497,
+    "coverage": 301,
+    "lostOrAdded": 0.008985879332477536,
+    "insideMAE": 23.459884725066495
+  },
+  {
+    "ppm": 68,
+    "az": 32,
+    "lod": 0,
+    "union": 39593,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 32,
+    "lod": 1,
+    "union": 39635,
+    "coverage": 73,
+    "lostOrAdded": 0.0018418064841680332,
+    "insideMAE": 2.9439613770788515
+  },
+  {
+    "ppm": 68,
+    "az": 32,
+    "lod": 2,
+    "union": 39732,
+    "coverage": 357,
+    "lostOrAdded": 0.008985200845665961,
+    "insideMAE": 18.328643386242526
+  },
+  {
+    "ppm": 68,
+    "az": 65,
+    "lod": 0,
+    "union": 37294,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 65,
+    "lod": 1,
+    "union": 37353,
+    "coverage": 130,
+    "lostOrAdded": 0.003480309479827591,
+    "insideMAE": 2.7462858985035137
+  },
+  {
+    "ppm": 68,
+    "az": 65,
+    "lod": 2,
+    "union": 37417,
+    "coverage": 482,
+    "lostOrAdded": 0.012881845150599995,
+    "insideMAE": 15.413230449889776
+  },
+  {
+    "ppm": 68,
+    "az": 90,
+    "lod": 0,
+    "union": 31129,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 90,
+    "lod": 1,
+    "union": 31168,
+    "coverage": 66,
+    "lostOrAdded": 0.0021175564681724848,
+    "insideMAE": 2.9708700405117527
+  },
+  {
+    "ppm": 68,
+    "az": 90,
+    "lod": 2,
+    "union": 31309,
+    "coverage": 719,
+    "lostOrAdded": 0.02296464275447954,
+    "insideMAE": 14.306854091750832
+  },
+  {
+    "ppm": 68,
+    "az": 140,
+    "lod": 0,
+    "union": 41402,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 140,
+    "lod": 1,
+    "union": 41442,
+    "coverage": 280,
+    "lostOrAdded": 0.006756430674195261,
+    "insideMAE": 1.6141181996339489
+  },
+  {
+    "ppm": 68,
+    "az": 140,
+    "lod": 2,
+    "union": 41519,
+    "coverage": 679,
+    "lostOrAdded": 0.01635395842867121,
+    "insideMAE": 9.15346065948415
+  },
+  {
+    "ppm": 68,
+    "az": 180,
+    "lod": 0,
+    "union": 35336,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 180,
+    "lod": 1,
+    "union": 35354,
+    "coverage": 36,
+    "lostOrAdded": 0.0010182723312779317,
+    "insideMAE": 1.0530418861015192
+  },
+  {
+    "ppm": 68,
+    "az": 180,
+    "lod": 2,
+    "union": 35342,
+    "coverage": 651,
+    "lostOrAdded": 0.01842001018618075,
+    "insideMAE": 5.758746264641116
+  },
+  {
+    "ppm": 68,
+    "az": 226,
+    "lod": 0,
+    "union": 41017,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 226,
+    "lod": 1,
+    "union": 41047,
+    "coverage": 115,
+    "lostOrAdded": 0.0028016663824396424,
+    "insideMAE": 1.4367161796802737
+  },
+  {
+    "ppm": 68,
+    "az": 226,
+    "lod": 2,
+    "union": 41312,
+    "coverage": 861,
+    "lostOrAdded": 0.02084140201394268,
+    "insideMAE": 8.780895404315366
+  },
+  {
+    "ppm": 68,
+    "az": 315,
+    "lod": 0,
+    "union": 39784,
+    "coverage": 0,
+    "lostOrAdded": 0,
+    "insideMAE": 0
+  },
+  {
+    "ppm": 68,
+    "az": 315,
+    "lod": 1,
+    "union": 39839,
+    "coverage": 294,
+    "lostOrAdded": 0.007379703305805869,
+    "insideMAE": 3.179432713785544
+  },
+  {
+    "ppm": 68,
+    "az": 315,
+    "lod": 2,
+    "union": 39915,
+    "coverage": 393,
+    "lostOrAdded": 0.009845922585494176,
+    "insideMAE": 15.262807212860137
+  }
+]

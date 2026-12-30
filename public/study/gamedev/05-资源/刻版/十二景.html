@@ -1,0 +1,364 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>汐灯渡十二景 · 刻版</title><style>
+:root{--ink:#262826;--red:#a0331c;--soft:#686860;--line:#c9c8c0;--page:#fbfaf6;--song:"Songti SC","SimSun",serif;--hei:"Microsoft YaHei UI","PingFang SC",sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.75 var(--hei)}
+main{width:min(91%,1280px);margin:auto;padding:clamp(22px,5vh,64px) 0 58px}
+button,input,select{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default;color:#85847e}
+button:hover:not(:disabled),summary:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+header,.mast,.options,.options button,.mark,.arrows,.actions,.choice label,.bar,.no,summary,#legend{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid}
+.mast{gap:13px}
+h1,h2,h3,p,pre,figure{margin:0}
+h1{font:700 clamp(24px,2.18vw,31px)/1.4 var(--song);letter-spacing:.07em}
+.options{gap:28px;font-size:14px}
+.options button{gap:8px;line-height:32px;color:var(--soft)}
+#inked i{width:12px;height:12px;border:1px solid;display:inline-block}
+#inked[aria-pressed=true] i{background:var(--ink);box-shadow:inset 0 0 0 2px var(--page)}
+.options button[aria-pressed=true]{color:var(--ink)}
+#proof[aria-pressed=true]{color:var(--red)}
+.spread{display:grid;grid-template-columns:minmax(0,2.68fr) minmax(254px,1fr);gap:clamp(30px,5.1vw,76px);align-items:center;padding-block:clamp(23px,4vh,48px)}
+figure{position:relative;aspect-ratio:5/3}
+#view{display:block;width:100%;height:100%;position:absolute;inset:0}
+.wipe{position:absolute;inset:0;overflow:hidden;touch-action:none}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:none}
+.wipe:focus-within{outline:1px solid var(--red);outline-offset:3px}
+.handle{position:absolute;left:50%;background:white;box-shadow:0 0 0 1px #14191865;height:100%;width:1px}
+.handle span{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);text-align:center;font:20px/1.45 var(--hei);background:#fffdf4;color:var(--ink);width:42px}
+#legend{font-size:13px;margin-top:8px;gap:6px}
+#legend span:nth-child(2){font:13px var(--mono);color:var(--soft)}
+.read{min-width:0}
+.mark{color:var(--soft);font:14px var(--mono)}
+.no{justify-content:flex-start;gap:12px;color:var(--red)}
+.no:after{content:'';width:30px;height:1px;background:currentColor}
+.arrows{gap:8px;color:var(--ink)}
+.arrows button{line-height:32px;font-size:23px;width:32px;font-family:Arial,sans-serif}
+h2{font:600 clamp(39px,3.7vw,58px)/1.42 var(--song);letter-spacing:.11em;margin:10px 0}
+.ask{font-size:clamp(16px,1.27vw,18px);line-height:1.8;text-wrap:pretty}
+.choice{margin:clamp(16px,2.9vh,36px) 0 13px}
+.choice label{font-size:14px}
+output{font:16px var(--mono);color:var(--red)}
+#knob{width:100%;display:block;accent-color:var(--red);height:32px;background:none;appearance:none}
+#knob::-webkit-slider-runnable-track{background:var(--line);height:2px}
+#knob::-webkit-slider-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);appearance:none;margin-top:-6px}
+#knob::-moz-range-track{height:2px;background:var(--line)}
+#knob::-moz-range-thumb{width:14px;height:14px;border:0;background:var(--red)}
+.readout,.fallback,.note p{color:var(--soft);font-size:15px;line-height:1.86;text-wrap:pretty}
+.fallback{color:var(--red)}
+.actions{justify-content:flex-start;gap:clamp(15px,1.75vw,29px);font-size:14px;margin-top:clamp(15px,3.1vh,36px)}
+.actions button{white-space:nowrap}
+.actions button:last-child{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:0;gap:8px}
+nav button{flex:0 0 auto;position:relative;font:500 clamp(17px,1.42vw,21px)/1.2 var(--song);padding:21px 3px;letter-spacing:.08em;min-width:38px}
+nav button[aria-current=true]{color:var(--red);font-weight:700}
+nav button[aria-current=true]:before{content:'';position:absolute;background:currentColor;height:3px;top:-1px;left:0;right:0}
+summary{cursor:pointer;display:flex;list-style:none;padding:19px 0;font-weight:600}
+summary span{margin-left:auto;color:var(--soft);font:14px var(--mono)}
+summary:after{content:'＋';font-weight:400;margin-left:20px}
+details[open] summary:after{content:'－'}
+.inside{display:grid;grid-template-columns:minmax(0,2.68fr) minmax(254px,1fr);gap:5%;align-items:start;padding:8px 0}
+.bar{font:14px var(--mono);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.bar select{max-width:68%}
+.bar button{font:14px var(--hei)}
+pre{font:14px/1.75 var(--mono);max-height:59vh;overflow:auto;padding-bottom:10px;tab-size:4}
+h3{font:600 19px/1.6 var(--song)}
+.note p{margin-top:15px}
+p.challenge{color:var(--ink)}
+.origin{border-top:1px solid var(--line);padding:12px 0;color:var(--soft);font:13px/1.7 var(--hei);margin-top:16px}
+@media(max-width:980px){.spread,.inside{gap:28px;grid-template-columns:minmax(0,2fr) minmax(230px,1fr)}.spread{align-items:start}.ask,.readout{font-size:15px}h2{margin:0 0 6px;font-size:38px}.actions,.choice{margin-top:13px}.choice{margin-bottom:6px}.actions{font-size:13px}.spread{padding-block:23px}}
+@media(max-width:812px){main{max-width:660px}.spread,.inside{display:block}.read{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}.read .mark{grid-row:1;grid-column:2;justify-self:end}.read h2{grid-row:1;grid-column:1;font-size:32px;white-space:nowrap;margin:0}.ask,.choice,.readout,.fallback,.actions{grid-column:1/-1}.ask{margin-top:6px;font-size:16px}.readout{font-size:14px}.choice{margin:10px 0 4px}.actions{font-size:14px;gap:24px}.no{display:none}.arrows{gap:14px}nav{gap:18px;overflow-x:auto;scrollbar-width:thin;padding-top:1px}nav button{padding:17px 1px;font-weight:600;font-size:16px}.note{margin-top:20px}.mast svg{width:28px;height:28px}.mast{gap:8px}.options{font-size:13px;gap:16px}header{padding-bottom:12px}h1{font-size:22px;letter-spacing:0}summary{font-size:15px}pre{font-size:13px}.options button{gap:5px}}
+@media(max-width:470px){main{width:91%}.spread{padding-block:16px}.read{margin-top:10px}.read h2{font-size:29px}h1{font-size:20px}.mast svg{width:25px;height:25px}.options{gap:13px}#proof svg{display:none}.arrows button{font-size:20px}#legend,#legend span:nth-child(2){font-size:12px}}
+@media(max-width:352px){.mast svg{display:none}.options{font-size:12px;gap:12px}h1{font-size:19px}.actions{gap:18px}.readout{font-size:13px}}
+@media(max-width:812px){
+ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 5px;overflow:visible;padding:6px 0}
+ nav button{padding:10px 0;font:500 16px/1.25 var(--song)}
+ nav button[aria-current=true]:before{top:auto;bottom:3px;left:31%;right:31%;height:2px}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media(max-width:356px){nav button{font-size:15px}}
+</style></head><body>
+<main>
+<header>
+<div class="mast"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="#B13A23" d="M.8.5L18 1l3-.5L39 1l-.2 16-.7.9.9 5.6-.4 15-15 .1-2.6-.6-6 .6L1 39l.2-14-.5-2 .6-4.3Z"/><g fill="none" stroke="#fff6e5" stroke-width="2.4"><path d="m5 6 6 5m-7 3 6 5m-4 14 4-10m4-15h21m-12-4v4m-7 0v16q0 6-3 10m6-19h15m-13-4v8h10v-8M18 23h14q-2 5-13 11m1-10q4 7 15 10"/></g></svg><h1>汐灯渡十二景</h1></div>
+<div class="options"><button id="inked" aria-pressed="true"><i></i>纸纹</button><button id="proof" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 2h14v12H1zM8 .5v15"/><path fill="currentColor" d="M2.5 3.5h4v9h-4z"/></svg><span>边缘对照</span></button></div>
+</header>
+<section class="spread">
+<div class="plate">
+<figure>
+<canvas width="1200" height="720" id="view" role="img"></canvas>
+<div class="wipe" hidden><div class="handle"><span>‹　›</span></div><input aria-label="拖动分界线比较硬边和导数过滤" type="range" min="0" max="100" value="50"></div>
+</figure>
+<div id="legend" hidden><span>左　直接截断</span><span>240 × 144</span><span>右　按导数过渡</span></div>
+</div>
+<div class="read">
+<div class="mark"><div class="no"></div><div class="arrows"><button id="prev" aria-label="上一景">←</button><button id="next" aria-label="下一景">→</button></div></div>
+<h2></h2>
+<p class="ask"></p>
+<div class="choice">
+<label for="knob"><span></span><output for="knob"></output></label>
+<input type="range" min="0" max="100" id="knob">
+</div>
+<p class="readout"></p>
+<p class="fallback" hidden></p>
+<div class="actions">
+<button id="again">复位</button><button id="export">存图 ↓</button>
+<button id="shader">单张 Shader ↓</button>
+</div>
+</div>
+</section>
+<nav aria-label="选景"></nav>
+<details id="drawer">
+<summary>拆开看 HLSL<span></span></summary>
+<div class="inside">
+<div class="piece">
+<div class="bar"><select aria-label="切换函数"></select><button id="copy">复制代码</button></div>
+<pre tabindex="0"><code></code></pre>
+</div>
+<section class="note">
+<h3>换个条件试试</h3>
+<p class="challenge"></p>
+<p>局部代码会调用同一张版里的其他函数。要带进项目，下载单张 Shader。它包含用到的函数，也会记下当前滑杆和纸纹设置。</p>
+<p>Unity 2022.3、URP 14。用宽高比 5∶3 的面片，UV 从左下到右上，完整覆盖 0 到 1。做颜色比对时先关后处理。</p>
+<div class="origin"></div>
+</section>
+</div>
+</details>
+</main>
+<script>
+const cutter=(code,spec,widthVal,aa,grain,wrapper)=>{
+ const start=code.indexOf('float TiInk(')
+ const preamble=code.slice(0,start),pool=new Map()
+ for(let hit of code.matchAll(/^float[234]?\s+(Ti\w+)\s*\([^)]*\)\s*\{/gm)){
+    let count=1,end=hit.index+hit[0].length
+    while(count>0&&end<code.length){
+       let c=code[end++];count+=+(c==='{')-(c==='}')
+    }
+    if(count)throw Error(hit[1])
+    pool.set(hit[1],code.slice(hit.index,end))
+ }
+ let refs=new Set()
+ function take(key){
+    if(refs.has(key))return
+    if(!pool.has(key))throw Error('缺少 '+key)
+    refs.add(key)
+    for(let m of pool.get(key).matchAll(/\b(Ti\w+)\s*\(/g))take(m[1])
+ }
+ for(let k of [spec.fn,'TiLinear','TiFibre'])take(k)
+ const keep=[...pool].filter(([key])=>refs.has(key))
+ let part=preamble+keep.map(v=>v[1]).join('\n\n')+'\n\nfloat3 TiPlate(float2 uv,float aspect,float plate,float control,float grain)\n{\n'+
+          '    float2 p = (uv-float2(0.5,0.5))*float2(max(aspect,0.01),1.0);\n'+
+          '    float3 c = '+spec.fn+'(p,clamp(control,0.0,1.0));\n'+
+          '    return TiFibre(c,p,clamp(grain,0.0,1.0));\n}\n#endif\n'
+ let shader=wrapper.replace('A05-Tide','A05-'+spec.fn).replace(/^.*\[IntRange\].*$/m,'').replace('float _Plate;','').replace('_Aspect,_Plate,','_Aspect,1.0,').replace('= .84','= '+widthVal.toFixed(2)).replace(/(_AA \(.+\) = )1/,(_,s)=>s+(aa?'1':'0')).replace(/(_Grain \(.+\) = )1/,(_,s)=>s+(grain?'1':'0')).replace('            #include "Tide.hlsl"',part)
+ return {part,shader,names:keep.map(v=>v[0]),main:pool.get(spec.fn),map:Object.fromEntries(keep)}
+};
+const code="#ifndef TIDE_PAPER_05\n#define TIDE_PAPER_05\n\n// Work in plate heights, +y up. The catalogue has aspect 5:3.\n// Palette entries are display-referred sRGB numbers.\n// Define TI_EDGE before this file to supply the edge switch (0 or 1).\n#ifndef TI_EDGE\n#define TI_EDGE 1.0\n#endif\n\n#define TI_TAU 6.28318530718\n#define TI_PAPER float3(0.962,0.912,0.784)\n#define TI_SALT  float3(1.000,0.979,0.869)\n#define TI_BLACK float3(0.073,0.113,0.135)\n#define TI_INK   float3(0.087,0.202,0.280)\n#define TI_LAKE  float3(0.131,0.374,0.445)\n#define TI_JADE  float3(0.395,0.618,0.591)\n#define TI_MIST  float3(0.694,0.762,0.664)\n#define TI_RED   float3(0.837,0.219,0.102)\n#define TI_WINE  float3(0.560,0.149,0.110)\n#define TI_OCHRE float3(0.903,0.648,0.282)\n\n// Coverage at an implicit boundary. Negative is inside.\nfloat TiInk(float d)\n{\n    float w = max(0.55*fwidth(d)*TI_EDGE,0.000001);\n    return 1.0-smoothstep(-w,w,d);\n}\nfloat TiBand(float d, float width)\n{\n    float w = max(0.55*fwidth(d)*TI_EDGE,0.000001);\n    float a = 0.5*max(0.0,width);\n    return smoothstep(-a-w,-a+w,d)-smoothstep(a-w,a+w,d);\n}\nfloat TiDisk(float2 p, float r){return TiInk(length(p)-r);}\nfloat TiRing(float2 p, float r, float w){return TiBand(length(p)-r,w);}\n\nfloat2 TiTurn(float2 p, float t)\n{\n    float2 v = float2(cos(t),sin(t));\n    return float2(dot(p,float2(v.x,-v.y)),dot(p,v.yx));\n}\nfloat TiAngle(float2 p)\n{\n    return atan2(p.y, dot(p,p)<1.e-16 ? 1.0 : p.x);\n}\nfloat TiHash(float2 cell)\n{\n    // Integer noise; all art coordinates here are small.\n    uint x = uint(int(floor(cell.x))+65536);\n    uint y = uint(int(floor(cell.y))+65536);\n    uint h = x*0x45d9f3bu + y*0x27d4eb2du + 0x6d2b79f5u;\n    h = (h^(h>>16u))*0x45d9f3bu;\n    h = (h^(h>>15u))*0x27d4eb2du;\n    return float((h^(h>>16u))&0x00ffffffu)/16777216.0;\n}\nfloat TiNoise(float2 p)\n{\n    float2 g = floor(p), f = frac(p);\n    f=f*f*(3.0-2.0*f);\n    return lerp(lerp(TiHash(g),TiHash(g+float2(1,0)),f.x),\n                lerp(TiHash(g+float2(0,1)),TiHash(g+float2(1,1)),f.x),f.y);\n}\nfloat TiBox(float2 p,float2 b)\n{\n    float2 d=abs(p)-b;\n    return length(max(d,float2(0,0)))+min(max(d.x,d.y),0.0);\n}\nfloat TiSegment(float2 p,float2 a,float2 b)\n{\n    float2 v=b-a;\n    float t=clamp(dot(p-a,v)/max(dot(v,v),1.e-10),0.0,1.0);\n    return length(p-a-v*t);\n}\nfloat TiCord(float2 p,float2 a,float2 b,float w)\n{\n    return TiInk(TiSegment(p,a,b)-0.5*w);\n}\n// A tapering stroke, width measured perpendicular to the chord.\nfloat TiStroke(float2 p,float2 a,float2 b,float w0,float w1,float arch)\n{\n    float2 v=b-a;\n    float L=max(length(v),0.00001);\n    float h=dot(p-a,v)/L;\n    float t=clamp(h/L,0.0,1.0);\n    float y=dot(p-a,float2(-v.y,v.x))/L-4.0*t*(1.0-t)*arch;\n    float d=max(abs(y)-0.5*lerp(w0,w1,t),max(-h,h-L));\n    return TiInk(d);\n}\n// Periodic pulse. Compute the footprint from the continuous phase.\nfloat TiComb(float u,float duty)\n{\n    float w=max(fwidth(u)*TI_EDGE,1.e-6);\n    float x=abs(frac(u+0.5)-0.5);\n    float a=0.5*clamp(duty,0.0,1.0);\n    float q=smoothstep(-a-0.5*w,-a+0.5*w,x)-smoothstep(a-0.5*w,a+0.5*w,x);\n    return lerp(q,duty,smoothstep(0.30,0.90,w));\n}\nfloat TiHatch(float2 p,float t,float count,float duty)\n{\n    return TiComb(dot(p,float2(cos(t),sin(t)))*count,duty);\n}\nfloat2 TiFold(float2 p,float k,float twist)\n{\n    float stepAngle=TI_TAU/max(floor(k+0.5),1.0);\n    float a=TiAngle(p)+twist*dot(p,p);\n    float b=stepAngle*(frac(a/stepAngle+0.5)-0.5);\n    return length(p)*float2(cos(b),sin(b));\n}\n// The speckle is fixed to paper, independent of object transforms.\nfloat3 TiFibre(float3 c,float2 p,float strength)\n{\n    float dust=TiHash(p*547.0);\n    float dry=TiNoise(p*float2(102.0,410.0));\n    float f=0.065*(dust-0.5)+0.068*(dry-0.5);\n    float fleck=0.25*smoothstep(1.715,1.915,dust+dry);\n    float3 ink=lerp(c,TI_PAPER,fleck*strength);\n    return clamp(ink+f*strength,float3(0,0,0),float3(1,1,1));\n}\nfloat TiLinear1(float v)\n{\n    return v<0.04045 ? v/12.92 : pow((v+0.055)/1.055,2.4);\n}\nfloat3 TiLinear(float3 c)\n{\n    return float3(TiLinear1(c.x),TiLinear1(c.y),TiLinear1(c.z));\n}\n// Shared scenery. Return ink masks before settling the colours.\nfloat TiShore(float x,float seed)\n{\n    float2 q=float2(x,seed);\n    return 0.56*TiNoise(q*4.0)+0.27*TiNoise(q*10.0)\n          +0.115*TiNoise(q*27.0)+0.055*TiNoise(q*71.0);\n}\nfloat3 TiBanks(float3 sky,float2 p,float dawn)\n{\n    float farY=0.27*TiShore(p.x,1.50)-0.155+0.07*p.x;\n    float midY=0.23*TiShore(p.x+1.0,4.25)-0.202-0.09*p.x;\n    float nearY=0.24*TiShore(p.x,1.25)-0.280+0.16*abs(p.x);\n    float3 a=lerp(TI_MIST,TI_OCHRE,0.42*dawn);\n    float3 c=lerp(sky,a,TiInk(p.y-farY));\n    float h=TiHatch(p+float2(0,0.18*farY),1.36,102.0,0.20);\n    c=lerp(c,lerp(TI_JADE,a,h*0.4),TiInk(p.y-midY));\n    float cut=TiComb((p.y-nearY*0.83)*76.0,0.17);\n    c=lerp(c,lerp(TI_LAKE,TI_JADE,cut*0.46),TiInk(p.y-nearY));\n    return c;\n}\nfloat TiBreeze(float2 p,float drift)\n{\n    float row=floor(p.y*30.0);\n    float n=TiHash(float2(row,14));\n    float w=0.015+0.22*n*n;\n    float x=frac(p.x*0.74+drift*n+0.27*row)-0.5;\n    float y=(frac(p.y*30.0)-0.5)/30.0;\n    return TiInk(TiBox(float2(x,y),float2(w,0.001+0.002*n))-0.0009);\n}\nfloat3 TiSound(float2 p,float hotX,float tide)\n{\n    float depth=clamp(-p.y*2.9,0.0,1.0);\n    float u=p.y*(64.0+p.y*62.0)+0.10*sin(17.0*p.x+2.0*tide);\n    float row=floor(u);\n    float rnd=TiHash(float2(row,23));\n    float wobble=sin(18.0*p.x+44.0*p.y+3.0*rnd+tide)*depth;\n    float q=u+0.13*wobble;\n    float beam=1.0-smoothstep(0.012,0.179+depth*0.07,\n                 abs(p.x-hotX+0.22*(rnd-0.5)*depth));\n    float lineK=TiNoise(float2(p.x*6.6+0.3*tide,row));\n    float longLine=TiComb(q,0.26+0.19*lineK);\n    float dash=TiComb(q+0.3,0.09+0.07*rnd)*step(0.45,lineK);\n    float3 c=lerp(TI_LAKE,TI_INK,depth);\n    c=lerp(c,TI_JADE,longLine*(0.43+lineK*0.38));\n    c=lerp(c,TI_SALT,dash*0.72);\n    c=lerp(c,TI_RED,longLine*beam);\n    c=lerp(c,TI_OCHRE,beam*(1.0-longLine)*step(0.46,rnd));\n    return lerp(c,TI_SALT,dash*beam);\n}\nfloat TiGull(float2 p,float arc)\n{\n    p.x=abs(p.x);\n    return TiStroke(p,float2(0,0),float2(0.049,arc),0.009,0.0003,0.008);\n}\nfloat3 TiJunk(float3 c,float2 p,float trim,float3 sail)\n{\n    float t=clamp((p.y-0.058)/0.455,0.0,1.0);\n    float top=0.505;\n    float left=-0.148+0.062*t+trim*0.036*sin(3.14*t);\n    float right=0.199-0.188*t+trim*0.075*sin(3.14*t);\n    float a=max(max(left-p.x,p.x-right),max(0.059-p.y+0.04*p.x,p.y-top+0.37*(p.x+0.035)));\n    float r=p.y+0.04*p.x+0.35*t*p.x;\n    c=lerp(c,sail,TiInk(a));\n    float woven=TiHatch(p,0.14+0.11*t,126.0,0.18);\n    c=lerp(c,TI_PAPER,TiInk(a)*woven*0.40);\n    c=lerp(c,TI_BLACK,TiInk(a)*TiComb(r*17.5,0.072));\n    c=lerp(c,TI_BLACK,TiBand(a,0.004));\n    float pole=TiCord(p,float2(-0.041,0.001),float2(-0.05,0.55),0.009);\n    float boom=TiCord(p,float2(-0.174,0.063),float2(0.216,0.047),0.007);\n    float ropes=max(TiCord(p,float2(-0.259,0.014),float2(-0.05,0.545),0.0021),\n                    TiCord(p,float2(0.345,0.03),float2(-0.05,0.545),0.0021));\n    c=lerp(c,TI_BLACK,max(max(pole,boom),ropes));\n    float2 f=p-float2(-0.05,0.533);\n    c=lerp(c,TI_RED,TiStroke(f,float2(0,0),float2(-0.15,trim*0.019),0.026,0.005,0.009));\n    return c;\n}\nfloat3 TiBoat(float3 c,float2 p,float trim,float3 sail)\n{\n    float y=p.y-0.26*p.x*p.x;\n    float body=max(y-0.016,max(-y-0.047,abs(p.x+0.008)-0.343-y*2.6));\n    float stern=TiBox(p+float2(0.20,-0.04),float2(0.080,0.035));\n    float roof=TiStroke(p,float2(-0.303,0.080),float2(-0.099,0.068),0.019,0.012,-0.012);\n    c=TiJunk(c,p,trim,sail);\n    c=lerp(c,TI_BLACK,max(max(TiInk(body),TiInk(stern)),roof));\n    c=lerp(c,TI_OCHRE,TiInk(stern+0.011)*TiComb(p.x*27.0,0.43));\n    c=lerp(c,TI_PAPER,TiInk(body)*TiBand(y+0.010,0.004));\n    c=lerp(c,TI_RED,TiInk(body)*TiBand(y+0.018,0.010));\n    float rope=TiStroke(p,float2(.196,.02),float2(.41,.088),.011,.003,0.0);\n    return lerp(c,TI_BLACK,rope);\n}\nfloat3 TiSail(float2 p,float k)\n{\n    float2 sun=p-float2(0.341,0.158);\n    float3 c=lerp(TI_PAPER,TI_SALT,0.35-0.56*p.y);\n    c=lerp(c,TI_RED,TiDisk(sun,0.208));\n    c=lerp(c,TI_SALT,TiBreeze(p,0.17*k)*0.56);\n    c=TiBanks(c,p,1.0);\n    c=lerp(c,TiSound(p+float2(0.0,0.148),0.34,1.1),TiInk(p.y+0.148));\n    c=TiBoat(c,(p-float2(0.54,-0.165))/0.29,0.0,TI_MIST);\n    float birds=max(TiGull(p-float2(0.22,0.31),0.018),\n                    TiGull((p-float2(0.08,0.246))/0.68,0.028));\n    c=lerp(c,TI_BLACK,birds);\n    return TiBoat(c,(p-float2(-0.237,-0.282))/1.216,2.0*k-0.9,TI_RED);\n}\nfloat TiStars(float2 p)\n{\n    float2 id=floor(p);\n    float r=TiHash(id);\n    float2 q=frac(p)-float2(0.17+0.66*r,0.19+0.62*TiHash(id+36.0));\n    float spot=TiDisk(q,0.009+0.017*r);\n    float shine=max(TiBand(q.x,0.018)*TiBand(q.y,0.19),TiBand(q.y,0.018)*TiBand(q.x,0.14));\n    return max(spot*step(0.7,r),shine*step(0.948,r));\n}\nfloat3 TiEclipse(float2 p,float k)\n{\n    float2 q=p-float2(0.097,0.067);\n    float r=length(q);\n    float a=TiAngle(q);\n    float eclipse=length(q-float2(0.556*k,-0.074*k))-0.281;\n    float gold=max(r-0.278,-eclipse);\n    float3 c=lerp(TI_BLACK,TI_INK,smoothstep(-0.50,0.06,p.y));\n    c=lerp(c,TI_PAPER,TiStars(p*12.0)*0.94);\n    float glow=TiInk(r-0.379)*TiInk(0.288-r);\n    float nicks=TiComb(88.0*a/TI_TAU,0.19);\n    float shortRay=TiInk(r-0.320-0.04*cos(22.0*a));\n    c=lerp(c,TI_OCHRE,glow*(0.12+0.54*shortRay)*nicks);\n    c=lerp(c,TI_MIST,TiRing(q,0.385,0.0013));\n    c=lerp(c,TI_SALT,TiRing(q,0.285,0.002));\n    c=lerp(c,TI_BLACK,TiDisk(q,0.278));\n    float clouds=TiBreeze(p*1.20,0.311);\n    float3 ochre=lerp(TI_OCHRE,TI_SALT,0.62+0.37*p.y);\n    c=lerp(c,ochre,TiInk(gold));\n    c=lerp(c,TI_RED,TiInk(gold)*TiHatch(p,1.40,86.0,0.21)*0.28);\n    c=lerp(c,TI_JADE,clouds*0.51);\n    float orbit=-0.35+0.57*p.x*p.x;\n    c=lerp(c,TI_RED,TiBand(p.y-orbit,0.0025));\n    c=lerp(c,TI_RED,TiDisk(p-float2(-0.57,-0.1648),0.023));\n    float y=p.y+0.34;\n    float row=y-0.034*sin(11.0*p.x)-0.028*cos(5.0*p.x);\n    float rays=TiComb((p.y-0.04*sin(p.x*7.0+p.y*4.0))*46.0,0.12);\n    c=lerp(c,lerp(TI_INK,TI_JADE,rays),TiInk(row));\n    return c;\n}\nfloat TiWavelets(float2 p,float freq,float time)\n{\n    float r=length(p);\n    float carrier=sin(r*freq*TI_TAU+time);\n    return carrier*exp(-4.2*r);\n}\nfloat3 TiKoi(float3 c,float2 p,float3 red)\n{\n    float bend=0.034*sin(16.0*p.x);\n    float2 q=float2(p.x,p.y-bend);\n    float body=length((q-float2(0.015,0))*float2(0.53,1.0))-0.050;\n    float tail=TiStroke(float2(q.x,abs(q.y)),float2(-0.046,0.0),\n                        float2(-0.158,0.042),0.018,0.002,0.010);\n    float fin=TiStroke(float2(q.x,abs(q.y)),float2(0.039,0.028),\n                        float2(-0.032,0.085),0.027,0.001,-0.011);\n    c=lerp(c,red,max(tail,fin));\n    float spot=TiNoise((q+float2(.3,0))*22.0);\n    c=lerp(c,lerp(TI_SALT,red,TiInk(0.43-spot)),TiInk(body));\n    return lerp(c,TI_BLACK,TiDisk(float2(q.x,abs(q.y))-float2(0.073,0.021),0.006));\n}\nfloat3 TiRipple(float2 p,float k)\n{\n    float2 q=p-float2(-0.16,0.058);\n    float f=6.0+16.0*k;\n    float v=TiWavelets(q,f,0.0)+0.86*TiWavelets(p-float2(.313,-.17),f,2.4)\n            +0.7*TiWavelets(p-float2(.426,.39),f,0.5);\n    float3 c=lerp(TI_INK,TI_LAKE,0.44+0.48*sin(4.0*p.y+2.0*p.x));\n    float edge=TiBand(v,0.095)*smoothstep(0.03,0.20,exp(-3.33*length(p)));\n    c=lerp(c,TI_JADE,edge*0.71);\n    float spec=TiInk(0.24-v)*0.8;\n    c=TiKoi(c,TiTurn(p-float2(.19,.14+.028*v),-2.40)/1.74,TI_RED);\n    c=TiKoi(c,TiTurn(p-float2(-.46,-.21+.023*v),.48)/1.37,TI_OCHRE);\n    c=lerp(c,TI_SALT,spec*0.68);\n    c=lerp(c,TI_PAPER,TiRing(q,0.038,0.004));\n    c=lerp(c,TI_SALT,TiDisk(q,0.018));\n    return c;\n}\nfloat3 TiScallop(float2 z,float depth)\n{\n    float wave=0.5+0.5*sin(0.69*z.x+1.31*z.y);\n    float2 grid=float2(z.x,z.y*1.78);\n    float3 c=TI_INK;\n    for(int j=0;j<3;j++)\n    {\n        float iy=floor(grid.y)+float(1-j);\n        float u=grid.x-0.5*iy;\n        float ix=floor(u+0.5);\n        float2 pos=float2(u-ix,(grid.y-iy)/1.78);\n        float r=length(pos);\n        float n=TiHash(float2(ix,iy));\n        float mask=TiInk(r-0.698);\n        float3 face=lerp(TI_INK,TI_LAKE,0.24+0.66*n);\n        face=lerp(face,TI_JADE,smoothstep(0.42,1.0,n)*0.63);\n        float coral=TiInk(abs(depth+0.075*(n-0.5))-0.074);\n        face=lerp(face,lerp(TI_RED,TI_WINE,0.45*wave),coral);\n        float border=TiBand(r-0.660,0.026);\n        float arcs=TiComb((r-0.04)*8.1,0.132)*TiInk(r-0.61);\n        face=lerp(face,TI_SALT,max(border,arcs)*0.93);\n        face=lerp(face,TI_OCHRE,TiBand(r-0.205,0.047));\n        c=lerp(c,face,mask);\n    }\n    return c;\n}\nfloat3 TiScale(float2 p,float k)\n{\n    float count=3.0+floor(22.0*k+0.50);\n    float crest=p.y+0.144*sin(p.x*3.9)+0.062*sin(p.x*7.1)-0.066*p.x;\n    float2 q=TiTurn(p,0.095);\n    q.y+=0.037*sin(q.x*4.0);\n    return TiScallop(q*count*0.60,crest);\n}\nfloat3 TiCoil(float2 p,float k)\n{\n    float2 q=TiTurn(p+float2(0.062,0.018),-.43);\n    float r=max(length(q),0.0004);\n    float t=TiAngle(q);\n    float pitch=0.36+0.52*k;\n    float u=log(r/0.454)/pitch-t/TI_TAU;\n    float f=frac(u);\n    // A periodic signal avoids taking derivatives across the angular cut.\n    float growth=sin(u*3.14159265);\n    float wall=abs(growth);\n    float ridge=cos(t*28.0+3.5*f)+0.3*sin(f*3.14159265);\n    float radial=TiInk(abs(ridge)-0.149);\n    float shape=length((q-float2(0.035,0.016))*float2(0.887,1.0))-0.403;\n    float3 c=lerp(TI_PAPER,TI_MIST,0.32*TiHatch(p,0.396,76.0,0.14));\n    float3 shell=lerp(TI_WINE,TI_RED,0.45+0.5*cos(6.2831853*f));\n    float fan=TiComb(8.0*f+0.40*radial,0.205);\n    shell=lerp(shell,TI_OCHRE,fan*0.80);\n    shell=lerp(shell,TI_BLACK,radial*0.89);\n    shell=lerp(shell,TI_SALT,TiInk(wall-0.128));\n    shell=lerp(TI_WINE,shell,smoothstep(0.009,0.038,r));\n    c=lerp(c,shell,TiInk(shape));\n    c=lerp(c,TI_BLACK,TiBand(shape,0.006));\n    c=lerp(c,TI_BLACK,TiBand(shape-0.018,0.0016));\n    return c;\n}\nfloat3 TiPetals(float3 c,float2 p,float n,float len,float turn,float3 ink)\n{\n    float2 q=TiFold(TiTurn(p,turn),n,0.31);\n    float phase=max(0.0,q.x/len);\n    float y=abs(q.y);\n    float a=sin(clamp(phase,0.0,1.0)*3.14159265);\n    float d=max(max(-q.x,q.x-len),y-(0.74*len/n)*a*3.3);\n    float fibre=TiComb((q.y+0.068*a*q.y/len)*94.0,0.16);\n    float3 body=lerp(ink,TI_SALT,0.61*phase);\n    body=lerp(body,TI_WINE,fibre*(1.0-phase)*0.61);\n    c=lerp(c,body,TiInk(d));\n    c=lerp(c,TI_WINE,TiBand(d,0.0021)*0.86);\n    return c;\n}\nfloat3 TiLotus(float2 p,float k)\n{\n    float n=6.0+floor(13.0*k+0.5);\n    float2 leaf=p+float2(.508,.179);\n    float a=TiAngle(leaf);\n    float d=length(leaf)-0.465-0.016*sin(7.0*a)-0.004*sin(23.0*a);\n    float2 cut=TiTurn(leaf,-2.11);\n    float wedge=abs(cut.y)-0.178*cut.x+0.003*sin(61.0*leaf.y);\n    float vein=TiBand(sin(18.0*a+0.44*length(leaf)),0.13);\n    float3 c=TI_LAKE;\n    float2 b=p-float2(0.796,0.474);\n    float ed=length(b)-0.263-0.011*cos(13.0*TiAngle(b));\n    float fine=TiBand(sin(14.0*TiAngle(b)+1.33*length(b)),0.21);\n    c=lerp(c,lerp(TI_JADE,TI_LAKE,0.39*fine),TiInk(ed));\n    c=lerp(c,TI_OCHRE,TiRing(p+float2(.647,.271),.021,.003));\n    c=lerp(c,TI_PAPER,TiDisk(p-float2(.573,.426),.014));\n    float3 green=lerp(TI_INK,TI_JADE,0.65*vein);\n    c=lerp(c,green,TiInk(max(d,-wedge)));\n    float drop=TiDisk(leaf-float2(0.048,0.166),0.024);\n    c=lerp(c,TI_JADE,drop);\n    c=lerp(c,TI_SALT,TiDisk(leaf-float2(0.042,0.174),0.007));\n    c=lerp(c,TI_SALT,TiDisk(leaf+float2(0.037,0.031),0.009));\n    float2 q=p-float2(0.124,0.028);\n    c=TiPetals(c,q,n,0.435,0.0,TI_RED);\n    c=TiPetals(c,q,n-2.0,0.313,0.414,TI_PAPER);\n    c=TiPetals(c,q,7.0,0.178,-0.33,TI_RED);\n    c=lerp(c,TI_OCHRE,TiDisk(q,0.076));\n    float2 seeds=TiFold(q,8.0,0.2);\n    return lerp(c,TI_WINE,max(TiDisk(seeds-float2(0.044,0),0.009),TiDisk(q,0.012)));\n}\nfloat3 TiPlume(float3 c,float2 p,float k,float back)\n{\n    float2 q=p;\n    q.y*=1.0-2.0*back;\n    q.x+=0.16*back;\n    q.y/=0.77+0.38*k-0.06*back;\n    float tip=0.31+0.048*k;\n    float wing=0.0,black=0.0,barb=0.0;\n    for(int j=0;j<13;j++)\n    {\n        float t=float(j)/12.0;\n        float2 a=float2(-0.10+0.143*t,-0.006+0.012*t);\n        float2 b=float2(-0.425+0.420*t,0.062+tip*sqrt(t));\n        float bend=-0.065+0.035*t;\n        float m=TiStroke(q,a,b,0.058,0.001,bend);\n        wing=max(wing,m);\n        float w=0.49+0.36*t;\n        black=max(black,m*TiInk(w-length(q-a)/max(length(b-a),0.01)));\n        barb=max(barb,TiStroke(q,a,b,0.002,0.0003,bend));\n    }\n    float3 white=lerp(TI_SALT,TI_MIST,0.29*back);\n    c=lerp(c,white,wing);\n    c=lerp(c,TI_BLACK,black);\n    return lerp(c,TI_MIST,barb*0.74);\n}\nfloat3 TiHeron(float3 c,float2 q,float k)\n{\n    c=TiPlume(c,q,k,1.0);\n    float legs=max(TiStroke(q,float2(-.13,0),float2(-.665,-.055),.011,.003,.008),\n                   TiStroke(q,float2(-.13,0),float2(-.576,-.076),.009,.004,.004));\n    c=lerp(c,TI_BLACK,legs);\n    float neck=TiStroke(q,float2(.095,.010),float2(.406,.091),.056,.022,-.016);\n    float body=length((q-float2(-.053,.003))*float2(.302,1.0))-.059;\n    float tail=TiStroke(q,float2(-.107,.004),float2(-.32,.022),.086,.002,-.008);\n    c=lerp(c,TI_SALT,max(max(neck,TiInk(body)),tail));\n    c=TiPlume(c,q,k,0.0);\n    c=lerp(c,TI_SALT,TiDisk(q-float2(.405,.092),.030));\n    c=lerp(c,TI_BLACK,TiStroke(q,float2(.226,.031),float2(.427,.087),.015,.024,-.016));\n    c=lerp(c,TI_OCHRE,TiStroke(q,float2(.423,.091),float2(.596,.087),.020,.001,.003));\n    c=lerp(c,TI_RED,TiInk(length((q-float2(.409,.115))*float2(.59,1.0))-.010));\n    c=lerp(c,TI_BLACK,TiDisk(q-float2(.417,.098),.006));\n    return c;\n}\nfloat3 TiCrane(float2 p,float k)\n{\n    float2 q=p-float2(.10,.114);\n    float3 c=lerp(TI_OCHRE,TI_PAPER,0.52+0.36*p.y);\n    c=lerp(c,TI_RED,TiDisk(q,.341));\n    c=lerp(c,TI_PAPER,TiBreeze(p,.13)*.66);\n    c=TiBanks(c,(p+float2(.0,.328))*1.19,1.0);\n    float comb=TiComb(84.0*p.y+1.31*sin(p.x*11.0),.21);\n    c=lerp(c,TI_SALT,TiInk(p.y+.318)*comb*.62);\n    c=lerp(c,TI_BLACK,TiGull(p-float2(-.5,.295),.026));\n    c=lerp(c,TI_BLACK,TiGull((p-float2(-.61,.211))*1.33,.035));\n    return TiHeron(c,TiTurn(p-float2(.035,.008),-.016),k);\n}\nfloat3 TiLantern(float3 c,float2 q,float angle,float3 ruby)\n{\n    float halfH=0.210;\n    float wave=clamp(q.y/halfH,-1.0,1.0);\n    float halfW=0.168*sqrt(max(0.04,1.0-0.54*wave*wave));\n    float u=q.x/halfW;\n    float d=max(abs(q.y)-halfH,abs(q.x)-halfW);\n    float edge=1.0-0.51*abs(u)-0.26*abs(wave);\n    float rib=TiComb((asin(clamp(u,-0.999,0.999))/1.44)*7.0,0.15);\n    float hoop=TiComb(q.y*65.0+0.26*u*u,0.28);\n    float3 flame=lerp(TI_OCHRE,TI_SALT,exp(-6.0*dot(q,q)));\n    float3 silk=lerp(ruby*0.72,flame,smoothstep(.37,1.14,edge));\n    silk=lerp(silk,ruby*0.55,0.34*rib+0.31*hoop);\n    c=lerp(c,TI_OCHRE,0.098*exp(-9.0*dot(q,q)));\n    c=lerp(c,TI_BLACK,TiBand(q.x,.007)*TiInk(.22-q.y));\n    c=lerp(c,silk,TiInk(d));\n    c=lerp(c,TI_WINE,TiBand(d,0.007));\n    float2 cap=float2(q.x,abs(q.y)-.214);\n    c=lerp(c,TI_BLACK,TiInk(TiBox(cap,float2(.129,.018))-.003));\n    c=lerp(c,TI_OCHRE,TiBand(cap.y,.004)*TiInk(abs(q.x)-.108));\n    float emblem=TiRing(q,.073,.005);\n    float center=TiInk(TiBox(TiTurn(q,.785398),float2(.033,.033)));\n    c=lerp(c,ruby,max(emblem,center));\n    c=lerp(c,TI_OCHRE,TiDisk(q,.015));\n    float2 f=TiTurn(q+float2(0,.236),angle);\n    float thread=TiCord(f,float2(0,0),float2(0,-.092),.004);\n    c=lerp(c,TI_OCHRE,thread);\n    float h=-f.y-.078;\n    float fringe=TiInk(max(max(-h,h-.138),abs(f.x)-.014-.106*h));\n    c=lerp(c,ruby,fringe);\n    c=lerp(c,TI_OCHRE,fringe*TiComb(f.x*124.0/(1.0+max(h,0.0)*6.5),.37));\n    return lerp(c,TI_OCHRE,TiDisk(f+float2(0,.070),.017));\n}\nfloat3 TiLamp(float2 p,float k)\n{\n    float theta=(k-0.5)*1.46;\n    float3 c=lerp(TI_BLACK,TI_INK,smoothstep(-.44,.23,p.y));\n    float2 q=p+float2(0.0,.38);\n    float reflection=TiComb(53.0*q.y+.28*sin(27.0*p.x),.206);\n    float beams=TiComb(p.x*3.46+0.34*sin(24.0*q.y),.44);\n    c=lerp(c,TI_JADE,TiInk(q.y)*reflection*(.325+.56*beams));\n    c=TiLantern(c,(p-float2(-.667,.019))/.446,theta*.63,TI_RED);\n    c=TiLantern(c,(p-float2(.675,.227))/.569,theta*.91,TI_WINE);\n    c=TiLantern(c,(p-float2(-.357,.227))/.818,theta*.83,TI_WINE);\n    c=TiLantern(c,(p-float2(.411,-.012))/.789,theta,TI_RED);\n    return TiLantern(c,(p-float2(.009,.114))/1.244,theta,TI_RED);\n}\nfloat TiCuts(float2 p,float angle,float scale,float seed)\n{\n    float2 q=TiTurn(p,angle)*scale;\n    q.x*=3.6;\n    float2 id=floor(q);\n    float h=TiHash(id+seed);\n    float2 center=float2(0.17+0.65*h,0.33+0.34*TiHash(id+seed*1.7));\n    float2 f=frac(q)-center;\n    f.x/=3.6;\n    float mark=TiInk(TiBox(f,float2(0.005+0.011*h,0.031+0.266*h))-0.006);\n    return mark*smoothstep(0.28,0.77,h);\n}\nfloat3 TiDocks(float3 c,float2 p,float seed,float3 ink)\n{\n    float id=floor(p.x);\n    float v=TiHash(float2(id,seed));\n    float2 q=float2(frac(p.x)-0.5,p.y-0.74*v);\n    float y=q.y+0.55*abs(q.x)+.078*cos(6.1*q.x);\n    float body=TiInk(y);\n    float windowK=TiInk(TiBox(q+float2(0,.44),float2(.33,.119)));\n    c=lerp(c,ink,body);\n    c=lerp(c,TI_LAKE,TiBand(y,.029));\n    return lerp(c,lerp(TI_RED,TI_OCHRE,v),windowK*TiComb(q.x*4.23,.66)*step(.31,v));\n}\nfloat3 TiRain(float2 p,float k)\n{\n    float slope=1.44*(k-0.5);\n    float3 c=lerp(TI_JADE,TI_INK,smoothstep(-.34,.56,p.y));\n    c=lerp(c,TI_PAPER,TiDisk(p-float2(-.381,.179),.133));\n    c=TiBanks(c,p+float2(0,.061),0.0);\n    c=lerp(c,TI_SALT,.47*TiCuts(p,slope,15.0,4.0));\n    c=TiDocks(c,(p+float2(.764,.166))*7.41,3.0,TI_INK);\n    c=TiDocks(c,(p+float2(.291,.226))*4.21,9.0,TI_BLACK);\n    float3 mirror=lerp(TI_INK,TI_BLACK,0.45);\n    mirror=lerp(mirror,TI_JADE,TiComb(29.0*p.y+0.33*sin(27.0*p.x),.115)*.42);\n    float streak=TiComb(4.21*p.x+.765+0.05*cos(137.0*p.y),.396);\n    mirror=lerp(mirror,TI_OCHRE,.51*streak*TiComb(49.0*p.y+.3*cos(42.0*p.x),.335));\n    c=lerp(c,mirror,TiInk(p.y+.293));\n    c=lerp(c,TI_SALT,0.50*TiCuts(p,slope,7.5,23.0));\n    return lerp(c,TI_SALT,0.37*TiCuts(p,slope,3.33,62.0));\n}\nfloat3 TiBreaker(float3 c,float2 p,float k,float seed,float3 ink)\n{\n    float swell=sin(4.0*p.x+seed)+0.52*cos(7.65*p.x+seed);\n    float f=(.052+.177*k)*swell;\n    f+=0.024*(TiNoise(p*float2(28.0,37.0)+seed)-0.5);\n    float d=p.y-f;\n    float marks=TiComb((p.y-f*.91)*40.1+1.11*sin(3.7*p.x),.159);\n    float grain=TiNoise(p*float2(66.1,93.0)+seed);\n    float lace=TiInk(abs(d+0.006+0.058*(grain-0.48))-.011);\n    float3 water=lerp(ink,TI_PAPER,.31*marks);\n    c=lerp(c,water,TiInk(d));\n    c=lerp(c,TI_SALT,lace*.94);\n    float spray=TiDisk(frac(p*38.0+0.16)-float2(.5,.5),.08+.116*grain);\n    return lerp(c,TI_SALT,TiInk(abs(d-0.031)-.032)*spray*step(.46,grain));\n}\nfloat3 TiSurf(float2 p,float k)\n{\n    float3 c=lerp(TI_PAPER,TI_OCHRE,0.261-0.28*p.y);\n    c=lerp(c,TI_RED,TiDisk(p-float2(-.219,.153),.267));\n    c=lerp(c,TI_SALT,TiBreeze(p,0.04)*0.59);\n    c=TiBreaker(c,p-float2(.0,.023),k*.53,3.7,TI_JADE);\n    c=TiBreaker(c,p+float2(.0,.047),k*.78,5.7,TI_LAKE);\n    c=TiBreaker(c,p+float2(.0,.214),k,7.4,TI_INK);\n    c=TiBreaker(c,p+float2(.0,.441),k,13.77,TI_BLACK);\n    c=lerp(c,TI_BLACK,TiGull((p-float2(.31,.305))*.68,.016));\n    c=lerp(c,TI_BLACK,TiGull((p-float2(.46,.253))*1.1,.018));\n    return c;\n}\nfloat3 TiBridge(float3 c,float2 p)\n{\n    float top=length((p+float2(0,.463))*float2(.67,1.0))-.413;\n    float arch=TiInk(abs(top+.037)-.039);\n    float rail=TiInk(abs(top-.047)-.004);\n    rail=max(rail,TiComb(p.x*17.0,.124)*TiInk(abs(top-.014)-.034));\n    c=lerp(c,TI_BLACK,max(arch,rail));\n    c=lerp(c,TI_RED,TiBand(top+.009,.011));\n    return c;\n}\nfloat3 TiGate(float2 p,float k)\n{\n    float r=.151+.313*k;\n    float2 q=p-float2(.056,.028);\n    float d=length(q)-r;\n    float3 wall=lerp(TI_INK,TI_BLACK,.21*TiComb(p.x*16.4,.385));\n    float2 grid=abs(frac(p*7.6+float2(.5,.5))-float2(.5,.5));\n    float lattice=max(TiBand(grid.x,.048),TiBand(grid.y,.048));\n    lattice=max(lattice,TiBand(grid.x+grid.y-.50,.043));\n    wall=lerp(wall,TI_JADE,.61*lattice);\n    float3 v=lerp(TI_SALT,TI_PAPER,.66);\n    v=lerp(v,TI_RED,TiDisk(p-float2(.018,.114),.114));\n    v=TiBanks(v,p*1.7,0.7);\n    v=lerp(v,TiSound((p+float2(.0,.117))*1.73,.018,.26),TiInk(p.y+.117));\n    v=TiBridge(v,q);\n    float3 c=lerp(wall,v,TiInk(d));\n    c=lerp(c,TI_RED,TiBand(d-.022,.044));\n    c=lerp(c,TI_WINE,TiBand(d-.030,.019));\n    c=lerp(c,TI_PAPER,TiBand(d-.047,.004));\n    c=lerp(c,TI_OCHRE,TiBand(d-.058,.002));\n    float ledge=TiInk(TiBox(p+float2(0,.468),float2(1,.032)));\n    c=lerp(c,TI_BLACK,ledge);\n    return lerp(c,TI_WINE,TiBand(p.y+.446,.008));\n}\nfloat TiPerforation(float2 p,float2 b)\n{\n    float2 q=abs(p)-b;\n    float2 scallop=frac(p*20.0)-float2(.5,.5);\n    float d=min(length(float2(q.x,scallop.y/20.0)),\n                length(float2(scallop.x/20.0,q.y)));\n    return TiInk(max(TiBox(p,b),.012-d));\n}\nfloat TiPostmark(float2 p)\n{\n    float2 q=TiTurn(p,-.20);\n    float ink=max(TiRing(q,.152,.005),TiRing(q,.135,.002));\n    float2 r=TiFold(q,24.0,0.0);\n    ink=max(ink,TiInk(TiBox(r-float2(.119,0),float2(.009,.002))));\n    float w=q.y+.019*sin(18.0*q.x);\n    float staves=TiComb(w*41.0,.118)*TiInk(abs(w)-.067)*TiInk(-q.x-.018);\n    return max(ink,staves);\n}\nfloat3 TiLetter(float2 p,float k)\n{\n    float2 q=TiTurn(p-float2(-.062,.006),.067);\n    float2 b=float2(.554,.398);\n    float distanceK=TiBox(q,b-float2(.053,.053));\n    float3 c=lerp(TI_MIST,TI_JADE,.62);\n    c=lerp(c,TI_BLACK,.40*TiPerforation(q+float2(-.011,.018),b));\n    c=lerp(c,TI_SALT,TiPerforation(q,b));\n    c=lerp(c,TI_BLACK,TiBand(distanceK-.017,.003));\n    c=lerp(c,TI_RED,TiBand(distanceK-.028,.002));\n    float2 pull=float2(.048,-.032)*k;\n    float2 s=q+pull-float2(-.113,.06);\n    float3 sky=lerp(TI_PAPER,TI_OCHRE,.13);\n    float3 sea=lerp(TI_LAKE,TI_INK,.38);\n    sea=lerp(sea,TI_SALT,.846*TiComb(q.y*59.0+.21*cos(q.x*28.0),.198));\n    float wave=q.y-.081*sin(q.x*7.4)+.173;\n    float3 v=lerp(sky,TI_JADE,TiInk(q.y+.142-.167*TiShore(q.x,2.5)));\n    v=lerp(v,sea,TiInk(wave));\n    float sun=TiDisk(s,.233);\n    float ring=TiRing(q-float2(-.113,.06),.235,.004);\n    float hatch=TiHatch(q,.644,75.0,.28);\n    v=lerp(v,TI_RED,sun*TiInk(-wave)*(.945-.22*hatch));\n    v=lerp(v,TI_BLACK,ring);\n    v=lerp(v,TI_INK,TiGull((q-float2(.219,.156))*.43,.026));\n    v=lerp(v,TI_INK,TiGull((q-float2(.318,.228))*.72,.023));\n    float wear=smoothstep(.63,.85,TiNoise(p*230.0));\n    c=lerp(c,v,TiInk(distanceK)*(1.0-.42*wear));\n    float stamp=TiPostmark(p-float2(.363,-.157));\n    return lerp(c,TI_BLACK,stamp*(.85-.57*wear));\n}\nfloat3 TiPlate(float2 uv,float aspect,float plate,float control,float grain)\n{\n    float2 p = (uv-float2(0.5,0.5))*float2(max(aspect,0.01),1.0);\n    float k = clamp(control,0.0,1.0);\n    float3 c = TI_PAPER;\n    if (plate < 1.5) c = TiSail(p,k);\n    else if (plate < 2.5) c = TiEclipse(p,k);\n    else if (plate < 3.5) c = TiRipple(p,k);\n    else if (plate < 4.5) c = TiScale(p,k);\n    else if (plate < 5.5) c = TiCoil(p,k);\n    else if (plate < 6.5) c = TiLotus(p,k);\n    else if (plate < 7.5) c = TiCrane(p,k);\n    else if (plate < 8.5) c = TiLamp(p,k);\n    else if (plate < 9.5) c = TiRain(p,k);\n    else if (plate < 10.5) c = TiSurf(p,k);\n    else if (plate < 11.5) c = TiGate(p,k);\n    else if (plate < 12.5) c = TiLetter(p,k);\n    return TiFibre(c,p,clamp(grain,0.0,1.0));\n}\n#endif";
+const specs=[{"name":"归帆","fn":"TiSail","dial":"风力","value":84},{"name":"月食","fn":"TiEclipse","dial":"明月宽度","value":54},{"name":"落子","fn":"TiRipple","dial":"波纹频率","value":50},{"name":"青鳞","fn":"TiScale","dial":"横向密度","value":42},{"name":"螺室","fn":"TiCoil","dial":"螺距","value":43},{"name":"莲开","fn":"TiLotus","dial":"花瓣数","value":41},{"name":"鹤起","fn":"TiCrane","dial":"翼展","value":72},{"name":"灯市","fn":"TiLamp","dial":"穗子取样角","value":37},{"name":"夜雨","fn":"TiRain","dial":"雨线斜度","value":66},{"name":"浪印","fn":"TiSurf","dial":"浪高","value":64},{"name":"借景","fn":"TiGate","dial":"窗洞半径","value":67},{"name":"潮信","fn":"TiLetter","dial":"套印偏差","value":28}];
+const cues=[{"question":"调帆时，看桅杆和船身会不会一起歪。","how":"帆布左右边界按高度弯曲。桅杆、船身和两条缆绳沿用原位置。最大偏移出现在帆腰附近。","key":"TiJunk","change":"先把风调到最小，记住帆腰碰到第几道横线。再把参数推满，检查横线有没有跑出帆面。"},{"question":"缺掉的月面，能只用两只圆画出来吗？","how":"把一个圆从另一个圆里扣掉。光芒、轨道和水纹各自取样。把明月宽度收至零时，金色外圈仍会留下。","key":"TiEclipse","change":"在中间值附近，改动遮挡圆的半径，让月牙改为一枚环。写下出现内环的几何条件。"},{"question":"两个水圈相遇时，白线会接起来还是消失？","how":"三处波源先把有正负的波高相加，再从总高度里取一道窄带。两股相反的波在这里会彼此抵消。","key":"TiWavelets","change":"把两个波源改到同一点，设相差半个周期、等振幅，再把第三股关掉。观察原有的零等值线为何会铺满水面。"},{"question":"把鳞片排密，观察远处金线何时开始闪。","how":"每行错开半格，逐层盖住上一排圆弧。青色随格号变化，朱红长带却在画面上保持同一条路线。","key":"TiScallop","change":"让红色改按格子中心决定。与原版比较，再试 240 像素，找出会突然截断的那条弧线。"},{"question":"把弯曲的螺线摊开，哪一根轴可以等间距排线？","how":"半径取对数，减去极角对应的圈数。每等分一段，真实半径就乘相同比例。靠近中心时细纹会越来越密。","key":"TiCoil","change":"用直尺量同一方向相邻三圈的半径。比较相邻的差和比，哪一组更稳定？"},{"question":"花瓣换成奇数，叶脉还会落在原来的位置吗？","how":"取点到花心的角度，折回一片花瓣占的扇区。花心、三层花瓣与叶子各有自己的局部坐标。","key":"TiPetals","change":"去掉取整后试 8.5 瓣，沿极角切口寻找拼接缝。再用两朵完整花的覆盖率做连续过渡。"},{"question":"展开上下两翼，盯住翅根。","how":"一根羽毛由起点、末端、弯度和两端宽度控制。十三根共用一套局部坐标，翅根留在鸟身的同一个位置。","key":"TiPlume","change":"把羽毛数量从 13 减到 7。除了改循环上限，还要改分母和羽根宽度，保证翼尖到位。"},{"question":"风只带动穗子。旋转轴应该放在哪里？","how":"先把下端的挂点移到局部原点，再旋转要查询的位置。五盏灯各有尺度和摆幅，灯罩本身没有转动。","key":"TiLantern","change":"把旋转挪到平移之前。观察左端、右端和中间值，找出穗子脱离底座的原因。"},{"question":"改变雨丝斜度，远处的雨为什么更细？","how":"把坐标转进雨的方向，分格后按格号确定长短与位置。近、中、远三层有不同密度，屋顶遮住最远一层。","key":"TiCuts","change":"关掉最前两层，只让远雨留在屋后。再故意把绘制次序调换，观察屋檐处的前后关系。"},{"question":"一条浪脊，怎么生出连续白边和散开的飞沫？","how":"把当前高度减去波面高度，围绕零点取一条窄带。粗噪声打弯边界，细噪声只破坏白沫。","key":"TiBreaker","change":"把影响白沫的噪声强度移到波面本身。用同一浪高比较剪影和水纹的稳定程度。"},{"question":"洞口变大时，窗内的桥也该跟着放大吗？","how":"只改圆形遮罩的半径。窗框沿同一距离场取几道窄带，桥、月和倒影都留在原坐标。","key":"TiGate","change":"先关掉窗框。把圆换成圆角矩形，保持景物和中心位置不动。再用同一场重建两层窄边。"},{"question":"只让红版错开，哪些边最先露出纸白？","how":"外侧齿孔、黑色轮廓和邮戳固定在纸面。让红日的取样位置单独偏移，就能看到分色套印的关系。","key":"TiLetter","change":"把角度和偏移单位写到校样背后。比较整幅平移和只移动一块色版，说明差别。"}];
+const head="#version 300 es\nprecision highp float;\nprecision highp int;\nuniform vec4 setup;\nuniform float grain;\nout vec4 outColor;\n#define TI_EDGE setup.w\n#define float2 vec2\n#define float3 vec3\n#define float4 vec4\n#define atan2 atan\n#define lerp mix\n#define frac fract\n";
+const foot="void main(){\n    vec2 uv=gl_FragCoord.xy/vec2(setup.x*5.0/3.0,setup.x);\n    uv.y=1.0-uv.y;\n    outColor=vec4(TiPlate(uv,5.0/3.0,setup.y,setup.z,grain),1.0);\n}";
+const vertex="#version 300 es\nvoid main(){\n    vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);\n    gl_Position=vec4(2.0*p-1.0,0.0,1.0);\n}";
+const wrapper="Shader \"HarborBook/A05-Tide\"\n{\n    Properties\n    {\n        [IntRange] _Plate (\"Plate\", Range(1,12)) = 1\n        _Knob (\"Control\", Range(0,1)) = .84\n        _Aspect (\"Print width / height\", Float) = 1.6666667\n        _AA (\"Edge filter\", Range(0,1)) = 1\n        _Grain (\"Paper fibre\", Range(0,1)) = 1\n    }\n    SubShader\n    {\n        Tags { \"RenderPipeline\"=\"UniversalPipeline\" \"RenderType\"=\"Opaque\" }\n        Pass\n        {\n            Tags { \"LightMode\"=\"SRPDefaultUnlit\" }\n            Cull Off\n            HLSLPROGRAM\n            #pragma target 4.5\n            #pragma vertex Vert\n            #pragma fragment Frag\n            #include \"Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl\"\n            CBUFFER_START(UnityPerMaterial)\n                float _Plate;\n                float _Knob;\n                float _Aspect;\n                float _AA;\n                float _Grain;\n            CBUFFER_END\n            #define TI_EDGE _AA\n            #include \"Tide.hlsl\"\n\n            struct VaryingTi { float4 clipPos:SV_POSITION; float2 uv:TEXCOORD0; };\n            VaryingTi Vert(float3 pos:POSITION, float2 uv:TEXCOORD0)\n            {\n                VaryingTi v;\n                v.clipPos = TransformObjectToHClip(pos);\n                v.uv = uv;\n                return v;\n            }\n            float4 Frag(VaryingTi v):SV_Target\n            {\n                float3 c = TiPlate(v.uv,_Aspect,_Plate,_Knob,_Grain);\n            #if !defined(UNITY_COLORSPACE_GAMMA)\n                c = TiLinear(c);\n            #endif\n                return float4(c,1.0);\n            }\n            ENDHLSL\n        }\n    }\n}";
+const trim=specs.map(q=>cutter(code,q,q.value/100,1,1,wrapper))
+function studio(){
+ const board=document.createElement('canvas')
+ const gl=board.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true,depth:false,stencil:false,powerPreference:'low-power'})
+ if(!gl)return null
+ const bank=new Map()
+ function compile(kind,src){
+   const obj=gl.createShader(kind)
+   gl.shaderSource(obj,src);gl.compileShader(obj)
+   if(!gl.getShaderParameter(obj,gl.COMPILE_STATUS)){
+     const log=gl.getShaderInfoLog(obj);gl.deleteShader(obj);throw Error(log)
+   }
+   return obj
+ }
+ const vs=compile(gl.VERTEX_SHADER,vertex)
+ function program(index){
+   if(bank.has(index))return bank.get(index)
+   const ps=compile(gl.FRAGMENT_SHADER,head+'\n'+trim[index].part+'\n'+foot)
+   const pg=gl.createProgram()
+   gl.attachShader(pg,vs);gl.attachShader(pg,ps)
+   gl.linkProgram(pg);gl.deleteShader(ps)
+   if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg))
+   const data={pg,setup:gl.getUniformLocation(pg,'setup'),grain:gl.getUniformLocation(pg,'grain')}
+   bank.set(index,data);return data
+ }
+ function press(index,value,aa,fibre,w,h){
+    if(gl.isContextLost())throw Error('图形上下文已释放')
+    const item=program(index)
+    if(board.width!==w)board.width=w
+    if(board.height!==h)board.height=h
+    gl.viewport(0,0,w,h)
+    gl.useProgram(item.pg)
+    gl.uniform4f(item.setup,h,index+1,value,aa)
+    gl.uniform1f(item.grain,fibre)
+    gl.drawArrays(gl.TRIANGLES,0,3)
+    const error=gl.getError()
+    if(error)throw Error('WebGL '+error)
+    return board
+ }
+ return {press,gl}
+}
+const $=s=>document.querySelector(s)
+const view=$('#view'),ctx=view.getContext('2d'),slider=$('#knob'),choose=$('.bar select'),inked=$('#inked'),proof=$('#proof'),cut=$('.wipe input')
+const initial=Math.min(11,Math.max(0,(Number(location.hash.slice(1))|0)-1))
+let i=initial,AA=false,fibre=true,engine=null,paintTask=false,token=0
+const positions=specs.map(q=>q.value),order=x=>String(x+1).padStart(2,'0')
+const buffer=()=>{const c=document.createElement('canvas');c.width=240;c.height=144;return c}
+const left=buffer(),right=buffer()
+
+function fail(ex){
+ console.warn(ex?.message||'WebGL2 missing')
+ engine=null;slider.disabled=inked.disabled=true
+ $('.fallback').hidden=false
+ $('.fallback').textContent='这里无法启用 WebGL 2，改看 Direct3D 留下的原版与小样。源码仍可下载。'
+ fibre=true
+ inked.setAttribute('aria-pressed','true')
+ $('.origin').textContent='原始输出来自 Windows D3D11 WARP，900 × 540。缩小对照使用另行绘制的两张 240 × 144 刻版。'
+}
+try{engine=studio();if(!engine)fail()}catch(ex){fail(ex)}
+const fallback=name=>new Promise((resolve,reject)=>{
+ let img=new Image()
+ img.onload=()=>resolve(img);img.onerror=()=>reject(Error('缺少 '+name))
+ img.src='A05/Frames/'+name+'.png'
+})
+const art=(target,source)=>{
+ let g=target.getContext('2d')
+ g.save();g.translate(0,target.height);g.scale(1,-1)
+ g.drawImage(source,0,0,target.width,target.height);g.restore()
+}
+function composite(){
+ const x=Number(cut.value)/100,sp=x*view.width
+ $('.handle').style.left=cut.value+'%'
+ ctx.imageSmoothingEnabled=false
+ ctx.drawImage(right,0,0,view.width,view.height)
+ ctx.save();ctx.beginPath();ctx.rect(0,0,sp,view.height);ctx.clip()
+ ctx.drawImage(left,0,0,view.width,view.height);ctx.restore()
+}
+function printLive(){
+ if(!engine)return
+ const k=positions[i]/100
+ const pull=(target,edge)=>art(target,engine.press(i,k,edge,+fibre,target.width,target.height))
+ if(AA){pull(left,0);pull(right,1);composite()}
+ else pull(view,1)
+}
+async function printStill(){
+ const task=++token,j=i
+ try{
+   if(AA){
+     const pair=await Promise.all([fallback(order(j)+'-raw'),fallback(order(j)+'-full')])
+     if(task!==token)return
+     left.getContext('2d').drawImage(pair[0],0,0)
+     right.getContext('2d').drawImage(pair[1],0,0)
+     composite()
+   }else{
+     const image=await fallback(order(j));if(task!==token)return
+     ctx.imageSmoothingEnabled=true;ctx.drawImage(image,0,0,view.width,view.height)
+   }
+ }catch(ex){$('.fallback').textContent=ex.message+'。请把 A05 目录放回这张网页旁边。'}
+}
+function source(){
+ const key=choose.value
+ $('pre code').textContent=key==='whole'?trim[i].part:trim[i].map[key]
+ $('pre').scrollTop=0;$('pre').scrollLeft=0
+}
+function valueText(){
+ let k=positions[i]/100,fix=(v,p=2)=>v.toFixed(p)
+ $('output').textContent=[
+   fix(k),fix(k),fix(6+16*k,1)+' 次 / 画高',String(3+Math.round(22*k)),
+   fix(.36+.52*k),String(6+Math.round(13*k))+' 瓣',fix(k),
+   fix((k-.5)*1.46*180/Math.PI,1)+'°',fix(1.44*(k-.5)*180/Math.PI,1)+'°',
+   fix(k),fix(.151+.313*k,3),fix(k)
+ ][i]
+ slider.setAttribute('aria-valuetext',$('output').textContent)
+ $('.choice label span').textContent=specs[i].dial
+}
+function refresh(){
+ valueText()
+ if(paintTask)return
+ paintTask=true
+ requestAnimationFrame(()=>{
+    paintTask=false
+    if(engine)try{printLive();return}catch(ex){fail(ex);positions[i]=specs[i].value;valueText()}
+    printStill()
+ })
+}
+function goto(n,writing=true){
+ i=(((n|0)%specs.length)+specs.length)%specs.length
+ let q=specs[i],desc=cues[i]
+ if(writing)try{history.replaceState(null,'','#'+order(i))}catch{}
+ $('.no').textContent=order(i)+' / 12'
+ $('h2').textContent=q.name;document.title=q.name+' · 汐灯渡十二景'
+ $('.ask').textContent=desc.question;$('.readout').textContent=desc.how
+ $('.challenge').textContent=desc.change
+ $('summary span').textContent=desc.key
+ view.setAttribute('aria-label',q.name+'。'+desc.how)
+ if(engine)$('.origin').textContent='在浏览器中按 WebGL 2 绘制。下载文件保留 HLSL 写法。对照左边把过渡宽度缩到极小，右边根据屏幕导数过渡。'
+ choose.replaceChildren(...trim[i].names.map(s=>new Option(s,s)),new Option('本图所有函数','whole'))
+ choose.value=desc.key;source()
+ const buttons=[...document.querySelectorAll('nav button')]
+ buttons.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))
+ const el=buttons[i],nav=$('nav')
+ if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=el.offsetLeft-nav.offsetLeft-(nav.clientWidth-el.offsetWidth)/2
+ slider.value=positions[i];refresh()
+}
+for(let [j,q] of specs.entries()){
+ const b=document.createElement('button');b.type='button';b.textContent=q.name
+ b.setAttribute('aria-label',order(j)+' '+q.name)
+ b.onclick=()=>goto(j)
+ $('nav').append(b)
+}
+function mark(){
+ $('.wipe').hidden=$('#legend').hidden=!AA
+ proof.setAttribute('aria-pressed',String(AA))
+ proof.querySelector('span').textContent=AA?'返回大图':'边缘对照'
+ inked.setAttribute('aria-pressed',String(fibre))
+}
+proof.onclick=()=>{AA=!AA;mark();refresh()}
+inked.onclick=()=>{fibre=!fibre;mark();refresh()}
+$('#prev').onclick=()=>goto(i-1)
+$('#next').onclick=()=>goto(i+1)
+slider.oninput=()=>{positions[i]=Number(slider.value);refresh()}
+cut.oninput=composite
+choose.onchange=source
+$('#again').onclick=()=>{positions[i]=specs[i].value;slider.value=positions[i];cut.value=50;fibre=true;AA=false;mark();refresh()}
+const offer=(link,name)=>{
+ const a=document.createElement('a');a.href=link;a.download=name;document.body.append(a);a.click();a.remove()
+ if(link.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(link),7000)
+}
+$('#shader').onclick=()=>{
+ let q=specs[i],text=cutter(code,q,positions[i]/100,1,fibre,wrapper).shader
+ offer(URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),'A05-'+q.fn+'.shader')
+}
+$('#export').onclick=async()=>{
+ let name=order(i)+'-'+specs[i].name+'-'+positions[i]+(fibre?'':'-净')+'.png'
+ if(!engine)return offer('A05/Frames/'+order(i)+'.png',name)
+ try{
+   let page=document.createElement('canvas');page.width=1800;page.height=1080
+   art(page,engine.press(i,positions[i]/100,1,+fibre,page.width,page.height))
+   page.toBlob(blob=>{if(blob)offer(URL.createObjectURL(blob),name)})
+ }catch(ex){fail(ex);refresh()}
+}
+let resetCopy=null
+$('#copy').onclick=async()=>{
+ const pre=$('code')
+ try{
+   await navigator.clipboard.writeText(pre.textContent);$('#copy').textContent='已复制'
+ }catch{
+   let r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r)
+   let ok=false;try{ok=document.execCommand('copy')}catch{}
+   $('#copy').textContent=ok?'已复制':'已选中，请复制'
+ }
+ clearTimeout(resetCopy);resetCopy=setTimeout(()=>$('#copy').textContent='复制代码',1800)
+}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select,textarea,pre'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();goto(i+(e.key==='ArrowLeft'?-1:1))}
+})
+window.addEventListener('hashchange',()=>goto((Number(location.hash.slice(1))||1)-1,false))
+mark()
+goto(initial,false)
+</script></body></html>

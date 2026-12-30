@@ -1,0 +1,32 @@
+{
+  "schema": "tide-map/1",
+  "map": {
+    "title": "拆掉回头巷",
+    "start": "A",
+    "exit": "E",
+    "water": 0,
+    "crank": "FO",
+    "get": "GPM",
+    "road": [
+      "AB",
+      "BF",
+      "IE"
+    ],
+    "low": [
+      "FG",
+      "ON",
+      "MN",
+      "NJ",
+      "JI"
+    ],
+    "high": [
+      "FJ",
+      "KO",
+      "OP"
+    ],
+    "drift": [
+      "JK"
+    ]
+  },
+  "seq": ""
+}

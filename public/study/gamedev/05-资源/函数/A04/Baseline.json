@@ -1,0 +1,1105 @@
+{
+  "device": "D3D11 WARP",
+  "compiler": "D3DCompiler_47",
+  "profiles": [
+    "vs_5_0",
+    "ps_5_0"
+  ],
+  "shaderBytes": [
+    668,
+    17788
+  ],
+  "pixels": 968,
+  "cases": 121,
+  "checks": [
+    {
+      "n": 1,
+      "op": "abs(x)",
+      "expected": 1.375,
+      "observed": 1.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "op": "sign(x)",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "op": "sign(a - a)",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 4,
+      "op": "floor(x)",
+      "expected": -2,
+      "observed": -2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 5,
+      "op": "ceil(x)",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 6,
+      "op": "trunc(x)",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 7,
+      "op": "(int)x",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 8,
+      "op": "round(x)",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 9,
+      "op": "round(k - 0.5)",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 10,
+      "op": "round(k + 0.5)",
+      "expected": 4,
+      "observed": 4,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 11,
+      "op": "frac(x)",
+      "expected": 0.625,
+      "observed": 0.625,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 12,
+      "op": "fmod(x, 1.0)",
+      "expected": -0.375,
+      "observed": -0.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 13,
+      "op": "modf(x, whole)",
+      "expected": -0.375,
+      "observed": -0.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 14,
+      "op": "whole",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 15,
+      "op": "frac(x / 0.5) * 0.5",
+      "expected": 0.125,
+      "observed": 0.125,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 16,
+      "op": "k / 2.0",
+      "expected": 1.5,
+      "observed": 1.5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 17,
+      "op": "(int)k / 2",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 18,
+      "op": "min(a, b)",
+      "expected": 0.25,
+      "observed": 0.25,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 19,
+      "op": "max(a, b)",
+      "expected": 0.625,
+      "observed": 0.625,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 20,
+      "op": "clamp(x, -0.5, a)",
+      "expected": -0.5,
+      "observed": -0.5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 21,
+      "op": "saturate(x)",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 22,
+      "op": "saturate(a + a)",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 23,
+      "op": "step(a, b)",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 24,
+      "op": "step(a, a)",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 25,
+      "op": "smoothstep(0, 1, b)",
+      "expected": 0.15625,
+      "observed": 0.15625,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 26,
+      "op": "smoothstep(b, a, 0.4375)",
+      "expected": 0.5,
+      "observed": 0.5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 27,
+      "op": "1 - smoothstep(0, 1, b)",
+      "expected": 0.84375,
+      "observed": 0.84375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 28,
+      "op": "lerp(a, b, 0.5)",
+      "expected": 0.4375,
+      "observed": 0.4375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 29,
+      "op": "lerp(a, b, 2.0)",
+      "expected": -0.125,
+      "observed": -0.125,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 30,
+      "op": "mad(k, b, a)",
+      "expected": 1.375,
+      "observed": 1.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 31,
+      "op": "rcp(k)",
+      "expected": 0.333333333333,
+      "observed": 0.3333333432674408,
+      "tolerance": 0.00001,
+      "maxError": 9.934440770020814e-9,
+      "ok": true
+    },
+    {
+      "n": 32,
+      "op": "clip(-b)",
+      "expected": -777,
+      "observed": -777,
+      "tolerance": 0.0015539999999999998,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 33,
+      "op": "clip(a - a)",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 34,
+      "op": "clip(float2(a,x))",
+      "expected": -777,
+      "observed": -777,
+      "tolerance": 0.0015539999999999998,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 35,
+      "op": "radians(60.0 * k)",
+      "expected": 3.14159265359,
+      "observed": 3.1415927410125732,
+      "tolerance": 0.00001,
+      "maxError": 8.742257318061775e-8,
+      "ok": true
+    },
+    {
+      "n": 36,
+      "op": "degrees(PI * b)",
+      "expected": 45,
+      "observed": 45,
+      "tolerance": 0.00008999999999999999,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 37,
+      "op": "sin(PI * b)",
+      "expected": 0.70710678118,
+      "observed": 0.7071067690849304,
+      "tolerance": 0.00001,
+      "maxError": 1.2095069612527709e-8,
+      "ok": true
+    },
+    {
+      "n": 38,
+      "op": "cos(PI * b)",
+      "expected": 0.70710678118,
+      "observed": 0.7071067690849304,
+      "tolerance": 0.00001,
+      "maxError": 1.2095069612527709e-8,
+      "ok": true
+    },
+    {
+      "n": 39,
+      "op": "tan(PI * b)",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 40,
+      "op": "asin(b * 2)",
+      "expected": 0.52359877559,
+      "observed": 0.5236450433731079,
+      "tolerance": 0.0006,
+      "maxError": 0.000046267783107900584,
+      "ok": true
+    },
+    {
+      "n": 41,
+      "op": "acos(b * 2)",
+      "expected": 1.0471975512,
+      "observed": 1.0471513271331787,
+      "tolerance": 0.0006,
+      "maxError": 0.00004622406682130986,
+      "ok": true
+    },
+    {
+      "n": 42,
+      "op": "atan(-1.0)",
+      "expected": -0.7853981634,
+      "observed": -0.7853981852531433,
+      "tolerance": 0.0006,
+      "maxError": 2.1853143294947586e-8,
+      "ok": true
+    },
+    {
+      "n": 43,
+      "op": "atan2(1.0, -1.0)",
+      "expected": 2.3561944902,
+      "observed": 2.356194496154785,
+      "tolerance": 0.0006,
+      "maxError": 5.954785109452132e-9,
+      "ok": true
+    },
+    {
+      "n": 44,
+      "op": "sinPart",
+      "expected": 0.70710678118,
+      "observed": 0.7071067690849304,
+      "tolerance": 0.00001,
+      "maxError": 1.2095069612527709e-8,
+      "ok": true
+    },
+    {
+      "n": 45,
+      "op": "cosPart",
+      "expected": 0.70710678118,
+      "observed": 0.7071067690849304,
+      "tolerance": 0.00001,
+      "maxError": 1.2095069612527709e-8,
+      "ok": true
+    },
+    {
+      "n": 46,
+      "op": "pow(b, k)",
+      "expected": 0.015625,
+      "observed": 0.015625,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 47,
+      "op": "sqrt(b)",
+      "expected": 0.5,
+      "observed": 0.5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 48,
+      "op": "rsqrt(b)",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 49,
+      "op": "exp(-b)",
+      "expected": 0.77880078307,
+      "observed": 0.7788007855415344,
+      "tolerance": 0.00001,
+      "maxError": 2.471534421566446e-9,
+      "ok": true
+    },
+    {
+      "n": 50,
+      "op": "exp2(k)",
+      "expected": 8,
+      "observed": 8,
+      "tolerance": 0.000016,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 51,
+      "op": "log(exp(b))",
+      "expected": 0.25,
+      "observed": 0.25,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 52,
+      "op": "log2(b)",
+      "expected": -2,
+      "observed": -2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 53,
+      "op": "log10(1000.0)",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 54,
+      "op": "sinh(b)",
+      "expected": 0.2526123168,
+      "observed": 0.25261232256889343,
+      "tolerance": 0.00001,
+      "maxError": 5.768893418522936e-9,
+      "ok": true
+    },
+    {
+      "n": 55,
+      "op": "cosh(b)",
+      "expected": 1.03141309988,
+      "observed": 1.0314130783081055,
+      "tolerance": 0.00001,
+      "maxError": 2.1571894492922183e-8,
+      "ok": true
+    },
+    {
+      "n": 56,
+      "op": "tanh(b)",
+      "expected": 0.2449186624,
+      "observed": 0.24491867423057556,
+      "tolerance": 0.00001,
+      "maxError": 1.1830575574744984e-8,
+      "ok": true
+    },
+    {
+      "n": 57,
+      "op": "length(v)",
+      "expected": 5,
+      "observed": 5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 58,
+      "op": "dot(v, v)",
+      "expected": 25,
+      "observed": 25,
+      "tolerance": 0.000049999999999999996,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 59,
+      "op": "dot(v, n)",
+      "expected": 4,
+      "observed": 4,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 60,
+      "op": "dot(normalize(v), n)",
+      "expected": 0.8,
+      "observed": 0.800000011920929,
+      "tolerance": 0.00001,
+      "maxError": 1.1920928910669204e-8,
+      "ok": true
+    },
+    {
+      "n": 61,
+      "op": "normalize(v).x",
+      "expected": 0.6,
+      "observed": 0.6000000238418579,
+      "tolerance": 0.00001,
+      "maxError": 2.384185793236071e-8,
+      "ok": true
+    },
+    {
+      "n": 62,
+      "op": "distance(v, n)",
+      "expected": 4.24264068712,
+      "observed": 4.242640495300293,
+      "tolerance": 0.00001,
+      "maxError": 1.918197067851679e-7,
+      "ok": true
+    },
+    {
+      "n": 63,
+      "op": "cross(v, n).z",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 64,
+      "op": "cross(n, v).z",
+      "expected": -3,
+      "observed": -3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 65,
+      "op": "reflect(i, n).y",
+      "expected": 0.8,
+      "observed": 0.800000011920929,
+      "tolerance": 0.00001,
+      "maxError": 1.1920928910669204e-8,
+      "ok": true
+    },
+    {
+      "n": 66,
+      "op": "refract(i, n, 2.0 / 3.0).x",
+      "expected": 0.4,
+      "observed": 0.40000003576278687,
+      "tolerance": 0.00001,
+      "maxError": 3.5762786843029915e-8,
+      "ok": true
+    },
+    {
+      "n": 67,
+      "op": "refract(i, n, 2.0 / 3.0).y",
+      "expected": -0.916515139,
+      "observed": -0.9165151715278625,
+      "tolerance": 0.00001,
+      "maxError": 3.25278625146197e-8,
+      "ok": true
+    },
+    {
+      "n": 68,
+      "op": "length(refract(i,n,2.0))",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 69,
+      "op": "faceforward(n, i, n).y",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 70,
+      "op": "faceforward(n, -i, n).y",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 71,
+      "op": "determinant(M)",
+      "expected": -2,
+      "observed": -2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 72,
+      "op": "transpose(M)[0][1]",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 73,
+      "op": "mul(M, v.xy).x",
+      "expected": 11,
+      "observed": 11,
+      "tolerance": 0.000022,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 74,
+      "op": "mul(v.xy, M).x",
+      "expected": 15,
+      "observed": 15,
+      "tolerance": 0.000029999999999999997,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 75,
+      "op": "(M * M)[0][1]",
+      "expected": 4,
+      "observed": 4,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 76,
+      "op": "mul(M, M)[0][1]",
+      "expected": 10,
+      "observed": 10,
+      "tolerance": 0.000019999999999999998,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 77,
+      "op": "any(c.xy < 0.0)",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 78,
+      "op": "any(c < 0.0)",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 79,
+      "op": "all(c.xy > 0.0)",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 80,
+      "op": "all(c > 0.0)",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 81,
+      "op": "c.yx.x",
+      "expected": 0.25,
+      "observed": 0.25,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 82,
+      "op": "c.rrrr.w",
+      "expected": 0.625,
+      "observed": 0.625,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 83,
+      "op": "isfinite(a)",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 84,
+      "op": "isnan(a)",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 85,
+      "op": "isinf(a)",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 86,
+      "op": "asuint(1.0f) >> 23u",
+      "expected": 127,
+      "observed": 127,
+      "tolerance": 0.000254,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 87,
+      "op": "(uint)a",
+      "expected": 0,
+      "observed": 0,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 88,
+      "op": "asfloat(0x3f000000u)",
+      "expected": 0.5,
+      "observed": 0.5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 89,
+      "op": "asint(0xffffffffu)",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 90,
+      "op": "countbits(u)",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 91,
+      "op": "firstbitlow(u)",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 92,
+      "op": "firstbithigh(u)",
+      "expected": 5,
+      "observed": 5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 93,
+      "op": "reversebits(u) >> 24u",
+      "expected": 52,
+      "observed": 52,
+      "tolerance": 0.000104,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 94,
+      "op": "(u >> 2u) & 3u",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 95,
+      "op": "u ^ 8u",
+      "expected": 36,
+      "observed": 36,
+      "tolerance": 0.000072,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 96,
+      "op": "f32tof16(a)",
+      "expected": 14592,
+      "observed": 14592,
+      "tolerance": 0.029183999999999998,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 97,
+      "op": "f16tof32(f32tof16(a))",
+      "expected": 0.625,
+      "observed": 0.625,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 98,
+      "op": "f16tof32(f32tof16(1024.25))",
+      "expected": 1024,
+      "observed": 1024,
+      "tolerance": 0.002048,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 99,
+      "op": "ddx(f)",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 100,
+      "op": "ddy(f)",
+      "expected": -3,
+      "observed": -3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 101,
+      "op": "fwidth(f)",
+      "expected": 5,
+      "observed": 5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 102,
+      "op": "ddx_fine(f)",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 103,
+      "op": "ddy_coarse(f)",
+      "expected": -3,
+      "observed": -3,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 104,
+      "op": "length(float2(ddx(f),ddy(f)))",
+      "expected": 3.605551275,
+      "observed": 3.605551242828369,
+      "tolerance": 0.00001,
+      "maxError": 3.2171630692801045e-8,
+      "ok": true
+    },
+    {
+      "n": 105,
+      "op": "texWidth",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 106,
+      "op": "texHeight",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 107,
+      "op": "mipCount",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 108,
+      "op": "T.Load(int3(1,0,0)).r",
+      "expected": 0.25,
+      "observed": 0.25,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 109,
+      "op": "T.Load(int3(0,0,1)).r",
+      "expected": 0.375,
+      "observed": 0.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 110,
+      "op": "T.Sample(S,uv).r",
+      "expected": 0.4375,
+      "observed": 0.4375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 111,
+      "op": "T.SampleLevel(S,uv,0).r",
+      "expected": 0.4375,
+      "observed": 0.4375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 112,
+      "op": "T.SampleLevel(S,uv,1).r",
+      "expected": 0.375,
+      "observed": 0.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 113,
+      "op": "T.SampleLevel(S,uv,0.5).r",
+      "expected": 0.40625,
+      "observed": 0.40625,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 114,
+      "op": "T.SampleLevel(S,float2(-1,2),0).r",
+      "expected": 0.5,
+      "observed": 0.5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 115,
+      "op": "T.SampleGrad(S,uv,float2(1,0),float2(0,1)).r",
+      "expected": 0.375,
+      "observed": 0.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 116,
+      "op": "T.SampleGrad(S,uv,float2(0.5,0),float2(0,0.5)).r",
+      "expected": 0.4375,
+      "observed": 0.4375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 117,
+      "op": "T.SampleBias(S,p.xy * 0.5,1.0).r",
+      "expected": 0.375,
+      "observed": 0.375,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 118,
+      "op": "dot(T.GatherRed(S,uv),float4(1,1,1,1))",
+      "expected": 1.5,
+      "observed": 1.5,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 119,
+      "op": "T.GatherGreen(S,uv).x",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.00001,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 120,
+      "op": "T.CalculateLevelOfDetail(S,p.xy).x",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": 0.0006,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "n": 121,
+      "op": "T.CalculateLevelOfDetailUnclamped(S,p.xy * 0.25).x",
+      "expected": -1,
+      "observed": -1,
+      "tolerance": 0.0006,
+      "maxError": 0,
+      "ok": true
+    }
+  ]
+}

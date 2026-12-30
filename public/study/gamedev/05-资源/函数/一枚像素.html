@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一个像素，四块底色 · A04</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#242425;--paper:#f6f4ee;--line:#cdccc5;--hint:#64635c;--tone:#71392a;--mono:Consolas,"SFMono-Regular",ui-monospace,monospace;--cn:"Microsoft YaHei UI","PingFang SC",sans-serif;--book:"Songti SC",SimSun,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--cn)}
+main{width:min(1100px,90%);margin:auto;padding:clamp(15px,4vh,42px) 0}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
+button,input[type=range]{cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--tone)}
+button:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:2px solid #923d1d;outline-offset:5px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid;padding-bottom:14px;margin-bottom:26px}
+h1{font:700 clamp(24px,2.55vw,34px)/1.4 var(--book);letter-spacing:.03em;margin:0}
+header button,footer{color:var(--hint);font-size:14px}
+.print{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(310px,1fr);gap:8%;align-items:start}
+figure{margin:0}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 13px}
+figcaption label{display:flex;align-items:center;gap:7px;color:var(--hint);cursor:pointer;font-size:14px}
+input[type=checkbox]{accent-color:var(--ink);margin:0;cursor:pointer;width:15px;height:15px}
+canvas{border:0;display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:crosshair;box-shadow:0 0 0 1px #0001}
+#ink{font:14px var(--mono);color:var(--ink);margin:12px 0;display:flex;justify-content:space-between;gap:12px}
+#ink span:last-child{color:var(--hint)}
+aside{padding:0}
+.pupil{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+#tile{height:clamp(52px,6.3vw,75px);aspect-ratio:1;box-shadow:inset 0 0 0 1px #0001}
+#amount{font:clamp(46px,6.6vw,81px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.038em;font-variant-numeric:tabular-nums}
+label,legend,.action{font-size:15px}
+#flag{font:13px/1.5 var(--mono);letter-spacing:.015em;color:var(--hint)}
+p{margin:0 0 12px}
+#math{font:15px/1.7 var(--mono);color:var(--ink);text-wrap:pretty;margin:12px 0 10px}
+table{border-collapse:collapse;border-block:1px solid;width:100%;text-align:right;font:15px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+th,td{font-weight:400;padding:6px 1px}
+th{color:var(--hint);font:13px/1.7 var(--cn)}
+tr:not(:last-child),thead{border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.dot{display:inline-block;width:.83em;height:.83em;margin-right:9px;box-shadow:0 0 0 1px #0001}
+.rows{margin-top:22px}
+.rows label{display:grid;align-items:center;grid-template-columns:6em minmax(0,1fr) 4.4em;gap:5px;margin:7px 0}
+.rows input{width:100%;margin:0;accent-color:#2d2c29;height:24px}
+.rows output{text-align:right;font:15px var(--mono)}
+#source{margin:15px 0 0;font:14px/1.65 var(--mono);overflow-wrap:anywhere;color:var(--tone)}
+footer{display:flex;gap:24px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:24px;padding:14px 0}
+#try{text-decoration:underline;text-underline-offset:5px;color:var(--ink);flex-shrink:0}
+@media(max-width:880px){.print{gap:5%}.pupil{margin-bottom:10px}.rows{margin-top:12px}th,td{padding-block:5px}#math{font-size:14px}}
+@media(max-width:735px){.print{display:block}main{max-width:485px}header{margin-bottom:14px}figure{margin-bottom:22px}figcaption{font-size:14px}#tile{height:49px}#amount{font-size:53px}footer{display:block}#try{margin:10px 0}th,td{padding-block:7px}#ink{font-size:13px}#flag{font-size:12px}}
+@media(max-width:360px){main{width:91%}h1{font-size:22px}header{gap:6px}figcaption{font-size:13px}figcaption label{font-size:13px}th{font-size:12px}table{font-size:14px}.pupil{gap:10px}}
+@media(max-width:420px){#amount{font-size:min(12vw,46px)}#tile{height:44px}}
+</style></head><body>
+<main>
+<header><h1>一个像素，四块底色</h1><button id="reset">回到算例 ↺</button></header>
+<div class="print">
+<figure>
+<figcaption><span>拖动十字，取一处颜色</span><label><input type="checkbox" id="show">显示原纹素</label></figcaption>
+<canvas id="cloth" width="960" height="960" role="img" aria-label="四个纹素中心和双线性采样点，坐标可用右侧滑杆调整"></canvas>
+<div id="ink"><span>UV <output id="pt"></output></span><span>2 × 2 → 1 × 1</span></div>
+</figure>
+<aside>
+<div class="pupil"><div id="tile" aria-hidden="true"></div><div><div id="flag">线性红通道</div><output id="amount" aria-live="polite"></output></div></div>
+<table>
+<thead><tr><th>第 0 层</th><th>红通道</th><th>权重</th><th>乘积</th></tr></thead><tbody></tbody></table>
+<div id="math"></div>
+<p id="reason"></p>
+<div class="rows">
+<label>水平 u<input type="range" id="u" min="0" max="1" step="0.015625" value=".375"><output for="u"></output></label>
+<label>竖直 v<input type="range" id="v" min="0" max="1" step="0.015625" value=".625"><output for="v"></output></label>
+<label>层号 LOD<input type="range" id="lod" min="0" max="1" step=".125" value="0"><output for="lod"></output></label>
+</div>
+<div id="source"></div>
+</aside>
+</div>
+<footer><span id="note"></span><button id="try">试试压到左边界 →</button></footer>
+</main>
+<script>
+const warp={"0":0.4375,"1":0.375,"0.5":0.40625}
+const $=s=>document.querySelector(s),cv=$('#cloth'),g=cv.getContext('2d'),base=document.createElement('canvas'),b=base.getContext('2d')
+const dials=['#u','#v','#lod'].map($),names=['左上','右上','左下','右下'],inks=[[0,0,0],[.25,0,1],[.5,1,0],[.75,1,1]]
+const cut=n=>Math.max(0,Math.min(1,n)),f=(n,k=6)=>String(+n.toFixed(k))
+const srgb=x=>Math.round((x<.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055)*255)
+const css=c=>'rgb('+c.map(srgb).join(',')+')'
+const sample=(x,y,l)=>[(.25*x+.5*y)*(1-l)+.375*l,y*(1-l)+.5*l,x*(1-l)+.5*l]
+const marks=inks.map((rgb,i)=>{
+ let tr=document.createElement('tr')
+ tr.innerHTML='<td><i class="dot" style="background:'+css(rgb)+'"></i>'+names[i]+'</td><td>'+rgb[0].toFixed(2)+'</td><td></td><td></td>'
+ $('tbody').append(tr)
+ return tr.cells
+})
+const codex=Array.from({length:8193},(_,i)=>srgb(i/8192))
+base.width=base.height=512
+let stamp=''
+function field(lod){
+ const key=String(lod)+','+$('#show').checked
+ if(key===stamp)return
+ stamp=key
+ if($('#show').checked){
+    inks.forEach((c,i)=>{b.fillStyle=css(c);b.fillRect(i%2*256,(i>>1)*256,256,256)})
+ }else{
+    let im=b.createImageData(512,512),d=im.data,j=0
+    const t=Array.from({length:512},(_,p)=>cut((p+.5)/256-.5)*(1-lod)+.5*lod)
+    for(let y of t)for(let x of t){
+       d[j++]=codex[Math.round((x+2*y)*2048)]
+       d[j++]=codex[Math.round(y*8192)]
+       d[j++]=codex[Math.round(x*8192)]
+       d[j++]=255
+    }
+    b.putImageData(im,0,0)
+ }
+}
+function paint(u,v,l,w,col){
+ const W=cv.width,X=W*u,Y=W*v
+ field(l)
+ g.drawImage(base,0,0,W,W)
+ const scale=Math.min(2,490/cv.clientWidth)
+ for(let i=0;i<4;i++){
+    let x=W*(.25+.5*(i%2)),y=W*(.25+.5*(i>>1))
+    if(w[i]>.002&&l<1){
+      g.beginPath();g.moveTo(x,y);g.lineTo(X,Y)
+      g.lineWidth=scale*(1.15+6*w[i])*(1-l)
+      if(g.lineWidth>.1){g.strokeStyle=(y>480||l>=.5)?'#32382aa6':'#ffffffbd';g.stroke()}
+    }
+    g.fillStyle=inks[i][1]===1||(!$('#show').checked&&l>=.5)?'#161716':'#f6f4ee';g.beginPath();g.arc(x,y,6*scale,0,Math.PI*2);g.fill()
+    g.font='500 '+26*scale+'px Consolas, monospace';g.textAlign='center'
+    g.fillText(inks[i][0].toFixed(2),x,y+(y<480?-28:47)*scale)
+ }
+ g.save()
+ for(let k=0;k<2;k++){
+    g.strokeStyle=k?'#fff':'#17171a';g.lineWidth=k?1.4*scale:4*scale
+    g.globalAlpha=k?.87:.6
+    g.beginPath();g.moveTo(0,Y);g.lineTo(W,Y);g.moveTo(X,0);g.lineTo(X,W);g.stroke()
+ }
+ g.restore()
+ for(let [r,c] of [[27,'#18181b'],[24,'#fff'],[17,css(col)]]){
+    g.fillStyle=c;g.beginPath();g.arc(X,Y,r*scale,0,Math.PI*2);g.fill()
+ }
+}
+function draw(){
+ let [u,v,l]=dials.map(s=>Number(s.value))
+ let x=cut(2*u-.5),y=cut(2*v-.5)
+ let w=[(1-x)*(1-y),x*(1-y),(1-x)*y,x*y]
+ let src=sample(x,y,0),rgb=sample(x,y,l)
+ marks.forEach((t,i)=>{t[2].textContent=f(w[i]);t[3].textContent=f(w[i]*inks[i][0])})
+ for(let ctrl of dials)ctrl.nextElementSibling.textContent=ctrl.value
+ $('#tile').style.background=css(rgb)
+ $('#amount').textContent=f(rgb[0],7)
+ $('#pt').textContent='('+u+', '+v+')'
+ let actual=u===.375&&v===.625&&typeof warp[l]==='number'&&Math.abs(rgb[0]-warp[l])<1e-6
+ $('#flag').textContent='线性红通道　'+(actual?'· 与 WARP 记录相符':'· 纸面推算')
+ $('#source').textContent='T.SampleLevel(S, float2('+u+', '+v+'), '+l+').r'
+ let h='t = ('+f(x)+', '+f(y)+')　Σ = '+f(src[0])
+ $('#math').textContent=l?h+'　→　'+f(src[0])+' × '+f(1-l)+' + 0.375 × '+l:h
+ $('#reason').textContent=l===1?'第 1 层只有一个纹素。改变 u 或 v，表内的乘积会动，最终的红色读数不变。':l>0?'再让两层混合。保留第 0 层的 '+f((1-l)*100)+'%，其余来自第 1 层的平均色。':
+ u<.25||u>.75||v<.25||v>.75?'已经越过最外侧纹素的中心。Clamp 会重复边缘值，越界方向的权重不再变化。':
+ '先去掉半个纹素的偏移。t 为 2 × UV − 0.5，横纵两份权重相乘，得到每一格的份额。'
+ $('#note').textContent=$('#show').checked?'方块显示第 0 层的原色。十字和右边的色样仍按选定的层号过滤。':'圆点标出四个纹素的中心。数值按线性光计算，画面显示时转成 sRGB。'
+ paint(u,v,l,w,rgb)
+}
+function preset(u,v,l){for(let [s,x] of dials.map((s,i)=>[s,[u,v,l][i]]))s.value=x;$('#show').checked=false;draw()}
+let trial=0
+$('#reset').onclick=()=>{preset(.375,.625,0);trial=0;$('#try').textContent='试试压到左边界 →'}
+$('#try').onclick=()=>{
+ preset(...[[.0625,.5,0],[.5,.5,0],[.375,.625,.5],[.75,.75,1],[.375,.625,0]][trial])
+ trial=(trial+1)%5
+ $('#try').textContent=['试试压到左边界 →','移到正中间 →','两层各取一半 →','只看粗层 →','回到第一题 →'][trial]
+}
+for(let s of [...dials,$('#show')])s.oninput=draw
+function locate(e){
+ let r=cv.getBoundingClientRect()
+ dials[0].value=cut((e.clientX-r.left)/r.width)
+ dials[1].value=cut((e.clientY-r.top)/r.height)
+ draw()
+}
+cv.onpointerdown=e=>{if(e.button!==0)return;cv.setPointerCapture(e.pointerId);locate(e)}
+cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))locate(e)}
+window.addEventListener('resize',draw)
+draw()
+</script></body></html>

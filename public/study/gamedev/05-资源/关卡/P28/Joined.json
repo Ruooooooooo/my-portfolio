@@ -1,0 +1,44 @@
+{
+  "format": "letters/1",
+  "q": {
+    "title": "左右都送得到吗",
+    "start": "B",
+    "exit": "J",
+    "water": 1,
+    "crank": "",
+    "get": "F",
+    "road": [
+      "AE",
+      "CG",
+      "FJ"
+    ],
+    "low": [],
+    "high": [
+      "EF"
+    ],
+    "drift": [
+      "BA",
+      "BC",
+      "GF"
+    ]
+  },
+  "opening": "去玉环取印，到双鱼交件。两封信能一道送过去吗？",
+  "short": "只带来一封。",
+  "long": "两封纸角的缺口接在了一起。",
+  "letters": [
+    {
+      "at": "A",
+      "water": 1,
+      "dir": 2,
+      "hint": "乌篷朝南。",
+      "line": "西边的急流只送你走一半。"
+    },
+    {
+      "at": "C",
+      "water": 1,
+      "dir": 0,
+      "hint": "米行朝北。",
+      "line": "另一半要从东面去。"
+    }
+  ]
+}

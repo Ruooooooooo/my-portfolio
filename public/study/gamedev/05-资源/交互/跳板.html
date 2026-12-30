@@ -1,0 +1,367 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>落地那一格　·　控制与反馈</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#time{border:1px solid #e1dbc9;margin-top:10px}label{margin:9px 0}input[type=checkbox]{width:19px;height:19px}#events{padding:10px;color:#174644;background:#e7eee6}#device{color:#844321}#jump:enabled{background:#ad4319;color:white}button:disabled{opacity:.55}#scene{margin:0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--text:#282824;--bg:#fffcf5;--sub:#6f6253;--line:#dad2c3;--hot:#a6371c;--fill:#9b301d;--paper:#f4eddd}
+body{max-width:1360px}
+body>h1{font:700 28px var(--book);border:0;padding-bottom:0;margin:7px 0 22px;letter-spacing:.055em;gap:20px}
+body>h1 .no{order:4;margin-left:auto;border-bottom:1px solid currentColor;padding-bottom:4px}
+body>h1 .note{font:16px/1.5 var(--book);letter-spacing:0}
+nav button,nav select,button,select{border-radius:0}
+select{background:#fffdf7}
+button:not(.primary){border-color:#c5bda9}
+#stats{background:none;color:var(--text);border-block:1px solid #c9b496;margin:.6em 0;padding:10px 0;font-weight:500}
+article small,aside small{color:#675d52}
+input[type=range]{accent-color:#8d4030}
+@media(min-width:1000px){main>aside{border:none!important;padding:0!important}main{gap:clamp(26px,3.6vw,69px)}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="print"><h1><em class="no">175</em><span class="title">落地那一格</span><span class="note">控制与反馈</span></h1>
+<main><article>
+<canvas id="scene" width="1600" height="740" aria-label="渡口跑动和缓冲起跳演示"></canvas>
+<canvas id="time" width="1600" height="242" aria-label="输入、缓冲和画面事件时间线"></canvas>
+<label>当前逻辑步<output id="when"></output><input id="f" type="range" min="0" max="144" value="30"></label>
+<nav><button class="primary" id="run">从头播放</button><button id="live">实按一轮</button><button id="jump" disabled>跳 · 空格</button><button id="pause">暂停</button><button id="prev">退一格</button><button id="next">进一格</button><button id="land">到首次落地</button></nav>
+<nav><button id="bad">提前过多</button><button id="pass">卡在边界</button><button id="slow">增加输入延迟</button><button id="view">画面慢四步</button><button id="save">保存帧记录</button></nav>
+<p id="events"></p><small>实按时在前 50 步内按一次空格或跳按钮，其余模式按已设步号重演。只有正常播放时才申请播放短噪声或调用震动。时间线为逻辑步，设备显示、出声和震动到达时间未测。</small>
+</article><aside>
+<div id="stats"></div>
+<div id="tune"></div>
+<label>寿命从何时算<select id="age"><option value="arrival">控制器收到</option><option value="press">最初按下</option></select></label>
+<label>F30 切出控制<input id="cut" type="checkbox"></label>
+<label>标出即时姿势<input id="ghost" type="checkbox" checked></label>
+<label>弱化视觉动效<input id="reduce" type="checkbox"></label>
+<label>起跳短噪声<input id="sound" type="checkbox"></label>
+<label>申请短振动<input id="buzz" type="checkbox"></label>
+<p id="device"></p>
+<small>音效和振动默认关闭。弱化视觉后不画起跳尘点，背景固定，角色仍按相同轨迹移动。调参会暂停，便于对同一帧复查。</small>
+</aside></main>
+<script>
+const JumpFeel=(()=>{
+const dt=1/60
+function solve(opts){
+ const {press=25,delay=0,life=5,lag=0,accel=20,follow=8,cancel=-1,anchor='arrival'}=opts||{}
+ if(![press,delay,life,lag,accel,follow,cancel].every(Number.isInteger)||press<1||press>50||delay<0||life<0||lag<0||accel<=0||follow<=0||!['arrival','press'].includes(anchor))throw Error('演示参数无效')
+ const due=press+delay,expiry=(anchor==='arrival'?due:press)+life
+ let y=1.55,v=0,x=0,vx=0,cam=0,phase=0,ground=false,buffer=false,jump=null,reason='pending',cut=false
+ let frames=[],ev=[],land=[]
+ for(let f=0;f<=144;f++){
+  if(f>0){
+   const target=f>=6&&f<72?3:0
+   vx+=Math.min(accel*dt,Math.max(-accel*dt,target-vx))
+   x+=vx*dt
+   if(!ground){
+    v-=12*dt;y+=v*dt
+    if(y<=1e-9&&v<=0){v=0;y=0;ground=true;land.push(f);ev.push({f,type:'落地'})}
+   }
+  }
+  if(f===press)ev.push({f,type:'原始按下'})
+  if(f===cancel&&jump===null){buffer=false;cut=true;reason='cancel';ev.push({f,type:'切出控制'})}
+  if(f===due){
+   ev.push({f,type:'收到命令'})
+   if(!cut)buffer=true
+  }
+  if(buffer&&f>expiry){buffer=false;reason='expired';ev.push({f,type:'清除过期命令'})}
+  if(buffer&&ground){
+   v=6;jump=f;ground=false;buffer=false;reason='jump';ev.push({f,type:'起跳生效'})
+  }
+  if(ground)phase+=vx*dt/1.14*2*Math.PI
+  cam+=(x-cam)*(1-Math.exp(-follow*dt))
+  frames.push({f,x,y,v,vx,cam,ground,buffer,phase,reason})
+ }
+ return {frames,ev,land,press,due,expiry,jump,reason,lag,visible:jump===null?null:jump+lag}
+}
+return {dt,solve}
+})()
+if(typeof module==='object')module.exports=JumpFeel
+function river(canvas,scheme=0,accent=1){
+ const g=canvas.getContext('2d'),pi=Math.PI
+ const hash=n=>((Math.sin(n*18.147)*24349.735)%1+1)%1
+ g.save();g.setTransform(canvas.width/800,0,0,canvas.height/300,0,0)
+ function paint(c,p){if(c){g.fillStyle=c;g.fill()}if(p){g.lineWidth=p[1];g.strokeStyle=p[0];g.stroke()}}
+ function shape(a,c,p){g.beginPath();for(let i=0;i<a.length;i+=2)if(!i)g.moveTo(a[i],a[i+1]);else g.lineTo(a[i],a[i+1]);g.closePath();paint(c,p)}
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function dot(x,y,r,c,k=1){g.beginPath();g.ellipse(x,y,r,r*k,0,0,2*pi);paint(c)}
+ function line(x,y,a,b,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);paint(null,[c,w])}
+ function halo(x,y,d,c){let h=g.createRadialGradient(x,y,0,x,y,d);h.addColorStop(0,c);h.addColorStop(1,c.slice(0,7)+'00');rect(x-d,y-d,d*2,d*2,h)}
+ let ink=scheme?'#392d36':'#0c2632',deep=scheme?'#4e3d46':'#124458',day=scheme?'#fdb373':'#72aab1',leaf=scheme?'#ebae6a':'#6bb2a7',lit='#ffda9d'
+ const sky=g.createLinearGradient(0,0,0,235);sky.addColorStop(0,scheme?'#684c69':'#123451');sky.addColorStop(1,day)
+ rect(0,0,800,300,sky);halo(578,95,156,'#ffcb8c91');dot(578,95,52,'#ffdda6')
+ for(let i=0;i<190;i++){
+  let x=hash(i*79)*825,y=3+hash(i+87)*176
+  if(x<507||x>641)dot(x,y,hash(i+120)*1.4,'#ffebb57c')
+ }
+ for(let j=0;j<3;j++){
+   let path=[-12,211];for(let x=-12;x<=815;x+=13){let y=135+j*28+18*Math.cos(x*.02-j*.79)+8*Math.sin(x*.05+j)+7*hash(x+j*811)-56*Math.pow(Math.max(0,Math.sin(x*.017-j*1.62)),6)
+   path.push(x,y)}
+   path.push(816,211);shape(path,[scheme?'#bd8071':'#437d8c',scheme?'#86595b':'#295968',deep][j])
+ }
+ for(let x=18;x<810;x+=44){
+  let h=13+hash(x)*24,y=199-h
+  rect(x-20,y,41,h,ink);shape([x-25,y-3,x-16,y-2,x,y-12,x+16,y-2,x+25,y-3,x+19,y+2,x-19,y+2],ink)
+  for(let k=-2;k<=2;k++)if(hash(k*72+x)<.56)rect(x+k*6,y+6,3,5,lit)
+ }
+ function tower(x,y,k){
+  g.save();g.translate(x,y);g.scale(k,k);rect(-12,-99,24,102,ink)
+  for(let i=0;i<5;i++){
+   let y=-38-i*17,w=29-2*i
+   rect(-w*.52,y,w*1.04,14,ink)
+   for(let j=-2;j<=2;j++)rect(j*4-1,y+3,2,6,'#f6bc7f')
+   shape([-w,y-2,-w*.46,y-6,0,y-14,w*.46,y-6,w,y-2,w+2,y-6,w-1,y+1,-w,y+1,-w-2,y-6],ink)
+  }
+  line(0,-118,0,-140,ink,2.3);dot(0,-132,2.4,ink);g.restore()
+ }
+ tower(702,201,1.18);tower(245,201,.66)
+ let water=g.createLinearGradient(0,198,0,300);water.addColorStop(0,day);water.addColorStop(1,deep);rect(0,198,800,105,water)
+ for(let i=0;i<367;i++){
+   let x=hash(i+3435)*820-5,y=198+104*hash(i+353)
+   let c=Math.abs(x-562)<(y-190)*.64+18?lit:i%3===0?ink:leaf
+   line(x-16,y,x+hash(i+1484)*29,y,c+(i%2?'59':'9e'),hash(i)+.8)
+ }
+ for(let i=0;i<8;i++){
+  let x=399+18*i,y=64+Math.sin(i*.894)*15
+  line(x-6,y-2,x,y+2,ink,1.5);line(x,y+2,x+4,y-3,ink,1.5)
+ }
+ function boat(x,y,s){
+  g.save();g.translate(x,y);g.scale(s,s)
+  dot(2,6,96,ink+'83',.08)
+  shape([-112,-21,-72,-14,72,-14,118,-28,93,-2,81,2,-86,2],ink)
+  shape([-42,-15,-33,-49,28,-49,41,-15],deep)
+  rect(-43,-44,83,29,lit)
+  for(let j=-42;j<=40;j+=7)rect(j,-46,2.7,34,ink)
+  rect(-47,-25,95,3,ink);rect(-48,-16,98,4,ink)
+  shape([-61,-51,-48,-50,-24,-59,0,-66,24,-59,49,-50,61,-51,47,-41,-48,-41],ink)
+  line(-86,-9,-86,-55,ink,3);line(-87,-55,-66,-55,ink,2);line(-70,-55,-70,-41,ink,2)
+  if(accent){dot(-70,-37,5,'#f98e4e',1.45);halo(-70,-37,19,'#ffc8778e');dot(-70,-37,2,lit,2.8)}
+  shape([69,-15,76,-39,66,-47,72,-57,80,-53,78,-38,84,-15],ink);line(64,-42,98,15,ink,2.7)
+  for(let j=0;j<12;j++)line(-38+64*hash(j+5),8+2*j,29+22*hash(44+j),8+2*j,lit+'7a',1.3)
+  g.restore()
+ }
+ boat(506,248,.86);boat(86,222,.37)
+ for(let x of [27,198,761]){rect(x,254,11,46,ink);rect(x-2,248,15,8,ink);rect(x,262,11,5,'#b97843')}
+ line(0,268,242,282,ink,5);line(760,277,810,265,ink,4)
+ g.restore()
+}
+function scene(canvas,sky,result,f,ghost,reduced){
+ let g=canvas.getContext('2d'),t=result.frames[Math.max(f-result.lag,0)],real=result.frames[f],cam=reduced?0:t.cam,scale=88
+ g.save();g.scale(canvas.width/800,canvas.height/370)
+ const ink='#0b2534',gold='#ffc577',robe='#146a6a',red='#e36340',cream='#fff1d2'
+ function line(x,y,a,b,c,w){g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function oval(x,y,r,h,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,h,0,0,Math.PI*2);g.fill()}
+ function path(a,c){g.fillStyle=c;g.beginPath();for(let k=0;k<a.length;k+=2)k?g.lineTo(a[k],a[k+1]):g.moveTo(a[k],a[k+1]);g.closePath();g.fill()}
+ g.drawImage(sky,-cam*12,-8,916,344)
+ rect(0,282,800,88,'#183038');rect(0,281,800,18,'#9b7253')
+ for(let i=-3;i<34;i++){let x=i*54-cam*scale
+  path([x,282,x+53,282,x+61,299,x+8,299],i%2?'#b68465':'#99745a')
+  line(x,281,x+7,298,ink,2);line(x+8,298,x+60,298,'#604439',3)
+  if(i%4===0){rect(x,301,17,69,ink);rect(x,308,16,4,'#83684d')}
+ }
+ for(let i=0;i<6;i++){let x=30+i*240-cam*scale
+  line(x-240,243,x,243,'#704f42',6)
+  rect(x,215,10,66,ink);rect(x-2,211,14,8,'#d09a62')
+ }
+ function figure(r,c,alpha){
+  let x=202+(r.x-cam)*scale,y=293-r.y*scale,jump=result.jump===r.f,air=!r.ground
+  let rise=Math.max(0,Math.min(1,r.v/6)),walk=r.vx/3,step=Math.sin(r.phase)
+  g.save();g.globalAlpha=alpha
+  if(!c)oval(x,294,29-r.y*7,5,'#07141a85')
+  let bend=air?4:3*Math.abs(step)*walk
+  let hip=y-36+bend,shoulder=hip-26,lean=3*walk
+  function joint(ax,ay,bx,by,side,l,col,w){
+   let dx=bx-ax,dy=by-ay,d=Math.max(.01,Math.hypot(dx,dy)),h=Math.sqrt(Math.max(0,l*l-d*d/4))
+   let mx=(ax+bx)/2+side*h*dy/d,my=(ay+by)/2-side*h*dx/d
+   line(ax,ay,mx,my,c||col,w);line(mx,my,bx,by,c||col,w-1)
+  }
+  let p=air?1:step*walk
+  for(let side of [-1,1]){
+    let foot=x+side*(air?13:15)*p-(air?5:0)
+    let lift=air?(side===1?9+7*rise:3+13*(1-rise)):Math.max(0,side*Math.cos(r.phase))*walk*10
+    let b=y-3-lift
+    joint(x+side*2,hip,foot,b,1,19,side===1?'#183a47':ink,9)
+    line(foot-1,b,foot+6,b,c||ink,6)
+  }
+  joint(x+lean,shoulder+4,x+18*p,shoulder+17-6*rise,-1,15,ink,7)
+  let sx=x+lean,sy=shoulder
+  path([sx-9,sy,sx+10,sy+1,x+11,hip+5,x-15,hip+5],c||robe)
+  line(x-9,hip-5,x+9,hip-5,c||gold,4)
+  joint(sx-4,sy+4,x-17*p,sy+17,-1,14,robe,8)
+  oval(sx+2,sy-10,9,11,c||'#ffc393');oval(sx,sy-15,10,8,c||ink);oval(sx-7,sy-22,5,5,c||ink)
+  rect(sx+7,sy-11,2,2,c||ink)
+  let tail=17+walk*12
+  path([sx+8,sy-2,sx-9,sy-6,sx-tail,sy-3+Math.sin(r.phase)*4,sx-tail-7,sy+5,sx-8,sy+2,sx+7,sy+2],c||red)
+  if(!reduced&&!c&&result.jump!==null){
+    let k=r.f-result.jump
+    if(k>=0&&k<12){
+     let footX=202+(result.frames[result.jump].x-cam)*scale
+     for(let i=-4;i<=4;i++)oval(footX+i*(4+k),292-(1+i*i%5)*Math.sin(k/12*3.14)*3,(12-k)*.28,2,gold)
+    }
+  }
+  g.restore()
+ }
+ if(ghost&&t.f!==real.f)figure(real,'#eaffff',.55)
+ figure(t,null,1)
+ g.fillStyle=cream;g.font='500 17px system-ui';g.fillText('显示 F'+t.f+'   /   逻辑 F'+f,22,341)
+ g.fillText('相机 '+cam.toFixed(2)+' m',331,341)
+ g.fillText('逻辑高度 '+real.y.toFixed(2)+' m',570,341)
+ g.restore()
+}
+function timechart(c,result,f){
+ const g=c.getContext('2d'),k=4.96,at=x=>63+x*k
+ g.save();g.scale(c.width/800,c.height/121);g.fillStyle='#f8f4e6';g.fillRect(0,0,800,121)
+ g.font='15px system-ui';g.fillStyle='#15343a'
+ for(let [i,t] of ['输入','接受','画面'].entries()){
+  g.fillText(t,10,24+i*33);g.fillStyle='#d6ddd4';g.fillRect(63,12+i*33,716,12);g.fillStyle='#15343a'
+ }
+ let p=result.press,q=result.due,e=result.expiry
+ g.fillStyle='#365786';g.fillRect(at(p),12,Math.max(3,(q-p+1)*k),12)
+ if(e>=q){g.fillStyle='#b4cfba';g.fillRect(at(q),45,(e-q+1)*k,12)}
+ g.fillStyle='#d08332';g.fillRect(at(30),36,3,31)
+ if(result.jump!==null){
+  g.fillStyle='#166762';g.fillRect(at(result.jump),42,k,18)
+  g.fillStyle='#bb441f';g.fillRect(at(result.visible),75,k,18)
+ }
+ g.fillStyle='#17343e';g.fillRect(at(f),1,1.8,97)
+ for(let n=0;n<=140;n+=20)g.fillText(n,at(n)-5,114)
+ g.restore()
+}
+const $=id=>document.getElementById(id),lib=JumpFeel,sky=document.createElement('canvas')
+sky.width=1600;sky.height=600;river(sky)
+const knobs=[['press','按下步号',1,50,25],['delay','模拟输入传递',0,10,0],['life','缓冲寿命',0,12,5],['lag','模拟显示延后',0,8,0],['accel','水平加速 m/s²',4,40,20],['follow','镜头跟随系数 /s',2,28,8]]
+let result,play=false,waiting=false,startAt=0,prev=0,ctx=null,liveLog=null,rate=1
+for(let [id,name,min,max,num] of knobs){
+ $('tune').insertAdjacentHTML('beforeend','<label>'+name+'<output id="val'+id+'"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+num+'"></label>')
+}
+function config(){
+ let c={anchor:$('age').value,cancel:$('cut').checked?30:-1}
+ for(let [id] of knobs){c[id]=+$(id).value;$('val'+id).textContent=c[id]}
+ return c
+}
+function solve(){
+ let opt=config()
+ if(waiting)opt.cancel=0
+ result=lib.solve(opt)
+}
+function draw(){
+ let f=+$('f').value,r=result,t=r.frames[f]
+ scene($('scene'),sky,r,f,$('ghost').checked,$('reduce').checked)
+ if(!waiting)timechart($('time'),r,f);else $('time').getContext('2d').clearRect(0,0,1600,242)
+ $('when').textContent='F'+f+' / '+(f*1000/60).toFixed(1)+' ms'
+ if(waiting){$('stats').textContent='角色开始下落。前 50 步内按空格或跳。';$('events').textContent='等待一次输入…';return}
+ $('stats').textContent='收到 F'+r.due+'　最后有效 F'+r.expiry+'。'+(r.jump===null?(r.reason==='cancel'?'控制已切出。':'未能起跳。'):'生效 F'+r.jump+'　动作帧显示 F'+r.visible+'。')+' 当前 '+(t.buffer?'在缓冲中':t.ground?'着地':'离地')+'，横速 '+t.vx.toFixed(2)+' m/s。'
+ $('events').textContent=r.ev.map(v=>'F'+v.f+' '+v.type).join('　/　 ')+'。蓝色表示输入传递，浅绿是可用期，橙线是首次落地，深绿是生效，红色是动作帧显示。'
+}
+function stop(){
+ play=false;let was=waiting;waiting=false;$('jump').disabled=true
+ if(was){solve();draw()}
+}
+async function soundReady(){
+ if(!$('sound').checked)return
+ try{
+  if(!ctx)ctx=new AudioContext()
+  if(ctx.state==='suspended')await ctx.resume()
+ }catch{ $('device').textContent='浏览器不允许音效，继续视觉实验。' }
+}
+function pulse(){
+ let messages=[]
+ if($('sound').checked&&ctx?.state==='running'){
+  const buf=ctx.createBuffer(1,Math.round(ctx.sampleRate*.055),ctx.sampleRate),v=buf.getChannelData(0)
+  let prev=0
+  for(let i=0;i<v.length;i++){prev=.65*prev+.35*(Math.random()*2-1);v[i]=.14*prev*Math.pow(1-i/v.length,3)}
+  const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.start();messages.push('已提交短噪声')
+ }
+ if($('buzz').checked){
+  try{messages.push(navigator.vibrate?.(22)?'已申请振动':'振动不可用')}catch{messages.push('振动不可用')}
+ }
+ if(messages.length)$('device').textContent=messages.join('，')
+}
+function livePress(e){
+ if(!play||!waiting)return
+ let now=performance.now(),step=Math.max(1,Math.ceil((now-startAt)*60/1000))
+ if(step>50)return
+ liveLog={rawStamp:e.timeStamp,handler:now,startAt,step}
+ $('press').value=step;waiting=false;$('jump').disabled=true;solve();draw()
+ $('device').textContent='实按记录在 F'+step+'，从播放开始到回调约 '+(now-startAt).toFixed(1)+' ms。'
+}
+function go(live){
+ stop();soundReady();waiting=live;play=true;prev=0;$('f').value=0;$('device').textContent=''
+ liveLog=null;$('jump').disabled=!live;solve();draw();startAt=performance.now()
+}
+function loop(now){
+ requestAnimationFrame(loop)
+ if(!play)return
+ let n=Math.min(144,Math.max(0,Math.floor((now-startAt)*60/1000)))
+ if(waiting&&n>50){
+   stop();$('device').textContent='未在窗口内输入，本轮不计，已恢复原参数。';return
+ }
+ if(n>prev){
+  if(!waiting&&result.jump!==null&&prev<result.jump&&n>=result.jump)pulse()
+  $('f').value=n;draw();prev=n
+ }
+ if(n===144)stop()
+}
+function seek(n){stop();$('f').value=n;draw()}
+function change(){stop();liveLog=null;solve();draw()}
+function demo(p,d,w,l){
+ $('press').value=p;$('delay').value=d;$('life').value=w;$('lag').value=l
+ $('age').value='arrival';$('cut').checked=false;$('f').value=l?34:30;change()
+}
+for(let id of [...knobs.map(k=>k[0]),'age','cut','reduce','ghost'])$(id).oninput=change
+$('bad').onclick=()=>demo(24,0,5,0);$('pass').onclick=()=>demo(25,0,5,0)
+$('slow').onclick=()=>demo(24,2,5,0);$('view').onclick=()=>demo(25,0,5,4)
+$('f').oninput=()=>seek(+$('f').value)
+$('run').onclick=()=>go(false);$('live').onclick=()=>go(true)
+$('jump').onpointerdown=e=>{if(e.button===0&&e.isPrimary)livePress(e)}
+$('jump').onclick=livePress
+document.addEventListener('keydown',e=>{if(waiting&&e.code==='Space'){e.preventDefault();if(!e.repeat)livePress(e)}})
+$('pause').onclick=stop;$('prev').onclick=()=>seek(+$('f').value-1);$('next').onclick=()=>seek(+$('f').value+1)
+$('land').onclick=()=>seek(30)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+$('save').onclick=()=>{
+ if(waiting){$('device').textContent='请先完成实按。';return}
+ let u=URL.createObjectURL(new Blob([JSON.stringify({config:config(),result,liveLog},null,2)],{type:'application/json'})),a=document.createElement('a')
+ a.href=u;a.download='175-timing.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1800)
+}
+change();requestAnimationFrame(loop)
+</script></html>

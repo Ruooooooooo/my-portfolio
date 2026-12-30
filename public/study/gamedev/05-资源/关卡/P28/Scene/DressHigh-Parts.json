@@ -1,0 +1,821 @@
+{
+ "Estuary_Water": {
+  "triangles": 2,
+  "vertices": 4,
+  "anchor": [
+   0.0,
+   7.5,
+   -0.18
+  ]
+ },
+ "Sienna_Hills": {
+  "triangles": 384,
+  "vertices": 384,
+  "anchor": [
+   1.023191500000003,
+   13.7051965,
+   -1
+  ]
+ },
+ "Shophouse_-18_-5": {
+  "triangles": 630,
+  "vertices": 422,
+  "anchor": [
+   -18.0,
+   -4.8753595,
+   -0.96
+  ]
+ },
+ "Shophouse_-18_4": {
+  "triangles": 654,
+  "vertices": 438,
+  "anchor": [
+   -18.0,
+   3.8753595,
+   -0.96
+  ]
+ },
+ "Shophouse_-18_13": {
+  "triangles": 654,
+  "vertices": 438,
+  "anchor": [
+   -17.8904,
+   13.0,
+   -0.96
+  ]
+ },
+ "Shophouse_-18_22": {
+  "triangles": 618,
+  "vertices": 414,
+  "anchor": [
+   -18.0,
+   22.0,
+   -0.96
+  ]
+ },
+ "Shophouse_-18_31": {
+  "triangles": 654,
+  "vertices": 438,
+  "anchor": [
+   -18.0,
+   31.124640499999998,
+   -0.96
+  ]
+ },
+ "Shophouse_-9_-5": {
+  "triangles": 834,
+  "vertices": 558,
+  "anchor": [
+   -8.8904,
+   -4.8753595,
+   -0.96
+  ]
+ },
+ "Shophouse_-9_4": {
+  "triangles": 846,
+  "vertices": 566,
+  "anchor": [
+   -9.0,
+   4.1246405,
+   -0.96
+  ]
+ },
+ "Shophouse_-9_13": {
+  "triangles": 834,
+  "vertices": 558,
+  "anchor": [
+   -9.0,
+   13.0,
+   -0.96
+  ]
+ },
+ "Shophouse_-9_22": {
+  "triangles": 834,
+  "vertices": 558,
+  "anchor": [
+   -9.1096,
+   21.875359500000002,
+   -0.96
+  ]
+ },
+ "Shophouse_-9_31": {
+  "triangles": 822,
+  "vertices": 550,
+  "anchor": [
+   -9.0,
+   30.875359500000002,
+   -0.96
+  ]
+ },
+ "Shophouse_0_-5": {
+  "triangles": 834,
+  "vertices": 558,
+  "anchor": [
+   0.0,
+   -5.0,
+   -0.96
+  ]
+ },
+ "Shophouse_0_4": {
+  "triangles": 846,
+  "vertices": 566,
+  "anchor": [
+   -0.10960000000000014,
+   4.0,
+   -0.96
+  ]
+ },
+ "Shophouse_0_13": {
+  "triangles": 834,
+  "vertices": 558,
+  "anchor": [
+   0.0,
+   13.0,
+   -0.96
+  ]
+ },
+ "Shophouse_0_22": {
+  "triangles": 858,
+  "vertices": 574,
+  "anchor": [
+   0.0,
+   22.0,
+   -0.96
+  ]
+ },
+ "Shophouse_0_31": {
+  "triangles": 846,
+  "vertices": 566,
+  "anchor": [
+   0.0,
+   31.124640499999998,
+   -0.96
+  ]
+ },
+ "Shophouse_9_-5": {
+  "triangles": 1034,
+  "vertices": 674,
+  "anchor": [
+   9.6419545,
+   -5.7223415,
+   -0.96
+  ]
+ },
+ "Shophouse_9_4": {
+  "triangles": 1034,
+  "vertices": 674,
+  "anchor": [
+   9.232737499999999,
+   3.5075205,
+   -0.96
+  ]
+ },
+ "Shophouse_9_13": {
+  "triangles": 1022,
+  "vertices": 666,
+  "anchor": [
+   9.4995905,
+   12.2115715,
+   -0.96
+  ]
+ },
+ "Shophouse_9_22": {
+  "triangles": 1034,
+  "vertices": 674,
+  "anchor": [
+   9.090065,
+   21.134859,
+   -0.96
+  ]
+ },
+ "Shophouse_9_31": {
+  "triangles": 1034,
+  "vertices": 674,
+  "anchor": [
+   9.480129,
+   30.489361499999998,
+   -0.96
+  ]
+ },
+ "Shophouse_18_-5": {
+  "triangles": 666,
+  "vertices": 446,
+  "anchor": [
+   18.0,
+   -5.0,
+   -0.96
+  ]
+ },
+ "Shophouse_18_4": {
+  "triangles": 654,
+  "vertices": 438,
+  "anchor": [
+   17.8904,
+   4.0,
+   -0.96
+  ]
+ },
+ "Shophouse_18_13": {
+  "triangles": 642,
+  "vertices": 430,
+  "anchor": [
+   18.1096,
+   13.1246405,
+   -0.96
+  ]
+ },
+ "Shophouse_18_22": {
+  "triangles": 654,
+  "vertices": 438,
+  "anchor": [
+   18.0,
+   22.124640499999998,
+   -0.96
+  ]
+ },
+ "Shophouse_18_31": {
+  "triangles": 630,
+  "vertices": 422,
+  "anchor": [
+   18.0,
+   30.875359500000002,
+   -0.96
+  ]
+ },
+ "Street_Basalt": {
+  "triangles": 6912,
+  "vertices": 3904,
+  "anchor": [
+   0.0,
+   13.0,
+   -1.52
+  ]
+ },
+ "Way_AB": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   -9.0,
+   -0.5,
+   -0.87
+  ]
+ },
+ "Way_AE": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   -13.5,
+   4.0,
+   -0.87
+  ]
+ },
+ "Way_BC": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   0.0,
+   -0.5,
+   -0.87
+  ]
+ },
+ "Way_EF": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   -9.0,
+   8.5,
+   -0.87
+  ]
+ },
+ "Way_IJ": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   -9.0,
+   17.5,
+   -0.87
+  ]
+ },
+ "Way_MN": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   -9.0,
+   26.5,
+   -0.87
+  ]
+ },
+ "Way_KO": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   4.5,
+   22.0,
+   -0.87
+  ]
+ },
+ "Way_GH": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   9.0,
+   8.5,
+   -0.87
+  ]
+ },
+ "Way_LP": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   13.5,
+   22.0,
+   -0.87
+  ]
+ },
+ "Way_FG": {
+  "triangles": 168,
+  "vertices": 112,
+  "anchor": [
+   0.0,
+   8.5,
+   -0.09
+  ]
+ },
+ "Way_CD": {
+  "triangles": 168,
+  "vertices": 112,
+  "anchor": [
+   9.0,
+   -0.5,
+   -0.09
+  ]
+ },
+ "Way_IM": {
+  "triangles": 168,
+  "vertices": 112,
+  "anchor": [
+   -13.5,
+   22.0,
+   -0.09
+  ]
+ },
+ "Way_JN": {
+  "triangles": 168,
+  "vertices": 112,
+  "anchor": [
+   -4.5,
+   22.0,
+   -0.09
+  ]
+ },
+ "Way_KL": {
+  "triangles": 168,
+  "vertices": 112,
+  "anchor": [
+   9.0,
+   17.5,
+   -0.09
+  ]
+ },
+ "Way_EI": {
+  "triangles": 168,
+  "vertices": 112,
+  "anchor": [
+   -13.5,
+   13.0,
+   -0.09
+  ]
+ },
+ "Way_BF": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   -4.5,
+   4.0,
+   -0.4
+  ]
+ },
+ "Way_FJ": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   -4.5,
+   13.0,
+   -0.4
+  ]
+ },
+ "Way_HL": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   13.5,
+   13.0,
+   -0.4
+  ]
+ },
+ "Way_NO": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   0.0,
+   26.5,
+   -0.4
+  ]
+ },
+ "Way_OP": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   9.0,
+   26.5,
+   -0.4
+  ]
+ },
+ "Way_DH": {
+  "triangles": 228,
+  "vertices": 152,
+  "anchor": [
+   13.5,
+   4.0,
+   -0.4
+  ]
+ },
+ "Way_JK": {
+  "triangles": 96,
+  "vertices": 64,
+  "anchor": [
+   0.0,
+   17.5,
+   -0.09
+  ]
+ },
+ "End_Screens": {
+  "triangles": 22252,
+  "vertices": 14250,
+  "anchor": [
+   0.0,
+   15.54,
+   -0.85
+  ]
+ },
+ "Mark_AB": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   -9.0,
+   -0.4859,
+   0.02
+  ]
+ },
+ "Mark_AE": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   -13.5111095,
+   4.0,
+   0.02
+  ]
+ },
+ "Mark_BC": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   0.0,
+   -0.4859,
+   0.02
+  ]
+ },
+ "Mark_EF": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   -9.0,
+   8.5141,
+   0.02
+  ]
+ },
+ "Mark_IJ": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   -9.0,
+   17.5141,
+   0.02
+  ]
+ },
+ "Mark_MN": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   -9.0,
+   26.5141,
+   0.02
+  ]
+ },
+ "Mark_KO": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   4.4888905,
+   22.0,
+   0.02
+  ]
+ },
+ "Mark_GH": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   9.0,
+   8.5141,
+   0.02
+  ]
+ },
+ "Mark_LP": {
+  "triangles": 608,
+  "vertices": 340,
+  "anchor": [
+   13.4888905,
+   22.0,
+   0.02
+  ]
+ },
+ "Mark_FG": {
+  "triangles": 716,
+  "vertices": 412,
+  "anchor": [
+   0.0,
+   8.5141,
+   -0.374
+  ]
+ },
+ "Mark_CD": {
+  "triangles": 716,
+  "vertices": 412,
+  "anchor": [
+   9.0,
+   -0.4859,
+   -0.374
+  ]
+ },
+ "Mark_IM": {
+  "triangles": 716,
+  "vertices": 412,
+  "anchor": [
+   -13.5111095,
+   22.0,
+   -0.374
+  ]
+ },
+ "Mark_JN": {
+  "triangles": 716,
+  "vertices": 412,
+  "anchor": [
+   -4.4888905,
+   22.0,
+   -0.374
+  ]
+ },
+ "Mark_KL": {
+  "triangles": 716,
+  "vertices": 412,
+  "anchor": [
+   9.0,
+   17.5141,
+   -0.374
+  ]
+ },
+ "Mark_EI": {
+  "triangles": 716,
+  "vertices": 412,
+  "anchor": [
+   -13.5111095,
+   13.0,
+   -0.374
+  ]
+ },
+ "Mark_BF": {
+  "triangles": 860,
+  "vertices": 488,
+  "anchor": [
+   -4.5,
+   4.0,
+   -0.455
+  ]
+ },
+ "Mark_FJ": {
+  "triangles": 860,
+  "vertices": 488,
+  "anchor": [
+   -4.5,
+   13.0,
+   -0.455
+  ]
+ },
+ "Mark_HL": {
+  "triangles": 860,
+  "vertices": 488,
+  "anchor": [
+   13.5,
+   13.0,
+   -0.455
+  ]
+ },
+ "Mark_NO": {
+  "triangles": 860,
+  "vertices": 488,
+  "anchor": [
+   0.0,
+   26.5,
+   -0.455
+  ]
+ },
+ "Mark_OP": {
+  "triangles": 860,
+  "vertices": 488,
+  "anchor": [
+   9.0,
+   26.5,
+   -0.455
+  ]
+ },
+ "Mark_DH": {
+  "triangles": 860,
+  "vertices": 488,
+  "anchor": [
+   13.5,
+   4.0,
+   -0.455
+  ]
+ },
+ "Mark_JK": {
+  "triangles": 856,
+  "vertices": 500,
+  "anchor": [
+   -0.006890499999999911,
+   17.5141,
+   -0.219039
+  ]
+ },
+ "Quest_D": {
+  "triangles": 1184,
+  "vertices": 712,
+  "anchor": [
+   13.5,
+   -0.5,
+   -0.03
+  ]
+ },
+ "Seller_D": {
+  "triangles": 480,
+  "vertices": 280,
+  "anchor": [
+   15.04,
+   0.9017499999999999,
+   0
+  ]
+ },
+ "Quest_F": {
+  "triangles": 1408,
+  "vertices": 872,
+  "anchor": [
+   -4.5,
+   8.5,
+   -0.025
+  ]
+ },
+ "Seller_F": {
+  "triangles": 480,
+  "vertices": 280,
+  "anchor": [
+   -2.96,
+   9.90175,
+   0
+  ]
+ },
+ "Quest_G": {
+  "triangles": 728,
+  "vertices": 496,
+  "anchor": [
+   4.5,
+   8.5,
+   0.028
+  ]
+ },
+ "Seller_G": {
+  "triangles": 480,
+  "vertices": 280,
+  "anchor": [
+   6.04,
+   9.90175,
+   0
+  ]
+ },
+ "Quest_H": {
+  "triangles": 1408,
+  "vertices": 872,
+  "anchor": [
+   13.5,
+   8.5,
+   -0.025
+  ]
+ },
+ "Seller_H": {
+  "triangles": 480,
+  "vertices": 280,
+  "anchor": [
+   15.04,
+   9.90175,
+   0
+  ]
+ },
+ "Quest_M": {
+  "triangles": 728,
+  "vertices": 496,
+  "anchor": [
+   -13.5,
+   26.5,
+   0.028
+  ]
+ },
+ "Seller_M": {
+  "triangles": 480,
+  "vertices": 280,
+  "anchor": [
+   -11.96,
+   27.90175,
+   0
+  ]
+ },
+ "Quest_O": {
+  "triangles": 1408,
+  "vertices": 872,
+  "anchor": [
+   4.5,
+   26.5,
+   -0.025
+  ]
+ },
+ "Seller_O": {
+  "triangles": 480,
+  "vertices": 280,
+  "anchor": [
+   6.04,
+   27.90175,
+   0
+  ]
+ },
+ "Quest_P": {
+  "triangles": 728,
+  "vertices": 496,
+  "anchor": [
+   13.5,
+   26.5,
+   0.028
+  ]
+ },
+ "Seller_P": {
+  "triangles": 480,
+  "vertices": 280,
+  "anchor": [
+   15.04,
+   27.90175,
+   0
+  ]
+ },
+ "Mailbox_C": {
+  "triangles": 224,
+  "vertices": 146,
+  "anchor": [
+   5.27,
+   1.0675000000000001,
+   -0.005
+  ]
+ },
+ "Mailbox_I": {
+  "triangles": 512,
+  "vertices": 324,
+  "anchor": [
+   -15.0923885,
+   18.270000000000003,
+   -0.005
+  ]
+ },
+ "Mailbox_N": {
+  "triangles": 224,
+  "vertices": 146,
+  "anchor": [
+   -2.9325,
+   25.729999999999997,
+   -0.005
+  ]
+ },
+ "Mailbox_K": {
+  "triangles": 512,
+  "vertices": 324,
+  "anchor": [
+   3.73,
+   15.9035,
+   -0.005
+  ]
+ }
+}

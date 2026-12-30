@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>借色 · 清晨和入夜的两盏茶</title><style>
+:root{--paper:#f5f4ed;--ink:#1e1d1a;--sub:#534f48;--rule:#d5d1c6;--blue:#1b365d;--han:"Source Han Serif SC","Songti SC",SimSun,serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html{color:var(--ink);background:var(--paper);font:15px/1.75 "Microsoft Yahei",sans-serif;accent-color:var(--blue)}
+body,main,figure,p,h1,h2{margin:0}
+main{width:min(1120px,92vw);margin:0 auto;padding:clamp(20px,4.5vh,72px) 0 45px}
+header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:19px;gap:30px}
+h1{font:600 48px/1.3 var(--han);letter-spacing:.08em}
+nav{display:flex;gap:clamp(20px,4vw,61px)}
+nav button{font:600 18px/1.5 var(--han);color:var(--sub)}
+nav button[aria-pressed=true]{color:var(--ink);text-decoration-thickness:1px}
+button,a{font:inherit;color:inherit;border:none;background:none;cursor:pointer;text-decoration:none;text-underline-offset:6px;padding:0}
+button{min-height:40px}
+button:hover,button[aria-pressed=true],a,button:focus-visible{text-decoration:underline;text-decoration-thickness:1px;color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+button strong{font:normal 16px var(--mono)}
+canvas{width:100%;display:block;height:auto}
+figcaption{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:10px 0 11px;gap:11px 30px;font-size:14px}
+#actions{display:flex;align-items:center;gap:30px}
+#actions button{white-space:nowrap}
+#actions button:last-child{color:var(--blue)}
+#ask{font:600 clamp(17px,1.57vw,21px)/1.6 var(--han)}
+#amount{display:flex;gap:18px;align-items:center;padding:8px 0;font-size:14px;border-bottom:1px solid var(--rule)}
+#blend{width:70%;margin:auto}
+output{font:15px var(--mono);min-width:3em}
+#explain{display:grid;grid-template-columns:minmax(290px,34%) 1fr;gap:20px clamp(28px,6vw,104px);margin:21px 0}
+#explain section{min-width:0}
+h2{font:600 clamp(19px,1.6vw,23px)/1.55 var(--han);margin-bottom:6px}
+#take{font-size:14px;margin-top:12px;color:var(--sub)}
+#source{font-size:14px;color:var(--sub)}
+[hidden]{display:none!important}
+#hint{color:var(--sub);max-width:51em;margin-top:14px;font-size:14px}
+table{border-collapse:collapse;font:15px/1.75 var(--mono);width:100%;text-align:left}
+i{display:inline-block;width:14px;height:14px;vertical-align:middle;margin:0 10px 2px 0}
+th{font:400 13px/2 "Microsoft Yahei",sans-serif;color:var(--sub);border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:5px 0}
+th,td{padding-right:7px}
+td:first-child{font:14px "Microsoft Yahei",sans-serif}
+td:last-child,th:last-child{text-align:right;padding-right:1px}
+#answer{color:var(--ink)}
+#desc{max-width:46em}
+small{font-size:13px;color:var(--sub)}
+@media(max-width:860px){main{width:93vw}h1{font-size:40px}header{margin-bottom:12px}
+figcaption{align-items:baseline;flex-direction:column;gap:2px;padding:14px 0 4px}
+#actions{width:100%;justify-content:flex-start;font-size:14px}#actions button:last-child{margin-left:auto}
+#explain{grid-template-columns:1fr}table{max-width:435px}}
+@media(max-width:620px){header{gap:12px;align-items:center}h1{font-size:29px}nav{gap:17px}nav button{font-size:15px}
+main{width:91.5vw}figure{margin-inline:-4.25vw}figcaption,#amount{margin-inline:4.25vw}#actions{gap:18px;font-size:14px}
+#ask{font-size:16px}#blend{width:52%}#amount{gap:10px}#hint{margin-top:10px}
+#explain{gap:15px;margin-top:15px}
+}
+@media(max-width:370px){main{padding-top:11px}nav{gap:13px}nav button{font-size:14px}h1{font-size:26px}#actions{font-size:13px;gap:14px}}
+</style></head><body>
+<main>
+<header><h1>借色</h1>
+<nav aria-label="换一组对照"><button data-n="0" aria-pressed="true">换窗景</button><button data-n="1" aria-pressed="false">换灯光</button><button data-n="2" aria-pressed="false">调一半</button></nav></header>
+<figure>
+<canvas width="2240" height="864" id="scene" aria-label="两间茶室，各有一盏带金线的青釉茶碗。比较两只碗腹正中平涂的颜色。"></canvas>
+<div id="amount" hidden><label for="blend">浅色占比</label><input type="range" id="blend" min="0" max="100" value="50"><output for="blend" id="percent">50%</output><button type="button" id="half">平分</button></div>
+<figcaption><p id="ask"></p><div id="actions">
+<button id="swap" aria-pressed="false">交换窗景</button>
+<button id="mask" aria-pressed="false">只留釉色</button>
+<button id="meter" aria-pressed="false">揭开读数</button>
+</div></figcaption>
+</figure>
+<p id="hint"></p>
+<div id="explain" hidden aria-live="polite">
+<section>
+<table><thead><tr><th>釉面</th><th>sRGB 字节</th><th>相对亮度 Y</th></tr></thead><tbody>
+<tr><td><i id="one"></i>左</td><td id="la"></td><td id="lv"></td></tr>
+<tr><td><i id="two"></i>右</td><td id="ra"></td><td id="rv"></td></tr></tbody></table>
+<small id="region"></small>
+</section>
+<section>
+<h2 id="answer"></h2>
+<p id="desc"></p>
+<p id="take"></p>
+<p id="source"></p>
+</section>
+</div>
+</main>
+<script src="A21/Porcelain.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const scene=$('scene'),context=scene.getContext('2d',{alpha:false,willReadFrequently:true})
+const {W,H,draw,pigment,luminance,center}=Porcelain
+const lessons=[
+ ['两只碗的釉色一样吗？','看碗腹正中没有花纹的部分。先估哪边更亮，再试着只交换周围的颜色。','两边的釉色逐点相同','这一小块没有换色。环境却能改变人对冷暖与明暗的判断。即使你一开始就觉得相同，也不用修正自己的答案。先把自己的感受和能测量的现象各记一行。','轮到你做。挑一块盔甲，用同一个颜色分别配两套队服。让队徽清楚，盔甲不改。','albers','Interaction of Color'],
+ ['换掉周围的颜色，差别还在吗？','两边用同一种底釉，分别给它一盏偏暖与一盏偏冷的灯。交换窗景只换背景，灯保持原位。','底色相同，出光已经不同','把底釉 134、157、146 解码成线性数。暖光逐通道乘 1.28、1.00、0.70，冷光乘 0.72、0.90、1.24，再分别编码。这里只对釉面试乘法，忽略反射方向、遮挡和间接光。','先用同一盏白灯检查两件道具的底色，再换场景灯。把贴图值与屏幕取色分开记。','light','Digital Lighting and Rendering'],
+ ['各用一半深浅色，会调出两种灰吗？','深色为 48、56、48，浅色为 235、221、189。把浅色从一半拉到两端，再回到一半。','一半的意思取决于在哪里算','左边直接对八位 sRGB 码值插值，右边解码为线性光后插值，再转回 sRGB。要模拟两束光的加权叠加，用右边。设计一条供绘画的渐变时，先确定希望间隔看起来怎样。','两端相同还不能确认过程相同。记下四分之一、二分之一、四分之三的 Y，判断哪一列更接近等步长。','fund','Fundamentals of Computer Graphics']
+]
+let mode=0,swap=false,mask=false,measure=false
+const areas=[0,1].map(()=>document.createElement('canvas'))
+for(let a of areas){a.width=W*2;a.height=H*2}
+function button(id,on,yes,no){
+ $(id).setAttribute('aria-pressed',on);$(id).textContent=on?yes:no
+}
+function paint(){
+ let [ask,hint,answer,desc,take,book,title]=lessons[mode]
+ $('ask').textContent=ask;$('hint').textContent=hint
+ $('answer').textContent=answer;$('desc').textContent=desc;$('take').textContent=take
+ $('percent').value=$('blend').value+'%'
+ const a=document.createElement('a')
+ a.href=books[book];a.textContent=title;a.target='_blank';a.rel='noopener noreferrer'
+ $('source').replaceChildren('借阅线索　',a)
+ $('amount').hidden=mode!==2
+ $('explain').hidden=!measure;$('hint').hidden=measure
+ button('meter',measure,'收起读数','揭开读数')
+ button('mask',mask,'还原茶室','只留釉色')
+ button('swap',swap,'换回窗景','交换窗景')
+ for(let b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===mode)
+ context.fillStyle='#70716b';context.fillRect(0,0,scene.width,scene.height)
+ let count=0
+ for(let s=0;s<2;s++){
+   let ctx=areas[s].getContext('2d',{alpha:false,willReadFrequently:true})
+   ctx.setTransform(2,0,0,2,0,0)
+   let color=pigment(mode,s,+$('blend').value/100)
+   draw(ctx,s,color,swap?1-s:s)
+   let x=2*(center[0]-50),y=2*(center[1]-16),w=200,h=64
+   const data=ctx.getImageData(x,y,w,h).data
+   let rgb=Array.from(data.slice(0,3))
+   for(let i=0;i<data.length;i+=4){
+     if(data[i]!==rgb[0]||data[i+1]!==rgb[1]||data[i+2]!==rgb[2])count++
+   }
+   if(mask){
+     context.imageSmoothingEnabled=false
+     context.drawImage(areas[s],x,y,w,h,s*2*W,0,2*W,2*H)
+     context.imageSmoothingEnabled=true
+   }else{
+     context.drawImage(areas[s],s*W*2,0)
+     if(measure){
+       context.lineWidth=2;context.strokeStyle='#252825';context.strokeRect(x-3+s*W*2,y-3,w+6,h+6)
+       context.strokeStyle='#f5f4ed';context.strokeRect(x-1+s*W*2,y-1,w+2,h+2)
+     }
+   }
+   $(s?'ra':'la').textContent=rgb.join(' ')
+   $(s?'rv':'lv').textContent=luminance(rgb).toFixed(4)
+   $(s?'two':'one').style.background='rgb('+rgb.join(',')+')'
+ }
+ $('region').textContent=count?'取样区还有其他颜色，暂缓比较。':'每侧检查 200 × 64 像素，区内均匀。'
+}
+$('swap').onclick=()=>{swap=!swap;mask=false;paint()}
+$('mask').onclick=()=>{mask=!mask;paint()}
+$('meter').onclick=()=>{measure=!measure;paint()}
+$('blend').oninput=paint
+$('half').onclick=()=>{$('blend').value=50;paint()}
+for(let b of document.querySelectorAll('[data-n]'))b.onclick=()=>{
+ mode=+b.dataset.n;swap=mask=measure=false;$('blend').value=50
+ paint()
+}
+const books={"albers":"https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/","light":"https://www.peachpit.com/store/digital-lighting-and-rendering-9780133439199","fund":"https://www.routledge.com/Fundamentals-of-Computer-Graphics/Marschner-Shirley/p/book/9781032122861"}
+paint()
+</script></body></html>

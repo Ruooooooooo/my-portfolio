@@ -1,0 +1,263 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灯信　·　队伍准备结果的两种表达</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+input[type=text],input:not([type]),input[type=number],textarea{font:inherit;width:100%;padding:6px;min-width:0;border:1px solid #8c9992;background:#fffef9;color:#15343a;border-radius:3px}textarea{resize:vertical;min-height:64px}button[aria-pressed=true]{background:#14565c;color:white}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c54620;outline-offset:3px}button:disabled{opacity:.65;cursor:not-allowed}button:hover:enabled{box-shadow:inset 0 -3px #d3834e}summary{cursor:pointer}#hud{background:#102934;color:#f9ecd0}#hud header{display:flex;justify-content:space-between;padding:16px;flex-wrap:wrap;align-items:center}header b{font:600 24px serif;letter-spacing:.1em}#ticket{padding:16px}#result{font-size:19px;font-weight:600}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}#list>div{display:flex;justify-content:space-between;padding:9px 13px;border:1px solid #8bb4aa;margin-top:8px;gap:10px}#list .yes b{color:#9be2b4}#list .no b{color:#ffb88d}#list .nil b{color:#fbe39e}#report{color:#803815}label{grid-template-columns:1fr}#trace{white-space:pre-wrap;overflow-wrap:anywhere}select{max-width:100%;min-width:0;width:100%}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--text:#282824;--bg:#fffcf5;--sub:#6f6253;--line:#dad2c3;--hot:#a6371c;--fill:#9b301d;--paper:#f4eddd}
+body{max-width:1360px}
+body>h1{font:700 28px var(--book);border:0;padding-bottom:0;margin:7px 0 22px;letter-spacing:.055em;gap:20px}
+body>h1 .no{order:4;margin-left:auto;border-bottom:1px solid currentColor;padding-bottom:4px}
+body>h1 .note{font:16px/1.5 var(--book);letter-spacing:0}
+nav button,nav select,button,select{border-radius:0}
+select{background:#fffdf7}
+button:not(.primary){border-color:#c5bda9}
+#stats{background:none;color:var(--text);border-block:1px solid #c9b496;margin:.6em 0;padding:10px 0;font-weight:500}
+article small,aside small{color:#675d52}
+input[type=range]{accent-color:#8d4030}
+@media(min-width:1000px){main>aside{border:none!important;padding:0!important}main{gap:clamp(26px,3.6vw,69px)}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="print"><h1><em class="no">P25</em><span class="title">灯信</span><span class="note">队伍准备结果的两种表达</span></h1>
+<main><article><section id="hud">
+<header><b>汐灯渡</b><span>灯楼埠 / 接船台</span></header>
+<canvas width="1600" height="600" id="river" aria-hidden="true"></canvas>
+<section id="ticket"><div id="result"></div><div id="list"></div></section></section>
+<nav><button id="go" class="primary">开始读这一张</button><button id="next">下一张</button></nav>
+<div id="report" role="status"></div><div id="control" hidden>
+<nav><button id="tick">到第 20 秒</button><button id="swap">换掉第四人</button><button id="again">按新轮次重发</button><button id="late">模拟上一轮迟到回复</button></nav>
+<label>选择模拟成员<select id="who"><option value="1">第二人</option><option value="2">第三人</option><option value="3">第四人</option></select></label>
+<nav><button id="yes">该成员就绪</button><button id="no">该成员请等</button></nav>
+<pre id="trace"></pre></div></article>
+<aside><div id="stats"></div><label>显示方案<select id="version"><option value="A">A　汇总</option><option value="B">B　分项</option></select></label>
+<label>操作<select id="mode"><option value="study">六题读卡</option><option value="free">自由重演</option></select></label>
+<div id="questions"><p>你是已就绪的发起者。只能依据当前卡片回答。每次读一张，判断现状与下一步。所有角色、时限与记录均为模拟。</p>
+<label>现状<select id="answer"></select></label>
+<label>下一步<select id="action"></select></label>
+<label>把握<select id="confidence"><option value="0">不确定</option><option value="1">有些把握</option><option value="2">非常确定</option></select></label>
+<nav><button id="check" class="primary">记录这次判断</button></nav></div>
+<nav><button id="save">保存本页记录</button><button id="new">重开一组</button></nav>
+<small>两个方案都由本书设计，供测试信息表达。切换方案会开始一组新题，已交的答案保留。显示相同的汇总可能对应多种真实状态。请保留不确定的回答。</small></aside></main>
+<script>
+const Muster=(()=>{
+ const crew=['松蘅','清舟','南砚','井墨']
+ const labels={yes:'已就绪',no:'请稍等',nil:'尚无回复'}
+ const answers=['全员已就绪','有人请稍等，其他人已就绪','只有人没回，已到时','轮次还在收集','名单变化，结果失效','既有人请等，也有人没回']
+ const actLabels=['进入出发流程','先协调或确认意愿','继续等这一轮','按现名单重新发起']
+ function start(round=1){
+   return {round,t:0,group:crew.slice(),res:['yes','nil','nil','nil'],phase:'open',limit:20,ignored:0,events:[]}
+ }
+ function send(s,who,value='yes',round=s.round){
+   let v=JSON.parse(JSON.stringify(s)),valid=round===s.round&&s.phase==='open'&&s.t<s.limit&&Number.isInteger(who)&&who>0&&who<4&&s.res[who]==='nil'&&['yes','no'].includes(value)
+   if(valid){v.res[who]=value;if(!v.res.includes('nil'))v.phase='closed'}
+   else v.ignored++
+   v.events.push({type:'reply',round,at:v.t,who,value,valid});return v
+ }
+ function advance(s,t){
+  if(!Number.isInteger(t)||t<s.t)throw Error('时间不能后退')
+  let v=JSON.parse(JSON.stringify(s));v.t=t
+  if(t>=s.limit&&s.phase==='open')v.phase='timeout'
+  v.events.push({type:'time',t});return v
+ }
+ function change(s){
+  let v=JSON.parse(JSON.stringify(s));v.phase='void';v.group[3]='初晴';v.events.push({type:'replace',at:v.t});return v
+ }
+ function again(s){return {...start(s.round+1),group:s.group.slice()}}
+ function info(s){
+  let yes=s.res.filter(k=>k==='yes').length,no=s.res.includes('no'),nil=s.res.includes('nil')
+  let answer=s.phase==='void'?4:s.phase==='open'?3:no&&nil?5:no?1:nil?2:0
+  let act=[0,1,1,2,3,1][answer]
+  return {yes,no,nil,answer,act}
+ }
+ function example(k){
+   let s=start(7),Y=(i,q='yes')=>{s=send(s,i,q)}
+   s=advance(s,8)
+   if(k===0){Y(1);Y(2);Y(3)}
+   if(k===1){Y(1);Y(2);Y(3,'no')}
+   if(k===2){Y(1);Y(2);s=advance(s,20);Y(3)}
+   if(k===3){Y(1);Y(2)}
+   if(k===4){Y(1);Y(2);Y(3);s=change(s)}
+   if(k===5){Y(1);Y(2,'no');s=advance(s,20)}
+   return s
+ }
+ function shuffle(){
+  let q=[0,1,2,3,4,5]
+  for(let k=5;k>0;k--){let i=Math.floor(Math.random()*(k+1));[q[k],q[i]]=[q[i],q[k]]}
+  return q
+ }
+ return {crew,labels,answers,actLabels,start,send,advance,change,again,info,example,shuffle}
+})()
+if(typeof module==='object')module.exports=Muster
+function river(canvas,scheme=0,accent=1){
+ const g=canvas.getContext('2d'),pi=Math.PI
+ const hash=n=>((Math.sin(n*18.147)*24349.735)%1+1)%1
+ g.save();g.setTransform(canvas.width/800,0,0,canvas.height/300,0,0)
+ function paint(c,p){if(c){g.fillStyle=c;g.fill()}if(p){g.lineWidth=p[1];g.strokeStyle=p[0];g.stroke()}}
+ function shape(a,c,p){g.beginPath();for(let i=0;i<a.length;i+=2)if(!i)g.moveTo(a[i],a[i+1]);else g.lineTo(a[i],a[i+1]);g.closePath();paint(c,p)}
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function dot(x,y,r,c,k=1){g.beginPath();g.ellipse(x,y,r,r*k,0,0,2*pi);paint(c)}
+ function line(x,y,a,b,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);paint(null,[c,w])}
+ function halo(x,y,d,c){let h=g.createRadialGradient(x,y,0,x,y,d);h.addColorStop(0,c);h.addColorStop(1,c.slice(0,7)+'00');rect(x-d,y-d,d*2,d*2,h)}
+ let ink=scheme?'#392d36':'#0c2632',deep=scheme?'#4e3d46':'#124458',day=scheme?'#fdb373':'#72aab1',leaf=scheme?'#ebae6a':'#6bb2a7',lit='#ffda9d'
+ const sky=g.createLinearGradient(0,0,0,235);sky.addColorStop(0,scheme?'#684c69':'#123451');sky.addColorStop(1,day)
+ rect(0,0,800,300,sky);halo(578,95,156,'#ffcb8c91');dot(578,95,52,'#ffdda6')
+ for(let i=0;i<190;i++){
+  let x=hash(i*79)*825,y=3+hash(i+87)*176
+  if(x<507||x>641)dot(x,y,hash(i+120)*1.4,'#ffebb57c')
+ }
+ for(let j=0;j<3;j++){
+   let path=[-12,211];for(let x=-12;x<=815;x+=13){let y=135+j*28+18*Math.cos(x*.02-j*.79)+8*Math.sin(x*.05+j)+7*hash(x+j*811)-56*Math.pow(Math.max(0,Math.sin(x*.017-j*1.62)),6)
+   path.push(x,y)}
+   path.push(816,211);shape(path,[scheme?'#bd8071':'#437d8c',scheme?'#86595b':'#295968',deep][j])
+ }
+ for(let x=18;x<810;x+=44){
+  let h=13+hash(x)*24,y=199-h
+  rect(x-20,y,41,h,ink);shape([x-25,y-3,x-16,y-2,x,y-12,x+16,y-2,x+25,y-3,x+19,y+2,x-19,y+2],ink)
+  for(let k=-2;k<=2;k++)if(hash(k*72+x)<.56)rect(x+k*6,y+6,3,5,lit)
+ }
+ function tower(x,y,k){
+  g.save();g.translate(x,y);g.scale(k,k);rect(-12,-99,24,102,ink)
+  for(let i=0;i<5;i++){
+   let y=-38-i*17,w=29-2*i
+   rect(-w*.52,y,w*1.04,14,ink)
+   for(let j=-2;j<=2;j++)rect(j*4-1,y+3,2,6,'#f6bc7f')
+   shape([-w,y-2,-w*.46,y-6,0,y-14,w*.46,y-6,w,y-2,w+2,y-6,w-1,y+1,-w,y+1,-w-2,y-6],ink)
+  }
+  line(0,-118,0,-140,ink,2.3);dot(0,-132,2.4,ink);g.restore()
+ }
+ tower(702,201,1.18);tower(245,201,.66)
+ let water=g.createLinearGradient(0,198,0,300);water.addColorStop(0,day);water.addColorStop(1,deep);rect(0,198,800,105,water)
+ for(let i=0;i<367;i++){
+   let x=hash(i+3435)*820-5,y=198+104*hash(i+353)
+   let c=Math.abs(x-562)<(y-190)*.64+18?lit:i%3===0?ink:leaf
+   line(x-16,y,x+hash(i+1484)*29,y,c+(i%2?'59':'9e'),hash(i)+.8)
+ }
+ for(let i=0;i<8;i++){
+  let x=399+18*i,y=64+Math.sin(i*.894)*15
+  line(x-6,y-2,x,y+2,ink,1.5);line(x,y+2,x+4,y-3,ink,1.5)
+ }
+ function boat(x,y,s){
+  g.save();g.translate(x,y);g.scale(s,s)
+  dot(2,6,96,ink+'83',.08)
+  shape([-112,-21,-72,-14,72,-14,118,-28,93,-2,81,2,-86,2],ink)
+  shape([-42,-15,-33,-49,28,-49,41,-15],deep)
+  rect(-43,-44,83,29,lit)
+  for(let j=-42;j<=40;j+=7)rect(j,-46,2.7,34,ink)
+  rect(-47,-25,95,3,ink);rect(-48,-16,98,4,ink)
+  shape([-61,-51,-48,-50,-24,-59,0,-66,24,-59,49,-50,61,-51,47,-41,-48,-41],ink)
+  line(-86,-9,-86,-55,ink,3);line(-87,-55,-66,-55,ink,2);line(-70,-55,-70,-41,ink,2)
+  if(accent){dot(-70,-37,5,'#f98e4e',1.45);halo(-70,-37,19,'#ffc8778e');dot(-70,-37,2,lit,2.8)}
+  shape([69,-15,76,-39,66,-47,72,-57,80,-53,78,-38,84,-15],ink);line(64,-42,98,15,ink,2.7)
+  for(let j=0;j<12;j++)line(-38+64*hash(j+5),8+2*j,29+22*hash(44+j),8+2*j,lit+'7a',1.3)
+  g.restore()
+ }
+ boat(506,248,.86);boat(86,222,.37)
+ for(let x of [27,198,761]){rect(x,254,11,46,ink);rect(x-2,248,15,8,ink);rect(x,262,11,5,'#b97843')}
+ line(0,268,242,282,ink,5);line(760,277,810,265,ink,4)
+ g.restore()
+}
+const $=id=>document.getElementById(id),lib=Muster
+let s,order=[],i=0,record=[],set=0,active=false,ready=false,began=0,blur=false
+const type=()=>$('version').value,free=()=>$('mode').value==='free'
+const full=[...lib.answers,'现有信息无法区分']
+function node(host,tag,message,cl){let n=document.createElement(tag);n.textContent=message;if(cl)n.className=cl;host.append(n);return n}
+for(let [id,values] of [['answer',full],['action',lib.actLabels]]){
+ node($(id),'option','先读卡，再选择').value=''
+ values.forEach((v,k)=>node($(id),'option',v).value=k)
+}
+function paint(){
+ let m=lib.info(s),done=i>=6
+ let show=free()||active||ready
+ $('go').hidden=free()||active||ready||done
+ $('next').hidden=free()||!ready||done
+ $('next').textContent=i===5?'结束本组':'下一张'
+ $('control').hidden=!free();$('questions').hidden=free()
+ for(let k of ['answer','action','confidence','check'])$(k).disabled=!active
+ $('version').disabled=$('mode').disabled=active
+ $('list').replaceChildren()
+ let rows=record.filter(v=>v.set===set)
+ $('stats').textContent=free()?'自由演练，显示时钟只由操作推进。':'第 '+set+' 组　'+rows.length+' / 6 已记录　信息判断 '+rows.filter(a=>a.evidenceOK).length+' 对，行动 '+rows.filter(a=>a.actionOK).length+' 对。'
+ $('result').textContent=show?'轮 '+s.round+'　'+(s.phase==='void'?'名单已变，本轮失效':m.yes+' / 4 就绪　'+(s.phase==='open'?'收集中，余 '+(s.limit-s.t)+' 秒':'本轮结束')):done?'本组结束。可另开一组。':'读卡前　/　准备好再开始'
+ if(show&&type()==='B'){
+  if(s.phase==='void')node($('list'),'p','本轮回执已归档。按当前名单重新询问。')
+  else for(let j=0;j<4;j++){
+   let k=s.res[j],p=node($('list'),'div','',k)
+   node(p,'span',s.group[j]+(j===0?' · 我':''));node(p,'b',s.phase==='timeout'&&k==='nil'?'到时未回':lib.labels[k])
+  }
+ }
+ if(free())$('trace').textContent='轮次 '+s.round+'　忽略 '+s.ignored+' 条\n'+s.events.slice(-4).map(q=>JSON.stringify(q)).join('\n')
+}
+function start(){
+ set++;i=0;active=ready=false;order=lib.shuffle();s=lib.start()
+ $('report').textContent=''
+ paint()
+}
+$('go').onclick=()=>{
+ s=lib.example(order[i]);active=true;ready=blur=false
+ $('answer').value=$('action').value='';$('confidence').value='0';$('report').textContent=''
+ paint();began=performance.now()
+}
+$('check').onclick=()=>{
+ if(!active)return
+ if(!$('answer').value||!$('action').value){$('report').textContent='请先完成两项判断。';return}
+ let truth=lib.info(s),version=type(),expected=version==='A'&&[1,2,5].includes(truth.answer)?6:truth.answer
+ let row={set,version,case:order[i],position:i+1,answer:+$('answer').value,action:+$('action').value,confidence:+$('confidence').value,truth:truth.answer,expected,expectedAction:truth.act,blur,ms:performance.now()-began}
+ row.evidenceOK=row.answer===expected;row.actionOK=row.action===truth.act
+ record.push(row);active=false;ready=true
+ $('report').textContent='读卡判断'+(row.evidenceOK?'正确':'需复查')+'。可确定　'+full[expected]+'。后台记录　'+full[truth.answer]+'。本例建议　'+lib.actLabels[truth.act]+'。'
+ paint()
+}
+$('next').onclick=()=>{i++;ready=false;$('report').textContent='';paint()}
+$('new').onclick=()=>{if(!active||confirm('当前未交题会被标记中断，重开一组？')){if(active)record.push({set,version:type(),case:order[i],aborted:true});start()}}
+$('mode').onchange=$('version').onchange=start
+$('tick').onclick=()=>{s=lib.advance(s,20);paint()}
+$('swap').onclick=()=>{s=lib.change(s);paint()}
+$('again').onclick=()=>{s=lib.again(s);paint()}
+$('late').onclick=()=>{s=lib.send(s,3,'yes',s.round-1);paint()}
+for(let k of ['yes','no'])$(k).onclick=()=>{s=lib.send(s,+$('who').value,k);paint()}
+window.addEventListener('blur',()=>{if(active)blur=true})
+$('save').onclick=()=>{
+ let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({source:'本书原创，练习输入',answers:full,actions:lib.actLabels,record,last:s},null,2)],{type:'application/json'}))
+ a.href=u;a.download='P25-signals.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)
+}
+river($('river'));start()
+</script></html>

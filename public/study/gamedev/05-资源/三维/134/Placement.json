@@ -1,0 +1,14 @@
+[
+  {
+    "offsetY": 0,
+    "pairCount": {
+      "K06_Hanger_01": 20,
+      "K07_Hook_01": 24,
+      "K07_Hook_02": 26
+    }
+  },
+  {
+    "offsetY": -0.2,
+    "pairCount": {}
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "site": "Quay13",
+  "gridMM": 600,
+  "items": [
+    {
+      "id": 1,
+      "kind": "kiosk",
+      "x": 1,
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "id": 2,
+      "kind": "bench",
+      "x": 2,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "id": 3,
+      "kind": "lamp",
+      "x": 9,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "id": 4,
+      "kind": "pot",
+      "x": 4,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "id": 5,
+      "kind": "shade",
+      "x": 8,
+      "y": 1,
+      "rot": 0
+    }
+  ]
+}

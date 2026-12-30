@@ -1,0 +1,74 @@
+[
+ {
+  "name": "归帆",
+  "fn": "TiSail",
+  "dial": "风力",
+  "value": 84
+ },
+ {
+  "name": "月食",
+  "fn": "TiEclipse",
+  "dial": "明月宽度",
+  "value": 54
+ },
+ {
+  "name": "落子",
+  "fn": "TiRipple",
+  "dial": "波纹频率",
+  "value": 50
+ },
+ {
+  "name": "青鳞",
+  "fn": "TiScale",
+  "dial": "横向密度",
+  "value": 42
+ },
+ {
+  "name": "螺室",
+  "fn": "TiCoil",
+  "dial": "螺距",
+  "value": 43
+ },
+ {
+  "name": "莲开",
+  "fn": "TiLotus",
+  "dial": "花瓣数",
+  "value": 41
+ },
+ {
+  "name": "鹤起",
+  "fn": "TiCrane",
+  "dial": "翼展",
+  "value": 72
+ },
+ {
+  "name": "灯市",
+  "fn": "TiLamp",
+  "dial": "穗子取样角",
+  "value": 37
+ },
+ {
+  "name": "夜雨",
+  "fn": "TiRain",
+  "dial": "雨线斜度",
+  "value": 66
+ },
+ {
+  "name": "浪印",
+  "fn": "TiSurf",
+  "dial": "浪高",
+  "value": 64
+ },
+ {
+  "name": "借景",
+  "fn": "TiGate",
+  "dial": "窗洞半径",
+  "value": 67
+ },
+ {
+  "name": "潮信",
+  "fn": "TiLetter",
+  "dial": "套印偏差",
+  "value": 28
+ }
+]

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "asset": "SM_Quay_Rail_A",
+  "lengthMM": 2400,
+  "pitchMM": 1200,
+  "spans": 2,
+  "stepMM": 1200.0,
+  "triangles": 84,
+  "file": "SM_Quay_Rail_A.glb",
+  "sha256": "a029724cda841fb08f7a26a2dd7316fdc8b003993fa7dfb2abc58af5bcd6a1d0",
+  "node": "SM_Quay_Rail_A_Export"
+}

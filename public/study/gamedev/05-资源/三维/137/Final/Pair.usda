@@ -1,0 +1,20 @@
+#usda 1.0
+(
+    defaultPrim = "Dock"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+def Xform "Dock" {
+    def Xform "Near" (
+        prepend references = @./Booth.usdc@</root>
+    ) {}
+    def Xform "Far" (
+        prepend references = @./Booth.usdc@</root>
+    ) {
+        double3 xformOp:translate = (2.4,0,0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        over "SM_Ticket_Emblem_A" {
+            token visibility = "invisible"
+        }
+    }
+}

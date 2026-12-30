@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "rows": [
+    {
+      "id": "M01",
+      "name": "潮青釉",
+      "threshold": 24,
+      "feather": 4,
+      "band": "light",
+      "invert": "light",
+      "paint": "band",
+      "palette": "sea",
+      "lock": false
+    },
+    {
+      "id": "M02",
+      "name": "霁蓝釉",
+      "threshold": 47,
+      "feather": 8,
+      "band": "light",
+      "invert": "light",
+      "paint": "rim",
+      "palette": "blue",
+      "lock": false
+    },
+    {
+      "id": "M03",
+      "name": "渔火漆",
+      "threshold": 76,
+      "feather": 7,
+      "band": "rim",
+      "invert": "light",
+      "paint": "band",
+      "palette": "red",
+      "lock": false
+    },
+    {
+      "id": "M04",
+      "name": "青花试样",
+      "threshold": 94,
+      "feather": 2,
+      "band": "light",
+      "invert": "light",
+      "paint": "band",
+      "palette": "blue",
+      "lock": false
+    },
+    {
+      "id": "M05",
+      "name": "冻月玉",
+      "threshold": 32,
+      "feather": 14,
+      "band": "height",
+      "invert": "light",
+      "paint": "band",
+      "palette": "jade",
+      "lock": false
+    },
+    {
+      "id": "M06",
+      "name": "窑口原版",
+      "threshold": 45,
+      "feather": 5,
+      "band": "light",
+      "invert": "light",
+      "paint": "band",
+      "palette": "sea",
+      "lock": true
+    }
+  ]
+}

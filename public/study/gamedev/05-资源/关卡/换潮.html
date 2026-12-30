@@ -1,0 +1,489 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>换潮　·　去程的桥和回来的路</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+body{background:#d9ddd2;max-width:1230px}nav{margin:8px 0}label{display:inline-flex;margin:0}#board{cursor:pointer;max-width:740px;margin:auto;touch-action:manipulation}button,select{font-size:14px;padding:6px 8px}button:disabled{opacity:.52}h2{font-size:21px;margin:2px 0 9px}#msg{color:#923416;min-height:23px}#stats,#msg,#check{white-space:pre-wrap;overflow-wrap:anywhere}#check{background:#efe5c7;padding:11px;font-size:14px;min-height:58px}#seq{width:205px;min-width:0;padding:6px;font:14px monospace}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}textarea{font:13px/1.32 monospace;width:100%;resize:vertical;height:206px;background:#f2ede1}#actions button{min-width:82px}main{grid-template-columns:minmax(0,1.51fr) minmax(343px,1fr)}@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f8f9fb;--text:#252831;--sub:#555d70;--line:#cbd1de;--paper:#eceff5;--hot:#484fae;--fill:#39418d}
+body{max-width:1640px;padding:0 clamp(16px,2vw,32px) 32px}
+body>h1{background:#fff;margin:0 clamp(-32px,-2vw,-16px) 15px;padding:13px clamp(16px,2vw,32px);font:650 19px var(--ui)}
+body>h1 .note{font-size:13px;font-weight:400;padding-left:16px;border-left:1px solid var(--line)}
+button,select,nav button,nav select,.ui{font-size:13px;padding:5px 9px}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,button,select{border-color:#c6cbd8;background:white;border-radius:3px}
+main{gap:18px}
+label{font-size:14px;margin:11px 0}
+main>aside{background:#fff;padding:12px 15px;border:1px solid var(--line)}
+#stats{background:#e9edf4;color:#222638;font:13px/1.75 var(--ui);border:0}
+@media(min-width:1200px){main:has(>article:first-child){grid-template-columns:minmax(0,1fr) clamp(365px,32vw,470px)}}
+</style>
+<body class="" data-study="foundry"><h1><em class="no">238</em><span class="title">换潮</span><span class="note">去程的桥和回来的路</span></h1>
+<nav id="stages"><b>练习</b></nav>
+<main><article>
+<canvas id="board" width="1128" height="981" aria-label="潮汐机关房，左上角金轮表示可切换潮位"></canvas>
+<nav id="actions"></nav>
+<nav><button id="toggle" class="primary">E　转动潮轮</button><button id="undo">退一步</button><button id="retry">重来</button><button id="next">下一间</button><label><input id="hints" type="checkbox">提示可走处</label></nav>
+<div id="msg" role="status"></div>
+</article><aside>
+<h2 id="title"></h2><div id="stats"></div>
+<p>点相邻字母移动。金轮处 E 切换全图水位，收齐方印后回红色泊位。石街常通，浅滩退潮才能过。浮桥涨潮通，顺流还要顺箭头。</p>
+<nav><input id="seq" type="text" aria-label="动作序列" placeholder="动作用目标字母，转轮用 +" maxlength="2048"><button id="run">从头重演</button></nav>
+<nav><button id="scan">查所有走法</button><button id="hint">只给下一步</button><button id="trap">重现首个死局</button></nav>
+<div id="check"></div>
+<nav><button id="save">保存图与记录</button><button id="load">读入</button><input id="file" type="file" hidden accept=".json"></nav>
+<details id="edit"><summary>改图与自制房</summary>
+<p>展开时点图写入草稿。连路先点起点后点终点。再点轮与印可撤掉。草稿可以断线，检查通过后换入。只保留当轮最近 40 次草稿修改。</p>
+<nav><select id="tool" aria-label="画笔"><option value="low">浅滩</option><option value="high">浮桥</option><option value="road">石街</option><option value="drift">顺流</option><option value="cut">拆路</option><option value="crank">加减轮</option><option value="get">加减印</option><option value="start">设起点</option><option value="exit">设泊位</option></select><button id="blank">空板</button><button id="back">撤销改图</button><button id="flip">翻初潮</button></nav>
+<textarea id="draft" spellcheck="false" aria-label="房间数据"></textarea>
+<nav><button id="commit" class="primary">检查并换入</button><button id="restore">从试玩重新抄</button><button id="deliver">导出无死局的房</button></nav>
+</details></aside></main>
+<script>
+const TidalLane=(()=>{
+ const ids='ABCDEFGHIJKLMNOP',names=['乌篷','瓦铺','米行','榕湾','药摊','玉环','朱鼓','船坞','水轮','双鱼','金铃','西晒','水井','薄窑','纸扇','潮塔']
+ const links='AB BC CD EF FG GH IJ JK KL MN NO OP AE BF DH EI FJ GK IM KO LP'.split(' ')
+ const route='AEIJFGKOP',nodes=[...ids],marks=[...'AIJFGKOP'],x=id=>ids.indexOf(id)%4,y=id=>Math.floor(ids.indexOf(id)/4),pos=id=>[(x(id)-1.5)*9,(y(id)-1.5)*9+13]
+ const name=id=>names[ids.indexOf(id)],dir=['北','东','南','西'],dx=[0,1,0,-1],dy=[1,0,-1,0]
+ const edge=(a,b)=>a<b?a+b:b+a
+ function adj(id,d,net=links){
+    let i=x(id)+dx[d],j=y(id)+dy[d]
+    if(i<0||i>3||j<0||j>3)return ''
+    let q=ids[j*4+i]
+    return net.includes(edge(id,q))?q:''
+ }
+ function toward(a,b){return dx.findIndex((_,i)=>adj(a,i)===b)}
+ function point(at,look,to){
+    let forward=(x(to)-x(at))*dx[look]+(y(to)-y(at))*dy[look]
+    let right=(x(to)-x(at))*dy[look]-(y(to)-y(at))*dx[look]
+    return {forward,right,angle:Math.atan2(right,forward)*180/Math.PI}
+ }
+ function code(path=route,d=0){
+    let q=''
+    for(let i=1;i<path.length;i++){
+      let m=toward(path[i-1],path[i])
+      if(m<0)throw Error('不相连 '+path.slice(i-1,i+1))
+      q+=['','D','S','A'][(m-d+4)%4]+'W';d=m
+    }
+    return {q,d}
+ }
+ const reverse=p=>[...p].reverse().join('')
+ function start(from=route[0],look=0){
+    return {at:from,look,path:from,seq:'',blocked:0,turns:0,events:[]}
+ }
+ function step(z,c){
+    if(!['W','A','S','D'].includes(c)||z.seq.length>=512)throw Error('仅 WASD，最多 512 个动作')
+    let from=z.at,before=z.look,wall=false
+    if(c==='W'){
+      let t=adj(z.at,z.look)
+      if(t){z.at=t;z.path+=t}else{wall=true;z.blocked++}
+    }else{z.look=(z.look+({A:3,S:2,D:1})[c])%4;z.turns+=c==='S'?2:1}
+    z.seq+=c
+    let e={c,from,to:z.at,wall,before,look:z.look};z.events.push(e);return e
+ }
+ function run(seq='',id='A',look=0){let z=start(id,look);for(let c of seq)step(z,c);return z}
+ function distance(a,b,net=links){
+   let q=[a],seen=new Set(q)
+   for(let i=0;i<q.length;i++){
+     if(q[i].at(-1)===b)return q[i]
+     for(let d=0;d<4;d++){let next=adj(q[i].at(-1),d,net);if(next&&!seen.has(next)){seen.add(next);q.push(q[i]+next)}}
+   }
+   return ''
+ }
+ function edges(p){return [...p.slice(1)].map((b,i)=>edge(p[i],b))}
+ function review(z,p=reverse(route)){
+    let list=z.path,wrong=-1
+    for(let i=0;i<Math.max(list.length,p.length);i++)if(p[i]!==list[i]){wrong=i;break}
+    let target=new Set(edges(p)),got=new Set(edges(list)),hits=[...got].filter(e=>target.has(e)).length
+    let repeat=list.length-new Set(list).size
+    return {wrong,hits,recall:hits/target.size,precision:hits/(got.size||1),repeat,legs:list.length-1,arrived:z.at===p.at(-1),turns:z.turns,blocked:z.blocked}
+ }
+ function mapScore(cells,keys=['I','J','F','G','K','O']){
+   let exact=0,manhattan=0,done=0
+   for(let k of keys){
+     let t=cells[k]
+     if(!t)continue
+     if(!nodes.includes(t))throw Error('未知方格')
+     done++;exact+=+(t===k);manhattan+=Math.abs(x(k)-x(t))+Math.abs(y(k)-y(t))
+   }
+   return {exact,done,manhattan}
+ }
+ function label(d){return ['前','右','后','左'][d]}
+ function relative(id,view){
+    return dir.map((s,j)=>adj(id,(j+view)%4)?label(j):null).filter(Boolean)
+ }
+ return {ids,links,route,nodes,marks,name,names,x,y,pos,edge,adj,toward,dx,dy,dir,code,reverse,start,step,run,point,edges,distance,review,mapScore,relative}
+})()
+if(typeof module!=='undefined')module.exports=TidalLane
+const RainLock=(()=>{
+ const L=TidalLane,kinds=['road','low','high','drift'],names=['石街','浅滩','浮桥','顺流'],copy=x=>JSON.parse(JSON.stringify(x))
+ const check=(s,m)=>{if(!s)throw Error(m)}
+ const levels=[
+  {title:'一片浮桥',start:'F',exit:'G',water:0,crank:'F',get:'',road:[],low:[],high:['FG'],drift:[]},
+  {title:'看向下一座桥',start:'E',exit:'K',water:0,crank:'EJ',get:'',road:['EF'],low:['JK'],high:['FJ'],drift:[]},
+  {title:'带回朱鼓印',start:'E',exit:'K',water:1,crank:'E',get:'G',road:['EF','JK'],low:['FG'],high:['FJ'],drift:[]},
+  {title:'隔水相望',start:'J',exit:'J',water:1,crank:'O',get:'O',road:['JN'],low:['ON'],high:['KO'],drift:['JK']},
+  {title:'回收三印',start:'A',exit:'E',water:0,crank:'FO',get:'GPM',road:['AB','BF','IE'],low:['FG','ON','MN','NJ','JI','EF'],high:['FJ','KO','OP'],drift:['JK']}
+ ]
+ const sealed=copy(levels[3]);sealed.crank='N';sealed.title='谁也没试过的岔路'
+ function validate(q){
+   check(q&&typeof q.title==='string'&&q.title.trim().length&&q.title.length<=30&&[0,1].includes(q.water),'标题或初始水位不符')
+   let edges=[],nodes=new Set()
+   for(let [i,k] of kinds.entries()){
+     check(Array.isArray(q[k])&&q[k].length<=24,'请检查 '+k)
+     for(let s of q[k]){
+        check(typeof s==='string'&&/^[A-P]{2}$/.test(s)&&Math.abs(L.x(s[0])-L.x(s[1]))+Math.abs(L.y(s[0])-L.y(s[1]))===1,'不是横竖邻居 '+String(s).slice(0,20))
+        let a=s[0],b=s[1],id=L.edge(a,b)
+        check(!edges.some(e=>e.id===id),s+' 位置重复')
+        edges.push({a,b,id,k,i});nodes.add(a);nodes.add(b)
+     }
+   }
+   check(nodes.has(q.start)&&nodes.has(q.exit),'起终点必须落在连线端')
+   for(let k of ['crank','get'])check(typeof q[k]==='string'&&q[k].length<=(k==='get'?5:16)&&[...q[k]].every(t=>nodes.has(t))&&new Set(q[k]).size===q[k].length,k+' 的位置重复或缺失')
+   check(q.start!==q.exit||q.get&&q.get!==q.start,'按开局即通关的图处理，加入异地目标')
+   return {q:copy(q),edges,nodes:[...nodes],full:(1<<q.get.length)-1}
+ }
+ const key=s=>s.at+s.water+'/'+s.bits
+ function arrive(t,at,water,bits){
+   let i=t.q.get.indexOf(at)
+   if(i>=0)bits|=1<<i
+   return {at,water,bits,win:at===t.q.exit&&bits===t.full}
+ }
+ function enabled(e,w){return e.i===0||e.i===1&&!w||e.i>1&&!!w}
+ function moves(t,s){
+   if(s.win)return []
+   let a=[]
+   if(t.q.crank.includes(s.at))a.push({id:'+',to:arrive(t,s.at,1-s.water,s.bits)})
+   for(let e of t.edges){
+      if(!enabled(e,s.water))continue
+      let dest=e.a===s.at?e.b:e.b===s.at&&e.k!=='drift'?e.a:''
+      if(dest)a.push({id:dest,e,to:arrive(t,dest,s.water,s.bits)})
+   }
+   return a
+ }
+ function start(t){return arrive(t,t.q.start,t.q.water,0)}
+ function play(q,seq=''){
+   let t=validate(q),s=start(t),path=[s]
+   check(typeof seq==='string'&&seq.length<=2048,'动作过长')
+   for(let c of seq){
+     let x=moves(t,s).find(v=>v.id===c)
+     check(x,'第 '+path.length+' 步 '+c+' 走不通')
+     s=x.to;path.push(s)
+   }
+   return {t,s,path,seq,options:moves(t,s)}
+ }
+ function scan(q,from=null){
+   let t=validate(q),s=from||start(t)
+   let root=key(s),store=new Map([[root,{s,seq:'',ways:1,back:[],forward:[]}]]),order=[root],wins=[],seen=new Set()
+   for(let k of order){
+      let u=store.get(k)
+      if(u.s.win){wins.push(k);continue}
+      for(let {id,to} of moves(t,u.s)){
+         let x=key(to),v=store.get(x)
+         if(!v){v={s:to,seq:u.seq+id,ways:0,back:[],forward:[]};store.set(x,v);order.push(x)}
+         if(v.seq.length===u.seq.length+1)v.ways+=u.ways
+         v.back.push(k);u.forward.push(x)
+      }
+   }
+   let rev=wins.slice();for(let k of wins)seen.add(k)
+   for(let k of rev)for(let j of store.get(k).back)if(!seen.has(j)){seen.add(j);rev.push(j)}
+   let bad=order.filter(k=>!seen.has(k)),traps=bad.map(k=>store.get(k))
+   let loss=traps.filter(p=>p.back.some(k=>seen.has(k)))
+   let path=wins.length?store.get(wins[0]).seq:null,count=wins.filter(x=>store.get(x).seq.length===path?.length).reduce((a,x)=>a+store.get(x).ways,0)
+   return {states:order.length,good:seen.size,bad:bad.length,traps,loss,path,count,store,order,seen,root}
+ }
+ function save(q,seq){
+   play(q,seq)
+   return {schema:'tide-map/1',map:copy(q),seq}
+ }
+ function read(r){check(r&&r.schema==='tide-map/1','文档版本未知');return play(r.map,r.seq)}
+ function roads(q,s){
+   let t=validate(q)
+   return Object.fromEntries(t.edges.map(e=>[e.id,{mode:['stone','step','raft','water'][e.i],pass:enabled(e,s.water),forward:e.a}]))
+ }
+ return {levels,sealed,check,kinds,names,copy,key,arrive,enabled,validate,start,play,moves,scan,save,read,roads}
+})()
+if(typeof module!=='undefined')module.exports={RainLock,TidalLane}
+const RainMap=(()=>{
+ const L=TidalLane,H=RainLock
+ const colors=['#ae976f','#efe1b0','#a35c35','#2f858b']
+ function geometry(t,edit=false){
+   let n=edit?L.nodes:t.nodes
+   let xs=n.map(L.x),ys=n.map(L.y),bounds=a=>[Math.min(...a),Math.max(...a)]
+   let [l,r]=bounds(xs),[b,u]=bounds(ys),gap=Math.min(184,584/Math.max(1,r-l),465/Math.max(1,u-b))
+   let pos=id=>[376+(L.x(id)-(l+r)/2)*gap,330-(L.y(id)-(u+b)/2)*gap]
+   return {gap,pos}
+ }
+ function pick(c,t,e,edit=false){
+   let area=c.getBoundingClientRect(),mx=(e.clientX-area.left)*752/area.width,my=(e.clientY-area.top)*654/area.height
+   let {pos}=geometry(t,edit)
+   return (edit?L.nodes:t.nodes).find(id=>{let [x,y]=pos(id);return Math.hypot(x-mx,y-my)<48})
+ }
+ function paint(c,z,opt={}){
+   const g=c.getContext('2d'),{t,s}=z,q=t.q,hi=s.water,{pos,gap}=geometry(t,opt.edit)
+   g.setTransform(c.width/752,0,0,c.height/654,0,0)
+   let tau=Math.PI*2,ink='#193339',dark='#252d30',paper='#fff0c6',red='#c14924',aqua='#b1f4df',gold='#ffbc42'
+   const box=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)}
+   function path(a){g.beginPath();for(let i=0;i<a.length;i+=2)i?g.lineTo(a[i],a[i+1]):g.moveTo(a[i],a[i+1])}
+   function poly(v,...a){path(a);g.fillStyle=v;g.fill()}
+   function seg(v,d,...a){path(a);g.lineWidth=d;g.strokeStyle=v;g.stroke()}
+   function circle(x,y,r,v,outline,w=1){g.beginPath();g.arc(x,y,r,0,tau);if(v){g.fillStyle=v;g.fill()}if(outline){g.strokeStyle=outline;g.lineWidth=w;g.stroke()}}
+   function txt(v,x,y,n=18,color=paper,width=170){g.fillStyle=color;g.textBaseline='middle';g.textAlign='center';g.font='600 '+n+'px system-ui';g.fillText(v,x,y,width)}
+   let water=g.createLinearGradient(0,0,740,640)
+   water.addColorStop(0,hi?'#2c7683':'#747e5f');water.addColorStop(.76,hi?'#164551':'#425b4d');water.addColorStop(1,hi?'#103545':'#354838')
+   box(0,0,752,654,water)
+   for(let i=0;i<26;i++)for(let j=0;j<24;j++){
+      let x=i*34+Math.sin(j*17.2)*28-21,y=j*29-5+Math.cos(i*3.36)*7
+      seg(hi?'#beeaea1c':'#c3dbac17',1.7,x-12,y,x,y-3,x+12,y,x+23,y-2)
+   }
+   for(let i=0;i<2;i++)g.strokeStyle=i?'#ecdaa269':'#152b33',g.lineWidth=i?1.8:3,g.strokeRect(8+i*5,8+i*5,736-i*10,638-i*10)
+   if(opt.edit){
+     for(let id of L.nodes){let [x,y]=pos(id);circle(x,y,25,'#386463',aqua);txt(id,x,y)}
+   }
+   for(let e of t.edges){
+     let [x,y]=pos(e.a),[a,b]=pos(e.b),on=H.enabled(e,s.water)
+     g.save();g.translate((x+a)*.5,(y+b)*.5);g.rotate(Math.atan2(b-y,a-x))
+     let r=(gap-57)*.5,k=e.i
+     seg('#152f32ad',39,-r,2,r,2);seg('#386564',33,-r,0,r,0)
+     if(k===0||k===1){
+       let height=k?22:34,v=on?colors[k]:'#547978'
+       for(let j=0;j<7;j++){let w=2*r/7,l=-r+j*w
+         box(l+1,-height/2,w-2,height,v)
+         if(on)box(l+2,-height/2,w-3,3,paper)
+       }
+       if(k===0)for(let j of [-1,1])box(-r,16*j-2,2*r,4,ink)
+     }else if(k===2){
+       if(on){
+        box(-r,-13,2*r,27,'#563628')
+        for(let i=0;i<9;i++){let d=2*r/9
+          box(-r+i*d,-17,d-2,34,i%2?'#ad6335':'#b97845')
+          box(-r+i*d,-17,d-2,3,'#eeb465')
+        }
+        for(let j of [-1,1])box(-r,11*j,2*r,2,'#794834')
+       }else{
+         for(let j of [-1,1])for(let i=0;i<3;i++)box(j*(r-i*10)-4,-15,8,30,'#765640')
+       }
+     }else{
+       box(-r,-14,2*r,28,on?'#36a7b1':'#475e5b')
+       for(let j of [-1,0,1]){let u=j*r*.55
+         seg(on?paper:'#799897',4,u-6,-7,u+4,0,u-6,7)
+       }
+     }
+     if(!on){circle(0,0,13,ink,'#d89773',1.5);seg('#ff986d',3,-5,-5,5,5);seg('#ff986d',3,5,-5,-5,5)}
+     g.restore()
+     if(opt.labels!==false){
+       let xx=(a+x)/2+(x===a?40:0),yy=(b+y)/2+(y===b?26:0)
+       box(xx-21,yy-12,42,24,ink);txt(H.names[k],xx,yy,14,on?paper:'#92adac',40)
+     }
+   }
+   for(let id of t.nodes){
+     let [x,y]=pos(id),isPad=q.crank.includes(id),stamp=q.get.indexOf(id),here=id===s.at
+     let can=z.options.some(v=>v.id===id)
+     g.save();g.translate(x,y)
+     for(let i of [2,1,0]){
+       let v=i===2?'#273736':i===1?'#66523c':id===q.exit?'#ac4e27':here?'#ecd496':'#d3b980'
+       poly(v,-32,-22+i*4,-22,-32+i*4,22,-32+i*4,32,-22+i*4,32,22+i*4,22,32+i*4,-22,32+i*4,-32,22+i*4)
+     }
+     circle(0,0,26,here?red:ink,can&&opt.hints?aqua:paper,can&&opt.hints?5:1.8)
+     if(here){
+       circle(0,0,14,red,paper);poly(gold,-19,-2,0,-19,19,-2,10,7,-10,7)
+       txt('你',0,12,14,paper)
+     }else txt(id,0,1,23)
+     if(isPad){
+        circle(-29,-25,16,ink,gold,2)
+        for(let i=0;i<3;i++){let dx=Math.sin(i*tau/6)*13,dy=Math.cos(i*tau/6)*13;seg(gold,4,-29-dx,-25-dy,-29+dx,-25+dy)}
+        circle(-29,-25,5,red)
+     }
+     if(stamp>=0){
+       let got=s.bits>>stamp&1
+       poly(ink,28,-49,47,-29,28,-9,9,-29)
+       poly(got?'#358174':gold,28,-46,44,-29,28,-12,12,-29)
+       txt(got?'✓':'印',28,-29,16,got?paper:ink)
+     }
+     if(here||id===q.exit||id===q.start){
+        let msg=id+(id===q.exit?' 泊':id===q.start?' 起':'')
+        box(-24,30,48,21,ink);txt(msg,0,41,15,paper)
+     }
+     if(opt.picked===id)circle(0,0,45,null,gold,3)
+     if(opt.preview===id)circle(0,0,46,null,aqua,4)
+     g.restore()
+   }
+   box(258,14,236,30,ink)
+   txt('北 ↑　'+(hi?'涨潮　浮桥与顺流通':'退潮　浅滩露出'),376,29,16,hi?aqua:paper,225)
+   let changes=opt.changes||''
+   if(changes){box(175,616,402,26,ink);txt(changes,376,628,16,paper,393)}
+ }
+ return {geometry,pick,paint}
+})()
+const $=k=>document.getElementById(k),L=TidalLane,H=RainLock,V=RainMap,C=$('board')
+let z,index=0,selected='',ghost='',temp=null,old=[],cached=null
+function show(s){$('msg').textContent=s}
+const safe=fn=>()=>{try{fn()}catch(e){show(e.message)}}
+function button(id,s,fn,on=false){
+ let b=document.createElement('button');b.textContent=s;b.onclick=safe(fn);if(on)b.className='primary';$(id).append(b);return b
+}
+function options(){
+ let q=z.t.q;return '潮轮 '+(q.crank||'无')+'　印 '+(q.get||'无')+'　泊 '+q.exit
+}
+function draw(){
+ let edit=$('edit').open
+ $('title').textContent=z.t.q.title
+ $('stats').textContent=options()+'\n当前 '+z.s.at+' · '+(z.s.water?'涨潮':'退潮')+'　收齐 '+[...z.t.q.get].filter((_,i)=>z.s.bits>>i&1).length+'/'+z.t.q.get.length+
+ '\n'+z.seq.length+' 步　'+(z.seq||'尚未起步')+(z.s.win?'　已靠泊':'')
+ $('actions').replaceChildren()
+ for(let m of z.options)if(m.e)button('actions',m.id+' · '+H.names[m.e.i],()=>act(m.id)).disabled=edit
+ $('toggle').disabled=edit||!z.options.some(m=>m.id==='+')
+ $('undo').disabled=edit||!z.seq.length
+ $('next').disabled=edit||index<0||index>=4||!z.s.win
+ $('run').disabled=$('scan').disabled=$('hint').disabled=$('trap').disabled=$('retry').disabled=edit
+ for(let k=0;k<6;k++)$('level'+k).className=index===k?'primary':''
+ if(edit){draftView();return}
+ V.paint(C,z,{hints:$('hints').checked,preview:ghost})
+}
+function place(v,m=''){
+ z=v;ghost='';cached=null;$('check').textContent='先走一遍。诊断时区分全图有解与当前位置能否挽回。'
+ show(m|| (z.s.win?'收齐，靠泊。':z.s.at===z.t.q.exit?'还缺方印。':''))
+ draw()
+}
+function room(q,i=-1,seq=''){
+ let v=H.play(q,seq)
+ $('edit').open=false;index=i;$('seq').value=seq;selected='';old=[]
+ place(v);$('draft').value=JSON.stringify(q,null,2)
+}
+function act(c){
+ if($('edit').open)return
+ let e=z.options.find(m=>m.id===c)
+ if(!e){show('当前走不通。查看水位和顺流方向。');return}
+ let n=H.play(z.t.q,z.seq+c)
+ place(n,n.s.win?'靠泊成功。':c==='+'?'全图水位一起改变，检查身后那段。':e.e.k==='drift'?'已顺流到岸，不能从这里逆行。':'')
+}
+function analyze(){
+ let s=cached=H.scan(z.t.q),local=H.scan(z.t.q,z.s),v=local.path
+ $('check').textContent='从起点共 '+s.states+' 个状态，'+s.good+' 个仍能通关，'+s.bad+' 个死局。\n'+
+  (s.path===null?'起点没有解。':'最短 '+s.path.length+' 步，共 '+s.count+' 条最短走法。\n')+
+  (z.s.win?'已经靠泊。':v===null?'当前位置无路可救。': '从现在起至少 '+v.length+' 步。')+
+  (s.loss.length?'\n第一次可能走坏　'+s.loss[0].seq:'')
+ return s
+}
+for(let [i,q] of [...H.levels,H.sealed].entries())button('stages',i===5?'坏稿':(i+1)+' · '+q.title,()=>room(q,i)).id='level'+i
+$('toggle').onclick=()=>act('+')
+$('undo').onclick=()=>place(H.play(z.t.q,z.seq.slice(0,-1)))
+$('retry').onclick=()=>place(H.play(z.t.q))
+$('next').onclick=()=>room(H.levels[index+1],index+1)
+$('hints').onchange=draw
+$('run').onclick=safe(()=>place(H.play(z.t.q,$('seq').value.trim().toUpperCase())))
+$('scan').onclick=analyze
+$('hint').onclick=()=>{
+ let s=H.scan(z.t.q,z.s)
+ ghost=s.path?.[0]||''
+ show(ghost==='+'?'试试转轮。':ghost?'试往 '+ghost+'。':z.s.win?'已经抵达。':'这里没有解，退一步检查。');draw()
+}
+$('trap').onclick=()=>{
+ let s=H.scan(z.t.q),bad=s.loss[0]||s.traps[0]
+ if(!bad){show('没有可复现的死局。');return}
+ place(H.play(z.t.q,bad.seq),'已走到从此无法通关的位置。');analyze()
+}
+function parseDraft(){
+ let p=JSON.parse($('draft').value)
+ if(!p||typeof p.title!=='string'||!L.nodes.includes(p.start)||!L.nodes.includes(p.exit)||typeof p.get!=='string'||typeof p.crank!=='string'||![0,1].includes(p.water))throw Error('检查标题、水位、起点与泊位')
+ for(let k of H.kinds)if(!Array.isArray(p[k])||p[k].some(e=>typeof e!=='string'||!/^[A-P]{2}$/.test(e)))throw Error('检查 '+k)
+ return p
+}
+function draftView(){
+ try{
+  let q=parseDraft(),edges=[]
+  for(let [i,k] of H.kinds.entries())for(let e of q[k])edges.push({a:e[0],b:e[1],k,i,id:L.edge(e[0],e[1])})
+  let t={q,edges,nodes:L.nodes}
+  temp={t,s:{at:q.start,water:q.water,bits:0},options:[]}
+  V.paint(C,temp,{edit:true,picked:selected,changes:'草稿 · '+(selected?'下一次点选为 '+selected+' 的邻居':'点图布置，右侧文字可改')})
+ }catch(e){temp=null;show('草稿未更新。'+e.message)}
+ $('back').disabled=!old.length
+}
+function write(q){
+ old.push($('draft').value);if(old.length>40)old.shift()
+ $('draft').value=JSON.stringify(q,null,2);selected='';draftView()
+}
+$('draft').oninput=()=>{selected='';draftView()}
+$('edit').ontoggle=()=>{selected='';draw()}
+$('tool').onchange=()=>{selected='';draftView()}
+$('flip').onclick=safe(()=>{let q=parseDraft();q.water^=1;write(q)})
+$('restore').onclick=()=>write(z.t.q)
+$('blank').onclick=()=>write({title:'新街',start:'A',exit:'P',water:0,crank:'',get:'',road:[],low:[],high:[],drift:[]})
+$('back').onclick=()=>{if(old.length){$('draft').value=old.pop();selected='';draftView()}}
+$('commit').onclick=safe(()=>{let q=parseDraft();room(q);analyze()})
+function brush(id){
+ let q=parseDraft(),k=$('tool').value
+ if(['crank','get'].includes(k))q[k]=q[k].includes(id)?q[k].replace(id,''):q[k]+id
+ else if(['start','exit'].includes(k))q[k]=id
+ else{
+   if(!selected){selected=id;draftView();return}
+   if(selected===id){selected='';draftView();return}
+   if(Math.abs(L.x(selected)-L.x(id))+Math.abs(L.y(selected)-L.y(id))!==1)throw Error('第二次请选横竖邻居。再次点起点可取消。')
+   let p=L.edge(selected,id)
+   for(let j of H.kinds)q[j]=q[j].filter(e=>L.edge(e[0],e[1])!==p)
+   if(k!=='cut')q[k].push(selected+id)
+ }
+ write(q)
+}
+C.onclick=e=>safe(()=>{
+ let edit=$('edit').open,id=V.pick(C,edit&&temp?temp.t:z.t,e,edit)
+ if(id)edit?brush(id):act(id)
+})()
+window.addEventListener('keydown',e=>{
+ if(e.repeat||e.target.matches('input,textarea,select')||e.ctrlKey||e.altKey||e.metaKey||$('edit').open)return
+ if(e.key.toUpperCase()==='E'){e.preventDefault();act('+')}
+})
+function output(q,s,name){
+ let a=document.createElement('a');a.download=name+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(H.save(q,s),null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('save').onclick=safe(()=>{H.check(!$('edit').open,'先检查并换入，或收起草稿保存当前试玩。');output(z.t.q,z.seq,'Run')})
+$('deliver').onclick=safe(()=>{
+ let q=parseDraft(),s=H.scan(q)
+ H.check(s.path!==null&&!s.bad,'不可交付。可达死局 '+s.bad+' 个。用换入来诊断。')
+ output(q,'','Tide');show('已导出空记录的房间。')
+})
+$('load').onclick=()=>{$('file').value='';$('file').click()}
+$('file').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ try{if(f.size>36000)throw Error('文件过大');let n=H.read(JSON.parse(await f.text()));room(n.t.q,-1,n.seq)}catch(e){show('文件未读入。'+e.message)}
+}
+room(H.levels[0],0)
+</script></html>

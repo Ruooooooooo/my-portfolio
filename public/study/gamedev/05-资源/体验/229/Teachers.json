@@ -1,0 +1,206 @@
+{
+  "schema": "spring/1",
+  "entries": [
+    {
+      "id": 0,
+      "origin": "script",
+      "pauses": [],
+      "take": {
+        "format": "wind-run/1",
+        "cfg": {
+          "mode": "hold",
+          "pan": 256,
+          "wind": 0,
+          "gain": 1,
+          "smooth": 0.15,
+          "style": "open",
+          "guide": 0
+        },
+        "course": "寄春 1",
+        "f": 171,
+        "edges": [
+          [
+            19,
+            -1
+          ],
+          [
+            42,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "origin": "script",
+      "pauses": [],
+      "take": {
+        "format": "wind-run/1",
+        "cfg": {
+          "mode": "hold",
+          "pan": 256,
+          "wind": 0,
+          "gain": 1,
+          "smooth": 0.15,
+          "style": "open",
+          "guide": 0
+        },
+        "course": "寄春 2",
+        "f": 315,
+        "edges": [
+          [
+            19,
+            -1
+          ],
+          [
+            47,
+            0
+          ],
+          [
+            145,
+            1
+          ],
+          [
+            193,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "origin": "script",
+      "pauses": [],
+      "take": {
+        "format": "wind-run/1",
+        "cfg": {
+          "mode": "hold",
+          "pan": 256,
+          "wind": 0,
+          "gain": 1,
+          "smooth": 0.15,
+          "style": "open",
+          "guide": 0
+        },
+        "course": "寄春 3",
+        "f": 459,
+        "edges": [
+          [
+            19,
+            1
+          ],
+          [
+            39,
+            0
+          ],
+          [
+            145,
+            -1
+          ],
+          [
+            193,
+            0
+          ],
+          [
+            289,
+            1
+          ],
+          [
+            337,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "origin": "script",
+      "pauses": [],
+      "take": {
+        "format": "wind-run/1",
+        "cfg": {
+          "mode": "hold",
+          "pan": 256,
+          "wind": 0,
+          "gain": 1,
+          "smooth": 0.15,
+          "style": "open",
+          "guide": 0
+        },
+        "course": "寄春 4",
+        "f": 603,
+        "edges": [
+          [
+            19,
+            -1
+          ],
+          [
+            47,
+            0
+          ],
+          [
+            145,
+            1
+          ],
+          [
+            193,
+            0
+          ],
+          [
+            433,
+            -1
+          ],
+          [
+            481,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "origin": "script",
+      "pauses": [],
+      "take": {
+        "format": "wind-run/1",
+        "cfg": {
+          "mode": "hold",
+          "pan": 256,
+          "wind": 0,
+          "gain": 1,
+          "smooth": 0.15,
+          "style": "open",
+          "guide": 0
+        },
+        "course": "寄春 5",
+        "f": 603,
+        "edges": [
+          [
+            19,
+            1
+          ],
+          [
+            39,
+            0
+          ],
+          [
+            145,
+            -1
+          ],
+          [
+            193,
+            0
+          ],
+          [
+            433,
+            1
+          ],
+          [
+            481,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

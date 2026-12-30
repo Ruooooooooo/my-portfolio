@@ -1,0 +1,137 @@
+{
+  "origin": "虚构全对练习，时间为指定算例",
+  "record": [
+    {
+      "version": "A",
+      "case": 0,
+      "answer": 0,
+      "action": 0,
+      "expectedAction": 0,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3000
+    },
+    {
+      "version": "A",
+      "case": 1,
+      "answer": 6,
+      "action": 1,
+      "expectedAction": 1,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3300
+    },
+    {
+      "version": "A",
+      "case": 2,
+      "answer": 6,
+      "action": 1,
+      "expectedAction": 1,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3600
+    },
+    {
+      "version": "A",
+      "case": 3,
+      "answer": 3,
+      "action": 2,
+      "expectedAction": 2,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3900
+    },
+    {
+      "version": "A",
+      "case": 4,
+      "answer": 4,
+      "action": 3,
+      "expectedAction": 3,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 4200
+    },
+    {
+      "version": "A",
+      "case": 5,
+      "answer": 6,
+      "action": 1,
+      "expectedAction": 1,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 4500
+    },
+    {
+      "version": "B",
+      "case": 0,
+      "answer": 0,
+      "action": 0,
+      "expectedAction": 0,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3000
+    },
+    {
+      "version": "B",
+      "case": 1,
+      "answer": 1,
+      "action": 1,
+      "expectedAction": 1,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3300
+    },
+    {
+      "version": "B",
+      "case": 2,
+      "answer": 2,
+      "action": 1,
+      "expectedAction": 1,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3600
+    },
+    {
+      "version": "B",
+      "case": 3,
+      "answer": 3,
+      "action": 2,
+      "expectedAction": 2,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 3900
+    },
+    {
+      "version": "B",
+      "case": 4,
+      "answer": 4,
+      "action": 3,
+      "expectedAction": 3,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 4200
+    },
+    {
+      "version": "B",
+      "case": 5,
+      "answer": 5,
+      "action": 1,
+      "expectedAction": 1,
+      "evidenceOK": true,
+      "actionOK": true,
+      "blur": false,
+      "ms": 4500
+    }
+  ]
+}

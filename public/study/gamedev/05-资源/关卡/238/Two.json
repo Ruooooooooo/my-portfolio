@@ -1,0 +1,22 @@
+{
+  "schema": "tide-map/1",
+  "map": {
+    "title": "看向下一座桥",
+    "start": "E",
+    "exit": "K",
+    "water": 0,
+    "crank": "EJ",
+    "get": "",
+    "road": [
+      "EF"
+    ],
+    "low": [
+      "JK"
+    ],
+    "high": [
+      "FJ"
+    ],
+    "drift": []
+  },
+  "seq": ""
+}

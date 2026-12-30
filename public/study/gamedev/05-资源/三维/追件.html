@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>追件　·　坏了一件，先停哪张地图</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+textarea{width:100%;padding:10px;background:#fffef8;border:1px solid #b0bab4;font:inherit}#net{cursor:pointer}#stats,#scope{overflow-wrap:anywhere}nav label{margin:0}aside p{margin-bottom:13px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">140</em><span class="title">追件</span><span class="note">坏了一件，先停哪张地图</span></h1>
+<main><article><nav><label>异常案例<select id="case"></select></label><button id="back">查看正确基线</button><button id="log">导出研判记录</button></nav>
+<canvas id="net" width=800 height=565></canvas><p><b>→</b> 箭头从使用方指向依赖。橘红为故障与受影响项，琥珀为预算提醒。点击节点追查它被谁使用。</p>
+</article><aside><em>01　</em>校验归档 <p id="stats"></p><p id="hint"></p>
+<em>02　</em>定位变更 <p id="scope"></p><p>检查号　<select id="target"></select></p>
+<em>03　</em>生成交接记录 <p>在下面填入实际复验命令和状态。导出内容保存在本地，不代替发布审批。</p>
+<textarea id="memo" rows=5 placeholder="交给谁，改哪里，如何确认恢复"></textarea>
+<small>初始案例来自随书 Python 脚本实际跑出的 JSON。点击“查看正确基线”只切换数据视图。这里不会改写模型。</small></aside></main>
+<script>
+const pack={"results":{"ready":{"reason":"missing-READY","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"version":{"reason":"schema","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"plan":{"reason":"rule","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"changed":{"reason":"sha256","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"dimension":{"reason":"bounds","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"flip":{"reason":"face-normal","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"index":{"reason":"index-or-triangle-count","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"mismatch":{"reason":"identity","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"missing":{"reason":"missing-or-unreadable:SM_Quay_Rail_B.glb","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"truncated":{"reason":"container","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"invalidPitch":{"reason":"range-mm","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"emptyHeader":{"reason":"header","blocked":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"]},"ok":{"reason":null,"blocked":[]},"cycle":{"reason":"dependency-cycle","exit":2}},"positive":{"accepted":true,"blocked":[],"changedImpact":["DockEast","DockWest","FerryNight","SM_Quay_Rail_B"],"errors":{},"facts":{"SM_Quay_Rail_A":{"points":168,"sha256":"a029724cda841fb08f7a26a2dd7316fdc8b003993fa7dfb2abc58af5bcd6a1d0","span":2.5,"tri":84,"warning":""},"SM_Quay_Rail_B":{"points":240,"sha256":"faadea01911e29019d5992694bfff30a9756ac1eb8c6a3744f3c257251708319","span":2.501,"tri":120,"warning":""},"SM_Quay_Rail_C":{"points":384,"sha256":"b3ec1045231dad4fc6097a9629950348574d8bc00cfe64a3c2b7b81eae16327d","span":7.4,"tri":192,"warning":"triangles-over-180"},"SM_Quay_Rail_D":{"points":96,"sha256":"56614674a00f39e1ac8e15902e2e3eedbc7314584005a64bc04755f20703dd27","span":0.5,"tri":48,"warning":""}},"format":1},"release":{"schema":1,"needs":{"DockEast":["SM_Quay_Rail_A","SM_Quay_Rail_B"],"DockWest":["SM_Quay_Rail_B","SM_Quay_Rail_C"],"FerryNight":["DockEast","DockWest","SM_Quay_Rail_D"],"Tutorial":["SM_Quay_Rail_A"]}}},$=s=>document.querySelector(s),needs=pack.release.needs,base=pack.positive,tests=pack.results,cn=$('#net'),ctx=cn.getContext('2d'),ids=Object.keys(base.facts)
+const nodes=[['FerryNight',112,211],['Tutorial',112,69],['DockEast',375,207],['DockWest',375,366],...ids.map((n,i)=>[n,674,70+135*i])],titles={ok:'正确基线',ready:'缺少 READY',version:'未知版本',plan:'跨数不一致',changed:'文件变化',dimension:'外形超界',flip:'三角面翻转',index:'索引超界',mismatch:'命名冲突',missing:'文件丢失',truncated:'二进制截断',invalidPitch:'上限为零',emptyHeader:'空模型',cycle:'依赖环'}
+const hint={ok:'C 的 192 三角超过本练习 180 的提示线。所有硬性条件通过。',ready:'核实写入是否结束。不要手补完成标记。',version:'找制作方对应版本的读取规则，保留原数据做迁移。',plan:'用整毫米重算最小跨数，再回到生成工具。',changed:'对照批准版本。不要只重写摘要。',dimension:'新摘要正确，但读出的顶点已超出外宽约定。',flip:'核对绕序和法线，双面显示会掩盖它。',index:'提交生成端重新导出，保留失败样本。',mismatch:'目录、文件和资产名需要指向同一件。',missing:'从同一批次重新收齐文件。',truncated:'检查容器长度和交付过程。',invalidPitch:'修正规格并重新生成，不能指望下游猜一个值。',emptyHeader:'检查导出是否真的产生 GLB。',cycle:'DockEast 又引用了 FerryNight。图配置无效，暂不提交任何发布判定。'}
+function impacted(seed,g){
+ const seen=new Set(seed),q=[...seed];for(let i=0;i<q.length;i++)for(const [x,d]of Object.entries(g))if(d.includes(q[i])&&!seen.has(x)){seen.add(x);q.push(x)}return [...seen].sort()
+}
+for(let key in titles)$('#case').add(new Option(titles[key],key))
+for(let [id]of nodes)$('#target').add(new Option(id,id))
+$('#case').value='dimension';$('#target').value=ids[1]
+let summary={}
+function draw(){
+ const k=$('#case').value,test=tests[k],target=$('#target').value,blocked=test.blocked||[],g=JSON.parse(JSON.stringify(needs))
+ let cycle=k==='cycle';if(cycle)g.DockEast.push('FerryNight')
+ const impact=impacted([target],g)
+ ctx.fillStyle='#eff1e9';ctx.fillRect(0,0,800,565)
+ function text(s,x,y,color='#17343a',size=16,bold=500){
+    ctx.fillStyle=color;ctx.font=bold+' '+size+'px system-ui,Microsoft YaHei';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y)
+ }
+ for(let [id,x,y]of nodes)for(let child of g[id]||[]){
+    let [,u,v]=nodes.find(n=>n[0]===child),s=Math.sign(u-x),isCycle=cycle&&[id,child].every(a=>['DockEast','FerryNight'].includes(a)),color=cycle&&!isCycle?'#b5c2bf':isCycle||blocked.includes(id)&&blocked.includes(child)?'#be4e28':'#618681'
+    let X=x+85*s,U=u-85*s,Y=y+(s<0?21:0),V=v+(s<0?21:0),mid=(X+U)/2
+    if(id==='FerryNight'&&child===ids[3]){Y+=28;mid=230}
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X,Y)
+    if(id==='FerryNight'&&child===ids[3]) {ctx.lineTo(230,Y);ctx.lineTo(230,V);ctx.lineTo(U,V)}
+    else ctx.bezierCurveTo(mid,Y,mid,V,U,V)
+    ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(U,V);ctx.lineTo(U-10*s,V-6);ctx.lineTo(U-10*s,V+6);ctx.fill()
+ }
+ for(let [id,x,y]of nodes){
+    const f=base.facts[id],red=cycle?['FerryNight','DockEast'].includes(id):blocked.includes(id),warm=!cycle&&f?.warning
+    ctx.fillStyle=red?'#a43f25':warm?'#f1c05d':cycle?'#e0e5df':'#fffef7';ctx.strokeStyle=id===target?'#197569':red?'#a43f25':'#98b3ab';ctx.lineWidth=id===target?6:1.4
+    ctx.beginPath();ctx.roundRect(x-85,y-36,170,72,9);ctx.fill();ctx.stroke()
+    let col=red?'#fff6df':'#152d34'
+    text(f?'护栏 '+id.slice(-1):id,x,y-12,col,18,700)
+    text(cycle?'等待检查':red?(f?'故障源':'受影响'):f?f.tri+' tris · '+f.span+' m':'可用',x,y+14,col,15)
+ }
+ summary={example:k,test,selected:target,impact}
+ $('#stats').textContent='退出码 '+(test.exit||(+!!test.reason))+'　'+(test.reason||'通过')+'　'+(cycle?'配置错误':'受阻 '+blocked.length+' 项')
+ $('#hint').textContent=hint[k];$('#scope').textContent='所选项目及上游使用方共 '+impact.length+' 项　'+impact.join(' · ')
+}
+$('#target').onchange=$('#case').onchange=draw;$('#back').onclick=()=>{$('#case').value='ok';draw()}
+cn.onclick=e=>{let b=cn.getBoundingClientRect(),x=800*(e.clientX-b.left)/b.width,y=565*(e.clientY-b.top)/b.height;let hit=nodes.find(n=>Math.abs(x-n[1])<=86&&Math.abs(y-n[2])<=37);if(hit){$('#target').value=hit[0];draw()}}
+$('#log').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...summary,notes:$('#memo').value},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='rail-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+draw()
+</script></html>

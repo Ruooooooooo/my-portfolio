@@ -1,0 +1,95 @@
+[
+  {
+    "level": 0,
+    "components": 213,
+    "vertices": 13420,
+    "tris": 25988,
+    "slots": [
+      "Shale",
+      "Tea",
+      "Cedar",
+      "Ink",
+      "Brass",
+      "Amber",
+      "Cream",
+      "Peacock",
+      "Ivory",
+      "Red",
+      "PosterBlue",
+      "Water",
+      "Jade",
+      "Glow"
+    ],
+    "mins": [
+      -1.2000000476837158,
+      -1.1489999294281006,
+      0.0
+    ],
+    "maxs": [
+      1.2000000476837158,
+      1.1489999294281006,
+      3.2219998836517334
+    ]
+  },
+  {
+    "level": 1,
+    "components": 153,
+    "vertices": 2036,
+    "tris": 3460,
+    "slots": [
+      "Shale",
+      "Tea",
+      "Cedar",
+      "Ink",
+      "Amber",
+      "Cream",
+      "Peacock",
+      "Ivory",
+      "Red",
+      "Water",
+      "Jade",
+      "Brass",
+      "Glow"
+    ],
+    "mins": [
+      -1.2000000476837158,
+      -1.1489999294281006,
+      0.0
+    ],
+    "maxs": [
+      1.2000000476837158,
+      1.1489999294281006,
+      3.2219998836517334
+    ]
+  },
+  {
+    "level": 2,
+    "components": 31,
+    "vertices": 412,
+    "tris": 700,
+    "slots": [
+      "Shale",
+      "Cedar",
+      "Tea",
+      "Cream",
+      "Ink",
+      "Ivory",
+      "Peacock",
+      "Amber",
+      "Jade",
+      "Red",
+      "Glow",
+      "Brass"
+    ],
+    "mins": [
+      -1.2000000476837158,
+      -1.1489999294281006,
+      0.0
+    ],
+    "maxs": [
+      1.2000000476837158,
+      1.1489999294281006,
+      3.178999900817871
+    ]
+  }
+]

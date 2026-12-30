@@ -1,0 +1,16 @@
+{
+  "schema": "lane-test/1",
+  "style": 1,
+  "trail": "WWDWDWAWAWWDWRWAWWDWDWAWAWW",
+  "compass": false,
+  "peek": false,
+  "cells": {
+    "I": "I",
+    "J": "J",
+    "F": "F",
+    "G": "G",
+    "K": "K",
+    "O": "O"
+  },
+  "bearing": 27
+}

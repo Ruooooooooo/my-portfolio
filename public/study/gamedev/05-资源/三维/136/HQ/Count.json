@@ -1,0 +1,42 @@
+{
+  "SM_Quay_Kiosk_A_LOD2": {
+    "triangles": 452,
+    "slots": 11
+  },
+  "SM_Ticket_Emblem_A": {
+    "triangles": 40,
+    "slots": 1
+  },
+  "K03_FerryRoute_01": {
+    "triangles": 12,
+    "slots": 1
+  },
+  "K03_FerryRoute_02": {
+    "triangles": 12,
+    "slots": 1
+  },
+  "K03_FerryRoute_03": {
+    "triangles": 12,
+    "slots": 1
+  },
+  "K03_FerryRoute_04": {
+    "triangles": 12,
+    "slots": 1
+  },
+  "K03_Station_01": {
+    "triangles": 44,
+    "slots": 1
+  },
+  "K03_Station_02": {
+    "triangles": 44,
+    "slots": 1
+  },
+  "K03_Station_03": {
+    "triangles": 44,
+    "slots": 1
+  },
+  "K06_Hanger_01": {
+    "triangles": 12,
+    "slots": 1
+  }
+}

@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>等队长　·　给一次停留找证据</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+input[type=text],input:not([type]),input[type=number],textarea{font:inherit;width:100%;padding:6px;min-width:0;border:1px solid #8c9992;background:#fffef9;color:#15343a;border-radius:3px}textarea{resize:vertical;min-height:64px}button[aria-pressed=true]{background:#14565c;color:white}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c54620;outline-offset:3px}button:disabled{opacity:.65;cursor:not-allowed}button:hover:enabled{box-shadow:inset 0 -3px #d3834e}summary{cursor:pointer}#card{background:#193d42;color:#fff5dd;padding:15px}#card small{color:#f7c684}blockquote{font:500 23px/1.6 serif;margin:12px 0}#index{margin-top:0;gap:4px}#index button{padding:4px 8px;min-width:44px}label{grid-template-columns:1fr;margin:9px 0}#codes label{grid-template-columns:30px 3.5em 1fr;border-bottom:1px solid #d2d9cd;cursor:pointer;padding-bottom:6px}#codes small{display:block}input[type=checkbox]{width:20px;height:20px}#matrix p{font-size:14px;margin:3px 0}#result{color:#885028}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">170</em><span class="title">等队长</span><span class="note">给一次停留找证据</span></h1>
+<p>五段虚构情境，全部为本书编写。材料只用于练习证据判断与编码。没有真实受访者。</p>
+<main><article><nav id="index" aria-label="证据编号"></nav>
+<section id="card"><small id="desc"></small><blockquote id="quote"></blockquote></section>
+<div id="codes"></div><label>单条备忘，写下第二种解释或追问<textarea id="memo" maxlength="1200"></textarea></label>
+<nav><button id="done" class="primary">记为已审，下一条</button><button id="reset">此条退回待审</button></nav>
+<details><summary>怎样独立复核</summary><p>第二人先从空表独立编码。分别保存文件后才对照。按同一编号比较各码的有无，列出冲突理由，再更新判据，保留两份原始决定。代码可多选，也可以一个都不选。上面的计数只采用已审条目。</p></details>
+</article><aside><div id="stats"></div><section id="matrix"></section>
+<label>解释<textarea id="finding" maxlength="1200"></textarea></label><label>支持编号<input id="support" placeholder="例如 A2 A4" maxlength="1200"></label><label>限制或反例编号<input id="counter" placeholder="例如 E1" maxlength="1200"></label><label>接下来如何查证<textarea id="test" maxlength="1200"></textarea></label>
+<nav><button id="verify">查编号</button><button id="export">保存编码表</button><button id="import">恢复</button><input type="file" id="file" hidden accept=".json"></nav>
+<div id="result" role="status">刷新前先保存。请勿填入真实个人信息。</div></aside></main>
+<script>
+const FerryStudy=(()=>{
+const rows=[
+['A1','初版 · 回信丢失','观察','00:04','出现连接异常。关闭提示，回大厅，余额由 2 变成 1。'],
+['A2','初版 · 回信丢失','口述','00:07','少了一枚，应该是占到了吧。'],
+['A3','初版 · 回信丢失','观察','00:15','指针越过预约区域三次，未按下，给队友发“等下”。'],
+['A4','初版 · 回信丢失','访谈','事后','我怕那一下又要一枚。上回另一个活动是这样。'],
+['B1','初版 · 未到站','观察','00:06','关闭提示，返回大厅，余额仍为 2，按下预约。'],
+['B2','初版 · 未到站','口述','00:08','我就再按一次，队里在喊了。'],
+['B3','初版 · 未到站','记录','00:09','第二次预约留座 T07-01。本轮扣签一次。'],
+['C1','改版 · 回信丢失','观察','00:05','按“查我的航次”，出现已留座，读出 T07。'],
+['C2','改版 · 回信丢失','口述','00:06','好，给我留着了。'],
+['C3','改版 · 回信丢失','观察','00:12','关闭窗口，回队伍。直到本段录屏结束未登船。'],
+['C4','改版 · 回信丢失','访谈','事后','我等队长说开再进，早了他们找不到我。'],
+['D1','改版 · 未到站','观察','00:03','“结果还没查到”出现后停留六秒。'],
+['D2','改版 · 未到站','口述','00:09','它说没查到，那我肯定没位子。'],
+['D3','改版 · 未到站','观察','00:10','未按查询，离开大厅。'],
+['E1','初版 · 回信丢失','观察','00:04','错误后立即再次提交，随后出现已留座。'],
+['E2','初版 · 回信丢失','访谈','事后','这种提示我一般就连点，没看过扣几个。'],
+['E3','初版 · 回信丢失','记录','00:05','返回已存在的 T07-01。本轮扣签一次。']
+].map(([id,task,kind,time,text])=>({id,person:id[0],task,kind,time,text}))
+const book=[
+ ['余额','明说用余额或签数推断状态','只看到余额变动'],
+ ['顾虑','当事人明确表达再次付出成本的担忧','悬停、犹豫、解释者猜测'],
+ ['队伍','提及、联系队友，或随队伍安排动作','独自返回大厅'],
+ ['再交','实际再次提交预约','口头设想、只读查询'],
+ ['误解','本人明确把尚无结果说成确定无座','核对后确实没有留座'],
+ ['核对','有主动取得航次结果的操作','程序自动返回、重复提交']
+]
+const blank=()=>({version:1,items:rows.map(r=>({id:r.id,checked:false,codes:[],memo:''})),finding:'',support:'',counter:'',test:''})
+function check(s){
+ if(s.version!==1||!Array.isArray(s.items)||s.items.length!==rows.length)throw Error('请使用本练习导出的编码表')
+ const str=q=>typeof q==='string'&&q.length<=1200
+ if(!['finding','support','counter','test'].every(k=>str(s[k])))throw Error('检查总结文本')
+ s.items.forEach((x,i)=>{
+  if(x.id!==rows[i].id||!str(x.memo)||typeof x.checked!=='boolean'||!Array.isArray(x.codes)||x.codes.length>book.length||x.codes.some(v=>!Number.isInteger(v)||!book[v])||new Set(x.codes).size!==x.codes.length)throw Error('编码表格式不符')
+ })
+ return s
+}
+function matrix(s){
+ check(s)
+ return book.map((q,i)=>{
+  let a=s.items.filter(x=>x.checked&&x.codes.includes(i))
+  return {tag:q[0],persons:[...new Set(a.map(x=>x.id[0]))],ids:a.map(x=>x.id)}
+ })
+}
+function validate(s){
+ check(s)
+ let find=k=>s[k].trim().toUpperCase().split(/[,，、\s]+/).filter(Boolean),a=find('support'),b=find('counter'),problems=[]
+ if(!s.finding.trim()||!s.test.trim())problems.push('补一条可被推翻的解释和一种查证方法。')
+ if(!a.length||!b.length)problems.push('填支持与限制各至少一条编号。')
+ for(let id of [...a,...b]){
+  if(!s.items.some(r=>r.id===id&&r.checked))problems.push(id+' 不存在或还没有审过。')
+ }
+ if(a.some(id=>b.includes(id)))problems.push('给本次练习再找一条不同的限制证据。')
+ return problems
+}
+return {rows,book,blank,check,matrix,validate}
+})()
+if(typeof module==='object')module.exports=FerryStudy
+const $=id=>document.getElementById(id),lib=FerryStudy
+let s=lib.blank(),index=0,keys=['finding','support','counter','test']
+function render(){
+ let r=lib.rows[index],v=s.items[index]
+ $('desc').textContent=r.id+'　'+r.task+'　/　'+r.kind+'　'+r.time
+ $('quote').textContent=r.text
+ $('index').innerHTML=lib.rows.map((a,k)=>'<button aria-pressed="'+(k===index)+'" data-key="'+k+'">'+(s.items[k].checked?'✓ ':'')+a.id+'</button>').join('')
+ $('codes').innerHTML=lib.book.map(([name,yes,no],k)=>'<label><input type="checkbox" data-key="'+k+'" '+(v.codes.includes(k)?'checked':'')+'><b>'+name+'</b><span>'+yes+'<small>排除　'+no+'</small></span></label>').join('')
+ $('memo').value=v.memo
+ for(let k of keys)$(k).value=s[k]
+ $('stats').textContent='已审 '+s.items.filter(q=>q.checked).length+' / 17　·　计的是片段和虚构个案'
+ $('matrix').replaceChildren()
+ for(let item of lib.matrix(s)){
+  let p=document.createElement('p')
+  p.textContent=item.tag+'　'+item.ids.length+' 条，'+item.persons.length+' 人　'+item.ids.join(' ')
+  $('matrix').append(p)
+ }
+}
+$('index').onclick=e=>{if(e.target.tagName==='BUTTON'){index=+e.target.dataset.key;render()}}
+$('codes').onchange=e=>{
+ let k=+e.target.dataset.key,row=s.items[index]
+ if(e.target.checked)row.codes.push(k);else row.codes=row.codes.filter(q=>q!==k)
+ row.checked=false;render()
+ $('codes').querySelector('[data-key="'+k+'"]').focus()
+}
+$('memo').oninput=e=>{s.items[index].memo=e.target.value}
+for(let k of keys)$(k).oninput=e=>{s[k]=e.target.value}
+$('done').onclick=()=>{s.items[index].checked=true;index=(index+1)%s.items.length;render()}
+$('reset').onclick=()=>{s.items[index].checked=false;render()}
+$('verify').onclick=()=>{$('result').textContent=lib.validate(s).join(' ')||'编号齐备。请人工复核引文、情境与结论的关系。'}
+$('export').onclick=()=>{
+ let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({...s,codebook:lib.book,source:lib.rows,summary:lib.matrix(s),origin:'教材虚构材料'},null,2)],{type:'application/json'}));a.href=u;a.download='170-coding.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ let f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+  if(f.size>500000)throw Error('文件过大')
+  let q=lib.check(JSON.parse(await f.text()))
+  if(!confirm('用文件替换本页的练习记录？'))return
+  let v=lib.blank()
+  for(let k of Object.keys(v))v[k]=q[k]
+  s=v;index=0;render();$('result').textContent='已恢复'
+ }catch(err){$('result').textContent='无法恢复。'+err.message.slice(0,120)}
+}
+render()
+</script></html>

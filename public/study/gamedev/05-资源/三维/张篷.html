@@ -1,0 +1,216 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>张篷　·　控制网与导出</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+nav label{display:inline;margin:0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">134</em><span class="title">张篷</span><span class="note">控制网与导出</span></h1>
+<main><article><canvas id="cloth" width="880" height="560" aria-label="曲面、控制网与前缘断面"></canvas><div id="stats"></div>
+<nav><button id="save" class="primary">导出当前 OBJ</button><button id="reset">还原网格</button><label><input id="offset" type="checkbox"> 装配版前移 0.20 m</label></nav>
+<footer>上图为斜视，下图为前缘高度剖面（纵向放大）。金色为控制点。OBJ 只含单层篷布及 UV，未附支架、材质与屋檐。</footer></article>
+<aside><label>中心控制点下垂量（m）<output></output><input id="sag" type="range" min="0" max="0.26" step="0.01" value="0.14"></label>
+<label>后两排中点的权重<output></output><input id="weight" type="range" min="0.2" max="5" step="0.05" value="1"></label>
+<label>前伸距离（m）<output></output><input id="reach" type="range" min=".45" max="1.2" step=".05" value=".8"></label>
+<label>横向段数<output></output><input id="nu" type="range" min="4" max="64" value="32"></label>
+<label>纵向段数<output></output><input id="nv" type="range" min="2" max="32" value="10"></label>
+<p><input type="checkbox" id="show" checked> 查看 5 × 4 控制网</p>
+<p id="low"></p><small>离散最低点由导出的网格给出，解析前缘中点由曲面函数直接求。横向设 5 段可看到采样错过中点的情况。</small></aside></main>
+<script>
+// Positions in metres. +Z up, viewer at negative Y.
+const mix134=(a,b,t)=>a.map((x,j)=>x*(1-t)+b[j]*t)
+function casteljau(points,t){
+ if(points.length<1)throw Error('empty curve')
+ let q=points.slice()
+ while(q.length>1)q=q.slice(1).map((x,i)=>mix134(q[i],x,t))
+ return q[0]
+}
+const norm134=(a,b)=>Math.hypot(...a.map((x,j)=>x-b[j]))
+function catmull(P,t,alpha=.5){
+ if(P.length!==4)throw Error('need four different consecutive controls')
+ let knots=[0]
+ for(let j=1;j<4;j++){
+    let d=norm134(P[j],P[j-1]);if(d<1e-8)throw Error('merge repeated adjacent points')
+    knots.push(knots[j-1]+d**alpha)
+ }
+ let u=knots[1]*(1-t)+knots[2]*t
+ const interp=(a,b,i,j)=>mix134(a,b,(u-knots[i])/(knots[j]-knots[i]))
+ let a=interp(P[0],P[1],0,1),b=interp(P[1],P[2],1,2),c=interp(P[2],P[3],2,3)
+ return interp(interp(a,b,0,2),interp(b,c,1,3),1,2)
+}
+function basis(n,p,t,K){
+ if(K.length!==n+p+1||p<0||p>=n||K.some((x,j)=>j>0&&x<K[j-1])||t<K[p]||t>K[n])throw Error('invalid clamped spline')
+ if(t===K[n])return Array.from({length:n},(_,i)=>+(i===n-1))
+ let f=K.slice(0,-1).map((v,j)=>+(v<=t&&t<K[j+1]))
+ for(let k=1;k<=p;k++){
+   f=f.slice(0,-1).map((_,i)=>{
+     let a=K[i+k]-K[i],b=K[i+k+1]-K[i+1]
+     return (a===0?0:(t-K[i])/a*f[i])+(b===0?0:(K[i+k+1]-t)/b*f[i+1])
+   })
+ }
+ return f
+}
+function project134(P,C){
+ if(P.length!==C.length)throw Error('weights')
+ let sum=C.reduce((x,y)=>x+y,0)
+ if(Math.abs(sum)<1e-9)throw Error('zero homogeneous weight')
+ return P[0].map((_,k)=>C.reduce((x,c,i)=>x+c*P[i][k],0)/sum)
+}
+function railCircle(t){
+ const n=basis(3,2,t,[0,0,0,1,1,1]);n[1]*=Math.SQRT1_2
+ return project134([[1,0],[1,1],[0,1]],n)
+}
+function awning({sag=.14,weight=1,reach=.8}={}){
+ if(!(weight>0&&reach>0&&sag>=0))throw Error('use positive parameters')
+ let P=[],weights=[],xs=[-1.04,-.73,0,.73,1.04],f=[0,.58,1,.58,0]
+ for(let v=0;v<4;v++)for(let u=0;u<5;u++){
+   P.push([xs[u],-.88-reach*v/3,[2.292,2.254,2.145,2.105][v]-sag*f[u]*[0,.74,1,1][v]])
+   weights.push(u===2&&v>=2?weight:1)
+ }
+ function value(u,v){
+  let A=basis(5,2,u,[0,0,0,1/3,2/3,1,1,1]),B=basis(4,3,v,[0,0,0,0,1,1,1,1])
+  return project134(P,weights.map((w,i)=>w*A[i%5]*B[Math.floor(i/5)]))
+ }
+ return {P,weights,value}
+}
+function grid134(o={},nu=32,nv=10){
+ if(!Number.isInteger(nu)||!Number.isInteger(nv)||nu<2||nv<2||nu>256||nv>256)throw Error('grid limits')
+ let a=awning(o),v=[],uv=[],f=[],minArea=Infinity
+ for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
+   let p=i/nu,q=j/nv
+   v.push(a.value(p,q));uv.push([p,1-q])
+   if(i&&j){
+     let d=v.length-1,c=d-1,b=d-nu-1,x=b-1
+     f.push([x,c,d],[x,d,b])
+   }
+ }
+ let minZ=Infinity
+ for(let [i,j,k] of f){
+    let [a,b,c]=[i,j,k].map(z=>v[z])
+    let twice=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+    minArea=Math.min(minArea,twice*.5);minZ=Math.min(minZ,a[2],b[2],c[2])
+ }
+ if(minArea<=1e-9)throw Error('triangle projected orientation or area')
+ return {v,uv,f,minArea,minZ,nu,nv,P:a.P}
+}
+function obj134(m){
+ let line=p=>p.map(x=>x.toFixed(7)).join(' ')
+ return ['# metre; Z up; single-sided; normals reconstructed on import','o SM_Ticket_Awning_A',
+   ...m.v.map(p=>'v '+line(p)),...m.uv.map(q=>'vt '+line(q)),'s 1',
+   ...m.f.map(f=>'f '+f.map(i=>(i+1)+'/'+(i+1)).join(' '))].join('\n')+'\n'
+}
+function verify134(){
+ const near=(a,b)=>{if(norm134(a,b)>1e-7)throw Error(a+' versus '+b)}
+ let q=[[-2,.25],[0,1],[.2,2],[6,0]]
+ near(catmull(q,0),q[1]);near(catmull(q,1),q[2])
+ for(let i=0;i<=100;i++){
+  let t=i/100
+  near([Math.hypot(...railCircle(t))],[1])
+  near(casteljau(q,t),project134(q,basis(4,3,t,[0,0,0,0,1,1,1,1])))
+ }
+ let n=0
+ for(let sag of [0,.14,.26])for(let weight of [.2,1,5])for(let reach of [.45,.8,1.2]){
+    let d=grid134({sag,weight,reach})
+    near(d.v[0],[-1.04,-.88,2.292]);near(d.v.at(-1),[1.04,-.88-reach,2.105]);n++
+ }
+ return n
+}
+if(typeof module!=='undefined'){
+ module.exports={awning,grid134,obj134,verify134,basis,railCircle,casteljau,catmull}
+ if(require.main===module){
+   console.log(verify134(),'nets checked')
+   for(let weight of [.25,1,4]){
+     let a=awning({weight}),m=grid134({weight})
+     console.log(weight,a.value(.5,1),m.minArea,m.v.length,m.f.length,m.minZ)
+   }
+   if(process.argv[2])require('node:fs').writeFileSync(process.argv[2],obj134(grid134()),{flag:'wx'})
+ }
+}
+const $=id=>document.getElementById(id),c=$('cloth').getContext('2d')
+let active
+function run(){
+ let [sag,weight,reach,nu,nv]=['sag','weight','reach','nu','nv'].map(id=>{let q=$(id);q.previousElementSibling.value=q.value;return +q.value})
+ let o={sag,weight,reach},off=$('offset').checked?-.2:0
+ let net=awning(o),m=grid134(o,nu,nv)
+ c.fillStyle='#153039';c.fillRect(0,0,880,560)
+ function path(points,map,fill=null,stroke='#08272d',w=1){c.beginPath();points.forEach((p,i)=>i?c.lineTo(...map(p)):c.moveTo(...map(p)));if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}}
+ const dot=(p,r=5)=>{c.beginPath();c.arc(...p,r,0,2*Math.PI);c.fillStyle='#ffbd55';c.fill();c.strokeStyle='#153039';c.lineWidth=1.8;c.stroke()}
+ const text=(s,x,y,col='#f6e4bd',size=18)=>{c.font='600 '+size+'px system-ui';c.fillStyle=col;c.fillText(s,x,y)}
+ const project=([x,y,z])=>[445+x*267+(y+.88+reach*.5)*147,193+x*43-(y+.88+reach*.5)*106-(z-2.165)*205]
+ for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){
+   let a=j*(nu+1)+i,b=a+1,d=b+nu+1,e=d-1
+   path([m.v[a],m.v[b],m.v[d],m.v[e]],project,Math.floor((i+.5)/nu*9)%2?'#f7d8a0':'#ce5a3d','#6c463a',.85)
+ }
+ if($('show').checked){
+   for(let j=0;j<4;j++)path(net.P.slice(5*j,5*j+5),project,null,'#7ad6d0',1.8)
+   for(let j=0;j<5;j++)path(net.P.filter((_,i)=>i%5===j),project,null,'#7ad6d0',1.8)
+   net.P.forEach((p,i)=>dot(project(p),net.weights[i]===1?5:8))
+ }
+ text('曲面控制网　/　Z 向上　·　无透视',19,30)
+ c.fillStyle='#f4e8cd';c.fillRect(0,382,880,178)
+ const side=([x,y,z])=>[442+x*310,425+(2.105-z)*422]
+ const sample=m.v.slice(-(nu+1))
+ path(net.P.slice(-5),side,null,'#b69450',2)
+ path(Array.from({length:121},(_,i)=>net.value(i/120,1)),side,null,'#197069',5)
+ path(sample,side,null,'#943e25',1.5)
+ net.P.slice(-5).forEach(p=>dot(side(p),7))
+ for(let p of sample)dot(side(p),3)
+ text('前缘　/　绿线为曲面，棕线为离散边',20,406,'#193842')
+ $('stats').textContent=m.v.length+' 个顶点　·　'+m.f.length+' 个三角形　·　世界 Y 从 '+(-.88+off).toFixed(2)+' 到 '+(-.88+off-reach).toFixed(2)+' m'
+ $('low').textContent='离散最低 '+m.minZ.toFixed(4)+' m，前缘中心 '+net.value(.5,1)[2].toFixed(4)+' m。'
+ active={...m,v:m.v.map(([x,y,z])=>[x,y+off,z])}
+}
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([obj134(active)],{type:'text/plain'}));a.download='Awning-'+(+$('nu').value)+'x'+(+$('nv').value)+'.obj';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+$('reset').onclick=()=>{for(let id of ['sag','weight','reach','nu','nv'])$(id).value=$(id).defaultValue;$('show').checked=true;$('offset').checked=false;run()}
+document.oninput=run;run()
+</script></html>

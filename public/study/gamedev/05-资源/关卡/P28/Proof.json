@@ -1,0 +1,65 @@
+{
+  "Project": {
+    "rawWithTurns": 9632,
+    "letters": [
+      "C",
+      "I",
+      "K",
+      "N"
+    ],
+    "together": true,
+    "chosen": 2432,
+    "best": 24,
+    "auto": 1880,
+    "expected": "BCBAEIJNMIEF+JIJKOPLHGHD",
+    "quick": "AWWWSWWAWWWEAWWSWWW",
+    "all": "WWARAWWDWWDWAWDRSWAWWAWEAWAWRSWWDRSWDWDWWDWSWDW",
+    "path": "EIMIEFGH+LPLHD",
+    "full": "BCBAEIJNMIEF+JIJKOPLHGHD",
+    "count": 191,
+    "extended": 1880
+  },
+  "Lost": {
+    "rawWithTurns": 4456,
+    "letters": [
+      "I",
+      "K",
+      "N"
+    ],
+    "together": false,
+    "chosen": 1120,
+    "best": null,
+    "auto": 876,
+    "expected": null
+  },
+  "Fork": {
+    "rawWithTurns": 51,
+    "letters": [
+      "A",
+      "C"
+    ],
+    "together": false,
+    "chosen": 15,
+    "best": null,
+    "auto": 9,
+    "expected": null
+  },
+  "Joined": {
+    "rawWithTurns": 88,
+    "letters": [
+      "A",
+      "C"
+    ],
+    "together": true,
+    "chosen": 25,
+    "best": 8,
+    "auto": 16,
+    "expected": "CGFEAEFJ",
+    "quick": "SWDWDWAW",
+    "all": "WARWAWWAWRSWDWAW",
+    "path": "AEFJ",
+    "full": "CGFEAEFJ",
+    "count": 9,
+    "extended": 16
+  }
+}

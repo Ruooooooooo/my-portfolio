@@ -1,0 +1,25 @@
+{
+  "schema": "tide-map/1",
+  "map": {
+    "title": "过灯市",
+    "start": "J",
+    "exit": "J",
+    "water": 1,
+    "crank": "O",
+    "get": "O",
+    "road": [
+      "JN",
+      "MN"
+    ],
+    "low": [
+      "ON"
+    ],
+    "high": [
+      "KO"
+    ],
+    "drift": [
+      "JK"
+    ]
+  },
+  "seq": ""
+}

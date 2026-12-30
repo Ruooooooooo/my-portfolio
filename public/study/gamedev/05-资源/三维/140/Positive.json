@@ -1,0 +1,42 @@
+{
+  "accepted": true,
+  "blocked": [],
+  "changedImpact": [
+    "DockEast",
+    "DockWest",
+    "FerryNight",
+    "SM_Quay_Rail_B"
+  ],
+  "errors": {},
+  "facts": {
+    "SM_Quay_Rail_A": {
+      "points": 168,
+      "sha256": "a029724cda841fb08f7a26a2dd7316fdc8b003993fa7dfb2abc58af5bcd6a1d0",
+      "span": 2.5,
+      "tri": 84,
+      "warning": ""
+    },
+    "SM_Quay_Rail_B": {
+      "points": 240,
+      "sha256": "faadea01911e29019d5992694bfff30a9756ac1eb8c6a3744f3c257251708319",
+      "span": 2.501,
+      "tri": 120,
+      "warning": ""
+    },
+    "SM_Quay_Rail_C": {
+      "points": 384,
+      "sha256": "b3ec1045231dad4fc6097a9629950348574d8bc00cfe64a3c2b7b81eae16327d",
+      "span": 7.4,
+      "tri": 192,
+      "warning": "triangles-over-180"
+    },
+    "SM_Quay_Rail_D": {
+      "points": 96,
+      "sha256": "56614674a00f39e1ac8e15902e2e3eedbc7314584005a64bc04755f20703dd27",
+      "span": 0.5,
+      "tri": 48,
+      "warning": ""
+    }
+  },
+  "format": 1
+}

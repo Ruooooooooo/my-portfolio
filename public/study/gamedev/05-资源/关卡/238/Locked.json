@@ -1,0 +1,24 @@
+{
+  "schema": "tide-map/1",
+  "map": {
+    "title": "谁也没试过的岔路",
+    "start": "J",
+    "exit": "J",
+    "water": 1,
+    "crank": "N",
+    "get": "O",
+    "road": [
+      "JN"
+    ],
+    "low": [
+      "ON"
+    ],
+    "high": [
+      "KO"
+    ],
+    "drift": [
+      "JK"
+    ]
+  },
+  "seq": ""
+}

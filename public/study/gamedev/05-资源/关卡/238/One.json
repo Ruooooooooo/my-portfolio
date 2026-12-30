@@ -1,0 +1,18 @@
+{
+  "schema": "tide-map/1",
+  "map": {
+    "title": "一片浮桥",
+    "start": "F",
+    "exit": "G",
+    "water": 0,
+    "crank": "F",
+    "get": "",
+    "road": [],
+    "low": [],
+    "high": [
+      "FG"
+    ],
+    "drift": []
+  },
+  "seq": ""
+}

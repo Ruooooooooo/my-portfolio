@@ -1,0 +1,53 @@
+{
+  "Occlusion": {
+    "maximum_error": 0,
+    "different": 0
+  },
+  "Roughness": {
+    "maximum_error": 0,
+    "different": 0
+  },
+  "Metallic": {
+    "maximum_error": 0,
+    "different": 0
+  },
+  "eight": {
+    "mean": 219.45956112852664,
+    "std": 33.604524080529174,
+    "neighbor_mad": 19.51277139208174
+  },
+  "128": {
+    "mean": 219.12727272727273,
+    "std": 27.625724729980465,
+    "neighbor_mad": 4.079821200510856
+  },
+  "readback_top_left": [
+    {
+      "x": 256,
+      "y": 192,
+      "ORM": [
+        255,
+        110,
+        0
+      ]
+    },
+    {
+      "x": 256,
+      "y": 41,
+      "ORM": [
+        220,
+        69,
+        173
+      ]
+    },
+    {
+      "x": 340,
+      "y": 194,
+      "ORM": [
+        198,
+        158,
+        0
+      ]
+    }
+  ]
+}

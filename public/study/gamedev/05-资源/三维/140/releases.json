@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "needs": {
+    "DockEast": [
+      "SM_Quay_Rail_A",
+      "SM_Quay_Rail_B"
+    ],
+    "DockWest": [
+      "SM_Quay_Rail_B",
+      "SM_Quay_Rail_C"
+    ],
+    "FerryNight": [
+      "DockEast",
+      "DockWest",
+      "SM_Quay_Rail_D"
+    ],
+    "Tutorial": [
+      "SM_Quay_Rail_A"
+    ]
+  }
+}

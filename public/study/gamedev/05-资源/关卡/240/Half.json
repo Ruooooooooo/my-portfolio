@@ -1,0 +1,33 @@
+{
+  "format": "tide-quest/1",
+  "board": {
+    "title": "回收三印",
+    "start": "A",
+    "exit": "E",
+    "water": 0,
+    "crank": "FO",
+    "get": "GPM",
+    "road": [
+      "AB",
+      "BF",
+      "IE"
+    ],
+    "low": [
+      "FG",
+      "ON",
+      "MN",
+      "NJ",
+      "JI",
+      "EF"
+    ],
+    "high": [
+      "FJ",
+      "KO",
+      "OP"
+    ],
+    "drift": [
+      "JK"
+    ]
+  },
+  "keys": "WAWDWSWEDWDW"
+}

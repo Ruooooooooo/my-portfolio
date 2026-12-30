@@ -1,0 +1,24 @@
+{
+  "schema": "tide-map/1",
+  "map": {
+    "title": "隔水相望",
+    "start": "J",
+    "exit": "J",
+    "water": 1,
+    "crank": "O",
+    "get": "O",
+    "road": [
+      "JN"
+    ],
+    "low": [
+      "ON"
+    ],
+    "high": [
+      "KO"
+    ],
+    "drift": [
+      "JK"
+    ]
+  },
+  "seq": ""
+}

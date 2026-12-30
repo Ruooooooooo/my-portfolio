@@ -1,0 +1,271 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>哪一步慢　·　指向、选择和熟练操作</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#field{height:250px;background:repeating-linear-gradient(90deg,#173e43 0 4.8%,#20474c 4.8% 5%);position:relative;touch-action:none;user-select:none}#goal,#pivot{position:absolute;top:50%;transform:translate(-50%,-50%);cursor:crosshair}#goal{height:100%;background:#fac366}#pivot{left:50%;width:36px;text-align:center;border-radius:50%;background:white;font:600 22px/36px system-ui}.dim{opacity:.45}#letter{font:bold 100px/1.8 Georgia;text-align:center;color:#f9ce7d;background:#173e43}#keys{display:flex;gap:4px;margin:12px 0}#keys button{flex:auto;height:60px;font-size:23px}table{border-collapse:collapse;width:100%;font-size:clamp(11px,1.5vw,15px);font-variant-numeric:tabular-nums;text-align:center}th,td{padding:5px 1px;border-bottom:1px solid #d5dbca}#tips{margin:18px 0}#cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0 15px}input{padding:7px;font:inherit;width:100%;min-width:0}input[type=number]{width:75px}#time>label{grid-template-columns:auto minmax(0,1fr)}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">169</em><span class="title">哪一步慢</span><span class="note">指向、选择和熟练操作</span></h1>
+<nav id="nav"><button id="tab0">01　点选</button><button id="tab1">02　选择</button><button id="tab2">03　操作序列</button></nav>
+<main><article>
+<div id="fitts">
+<div id="field" role="group" aria-label="点击中央小圆，再点亮色竖条"><div id="goal"></div><div id="pivot">＋</div></div>
+<nav><button id="again" class="primary">重排再测</button><button id="skip">放弃本轮</button></nav>
+<p id="fstate" role="status"></p>
+<div id="ftable"></div>
+</div>
+<div id="choice" hidden>
+<label>刺激分布<select id="dist"><option value="0">F / J 各半</option><option value="1">D F J K 等频</option><option value="2">F 多，J 少</option></select></label>
+<div id="letter" aria-live="polite">准备</div>
+<div id="keys"><button id="k0">D</button><button id="k1">F</button><button id="k2">J</button><button id="k3">K</button></div>
+<nav><button id="new" class="primary">开始 16 题</button><button id="end">结束本组</button></nav>
+<p id="cstate"></p><div id="ctable"></div>
+</div>
+<div id="time" hidden>
+<p>换成自己的秒数，或比较两项假想的熟手路径。模型不自动加思考时间。连续系统等待若与操作重叠，先自行排除重合部分。</p>
+<div id="cost"></div><label>路径 A<input id="seq1" type="text" value="M P B R P B R"></label><label>路径 B<input id="seq2" type="text" value="M H K R"></label>
+<canvas id="bars" width="1152" height="350" aria-label="两条操作序列按用时比例绘制"></canvas><div id="kstate"></div>
+</div></article>
+<aside><div id="stats" role="status"></div>
+<div id="tips"></div>
+<nav><button id="save">保存原始数据</button><button id="clear">清空所有轮次</button></nav>
+<small>数据在当前页面内。页面失焦、调整大小或切换页签时会中止点选计时或当前选择组。每次点按的单位是页面 CSS 像素和浏览器时间，无法测量设备的完整端到端延迟。</small>
+</aside></main>
+<script>
+const DeskTiming=(()=>{
+const bits=(d,w)=>Math.log2(1+d/w)
+function entropy(counts){
+ if(!counts.length||counts.some(q=>!Number.isFinite(q)||q<0))throw Error('频数必须非负')
+ const sum=counts.reduce((a,b)=>a+b,0)
+ if(!sum)throw Error('没有事件')
+ return counts.reduce((a,b)=>b?a-b/sum*Math.log2(b/sum):a,0)
+}
+function reg(rows){
+ if(rows.length<2)return null
+ let x=0,y=0
+ for(let p of rows){x+=p.x;y+=p.y}x/=rows.length;y/=rows.length
+ let xx=0,xy=0,yy=0
+ for(let p of rows){let u=p.x-x,v=p.y-y;xx+=u*u;xy+=u*v;yy+=v*v}
+ if(xx<1e-12)return null
+ let slope=xy/xx,base=y-x*slope
+ return {slope,base,r2:yy?xy*xy/(xx*yy):null,n:rows.length}
+}
+function order(seed){
+ let s=seed>>>0
+ return list=>{let a=list.slice()
+   for(let i=a.length-1;i>0;i--){
+    s=(Math.imul(1664525,s)+1013904223)>>>0
+    let j=Math.floor((s/4294967296)*(i+1))
+    ;[a[i],a[j]]=[a[j],a[i]]
+   }
+   return a
+ }
+}
+function targets(seed=11){
+ let items=[]
+ for(let d of [96,192,288])for(let w of [24,48])for(let dir of [-1,1])for(let rep=0;rep<2;rep++)items.push({d,w,dir})
+ return order(seed)(items)
+}
+function options(mode,seed=11){
+ const sets=[[0,8,8,0],[4,4,4,4],[0,12,4,0]]
+ if(!sets[mode])throw Error('模式无效')
+ let a=sets[mode],pool=a.flatMap((n,k)=>Array(n).fill(k))
+ return {frequency:a,entropy:entropy(a),items:order(seed)(pool)}
+}
+const cost={M:1.05,P:.74,B:.16,K:.21,H:.36,R:.42}
+function klm(seq,values=cost){
+ let list=seq.trim().toUpperCase().split(/\s+/)
+ if(!list[0]||list.length>80||list.some(q=>!Object.hasOwn(cost,q)||!Number.isFinite(values[q])||values[q]<0))throw Error('用空格分隔 M P B K H R，时间非负且每项有值。')
+ let t=0,spans=[]
+ for(let op of list){spans.push({op,start:t,seconds:values[op]});t+=values[op]}
+ return {seconds:t,spans}
+}
+function analyze(rows){
+ let cells=[]
+ for(let d of [96,192,288])for(let w of [24,48]){
+   let set=rows.filter(a=>a.d===d&&a.w===w),hit=set.filter(a=>a.ok)
+   let mean=hit.length?hit.reduce((s,x)=>s+x.ms,0)/hit.length:null
+   cells.push({d,w,x:bits(d,w),trials:set.length,hits:hit.length,y:mean})
+ }
+ return {cells,fit:reg(cells.filter(c=>c.y!==null))}
+}
+return {bits,entropy,reg,order,targets,options,cost,klm,analyze}
+})()
+if(typeof module==='object')module.exports=DeskTiming
+const $=id=>document.getElementById(id),lib=DeskTiming
+let mode=0,historyRows=[],trials=[],index=0,started=null,points=[],session=0,seed=0,choice=null,batches=[],timer=0,version=0
+function table(head,rows){
+ return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function note(x){$('stats').textContent=x}
+function fresh(){
+ abort('重新开始')
+ session++;seed=Date.now()>>>0;trials=lib.targets(seed);index=0;points=[]
+ paint('从「＋」开始，随后一次点中亮条。')
+}
+function paint(msg=''){
+ let t=trials[index]
+ $('pivot').hidden=$('goal').hidden=!t
+ $('pivot').className=started?'dim':''
+ if(t){
+  $('goal').style.left=(50+t.d*t.dir/7.2)+'%'
+  $('goal').style.width=t.w/7.2+'%'
+ }
+ $('fstate').textContent=msg+(t?'　'+(index+1)+'/24　'+(started?'点亮条':'点中央＋'):'　本组结束')
+ let m=lib.analyze(points),f=m.fit
+ $('ftable').innerHTML=table(['D','W','难度 bit','命中 / 尝试','中靶均值 ms'],m.cells.map(c=>[c.d,c.w,c.x.toFixed(2),c.hits+' / '+c.trials,c.y===null?'—':Math.round(c.y)]))
+ note('本组 '+points.filter(p=>p.ok).length+' 中 / '+points.length+' 次；跳过 '+(index-points.length)+'。'+(f?'按 '+f.n+' 个有命中条件等权拟合。截距 '+Math.round(f.base)+' ms，斜率 '+f.slope.toFixed(1)+' ms/bit，R² '+(f.r2===null?'未定':f.r2.toFixed(3))+'。':'至少需要两个不同难度都有命中。'))
+}
+$('field').onpointerdown=e=>{
+ if(mode!==0||!e.isPrimary||e.button!==0||!trials[index])return
+ let now=performance.now(),r=$('field').getBoundingClientRect(),g=$('goal').getBoundingClientRect(),kind=e.pointerType
+ if(!started){
+  if(e.target.id!=='pivot')return
+  started={at:now,x:e.clientX-r.left,y:e.clientY-r.top,kind:kind}
+  $('pivot').className='dim';$('fstate').textContent=(index+1)+'/24　点亮条';return
+ }
+ if(started.kind!==kind){abort('设备切换');return}
+ let dx=e.clientX-g.left-g.width/2,ok=e.clientX>=g.left&&e.clientX<g.right&&e.clientY>=g.top&&e.clientY<g.bottom
+ let point={type:'point',session,seed,...trials[index],trial:index+1,kind,startX:started.x,startY:started.y,dx,endY:e.clientY-r.top,fieldWidth:r.width,actualW:g.width,actualD:Math.abs(started.x-(g.left+g.width/2-r.left)),ms:now-started.at,ok}
+ historyRows.push(point);points.push(point);started=null;index++
+ paint((ok?'命中':'未中')+' '+Math.round(point.ms)+' ms')
+}
+$('again').onclick=fresh
+$('skip').onclick=()=>{if(!trials[index])return;historyRows.push({type:'skip',session,seed,trial:index+1,...trials[index]});started=null;index++;paint('已放弃')}
+function off(msg){
+ clearTimeout(timer);++version
+ if(choice){historyRows.push({type:'end',reason:msg,batch:choice.id,n:choice.i});choice=null}
+ $('dist').disabled=false;$('letter').textContent='准备'
+ $('cstate').textContent=msg
+}
+function updateC(){
+ let row=[]
+ for(let batch of batches){
+  const a=batch.log,h=a.filter(t=>t.ok)
+  row.push([batch.id,['F J','D F J K','3:1'][batch.mode],batch.set.entropy.toFixed(3),h.length+' / '+a.length,batch.early,h.length?Math.round(h.reduce((s,x)=>s+x.ms,0)/h.length):'—'])
+ }
+ $('ctable').innerHTML=table(['组','按键','H','正确','提前','正确均值 ms'],row)
+ note('每组 16 题，H 是起始分布的熵（bit）。总共已开始 '+batches.length+' 组。按准优先，提前按只记次数并延后显示。')
+}
+function cue(){
+ let v=++version
+ clearTimeout(timer)
+ $('letter').textContent='·';choice.at=null
+ $('cstate').textContent='第 '+(choice.i+1)+' 题　等字母出现。'
+ timer=setTimeout(()=>requestAnimationFrame(()=>{
+  if(v!==version||!choice)return
+  $('letter').textContent='DFJK'[choice.set.items[choice.i]];choice.at=performance.now()
+ }),500+Math.random()*750)
+}
+function begin(){
+ off('重开')
+ let seed=Date.now()>>>0,d=+$('dist').value
+ choice={mode:d,id:batches.length+1,set:lib.options(d,seed),seed,i:0,early:0,log:[],at:null}
+ $('dist').disabled=true;batches.push(choice);updateC();cue()
+}
+function input(k,kind){
+ if(mode!==1||!choice)return
+ let now=performance.now(),r=choice,expected=r.set.items[r.i]
+ let item={type:'choice',batch:r.id,mode:r.mode,seed:r.seed,trial:r.i+1,expected:'DFJK'[expected],got:'DFJK'[k],kind}
+ if(r.at===null){r.early++;historyRows.push({...item,early:true});cue();updateC();return}
+ item.ms=now-r.at;item.ok=k===expected;r.log.push(item);historyRows.push(item)
+ if(++r.i<16)cue();else off('已完成 16 题。')
+ updateC()
+}
+document.addEventListener('keydown',e=>{let k='DFJK'.indexOf(e.key.toUpperCase());if(k>=0&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)input(k,'keyboard')})
+for(let k=0;k<4;k++)$('k'+k).onclick=()=>input(k,'button')
+$('new').onclick=begin;$('end').onclick=()=>off('提前结束')
+function abort(reason){
+ if(started){historyRows.push({type:'abort',session,seed,trial:index+1,reason});started=null;paint('已中止本次计时，重做当前题。')}
+ if(choice)off(reason+'，本组提前结束。')
+}
+for(let e of ['blur','resize'])window.addEventListener(e,()=>abort(e))
+const ops=['M','P','B','K','H','R'],colors=['#66457b','#135f69','#1b7c50','#9f4f28','#962f50','#394857']
+ops.forEach((op,i)=>$('cost').insertAdjacentHTML('beforeend','<label>'+op+' '+['准备','指向','单击','击键','换手位','等系统'][i]+'<input type="number" min="0" max="60" step=".01" id="v'+op+'" value="'+lib.cost[op]+'"></label>'))
+function calc(){
+ let values={},g=$('bars').getContext('2d')
+ g.clearRect(0,0,1152,350)
+ try{
+  ops.forEach(op=>{let v=$('v'+op).valueAsNumber;if(v>60)throw Error('一项至多 60 秒');values[op]=v})
+  let list=[$('seq1').value,$('seq2').value].map(s=>lib.klm(s,values)),scale=990/Math.max(.001,...list.map(i=>i.seconds))
+  g.font='500 24px system-ui'
+  list.forEach((item,i)=>{
+   let y=50+i*150;g.fillStyle='#163c40';g.fillText('AB'[i]+'　'+item.seconds.toFixed(2)+' s',12,y-13)
+   for(let p of item.spans){
+    let x=p.start*scale+12,w=p.seconds*scale;g.fillStyle=colors[ops.indexOf(p.op)];g.fillRect(x,y,Math.max(0,w-1),77)
+    if(w>24){g.fillStyle='white';g.fillText(p.op,x+w/2-10,y+46)}
+   }
+  })
+  $('kstate').textContent='秒数按输入顺序直接相加。横向共用同一时间尺。'
+  note('路径 A 减去 B 为 '+(list[0].seconds-list[1].seconds).toFixed(2)+' 秒。假设熟练、无误、串行。')
+ }catch(err){note('请修正输入');$('kstate').textContent=err.message}
+}
+$('time').oninput=calc
+function tab(i){
+ abort('切换实验');mode=i
+ ;['fitts','choice','time'].forEach((id,n)=>{$(id).hidden=i!==n;$('tab'+n).className=i===n?'primary':''})
+ $('tips').textContent=['用同一只手、同一设备完成一组。先指向中央圆，再点竖条，按下瞬间记时。只测区域内按下的第一落点，区域外的落点请主动放弃。D、W 为设计单位，随场地等比缩放。','按下字母键或点对应按钮。请在组内保持同一种操作。画字母到浏览器收到按键之间还含显示和输入链路影响。','KLM 路径用空格分隔。B 含按下与释放。R 只写实际阻塞时间。清空轮次不会改掉这里的参数。'][i]
+ ;[()=>paint(),updateC,calc][i]()
+}
+for(let i=0;i<3;i++)$('tab'+i).onclick=()=>tab(i)
+$('save').onclick=()=>{
+ let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({observations:historyRows,paths:[$('seq1').value,$('seq2').value],cost:Object.fromEntries(ops.map(o=>[o,$('v'+o).value]))},null,2)],{type:'application/json'}));a.href=u;a.download='169-timing.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+$('clear').onclick=()=>{if(!confirm('删除本页全部试次和统计？'))return;abort('清空');historyRows=[];batches=[];session=0;fresh();tab(mode)}
+fresh();tab(0)
+</script></html>

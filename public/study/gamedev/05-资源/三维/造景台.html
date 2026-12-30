@@ -1,0 +1,316 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小渡口 · 造景台</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+body{max-width:1450px;background:#f6f2e6;padding:20px;color:#153e41}main{grid-template-columns:minmax(0,2.65fr) minmax(320px,1fr);gap:14px}header,.balance,.headnav,.actions,.ribbon,.views{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}header{margin:0 0 16px}h1{margin:0;font:700 26px 'Microsoft YaHei UI',sans-serif;letter-spacing:1px}aside{border:1px solid #d4d4c6;background:#fffef8}article{padding:0;overflow:hidden;align-self:start;background:#11494e}.map{position:relative}.views{position:absolute;top:12px;left:12px}canvas{touch-action:manipulation;cursor:crosshair}canvas:focus-visible{outline:3px solid #fbd181;outline-offset:-4px}.ribbon{padding:12px 16px;color:#faf5df}.ribbon b{font-weight:500}#coords{font-size:12px;color:#d0e6de}button{background:#fffdf6;border:1px solid #cccec3}.headnav button,.views button{font-size:14px}.views button{border-color:transparent}button:disabled{opacity:.48;cursor:default}button:not(:disabled):hover{border-color:#155a5c}.balance{justify-content:start;gap:4px;font-weight:600}.balance b,.balance button{margin-left:auto}progress{width:100%;accent-color:#286c65}#price{font-size:21px}#shelf{display:grid;grid-template-columns:repeat(3,1fr)}#shelf button{padding:8px 2px}#shelf small{display:block;color:inherit;opacity:.8}#info{color:#995127;min-height:45px;font-size:14px}.actions button{flex:1;font-size:14px}#pieces{max-height:202px;overflow:auto;padding-top:7px}#pieces button{display:block;width:100%;text-align:left;margin-bottom:4px;font-size:14px}#discard{font-size:13px}#evaluation{font-size:14px}details{font-size:13px;padding-top:10px}summary{cursor:pointer}#save{background:#125556;color:#fff}@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}.views{left:5px;top:5px}.views button{font-size:12px;padding:3px 6px}body{padding:9px}header{gap:12px}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#963e22;--fill:#2d493f;--bg:#f8f8f5;--paper:#efefe9;--text:#202820;--sub:#64685b;--line:#c5cabe}
+body{padding-top:21px;max-width:1470px}
+body>h1{font:700 26px/1.45 var(--book);padding-bottom:13px;border-color:#323c33}
+body>h1 .note{margin-left:auto}
+button,select{border:1px solid #c6c9bf;background:#fff;border-radius:1px}
+input[type=range]{accent-color:#345949}
+#stats{background:none;border-block:1px solid #afb7a9;padding:12px 0;margin:15px 0}
+@media(min-width:1031px){body.planner main{grid-template-columns:clamp(295px,28vw,385px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px)}
+body.planner main>aside{order:-1;border-left:none;padding:0;border-right:1px solid var(--line);padding-right:clamp(15px,2.05vw,29px)}
+body.planner main>article{align-self:start;position:sticky;top:12px}
+body.planner main>article:has(canvas){max-height:none}
+body:not(.planner) main{grid-template-columns:minmax(0,1fr) minmax(338px,.51fr)}}
+@media(max-width:640px){body>h1{font-size:23px}body>h1 .note{margin:0}}
+</style>
+<header><body class="" data-study="chart"><h1><em class="no">P20</em><span class="title">　小渡口</span><span class="note">造景台</span></h1><div class="headnav"><button id="undo">撤销</button><button id="redo">重做</button><button id="save">导出布局</button><button id="load">读入</button><input hidden id="upload" type=file accept=".json"><button id="empty">空方案</button></div></header><main><article>
+<div class="map"><canvas id="board" width=1500 height=1140 tabindex="0" aria-label="小渡口的建筑网格"></canvas><div class="views"><button id="cam">切到俯视</button><button id="path">隐藏通路</button></div></div>
+<div class="ribbon"><b id="feedback" role="status"></b><span id="coords"></span></div>
+</article><aside>
+<div class="balance"><em>01</em>　造景预算 <b id="price"></b></div><progress id="money" min="0" max="38"></progress>
+<p id="evaluation"></p><nav id="shelf"></nav>
+<div class="actions"><button id="rotate">旋转 90°</button><button id="cancel">结束操作</button></div>
+<p id="info"></p>
+<div class="balance"><em>02</em>　点选后在图上移动 <button id="discard">移除选中件</button></div><div id="pieces"></div>
+<details><summary>操作与限制</summary>首格锚在占地左上角。先选部件再点平台，按结束操作取消。工具每次只放一件。二维占地相同，可切到俯视检查遮挡。方向键移动光标，R 旋转，回车落位，Esc 取消。虚线为进站到登船的最短通路。格宽 0.6 米，只检查格子连通，不计人物半径。当前会话保留 60 步，关闭前记得导出。</details>
+</aside></main>
+<script>
+const W=12,H=9,CAP=38,types={
+ kiosk:{name:'售票亭',w:4,d:3,cost:16},shade:{name:'雨棚',w:3,d:2,cost:8},
+ bench:{name:'长凳',w:2,d:1,cost:3},lamp:{name:'路灯',w:1,d:1,cost:4},pot:{name:'花钵',w:1,d:1,cost:2}
+},start=48,goal=59,xy=i=>[i%W,Math.floor(i/W)],idx=(x,y)=>x+W*y,land=(x,y)=>x>=0&&x<W&&y>=0&&y<H&&(x!==6||y===4||y===5)
+function dims(o){let a=types[o.kind];return o.rot%2?[a.d,a.w]:[a.w,a.d]}
+function cells(o){
+ let [w,h]=dims(o),a=[]
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)a.push([o.x+x,o.y+y])
+ return a
+}
+function door(o){let [w,h]=dims(o),u=o.x+Math.floor(w/2),v=o.y+Math.floor(h/2)
+ return [[u,o.y+h],[o.x-1,v],[u-(1-w%2),o.y-1],[o.x+w,v-(1-h%2)]][o.rot]
+}
+function audit(items){
+ let ids=new Set(),taken=new Map(),cost=0,doors=[]
+ let fail=reason=>({ok:false,reason,cost})
+ if(!Array.isArray(items)||items.length>24)return fail('清单条目不正确')
+ for(let o of items){
+  if(!o||!Number.isSafeInteger(o.id)||o.id<1||o.id>999999||ids.has(o.id)||
+    typeof o.kind!=='string'||!Object.prototype.hasOwnProperty.call(types,o.kind)||
+    ![o.x,o.y,o.rot].every(Number.isSafeInteger)||o.rot<0||o.rot>3)
+   return fail('出现重复编号、未知部件或非整格位置')
+  ids.add(o.id);cost+=types[o.kind].cost
+  for(let [x,y] of cells(o)){
+   if(!land(x,y))return fail('有部分落到水面或平台外')
+   const key=idx(x,y)
+   if(key===start||key===goal)return fail('保留进站和登船口')
+   if(taken.has(key))return fail('与 #'+taken.get(key)+' 占地重叠')
+   taken.set(key,o.id)
+  }
+  if(o.kind==='kiosk')doors.push([o.id,...door(o)])
+ }
+ if(cost>CAP)return fail('总花费 '+cost+'，超过 '+CAP)
+ for(let [num,x,y] of doors)if(!land(x,y)||taken.has(idx(x,y)))return fail('#'+num+' 售票窗口前需要一格空地')
+ let q=[start],prev=new Map([[start,-1]])
+ for(let i=0;i<q.length;i++){
+  let [x,y]=xy(q[i])
+  for(let [a,b] of [[x+1,y],[x,y+1],[x-1,y],[x,y-1]]){
+   let k=idx(a,b)
+   if(land(a,b)&&!taken.has(k)&&!prev.has(k)){prev.set(k,q[i]);q.push(k)}
+  }
+ }
+ if(!prev.has(goal))return fail('进站到登船的通路被切断')
+ for(let [num,x,y] of doors)if(!prev.has(idx(x,y)))return fail('旅客走不到 #'+num+' 的窗口')
+ let path=[]
+ for(let i=goal;i!==-1;i=prev.get(i))path.push(i)
+ let next=doors.length===0?'还缺售票亭':items.every(o=>o.kind!=='lamp')?'还缺路灯':'窗口与登船口可达'
+ return {ok:true,cost,taken,doors,path:path.reverse(),next,ready:!!doors.length&&items.some(o=>o.kind==='lamp')}
+}
+const example=[{id:1,kind:'kiosk',x:1,y:1,rot:0},{id:2,kind:'bench',x:2,y:6,rot:0},{id:3,kind:'lamp',x:5,y:3,rot:0},{id:4,kind:'pot',x:4,y:6,rot:0},{id:5,kind:'shade',x:8,y:1,rot:0}]
+function decode(raw){
+ let j=JSON.parse(raw)
+ if(j.version!==1||j.gridMM!==600||j.site!=='Quay13')throw Error('版本、地点或网格尺度不符')
+ let result=audit(j.items);if(!result.ok)throw Error(result.reason)
+ return j.items.map(({id,kind,x,y,rot})=>({id,kind,x,y,rot}))
+}
+function encode(items){return JSON.stringify({version:1,site:'Quay13',gridMM:600,items},null,2)}
+
+const $=s=>document.querySelector(s),board=$('#board'),g=board.getContext('2d'),cream='#fff2cb',red='#de6847',ink='#16424a',teal='#21857d',wood='#c47c45',amber='#ffd175'
+let items=structuredClone(example),flat=false,pathOn=true,edit=null,hist=[],future=[],cursor=[8,6],onMap=false,report=audit(items),message='选一种部件试摆，或从清单选已有建筑。'
+const proj=(x,y,z=0)=>flat?[101+66*x,100+66*y]:[435+42*(x-y),133+24*(x+y)-54*z]
+function cell(e){
+ let r=board.getBoundingClientRect(),u=1000*(e.clientX-r.left)/r.width,v=760*(e.clientY-r.top)/r.height
+ let a=(u-435)/42,b=(v-133)/24
+ return flat?[Math.floor((u-101)/66),Math.floor((v-100)/66)]:[Math.floor((a+b)/2),Math.floor((b-a)/2)]
+}
+function poly(points,fill,stroke='',w=1){
+ g.beginPath();for(let [i,p] of points.entries())i?g.lineTo(...p):g.moveTo(...p)
+ g.closePath();g.fillStyle=fill;g.fill()
+ if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+}
+function dot(p,s,c){g.fillStyle=c;g.beginPath();g.arc(...p,s,0,Math.PI*2);g.fill()}
+function line(a,b,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+function letters(s,p,c,size=15,align='center'){g.textAlign=align;g.textBaseline='middle';g.font='bold '+size+'px Microsoft YaHei UI, sans-serif';g.fillStyle=c;g.fillText(s,...p)}
+const rect=(x,y,w,d,z=0)=>[[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(t=>proj(...t,z))
+function cube(x,y,w,d,lo,h,top,right,left,stroke=''){
+ let base=rect(x,y,w,d,lo),roof=rect(x,y,w,d,lo+h)
+ if(!flat){
+  poly([base[1],base[2],roof[2],roof[1]],right)
+  poly([base[2],base[3],roof[3],roof[2]],left)
+ }
+ poly(roof,top,stroke)
+}
+function drawBuilding(o){
+ let {x,y,kind:k,rot}=o,[w,h]=dims(o),cx=x+w*.5,cy=y+h*.5
+ if(flat){
+  let c=({kiosk:'#237871',shade:'#df8357',lamp:'#d7a43f',bench:'#9a5434',pot:'#79a353'})[k]
+  poly(rect(x+.07,y+.07,w-.14,h-.14),c,cream,2)
+  letters(w*h===1?({pot:'花',lamp:'灯'})[k]:types[k].name+' #'+o.id,proj(cx,cy),cream,17)
+  if(k==='kiosk'){
+    let [a,b]=door(o),p=proj(a+.5,b+.5);dot(p,16,red);letters('窗',p,'white')
+  }
+  return
+ }
+ let col=o.rot%2,front=o.rot===0,roof=k==='kiosk'?2.65:2.02
+ poly(rect(x+.25,y+.13,w,h), '#6e684845')
+ if(k==='pot'){
+  cube(x+.17,y+.17,.66,.66,0,.42,'#ffa279','#a94b2c','#da6038')
+  for(let [a,b,z,r,c]of [[0,0,.88,22,'#307468'],[-.23,0,.9,12,'#51946d'],[0,.16,1.18,14,'#97b95d'],[.2,0,.75,13,'#1c6661']])dot(proj(cx+a,cy+b,z),r,c)
+ }else if(k==='lamp'){
+  cube(cx-.2,cy-.2,.4,.4,0,.23,'#638382',ink,'#306166')
+  cube(cx-.055,cy-.055,.11,.11,.23,1.98,ink,ink,'#2c636a')
+  cube(cx-.22,cy-.22,.44,.44,2.18,.5,'#ffe996','#ffb853',cream)
+  cube(cx-.3,cy-.3,.6,.6,2.68,.11,teal,ink,'#1b696e')
+ }else if(k==='bench'){
+  for(let a of [.25,1.58])cube(x+(col?.29:a),y+(col?a:.29),col?.42:.17,col?.17:.42,0,.36,wood,ink,'#345358')
+  for(let i=0;i<3;i++)cube(x+(col?.14+i*.25:.05),y+(col?.05:.14+i*.25),col?.204:1.9,col?1.9:.204,.36,.12,'#e5ac64','#904b35','#ba6740')
+ }else{
+  if(k==='kiosk'){
+   cube(x+.17,y+.17,w-.34,h-.34,.01,.24,wood,'#863c2e','#a4553c')
+   cube(x+.23,y+.23,w-.46,h-.46,.25,roof-.25,cream,'#e5b97e','#f6d798')
+   if(front){
+    cube(x+.44,y+h-.31,w-.88,.1,1,1.25,teal,ink,'#19555a')
+    cube(x+.39,y+h-.37,w-.78,.32,.935,.14,wood,'#793828','#a8492e')
+    let p=proj(x+w-.20,y+.83,1.54),q=proj(x+w-.20,y+h-.83,1.19)
+    let m=proj(x+w-.20,y+1.34,1.62);line(p,m,red,4);line(m,q,red,4);dot(p,5,red);dot(q,5,red);dot(m,5,red)
+   }else if(rot===3){
+    cube(x+w-.3,y+.44,.10,h-.88,1,1.25,teal,ink,ink)
+    cube(x+w-.37,y+.39,.33,h-.78,.93,.15,wood,'#793828','#a8492e')
+   }else{
+    for(let j=0;j<3;j++)cube(x+.52+j*(w-1.3)/3,y+h-.26,.12,.07,.95,1.1,wood,red,wood)
+   }
+  }
+  for(let [u,v] of [[.2,.2],[w-.32,.2],[.2,h-.32],[w-.32,h-.32]].slice(k==='kiosk'?1:0))cube(x+u,y+v,.12,.12,0,roof,'#d68657','#974935','#c96843')
+  let top=k==='kiosk'?'#238784':'#d65938'
+  cube(x-.02,y-.02,w+.04,h+.04,roof,.14,top,k==='kiosk'?'#11535c':'#b55038',k==='kiosk'?'#27736c':'#b44933')
+  if(k==='shade'){
+    for(let j=1;j<6;j+=2)cube(x+(col?0:j*w/6),y+(col?j*h/6:0),col?w:w/6,col?h/6:h,roof+.14,.014,cream,'#ccae79','#deb78b')
+  }else{
+    let P=(u,v,z)=>proj(cx+(col?v:u),cy+(col?u:v),z),base=roof+.14
+    let a=P(-2,-1.5,base),b=P(2,-1.5,base),c=P(2,1.5,base),d=P(-2,1.5,base),l=P(-2,0,base+.54),r=P(2,0,base+.54)
+    poly([b,c,r],'#216867');poly([a,b,r,l],'#359c92');poly([l,r,c,d],col?'#267775':'#278c83')
+    line(l,r,'#a6d3b9',6);line(c,d,amber,5);line(b,c,'#d7a453',4)
+    if(rot===0||rot===3){
+     const badge=P(0,1.28,base+.56);dot(badge,25,'#bc792e');dot(badge,21,cream);dot([badge[0],badge[1]-5],9,red)
+     for(let j of [6,11])line([badge[0]-11,badge[1]+j],[badge[0]+10,badge[1]+j],teal,3)
+    }
+   }
+  }
+}
+function draw(){
+ g.setTransform(1.5,0,0,1.5,0,0)
+ let water=g.createLinearGradient(0,0,180,760);water.addColorStop(0,'#77bebb');water.addColorStop(1,'#307d8c');g.fillStyle=water;g.fillRect(0,0,1000,760)
+ for(let i=1;i<=120;i++){let x=i*9277%1023,y=(i*i*577)%760;line([x,y],[x+8+i%32,y],'#ceefe436',2)}
+ letters('汐 灯 渡  /  13 号 泊 位',[967,33],'#114850',17,'right')
+ for(let d=0;d<W+H;d++)for(let x=0;x<W;x++){
+  let y=d-x;if(!land(x,y))continue
+  cube(x,y,1,1,-.32,.32,(x+y)%2?'#f4dfb7':'#f7e7c9','#a66e48','#c89567','#d7bc8d')
+ }
+ if(pathOn){
+  g.setLineDash([7,7])
+  for(let i=1;i<report.path.length;i++){let a=xy(report.path[i-1]),b=xy(report.path[i])
+   line(proj(a[0]+.5,a[1]+.5),proj(b[0]+.5,b[1]+.5),'#27766d',5)}
+  g.setLineDash([])
+ }
+ for(let i of [start,goal]){
+  let [x,y]=xy(i),p=proj(x+.5,y+.5);dot(p,21,ink);letters(i===start?'进':'船',p,cream,18)
+ }
+ for(let [id,x,y] of report.doors)if(!flat){let p=proj(x+.5,y+.5);dot(p,15,red);letters('窗',p,cream,14)}
+ for(let it of items.slice().sort((a,b)=>{let rank=o=>o.x+o.y+dims(o)[0]+dims(o)[1];return rank(a)-rank(b)||a.id-b.id})){
+  g.globalAlpha=edit?.id===it.id ? .32 : 1;drawBuilding(it);g.globalAlpha=1
+ }
+ let at=cursor.join(', ')
+ if(edit){
+  let p=propose(...cursor),o=p.obj,valid=p.test.ok
+  let [w,d]=dims(o)
+  poly(rect(o.x,o.y,w,d),valid?'#33a37977':'#c13e2d77',valid?'#0a564f':'#fa3321',3)
+  if(o.kind==='kiosk'){let [x,y]=door(o);dot(proj(x+.5,y+.5),17,valid?teal:red);letters('窗',proj(x+.5,y+.5),'white')}
+  message=(valid?'可放置，确认后花费 '+p.test.cost+' / 38':p.test.reason)
+ }else if(onMap)poly(rect(...cursor,1,1),'#ffffff38',teal,2)
+ $('#coords').textContent='X, Y　'+at+'　|　每格 0.6 m'
+ $('#feedback').textContent=message
+}
+function refresh(){
+ report=audit(items);$('#price').textContent=report.cost+' / '+CAP;$('#money').value=report.cost
+ $('#evaluation').textContent=report.next+'　·　通路 '+(report.path.length-1)+' 步'
+ for(let el of $('#shelf').children)el.classList.toggle('primary',!!edit&&!edit.id&&edit.kind===el.dataset.kind)
+ $('#undo').disabled=!hist.length;$('#redo').disabled=!future.length
+ $('#rotate').disabled=$('#cancel').disabled=!edit;$('#discard').disabled=!edit?.id
+ $('#empty').disabled=!items.length
+ $('#info').textContent=edit?(edit.id?'移动 #'+edit.id:'新建')+' '+types[edit.kind].name+'　·　旋转 '+edit.rot*90+'°　占地 '+dims(edit).join(' × ')+' 格。点击平台确认。':'在水道上只留了两条便道。试试堵住其中一条，再堵另一条。'
+ let box=$('#pieces');box.replaceChildren()
+ for(let o of items){
+  let b=document.createElement('button');b.textContent='#'+o.id+'　'+types[o.kind].name+'　('+o.x+', '+o.y+')　'+o.rot*90+'°';b.dataset.id=o.id
+  if(edit?.id===o.id)b.className='primary';b.onclick=()=>choose(o);box.append(b)
+ }
+ if(!items.length)box.textContent='方案为空，先挑一种建筑。'
+ draw()
+}
+function choose(o){edit={...o};if(o.id)cursor=[o.x,o.y];refresh();board.focus({preventScroll:true})}
+function propose(x,y){
+ let n=Math.max(0,...items.map(q=>q.id))+1;if(n>999999){n=1;while(items.some(q=>q.id===n))n++}
+ let obj={...edit,id:edit.id||n,x,y}
+ let next=edit.id?items.map(o=>o.id===edit.id?obj:o):items.concat([obj])
+ return {obj,next,test:audit(next)}
+}
+function commit(next,why){
+ const ok=audit(next)
+ if(!ok.ok){message=ok.reason;draw();return false}
+ if(encode(next)!==encode(items)){hist.push(items);if(hist.length>60)hist.shift();future=[];items=next}
+ edit=null;message=why;refresh();return true
+}
+function place(){
+ let [x,y]=cursor
+ if(!edit){let id=report.taken.get(idx(x,y));let o=land(x,y)&&items.find(q=>q.id===id)
+  if(o)choose(o);else{message='先在部件栏选择要添加的建筑。';draw()}return}
+ let p=propose(x,y);if(p.test.ok)commit(p.next,'已落位，可撤销。');else draw()
+}
+for(let [k,o] of Object.entries(types)){
+ let b=document.createElement('button');b.dataset.kind=k;b.innerHTML=o.name+'<small>'+o.w+'×'+o.d+' · '+o.cost+' 点</small>'
+ b.onclick=()=>choose({kind:k,rot:0});$('#shelf').append(b)
+}
+function cancel(msg){edit=null;message=msg;refresh()}
+$('#cancel').onclick=()=>cancel('已结束，未改动布局。')
+$('#rotate').onclick=()=>{if(edit){edit.rot=(edit.rot+1)%4;refresh()}}
+$('#discard').onclick=()=>{if(edit?.id)commit(items.filter(o=>o.id!==edit.id),'已移除一件，可撤销。')}
+$('#undo').onclick=()=>{if(hist.length){future.push(items);items=hist.pop();cancel('已撤销上一步。')}}
+$('#redo').onclick=()=>{if(future.length){hist.push(items);items=future.pop();cancel('已恢复。')}}
+$('#empty').onclick=()=>commit([],'已切到空方案，可撤销。')
+$('#cam').onclick=e=>{flat=!flat;e.target.textContent=flat?'切到斜视':'切到俯视';draw()}
+$('#path').onclick=e=>{pathOn=!pathOn;e.target.textContent=pathOn?'隐藏通路':'显示通路';draw()}
+$('#save').onclick=()=>{
+ let url=URL.createObjectURL(new Blob([encode(items)],{type:'application/json'})),el=document.createElement('a')
+ el.download='Quay13.json';el.href=url;el.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+$('#load').onclick=()=>$('#upload').click()
+$('#upload').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;e.target.value=''
+ try{if(f.size>65536)throw Error('文件过大');let raw=await f.text();commit(decode(raw),'布局已载入，可撤销本次读入。')}
+ catch(err){cancel('原方案不变。'+(err instanceof SyntaxError?'文件内容无法识别':err.message))}
+}
+board.onpointermove=e=>{cursor=cell(e);onMap=true;draw()}
+board.onpointerleave=()=>{onMap=false;draw()}
+board.onclick=e=>{cursor=cell(e);place()}
+board.onkeydown=e=>{
+ let delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+ if(delta){e.preventDefault();cursor=[Math.max(0,Math.min(W-1,cursor[0]+delta[0])),Math.max(0,Math.min(H-1,cursor[1]+delta[1]))];onMap=true;draw()}
+ if(e.key==='Enter'){e.preventDefault();place()}
+ if(e.key==='Escape')$('#cancel').click()
+ if(e.key.toLowerCase()==='r')$('#rotate').click()
+ if(e.ctrlKey&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'#redo':'#undo').click()}
+}
+refresh()
+</script></html>

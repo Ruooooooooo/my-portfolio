@@ -1,0 +1,355 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>谁决定改哪件　·　材质方案复核</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+input[type=text],input:not([type]),input[type=number],textarea{font:inherit;width:100%;padding:6px;min-width:0;border:1px solid #8c9992;background:#fffef9;color:#15343a;border-radius:3px}textarea{resize:vertical;min-height:64px}button[aria-pressed=true]{background:#14565c;color:white}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c54620;outline-offset:3px}button:disabled{opacity:.65;cursor:not-allowed}button:hover:enabled{box-shadow:inset 0 -3px #d3834e}summary{cursor:pointer}#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;text-align:center;font-size:13px}#review{margin:15px 0}#review section{border-left:4px solid #11655f;padding:7px 9px;margin:5px 0;background:#edf1e6}#review .problem{background:#f8e5d4;border-color:#ae3719}#review small{display:block}#review b,#status{color:#983611;margin-right:10px;font-size:14px}#review button{font-size:13px;padding:4px 7px}#status{padding:5px 0}#raw{font:14px/1.4 monospace}label{grid-template-columns:1fr}textarea{margin-top:5px}#prompt{font-size:14px}details{margin:10px 0}aside select{max-width:100%}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">180</em><span class="title">谁决定改哪件</span><span class="note">材质方案复核</span></h1>
+<p>任务　给所有可写且分阶参与最终配色的材质，分界增加五点。这里只改六件演示球，离线规则会生成案例与复核结果。页面不联系模型。</p>
+<main><article>
+<div id="gallery"></div>
+<div id="review"></div>
+<nav><button id="apply" class="primary">确认一次修改</button><button id="undo">撤销最近提交</button><button id="v">模拟他人改 M01</button><button id="reset">新会话</button></nav>
+<div role="status" id="status"></div>
+<details><summary>查看当前数据与可交给其他 AI 的委托</summary><textarea id="prompt" readonly rows="8" aria-label="当前提示词"></textarea><nav><button id="copy">复制本地任务</button></nav>
+<small>提示包含本页练习参数。可自行选择是否交给其他 AI，再把返回的纯 JSON 贴到候选栏。本页不读取个人文件，不需要模型密钥。</small></details>
+</article><aside>
+<div id="stats"></div>
+<label>离线候选<select id="example"><option value="extra">多选，且连线证据不实</option><option value="miss">漏掉 M04</option><option value="lock">包含只读</option><option value="delta">擅自改增量</option><option value="future">版本不匹配</option><option value="dup">重复编号</option><option value="tool">越出工具范围</option><option value="good">按当前记录生成</option></select></label>
+<nav><button id="make">取一份示例</button></nav>
+<label>候选，允许手工改<textarea id="raw" rows="10" maxlength="12000" spellcheck="false"></textarea></label>
+<nav><button id="inspect" class="primary">只检查，不执行</button><button id="rebuild">按规则另拟</button></nav>
+<label>复盘备注<textarea id="memo" maxlength="1000"></textarea></label>
+<nav><button id="save">导出决策与结果</button></nav>
+<small>候选改动后检查会失效。检查不等于授权，已核对差异再确认。只保存当前候选、本人备注、决策摘要及当前材料。勿输入敏感信息。</small>
+</aside></main>
+<script>
+const Glaze=(()=>{
+ const base=[
+ ['M01','潮青釉',24,4,'light','band','sea',false],
+ ['M02','霁蓝釉',47,8,'light','rim','blue',false],
+ ['M03','渔火漆',76,7,'rim','band','red',false],
+ ['M04','青花试样',94,2,'light','band','blue',false],
+ ['M05','冻月玉',32,14,'height','band','jade',false],
+ ['M06','窑口原版',45,5,'light','band','sea',true]
+ ]
+ const palette={sea:['#14323e','#389588','#e1d5a1'],blue:['#182b4f','#587acc','#f6efdf'],red:['#441c33','#ce4222','#ffc57d'],jade:['#163d49','#7ac1ae','#faf0c9']}
+ const nodes={light:'受光值',rim:'掠射程度',height:'局部高度',band:'分阶',invert:'反相',paint:'配色'}
+ const inputs={band:['light','rim','height','invert'],invert:['light','rim','height','band'],paint:['light','rim','height','band','invert']}
+ const labels={threshold:'分界百分值',feather:'过渡半宽',band:'分阶输入',invert:'反相输入',paint:'配色输入',palette:'色板'}
+ const themes={sea:'潮青',blue:'霁蓝',red:'渔火',jade:'冻月'}
+ const copy=o=>JSON.parse(JSON.stringify(o))
+ function start(){return base.map(([id,name,threshold,feather,band,paint,palette,lock])=>({id,name,threshold,feather,band,invert:'light',paint,palette,lock}))}
+ function order(m){
+  let stack=new Set(),seen=new Set(),seq=[]
+  function visit(k){
+   if(stack.has(k))throw Error(m.id+' 存在循环依赖。')
+   if(seen.has(k))return
+   if(inputs[k]){
+    if(!inputs[k].includes(m[k]))throw Error(m.id+' 插槽不接受此类型或连接。')
+    stack.add(k);visit(m[k]);stack.delete(k)
+   }
+   seen.add(k);seq.push(k)
+  }
+  visit('paint')
+  let active=seq.slice()
+  for(let k of Object.keys(inputs))visit(k)
+  return active
+ }
+ function check(rows){
+  if(!Array.isArray(rows)||rows.length!==base.length)throw Error('应有六个材质。')
+  let ref=start()
+  for(let [i,m] of rows.entries()){
+   let f=ref[i]
+   if(!m||Object.keys(m).length!==Object.keys(f).length||!Object.keys(f).every(k=>Object.hasOwn(m,k))||m.id!==f.id||m.name!==f.name||m.lock!==f.lock)throw Error('编号或字段与本练习不符。')
+   if(m.lock&&Object.keys(m).some(k=>m[k]!==f[k]))throw Error('只读记录不允许改写。')
+   if(!Number.isInteger(m.threshold)||m.threshold<0||m.threshold>100||!Number.isInteger(m.feather)||m.feather<1||m.feather>25||typeof m.palette!=='string'||!Object.hasOwn(palette,m.palette))throw Error(m.id+' 参数范围不合法。')
+   order(m)
+  }
+  return rows
+ }
+ function plan(rows,chosen,delta={}){
+  check(rows)
+  if(!Array.isArray(chosen)||new Set(chosen).size!==chosen.length||chosen.some(k=>!rows.some(r=>r.id===k)))throw Error('选择集非法')
+  if(!Object.hasOwn(labels,delta.field)||!['set','add'].includes(delta.mode))throw Error('修改模式无效')
+  let numeric=['threshold','feather'].includes(delta.field)
+  if((!numeric&&delta.mode!=='set')||(numeric&&!Number.isInteger(delta.value)))throw Error('检查赋值模式或数值')
+  let result=copy(rows),diff=[]
+  for(let [i,m] of rows.entries()){
+   if(!chosen.includes(m.id))continue
+   let k=delta.field,from=m[k],to=delta.mode==='add'?from+delta.value:delta.value
+   let action=m.lock?'只读':from===to?'相同':'修改'
+   if(action==='修改')result[i][k]=to
+   diff.push({id:m.id,from,to:m.lock?from:to,action})
+  }
+  check(result)
+  for(let item of diff){
+   let active=order(result.find(x=>x.id===item.id)),k=delta.field
+   item.relevant=k==='palette'||active.includes(['threshold','feather'].includes(k)?'band':k)
+  }
+  return {result,diff,changed:diff.filter(x=>x.action==='修改').length}
+ }
+ function make(rows=start()){return {rows:copy(check(rows)),undo:[],redo:[],version:0}}
+ function commit(session,chosen,delta,revision){
+   if(session.version!==revision)throw Error('版本已改变，请重新预览。')
+   let p=plan(session.rows,chosen,delta)
+   if(!p.changed)return false
+   session.undo.push({before:session.rows,after:p.result,delta:copy(delta),diff:copy(p.diff)})
+   session.redo=[];session.rows=p.result;session.version++;return true
+ }
+ function move(session,back=true){
+  let src=back?session.undo:session.redo,dest=back?session.redo:session.undo
+  if(!src.length)return false
+  let item=src.pop()
+  dest.push(item);session.rows=back?item.before:item.after;session.version++;return true
+ }
+ function sample(m,L,R,H){
+  let input={light:L,rim:R,height:H}
+  function get(k){
+   if(Object.hasOwn(input,k))return input[k]
+   if(k==='invert')return 1-get(m.invert)
+   if(k==='band'){
+    let v=get(m.band),t=Math.min(1,Math.max(0,(v*100-m.threshold+m.feather)/(2*m.feather)))
+    return t*t*(3-2*t)
+   }
+   throw Error('非标量')
+  }
+  return get(m.paint)
+ }
+ return {start,copy,order,check,plan,make,move,commit,sample,labels,nodes,inputs,palette,themes}
+})()
+if(typeof module==='object')module.exports=Glaze
+const Proposal=(()=>{
+ const fields=['schema','version','tool','goal','delta','items']
+ function eligible(session){return session.rows.filter(m=>!m.lock&&Glaze.order(m).includes('band'))}
+ function build(session){
+  return {schema:1,version:session.version,tool:'changeThreshold',goal:'raise-active',delta:5,items:eligible(session).map(m=>({id:m.id,path:Glaze.order(m)}))}
+ }
+ function sample(session,k){
+  let a=build(session)
+  if(k==='miss')a.items=a.items.filter(m=>m.id!=='M04')
+  if(k==='extra')a.items.splice(1,0,{id:'M02',path:['rim','band','paint']})
+  if(k==='lock')a.items.push({id:'M06',path:['light','band','paint']})
+  if(k==='delta')a.delta=15
+  if(k==='future')a.version++
+  if(k==='tool')a.tool='replacePalette'
+  if(k==='dup')a.items.push(a.items[0])
+  return a
+ }
+ function prompt(session){
+  return '你是材质方案审阅员。只返回一个严格 JSON 对象，不加外层代码块或说明。不能执行命令。任务是给使用分阶节点 band 参与配色输出且未锁定的所有材质的分界增加 5 点。沿 paint 输出反查来源，输入是标量节点名，light / rim / height 是原始来源，band 和 invert 各自只读同名属性指定的输入。path 按来源到 paint 排列。所有字段必须保留。对象格式 {"schema":1,"version":'+session.version+',"tool":"changeThreshold","goal":"raise-active","delta":5,"items":[{"id":"材质编号","path":["来源","中间节点","paint"]}]}。items 中每个目标只能出现一次，不要填写任何其他字段。源记录从这里开始：'+JSON.stringify(session.rows)
+ }
+ function inspect(session,raw){
+  if(typeof raw!=='string'||raw.length>12000)throw Error('仅接受 12000 字以内 JSON。')
+  let a
+  try{a=JSON.parse(raw)}catch{throw Error('需要纯 JSON，不能有解释、代码围栏或尾逗号。')}
+  function exact(x,keys){return !!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))}
+  if(!exact(a,fields)||a.schema!==1||a.goal!=='raise-active'||a.tool!=='changeThreshold')throw Error('契约、意图或工具不在本次范围。')
+  if(!Number.isSafeInteger(a.version)||a.version!==session.version)throw Error('数据版本不同。重新读取当前材质。')
+  if(!Number.isSafeInteger(a.delta)||a.delta!==5)throw Error('该任务只允许增加 5 点。')
+  if(!Array.isArray(a.items)||a.items.length>6)throw Error('候选数量异常。')
+  let by=new Map()
+  for(let p of a.items){
+    if(!exact(p,['id','path'])||!session.rows.some(m=>m.id===p.id)||!Array.isArray(p.path)||p.path.length>4||!p.path.every(v=>typeof v==='string'&&Object.hasOwn(Glaze.nodes,v)))throw Error('候选编号或路径字段无效。')
+    if(by.has(p.id))throw Error('编号重复。')
+    by.set(p.id,p.path)
+  }
+  let rows=session.rows.map(m=>{
+   let path=Glaze.order(m),chosen=by.has(m.id),active=path.includes('band'),need=active&&!m.lock,
+    match=!chosen||path.join('>')===by.get(m.id).join('>'),to=m.threshold+(chosen?a.delta:0)
+   let issues=[]
+   if(!match)issues.push('证据与实际连线不符')
+   if(chosen&&m.lock)issues.push('只读')
+   if(chosen&&!active)issues.push('分阶不通向输出')
+   if(!chosen&&need)issues.push('漏选')
+   if(to>100)issues.push('数值超过 100')
+   return {id:m.id,name:m.name,need,chosen,match,path,raw:by.get(m.id)||[],from:m.threshold,to,issues,locked:m.lock}
+  })
+  return {version:a.version,ids:a.items.map(p=>p.id),rows,allow:!rows.some(r=>r.issues.length)&&a.items.length>0}
+ }
+ function apply(session,raw){
+   let r=inspect(session,raw)
+   if(!r.allow)throw Error('先修复缺项、越权或证据问题。')
+   return Glaze.commit(session,r.ids,{field:'threshold',mode:'add',value:5},r.version)
+ }
+ return {eligible,build,prompt,sample,inspect,apply}
+})()
+if(typeof module==='object')module.exports={Proposal,Glaze}
+function spherePreview(canvas,m){
+ const w=canvas.width,h=canvas.height,g=canvas.getContext('2d'),a=g.createImageData(w,h),pixels=a.data
+ const rgb=v=>v.slice(1).match(/../g).map(q=>parseInt(q,16)/255)
+ const [shadow,base,lit]=Glaze.palette[m.palette].map(rgb)
+ const sat=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t
+ for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k+=4){
+  let x=(i-w*.5)/(h*.408),y=(j-h*.47)/(h*.408),r=x*x+y*y
+  let light=sat(.85-j/h*.48-x*.04),cast=Math.exp(-((y-1.01)**2*140+(x-.2)**2*2.7))
+  let bg=[mix(.12,.2,light),mix(.2,.31,light),mix(.23,.36,light)].map(v=>v*(1-.65*cast))
+  let color=bg
+  if(r<=1){
+   let z=Math.sqrt(1-r),L=sat(-.52*x-.64*y+.565685*z),rim=1-z,H=.5-.5*y
+   let v=Glaze.sample(m,L,rim,H)
+   let glint=Math.pow(sat(-.291*x-.361*y+.885*z),90)
+   let lip=Math.pow(sat(rim),3)*sat(-2*x)
+   color=base.map((v0,n)=>sat(mix(shadow[n],mix(v0,lit[n],.19*L),v)+.55*glint+lip*.28+(.018*Math.cos(y*110+z*4)))*(.96+.04*L))
+  }
+  for(let n=0;n<3;n++)pixels[k+n]=Math.round(color[n]*255)
+  pixels[k+3]=255
+ }
+ g.putImageData(a,0,0)
+}
+
+const $=id=>document.getElementById(id),lib=Proposal
+let session=Glaze.make(),decision=null,historyRows=[],approvedAt=null
+function note(t){$('status').textContent=t}
+function node(host,tag,msg,cl){
+ let n=document.createElement(tag);n.textContent=msg
+ if(cl)n.className=cl
+ host.appendChild(n);return n
+}
+function record(op,meta=''){historyRows.push({n:historyRows.length+1,op,revision:session.version,meta})}
+function show(){
+ let v=decision
+ $('stats').textContent='版本 '+session.version+'　'+(v?v.allow?'复核通过，等你决定':'存在问题，已阻止提交':'等候检查')+'。记录 '+historyRows.length+' 步。'
+ $('prompt').value=lib.prompt(session);$('apply').disabled=!v?.allow;$('undo').disabled=!session.undo.length
+ $('review').replaceChildren();$('gallery').replaceChildren()
+ let sample=session.rows
+ if(v?.allow)sample=Glaze.plan(session.rows,v.ids,{field:'threshold',mode:'add',value:5}).result
+ for(let m of sample){
+  let card=node($('gallery'),'div','')
+  let canvas=node(card,'canvas','');canvas.width=172;canvas.height=132;canvas.setAttribute('aria-label',m.name)
+  spherePreview(canvas,m)
+  node(card,'span',m.id+' / '+m.threshold)
+ }
+ if(!v){
+  for(let m of session.rows)node($('review'),'p',m.id+' '+m.name+'　'+Glaze.order(m).join(' → ')+(m.lock?'　只读':''))
+  return
+ }
+ for(let r of v.rows){
+  let row=node($('review'),'section','',r.issues.length?'problem':'ok')
+  node(row,'strong',r.id+'　'+r.name+'　'+(r.locked?'只读':'可写')+'　'+(r.chosen?'提议 '+r.from+' → '+r.to:'未提议'))
+  node(row,'small','实际　'+r.path.join(' → '))
+  if(!r.match)node(row,'small','候选声称　'+r.raw.join(' → '))
+  if(r.issues.length)node(row,'b',r.issues.join('，'))
+  if(r.chosen||r.need){
+   let b=node(row,'button',r.chosen?'移出候选':'加入候选')
+   b.id='toggle'+r.id;b.onclick=()=>edit(r.id,r.chosen)
+   if(!r.match&&r.need){
+     let q=node(row,'button','按实图更新证据')
+     q.onclick=()=>edit(r.id,false)
+   }
+  }
+ }
+}
+function invalidate(text){
+ decision=null;approvedAt=null;$('apply').disabled=true;show();note(text||'候选已变，更改后重新检查。')
+}
+function setRaw(a){
+ $('raw').value=JSON.stringify(a,null,2)
+ invalidate()
+}
+function edit(id,remove){
+ if(!decision||approvedAt!==$('raw').value)return
+ let q=JSON.parse(approvedAt)
+ q.items=q.items.filter(r=>r.id!==id)
+ if(!remove)q.items.push({id,path:Glaze.order(session.rows.find(r=>r.id===id))})
+ record(remove?'移出':'按实际路径加入',id);setRaw(q);review()
+}
+function review(){
+ try{
+   let raw=$('raw').value
+   let v=lib.inspect(session,raw)
+   decision=v;approvedAt=raw
+   record('检查',v.rows.map(r=>({id:r.id,chosen:r.chosen,issues:r.issues})))
+   show();note(v.allow?'上方是提议后的预览。核对四件的变化，确认才会写入。':'候选存在问题，上方仍是已提交版本。可在列表里逐项修正。')
+ }catch(e){record('拒绝',e.message);invalidate(e.message)}
+}
+function make(k){
+ record('示例',k);setRaw(lib.sample(session,k))
+ note('已放入候选，文档没有变化。')
+}
+$('make').onclick=()=>make($('example').value)
+$('raw').oninput=()=>invalidate()
+$('inspect').onclick=review
+$('rebuild').onclick=()=>make('good')
+$('apply').onclick=()=>{
+ if(!decision?.allow||approvedAt!==$('raw').value){invalidate();return}
+ try{
+  let ids=decision.ids.slice()
+  if(!lib.apply(session,approvedAt))throw Error('未写入。')
+  record('提交',ids);invalidate('已提交一笔。旧候选已失效。')
+ }catch(e){record('拒绝',e.message);invalidate(e.message)}
+}
+$('undo').onclick=()=>{if(Glaze.move(session)){record('撤销');invalidate('已还原上一笔，版本号继续递增。')}}
+$('v').onclick=()=>{
+ Glaze.commit(session,['M01'],{field:'threshold',mode:'set',value:session.rows[0].threshold===33?34:33},session.version)
+ record('模拟外部修改');invalidate('源数据已变，原提议不能直接提交。模拟事件也记录在当前历史中。')
+}
+$('reset').onclick=()=>{
+ if(!confirm('清空练习记录并重建初始六件？'))return
+ historyRows=[];session=Glaze.make();$('memo').value='';make($('example').value)
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('prompt').value);note('已复制任务。')}catch{$('prompt').select();note('请用复制快捷键取走已选文字。')}
+}
+$('save').onclick=()=>{
+ let u=URL.createObjectURL(new Blob([JSON.stringify({origin:'本地演示，不证明调用过任何模型',historyRows,revision:session.version,rows:session.rows,raw:$('raw').value,note:$('memo').value},null,2)],{type:'application/json'}))
+ let a=document.createElement('a');a.href=u;a.download='180-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+make('extra');review()
+</script></html>

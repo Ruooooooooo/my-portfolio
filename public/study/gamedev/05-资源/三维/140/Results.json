@@ -1,0 +1,118 @@
+{
+  "ready": {
+    "reason": "missing-READY",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "version": {
+    "reason": "schema",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "plan": {
+    "reason": "rule",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "changed": {
+    "reason": "sha256",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "dimension": {
+    "reason": "bounds",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "flip": {
+    "reason": "face-normal",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "index": {
+    "reason": "index-or-triangle-count",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "mismatch": {
+    "reason": "identity",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "missing": {
+    "reason": "missing-or-unreadable:SM_Quay_Rail_B.glb",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "truncated": {
+    "reason": "container",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "invalidPitch": {
+    "reason": "range-mm",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "emptyHeader": {
+    "reason": "header",
+    "blocked": [
+      "DockEast",
+      "DockWest",
+      "FerryNight",
+      "SM_Quay_Rail_B"
+    ]
+  },
+  "ok": {
+    "reason": null,
+    "blocked": []
+  },
+  "cycle": {
+    "reason": "dependency-cycle",
+    "exit": 2
+  }
+}

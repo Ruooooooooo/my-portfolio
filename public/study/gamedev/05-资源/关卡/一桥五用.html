@@ -1,0 +1,535 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一桥五用　·　逆流客过东亭</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+main{grid-template-columns:minmax(0,2.35fr) minmax(300px,1fr)}pre{font:14px/1.52 system-ui;white-space:pre-wrap;min-height:92px;padding:8px;background:#f1eedc}#keys button{flex:1;min-width:54px;background:#163646;color:#f7e5b8;font-weight:700;user-select:none;touch-action:none}#keys .on{background:#c04b2d}#remark{color:#7d391c}#modes .sel{background:#942f17;color:white}#modes button{flex:1;min-width:108px}label.inline{display:flex;align-items:center}#view{background:#193547}#stats{min-height:100px}#aim{min-height:46px}select{max-width:99%}@media(max-width:840px){main{grid-template-columns:minmax(0,1fr)}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--text:#282824;--bg:#fffcf5;--sub:#6f6253;--line:#dad2c3;--hot:#a6371c;--fill:#9b301d;--paper:#f4eddd}
+body{max-width:1360px}
+body>h1{font:700 28px var(--book);border:0;padding-bottom:0;margin:7px 0 22px;letter-spacing:.055em;gap:20px}
+body>h1 .no{order:4;margin-left:auto;border-bottom:1px solid currentColor;padding-bottom:4px}
+body>h1 .note{font:16px/1.5 var(--book);letter-spacing:0}
+nav button,nav select,button,select{border-radius:0}
+select{background:#fffdf7}
+button:not(.primary){border-color:#c5bda9}
+#stats{background:none;color:var(--text);border-block:1px solid #c9b496;margin:.6em 0;padding:10px 0;font-weight:500}
+article small,aside small{color:#675d52}
+input[type=range]{accent-color:#8d4030}
+@media(min-width:1000px){main>aside{border:none!important;padding:0!important}main{gap:clamp(26px,3.6vw,69px)}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="print"><h1><em class="no">239</em><span class="title">一桥五用</span><span class="note">逆流客过东亭</span></h1>
+<nav id="modes"></nav>
+<main><article>
+<p id="aim"></p>
+<canvas id="view" width="1600" height="736" aria-label="逆流客闯桥"></canvas>
+<nav><button id="go" class="primary">开跑 / 接管</button><button id="freeze">暂停</button><button id="once">走一拍</button><button id="zero">重来</button><select id="speed" aria-label="速度"><option value="30">原速</option><option value="15">半速</option><option value="5">六分速</option></select></nav>
+<nav id="keys"><button data-n="1">A 左</button><button data-n="2">D 右</button><button data-n="4">J</button><button data-n="8">K</button><button data-n="16">W 上</button><button data-n="32">S 下</button></nav>
+<p><small>原速 30 拍 / 秒，限 900 拍。A、D 移动。按空格切换暂停。暂停时按住组合键后点“走一拍”，做完离散动作要放开一拍再按。也可按住屏幕按键。</small></p>
+<label>走过的记录　<output id="time"></output><input id="seek" type="range" min="0" max="0" value="0"></label>
+<nav><button id="play">沿记录播放</button><button id="ref">参考操作</button><button id="alt">换一种操作</button><button id="rush">一直向右</button></nav>
+<div id="remark"></div>
+</article><aside><b>画同一座桥</b>
+<label>原跨<output id="spanTip"></output><input id="span" type="range" min="120" max="240" value="150" step="30"></label>
+<label>西岸加板<output id="extTip"></output><input id="ext" type="range" min="0" max="60" value="0" step="30"></label>
+<label class="inline"><input id="debug" type="checkbox" checked> 量尺与判定辅助</label>
+<div id="stats" role="status"></div><pre id="log"></pre>
+<nav><button id="save">存动作</button><button id="read">读动作</button><button id="same">同一输入换桥</button></nav>
+<input type="file" id="file" accept=".json" hidden>
+<small>换参数会从头开始，保留上一条非空记录。点“同一输入换桥”把那串操作搬到现在的桥上。只在同一关型内对照。存动作包含整条记录，接管会改写后半段。</small></aside></main>
+<script>
+const OneSpan=(()=>{
+const names=['动作 · 拆钳','潜行 · 借暗','射击 · 鸣锣','平台 · 踏空','解谜 · 倒水']
+const aims=[
+'引铜蟹出钳，避开砸落，在它收钳时靠近用 J 挑断锁。K 可闪身。随后到东亭。',
+'灯灭时过桥。最后 45 格裸板会响，按住 K 轻走。J 掷一次墨丸，遮灯十二拍。',
+'走到射位，W/S 调高度，J 发纸箭。锣在上下移动。红线扫过时退到 310 或按住 K 躲，命中后跑到东亭。',
+'跑到岸边，轻按 J 跳一次。起跳后继续走，脚底的白点要落在实地。试一试晚按两拍。',
+'在左岸按 K 拿簪，找两只轮。J 转轮，涨水走浮桥、退水走石梁。要是门不开，看看哪一半路还没换。']
+const cap=900,cl=(n,a,b)=>Math.max(a,Math.min(b,n)),end=890
+function start(m=0,span=150,ext=0){
+ if(!(Number.isInteger(m)&&m>=0&&m<5&&[120,150,180,210,240].includes(span)&&[0,30,60].includes(ext)))throw Error('关型或尺寸无效')
+ const l=360+ext,r=360+span
+ return {m,span,ext,l,r,mid:(l+r)/2,x:90,h:0,face:1,t:0,bits:[],events:[],over:'',win:false,open:false,
+ strike:-1,roll:-500,cut:-500,hooks:0,parried:0,
+ alarm:0,peak:0,noisy:0,lit:0,ink:-1000,
+ arrows:[],aim:190,shot:-1000,ammo:3,
+ flying:0,air:0,land:null,pin:false,water:0,flips:0}
+}
+function add(z,label){z.events.push({tick:z.t,x:z.x,label})}
+function finish(z,s,win=false){z.over=s;z.win=win;add(z,s)}
+const gong=t=>130+3*Math.min(t%80,80-t%80),beam=t=>t%75===71,lit=(z,t)=>t%60<24&&t-z.ink>=12
+function walk(z,d,v=5,a=70,b=905){z.x=cl(z.x+v*d,a,b)}
+function step(z,c=0){
+ if(z.over)return z
+ if(!Number.isInteger(c)||c<0||c>63)throw Error('输入超出六键范围')
+ const prev=z.bits.at(-1)||0,t=z.t,d=+(!!(c&2))-(!!(c&1)),j=!!(c&4)&&!(prev&4),k=!!(c&8),roll=k&&!(prev&8),dy=+(!!(c&32))-(!!(c&16))
+ z.bits.push(c)
+ if(d)z.face=d
+ if(z.open)walk(z,d)
+ else if(z.m===0){
+  if(roll&&t-z.roll>=24&&t-z.cut>=10){z.roll=t;add(z,'闪身')}
+  let ev=t-z.roll<6
+  walk(z,d,ev?10:5,70,z.r-45)
+  if(z.strike<0&&z.x>=z.l){z.strike=t+18;add(z,'举钳')}
+  let dt=t-z.strike
+  if(z.strike>=0&&dt===0){
+    z.hooks++
+    if(z.r-z.x>110)add(z,'砸空')
+    else if(ev){z.parried++;add(z,'闪过')}
+    else finish(z,'被钳击中')
+  }
+  if(!z.over&&j&&t-z.cut>=10&&t-z.roll>=9){
+    z.cut=t
+    if(z.strike>=0&&dt>=0&&dt<22&&z.r-z.x<=65){z.open=true;add(z,'挑断铜锁')}
+    else add(z,'挑空')
+  }
+  if(z.strike>=0&&dt>=21&&!z.open){z.strike=-1;add(z,'收好钳')}
+ }else if(z.m===1){
+  if(j&&z.ink<0){z.ink=t;add(z,'墨丸遮光')}
+  walk(z,d,k?3:5)
+  const seen=z.x>z.l&&z.x<z.r&&lit(z,t),heard=z.x>z.r-45&&z.x<z.r&&d&&!k
+  z.lit+=+seen;z.noisy+=+!!heard
+  z.alarm=Math.max(0,z.alarm+(seen||heard?(seen?2:0)+(heard?1:0):-1))
+  z.peak=Math.max(z.alarm,z.peak)
+  if(z.alarm>=8)finish(z,'惊动巡灯')
+  else if(z.x>=z.r){z.open=true;add(z,'入东棚')}
+ }else if(z.m===2){
+  walk(z,d,5,70,z.l)
+  z.aim=cl(z.aim+dy*3,112,268)
+  if(j&&!k&&t-z.shot>=15&&z.ammo){
+   z.shot=t;z.ammo--;z.arrows.push({x:z.x,y:z.aim,from:t});add(z,'放箭 y='+z.aim)
+  }
+  if(beam(t)&&z.x>310&&!k)finish(z,'被墨线扫中')
+  if(!z.over){
+   for(let a of z.arrows){
+    a.x+=15
+    if(a.x>=z.r){
+     let e=a.y-gong(t)
+     add(z,'箭到　差 '+e+' 格')
+     if(Math.abs(e)<=10){z.open=true;add(z,'鸣锣开道');break}
+    }
+   }
+   z.arrows=z.arrows.filter(a=>a.x<z.r&&!z.open)
+   if(!z.open&&!z.ammo&&!z.arrows.length)finish(z,'纸箭用完')
+  }
+ }else if(z.m===3){
+   if(j&&!z.flying&&z.air<=2){z.flying=1;add(z,'起跳 x='+z.x)}
+   walk(z,d)
+   let gap=z.x>z.l&&z.x<z.r
+   if(z.flying){
+    let n=z.flying++
+    z.h=.35*n*(36-n)
+    if(n===36){
+      z.flying=0;z.air=0;z.land=z.x;add(z,'落脚 x='+z.x)
+      if(gap)finish(z,'落脚点在水里')
+      else if(z.x>=z.r)z.open=true
+    }
+   }else if(gap){z.air++;z.h=-z.air*1.8;if(z.air>2)finish(z,'走出边沿')}
+   else{z.air=0;z.h=0}
+ }else{
+   if(j){
+    if(Math.abs(z.x-(z.l-20))<=20){z.water^=1;z.flips++;add(z,z.water?'西轮升水':'西轮降水')}
+    else if(Math.abs(z.x-z.mid)<=15){
+      if(z.pin){z.water^=1;z.flips++;add(z,z.water?'中轮升水':'中轮降水')}
+      else add(z,'轮孔里缺一枚簪')
+    }else add(z,'没有够着轮')
+   }
+   let min=70,max=905
+   if(z.x<=z.l&&!z.water)max=z.l
+   if(z.x>z.l&&!z.water)min=z.mid-15
+   if(z.water)max=z.mid+15
+   walk(z,d,5,min,max)
+   if(k&&Math.abs(z.x-228)<=12&&!z.pin){z.pin=true;add(z,'收簪')}
+   if(z.x>=z.r&&!z.water){z.open=true;add(z,'踏上东岸')}
+ }
+ if(!z.over&&z.x>=end)finish(z,'抵达东亭',true)
+ z.t++
+ if(!z.over&&z.t===cap)finish(z,'三十秒收摊')
+ return z
+}
+function run(m,span,ext,keys=[]){
+ let z=start(m,span,ext)
+ for(let c of keys){if(z.over)break;step(z,c)}
+ return z
+}
+function data(z){return {format:'span/1',m:z.m,span:z.span,ext:z.ext,keys:z.bits.slice()}}
+function read(a){
+ if(!a||a.format!=='span/1'||!Array.isArray(a.keys)||a.keys.length>cap||!['m','span','ext'].every(k=>Number.isInteger(a[k])))throw Error('请用 span/1 记录')
+ let z=run(a.m,a.span,a.ext,a.keys)
+ if(z.t!==a.keys.length)throw Error('结局之后还有动作')
+ return z
+}
+function practice(m,span,ext,variant=0){
+ let z=start(m,span,ext)
+ while(!z.over&&z.t<325){
+   let {x,t,l,r,strike,mid}=z, c=2
+   if(!z.open&&variant!==1){
+    if(m===0){
+     if(strike>=0&&t===strike-2&&variant!==2)c+=8
+     if(strike>=0&&t===strike+10)c+=4
+    }else if(m===1){
+     if(x===l&&t%60!==(r-l>=240&&variant===0?21:24))c=0
+     if(x===l-5&&t%60===23)c=2
+     if(x>=r-45)c|=8
+     if(x>l&&t%60===0&&variant!==2)c|=4
+    }else if(m===2){
+     if(x===l){
+       let flight=Math.ceil((r-x)/15),desired=gong(t+(variant===2?0:flight-1))
+       c=0
+       if(beam(t))c|=8
+       else if(z.aim===desired&&t-z.shot>=15)c|=4
+     }
+    }else if(m===3){
+      if(x===l+(variant===2?10:0))c|=4
+    }else{
+      if(x===220&&variant!==2)c|=8
+      if(x===l-20||x===mid)c|=4
+    }
+   }
+   step(z,c)
+ }
+ return z
+}
+return {start,step,run,practice,data,read,names,aims,end,cap,gong,beam,lit}
+})()
+if(typeof module!=='undefined')module.exports=OneSpan
+const SpanArt=(()=>{
+const ink='#132234',black='#0e1a2d',plum='#452739',paper='#ffefbd',red='#e34829',sun='#ffab46',mint='#99e9d2',sea='#296578',sky='#a2d0bf',brass='#cc8842',lemon='#ffdc75'
+const clamp=t=>Math.min(1,Math.max(t,0)),sin=Math.sin,cos=Math.cos,PI=Math.PI
+const hash=i=>{let u=sin(517*i+44231)*8192;return u-Math.floor(u)}
+function paint(canvas,z,debug){
+const g=canvas.getContext('2d'),w=1000,h=460
+g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
+g.lineCap='round';g.lineJoin='round'
+function place(x,y,a,scale,fn){g.save();g.translate(x,y);g.rotate(a);g.scale(scale,scale);fn();g.restore()}
+function poly(arr,f,st,b=2){g.beginPath();for(let i=0;i<arr.length;i+=2)g[i?'lineTo':'moveTo'](arr[i],arr[i+1]);if(f){g.closePath();g.fillStyle=f;g.fill()}if(st){g.lineWidth=b;g.strokeStyle=st;g.stroke()}}
+const line=(a,c,b=2)=>poly(a,null,c,b)
+function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
+function ring(x,y,r,c,s,b=2,R=r){g.beginPath();g.ellipse(x,y,r,R,0,0,2*PI);if(c){g.fillStyle=c;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=b;g.stroke()}}
+function text(t,x,y,n,c=paper,al='center',mx=900){g.font='bold '+n+'px Georgia,"Microsoft YaHei UI",sans-serif';g.textAlign=al;g.textBaseline='middle';g.fillStyle=c;g.fillText(t,x,y,mx)}
+const grad=(a,b,cs)=>{let t=g.createLinearGradient(0,a,0,b);cs.forEach((c,i)=>t.addColorStop(i/(cs.length-1),c));return t}
+function tower(x,y,s,c){
+ place(x,y,0,s,()=>{rect(-21,-51,42,66,c);rect(-17,-90,34,42,c);rect(-10,-123,20,35,c);for(let j=0;j<3;j++){let v=-43-32*j,a=43-9*j;poly([-a,v-3,-a-7,v-10,-a+10,v-7,0,v-29,a-11,v-7,a+7,v-10,a,v-3,a-12,v+2,0,v-1,-a+14,v+2],c)}
+ line([0,-117,0,-153],c,4);for(let j=-1;j<=1;j++)rect(j*11-3,-32,5,16,sun);rect(-4,-88,8,13,lemon)})
+}
+
+const S=OneSpan,{x:p,r:q,l,m,mid,t}=z,water=m===4&&z.water
+const wind=z.strike<0?0:Math.max(0,Math.min(1,1+(t-z.strike)/16))
+const foe=z.strike<0?'H':t<z.strike?'S':t<z.strike+6?'H':'C',bv=foe==='H'?wind*.36:0
+const swing=t-z.cut<=8&&t>z.cut,duck=m===2&&z.bits.at(-1)&8,evade=m===0&&t-z.roll<=6, key=swing?'J':evade||duck?'I':'',av=swing?Math.sin((t-z.cut)/9*Math.PI):1,hurt=z.over&&!z.win?1:0
+g.save()
+rect(-40,-40,w+80,h+80,grad(0,311,['#56839b','#bbcbba','#ffc074','#ff8455']))
+ring(419,192,95,'#fff6bd')
+for(let i=0;i<49;i++)rect(hash(i)*1100-90,60+hash(i+503)*146,25+hash(i+74)*130,1+hash(i)*4,'#ffe8a570')
+for(let b=0;b<3;b++){let pts=[-40,310];for(let i=-1;i<34;i++){let x=i*33;pts.push(x,141+40*b-43*Math.cos(x*.012+b*.9)-hash(i+37*b)*36)}poly([...pts,1100,310],['#b7735c77','#84545c88','#4b405188'][b])}
+for(let i=-1;i<10;i++)tower(77+123*i,267,.25+hash(i)*.38,'#7a4541')
+tower(132,264,1.1,'#543a43');tower(624,257,.87,'#74413e')
+for(let i=0;i<9;i++){let x=349+27*i,y=101+sin(i*1.61)*17+hash(i)*11;line([x-8,y-4,x,y,x+4,y-4,x+10,y-6],plum,2)}
+rect(-40,260,1080,160,grad(260,388,['#bd6453','#71515d','#295967','#152f44']))
+for(let i=0;i<158;i++){let x=hash(i+32)*1110-60,y=260+hash(i*5)*107;rect(x,y,12+hash(i*23)*61,1+hash(i)*2,Math.abs(441-x)<85*hash(i*2)?'#ffe696':'#ffad675d')}
+
+if(m===1)rect(0,0,1000,460,'#0b294885')
+rect(0,water?365:397,1000,96,grad(353,460,['#ffcc85','#54616c','#214653']))
+for(let i=0;i<55;i++)rect((hash(i+5)*1300+t*1.8)%1100-80,(water?368:400)+hash(i)*62,hash(i)*82+12,1.6,'#ffa48785')
+function deck(a,b,y,mode=0){
+ let w=b-a;rect(a,y,w,31,ink);rect(a,y,w,7,mode===1?mint:mode===2?lemon:brass)
+ for(let x=a+2;x<b-1;x+=22){rect(x,y+9,Math.min(19,b-x),12,mode?'#426771':plum);rect(x,y,2,9,ink)}
+ if(mode===0)for(let x=b-16;x>a+11;x-=89){rect(x,y+17,12,118,ink);rect(x-2,y+26,16,7,brass);line([x-8,y+21,x-43,y+56],ink,8)}
+}
+function pavilion(x,label){
+ rect(x-25,237,55,122,plum);rect(x-19,248,44,114,ink)
+ poly([x-60,239,x-70,219,x-47,224,x-9,198,x+2,183,x+12,200,x+46,224,x+72,220,x+64,239],ink)
+ line([x-59,237,x+64,237],sun,3)
+ rect(x-13,249,29,61,lemon);text(label[0],x+2,265,22,ink);text(label[1],x+2,294,22,ink)
+ for(let i of [-1,1]){rect(x+i*47-2,235,5,52,plum);ring(x+i*47,265,12,red,plum,3,17);rect(x+i*47-5,255,4,20,sun)}
+}
+for(let i of [30,901])pavilion(i,i===30?'西渡':'东亭')
+deck(0,l,366);deck(q,1040,366)
+if(m<=2)deck(l,q,366,1)
+if(m===0&&!z.open){
+  rect(q-110,362,112,9,z.strike<0?brass:t<=z.strike?red:mint)
+  ring(q,379,89,'#140e2990',null,1,10)
+  place(q,367,0,.54,()=>{g.translate(-q,-362)
+// 守潮鳌　四足、铜壳和独眼
+place(q,362,0,1,()=>{
+ const cl=foe==='C',sp=foe==='S',hook=foe==='H',stretch=cl?0:bv
+ for(let s of [-1,1])for(let j=1;j>=0;j--){
+ g.save();g.scale(s,1)
+ const x=84+j*45,v=-86+j*20
+ line([27,-64,x,v,x+29,1],black,23)
+ poly([x-25,v-3,x-4,v-16,x+12,v-12,x+26,v+21,x+36,4,x+8,6,x+18,-7,x-4,v+22],sea,ink,5)
+ line([x-22,v-6,x,v-12,x+19,v+9],brass,6);ring(x,v,6,lemon);g.restore()
+ }
+ let rise=cl?19:sin(.067*t)*3-stretch*9
+ place(-8*stretch,rise,-.066*stretch,1,()=>{
+ poly([-103,-84,-98,-147,-73,-144,-52,-188,-24,-170,12,-199,27,-160,76,-186,81,-147,122,-150,101,-101,88,-55,48,-28,-37,-26],sea,ink,7)
+ for(let j=-2;j<=2;j++)place(j*41,-110+Math.abs(j)*4,j*.38,1,()=>{
+  poly([-23,1,-18,-40,-8,-49,18,-52,23,-16,15,12],j%2?sea:'#47817c',ink,5)
+  line([-12,-37,12,-44,17,-28],mint,3)
+ })
+ poly([-98,-99,-74,-131,-29,-142,38,-138,89,-106,79,-68,35,-32,-51,-36,-82,-54],plum,ink,8)
+ poly([-89,-78,-64,-117,-19,-134,44,-115,77,-82,36,-43,-40,-45],ink,brass,6)
+ for(let s of [-1,1]){g.save();g.scale(s,1)
+ poly([1,-91,34,-102,64,-122,93,-150,88,-111,70,-88,44,-78],sun,ink,4)
+ poly([7,-64,54,-75,76,-82,58,-54,40,-26,22,-47],brass,ink,4)
+ line([20,-69,52,-72],paper,3);g.restore()}
+ if(!cl){ring(-6,-88,28,red,black,6);ring(-10,-87,15,lemon);ring(-15,-87,5,plum,null,1,13)}
+ else{rect(-44,-103,85,34,sea);for(let i=-2;i<=2;i++)rect(i*16-5,-98,10,24,brass)}
+ line([-45,-52,-32,-43,-20,-53,-7,-43,6,-54,19,-43,31,-53],paper,4)
+ })
+ const ax=cl?-47:-131-stretch*(hook?236:124),ay=cl?-82:sp?-213+stretch*193:-93+13*stretch
+ for(let j=0;j<2;j++){
+ const u=j?ax:cl?43:137,v=j?ay:cl?-83:-74,a=j?sp?-1.65+2.95*stretch:.3-stretch*.39:3.47
+ if(j&&sp){line([-80,-123,u,v],ink,12);line([-80,-123,u,v],brass,4)}
+ if(j&&!sp){line([-87,-96,u,v],black,15);for(let k=0;k<Math.abs(u+87);k+=21)ring(-87-k,-96+(v+96)*k/Math.abs(u+87),10,null,brass,3,5)}
+ place(u,v,a,1,()=>{
+ poly([-29,32,-54,15,-72,-22,-78,-61,-56,-48,-20,-20,0,-31,25,-25,34,7,12,20],red,ink,7)
+ poly([-62,-40,-35,-23,-12,-10,4,-18,-6,-3,-30,0],sun)
+ poly([7,7,-10,9,-24,-15,-22,-46,-9,-35,9,-32,26,-12],brass,black,4)
+ ring(4,1,13,ink,lemon,3)
+ })
+ }
+})
+
+  })
+  if(z.strike>=0){rect(q-67,175,134,38,ink);text(t<=z.strike?'落钳 '+(z.strike-t):'收势 '+(z.strike+22-t),q,194,23,lemon)}
+}
+if(m===1&&!z.open){
+  let on=S.lit(z,t)
+  for(let x of [l-38,q+38]){rect(x-35,255,70,108,'#163344bb');line([x-46,254,x,239,x+46,254],ink,13)}
+  if(on)poly([mid,105,l,365,q,365],'#faffac83')
+  ring(mid,106,28,on?lemon:sea,ink,5)
+  line([mid,0,mid,84],ink,4)
+  ring(mid,108,11,on?red:ink)
+  rect(q-45,365,45,9,red)
+  text(t-z.ink<12?'墨　'+(12-t+z.ink):on?'亮　'+(24-t%60):'暗　'+(60-t%60),mid,165,21,paper)
+  rect(mid-84,195,168,12,ink);rect(mid-84,195,168*Math.min(z.alarm,8)/8,12,red)
+}
+if(m===2&&!z.open){
+  let y=S.gong(t),timer=(71-t%75+75)%75
+  rect(294,302,16,64,ink);rect(293,302,20,7,sun)
+  line([q,21,q,y],plum,5)
+  ring(q,y,28,brass,plum,5);ring(q,y,20,lemon,plum,2);ring(q,y,10,red)
+  for(let v=p;v<q-7;v+=20)line([v,z.aim,Math.min(v+10,q),z.aim],ink,2)
+  line([p,308,p,z.aim],plum,3)
+  ring(p,z.aim,8,lemon,ink,3)
+  for(let a of z.arrows){line([a.x-24,a.y,a.x,a.y],ink,5);poly([a.x,a.y-7,a.x+7,a.y,a.x,a.y+7,a.x-12,a.y],mint,ink)}
+  if(timer<=16)line([310,309,q+30,309],timer?'#ff6f38':'#e72822',timer?3:14)
+  text('下次扫线　'+timer,751,153,20,ink)
+}
+if(m===3&&debug&&!z.open){
+  for(let i=0;i<=36;i+=2)ring(l+5*i,366-.35*i*(36-i),3,ink)
+  if(l+180<q)line([l+180,366,q,366],red,5)
+}
+if(m===4){
+ deck(l,mid-15,water?366:409,1)
+ deck(mid-15,mid+15,366)
+ deck(mid+15,q,water?409:366,2)
+ for(let x of [l-20,mid]){
+   rect(x-4,304,8,62,ink);ring(x,297,23,plum,lemon,5)
+   for(let j=0;j<4;j++)place(x,297,j*Math.PI*.5+water*.75,1,()=>{rect(-3,-29,6,23,brass)})
+   ring(x,297,7,x===mid&&!z.pin?red:lemon)
+   rect(x-22,234,44,31,ink);text(x===mid&&!z.pin?'缺簪':'J',x,249,17,paper)
+ }
+ if(!z.pin){
+   ring(228,304,18,lemon,ink,3);line([208,340,237,295],ink,6);text('簪 K',228,267,20,ink)
+ }
+}
+if(debug)for(let x of [l,q]){line([x,342,x,402],paper,2);rect(x-24,404,48,25,ink);text(x,x,417,16)}
+if(!(z.m===3&&z.over&&!z.win))ring(p,377,36,'#16142791',null,1,6)
+let y=368-z.h+(m===3&&z.over&&!z.win?62:0)
+place(p,y,0,.55,()=>{g.scale(z.face,1);g.translate(-p,-369)
+// 逆流客　绸带、笠帽与竹篙
+place(p,369,0,1,()=>{
+ let swing=(key==='K'||key==='J')?av:0,guard=key==='L'?av:0,ev=key==='I'?av:0,
+ lean=swing*33-guard*5+ev*7-hurt*20,up=ev*49+sin(t*.097)*2,waist=-47+up*.32
+ for(let s of [-1,1]){
+ let foot=s*(38+swing*14+ev*9),knee=foot*.67+13+ev*20
+ line([1,waist,knee,-32+ev*12,foot,-3,foot+13,-1],ink,15)
+ line([knee,-29+ev*12,foot,-7],s<0?sea:brass,6)
+ line([foot-5,2,foot+20,3],black,6)}
+ place(lean,up,0,1,()=>{
+ let tail=sin(t*.12)*6
+ poly([0,-101,-38,-94,-76,-111,-99,-115+tail,-142,-101+tail,-122,-102+tail,-110,-95+tail,-67,-91,-49,-82,-67,-66,-112,-73+tail,-81,-56,-64,-57,-6,-77],red,plum,3)
+ line([-9,-96,-43,-91,-85,-104+tail,-125,-103+tail],sun,2)
+ poly([12,-93,24,-70,15-lean,-51+up*.63,36-lean,-24+up*.54,3-lean,-32+up*.43,-48-lean,-20+up*.44,-67,-44,-43,-51,-21,-89],sea,ink,5)
+ poly([-16,-91,1,-83,-11,-54,-57,-37,-33,-59],mint)
+ line([7,-82,6-lean,-52+up*.64,28-lean,-30+up*.55],paper,4)
+ line([-20-lean,-54+up*.64,16-lean,-56+up*.64],red,8)
+ ring(1,-106,18,ink);poly([3,-119,21,-107,16,-95,11,-92,9,-101],paper);rect(9,-107,10,4,ink)
+ poly([-44,-109,-2,-142,41,-116,17,-111],sun,ink,4);line([-42,-111,6,-117,38,-117],paper,4)
+ line([-19,-97,11,-92,24,-96],red,8)
+ place(13+swing*28,-66+guard*2,(key==='K'?-1.21:-.39)+swing*(key==='K'?1.35:.4)-guard*.99+ev*.96,1,()=>{
+ let ext=120+swing*44;line([-114,0,ext+10,0],ink,9);line([-114,-1,ext,-1],brass,4)
+ for(let j=-110;j<ext;j+=26)rect(j,-4,5,8,ink)
+ poly([ext-5,0,ext+4,-10,ext+44,0,ext+4,9],paper,ink,3)
+ line([ext-14,-2,ext+8,0],red,6)
+ })
+ line([-9,-83,4,-63,26+swing*26,-73],ink,16)
+ line([-10,-84,6,-67,20+swing*24,-72],paper,7)
+ if(guard){g.globalAlpha=clamp(guard);line([38,-117,71,-84,53,-29],mint,5);g.globalAlpha=1}
+ })
+})
+
+})
+ring(p,y-2,4,paper,ink,1.8)
+if(debug&&m===0&&!z.open)line([q-65,348,q,348],mint,5)
+if(z.open&&z.t-(z.events.find(v=>['挑断铜锁','鸣锣开道'].includes(v.label))?.tick??-400)<20){
+ for(let i=0;i<22;i++){let a=i*4.28,r=25+27*hash(i);line([q+r*Math.cos(a),265+r*Math.sin(a),q+r*1.53*Math.cos(a),265+r*1.53*Math.sin(a)],lemon,5)}
+}
+rect(0,0,1000,53,'#0c192dec')
+text(S.names[m],21,26,22,lemon,'left')
+text('下一拍　'+t+'　　 x '+p,480,26,20,paper)
+text('桥面净跨　'+(q-l),974,26,20,mint,'right')
+if(z.over){rect(256,76,488,72,ink);text(z.over,500,114,31,z.win?mint:lemon)}
+g.restore()
+}
+return {paint}
+})()
+
+const S=OneSpan,$=s=>document.getElementById(s),list=[...document.querySelectorAll('#keys button')],bits={a:1,d:2,j:4,k:8,w:16,s:32}
+let m=0,z=S.start(),record=[],timer=0,reading=false,stash=null,down=0,latch=0
+let refs=['每次在砸落前两拍闪，砸完第十拍挑。','趁暗出棚，接近东岸轻走。跨得远时用墨。','不改高度，预估箭到的那一拍，扫线拍躲避。','脚底到达边界时起跳。长桥会掉水，请加板再试。','收簪，西轮升，中轮降。']
+let others=['省略闪身。长桥有机会先让钳落空。','不投墨，等完全灭灯才走。','每次按下时都与锣正好齐平。','先走出两拍才跳。','漏拿簪，找中轮。请从当前位置接管补拿。']
+function mark(v){$('remark').textContent=v}
+function resetKeys(){latch=down=0;touch()}
+function touch(){for(let b of list)b.classList.toggle('on',!!(+b.dataset.n&down))}
+function stop(){clearInterval(timer);timer=0;reading=false;resetKeys()}
+function paint(){
+ SpanArt.paint($('view'),z,$('debug').checked)
+ $('time').textContent=z.t+' / '+record.length
+ $('seek').max=record.length;$('seek').value=z.t
+ $('spanTip').textContent=z.span+' 格';$('extTip').textContent=z.ext+' 格'
+ $('aim').textContent=S.aims[m]
+ let u=[
+  '闪身冷却 '+Math.max(0,z.roll+24-z.t)+(z.open?'　锁已拆':'　挑锁距离 '+(z.r-z.x)+' / 65'),
+  '灯照 '+z.lit+'　响板 '+z.noisy+'　警觉峰值 '+z.peak+' / 8　墨 '+(z.ink<0?'有':'无'),
+  '箭 '+z.ammo+'　瞄高 '+z.aim+'　锣高 '+S.gong(z.t)+'　行程 '+Math.ceil((z.r-z.x)/15),
+  '离岸 '+z.air+' 拍　落点 '+(z.land??'—')+'　目标 ≥ '+z.r,
+  (z.pin?'有簪':'无簪')+'　'+(z.water?'涨水':'退水')+'　转轮 '+z.flips+' 次'
+ ][m]
+ $('stats').innerText=(z.over||(timer?(reading?'播放':'操控'):'暂停'))+'　｜　下一拍 '+z.t+'\n西 '+z.l+'　　 东 '+z.r+'　　 x '+z.x+'\n'+(z.open&&m===2?'锣已响，剩 '+z.ammo+' 支箭':u)
+ $('log').textContent=z.events.slice(-7).map(e=>String(e.tick).padStart(3,'0')+'　x '+e.x+'　'+e.label).join('\n')||'这里会留下举钳、发箭、落脚等时刻。'
+}
+function select(v){
+ if(record.length&&m===v)stash={m,keys:record.slice()}
+ if(m!==v)stash=null
+ stop();m=v;record=[]
+ z=S.start(m,+$('span').value,+$('ext').value)
+ Array.from($('modes').children).forEach((b,i)=>b.classList.toggle('sel',i===v))
+ mark('准备好再开始。可以先手动试，随后点参考操作，拖记录直接看关键一拍。');paint()
+}
+S.names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.id='mode'+i;b.onclick=()=>select(i);$('modes').appendChild(b)})
+function jump(n){
+ stop();z=S.run(m,z.span,z.ext,record.slice(0,n));paint()
+}
+function tick(){
+ if(z.over||reading&&z.t>=record.length){stop();paint();return}
+ if(reading)S.step(z,record[z.t])
+ else{
+   let c=down|latch;latch=0
+   if(record.length>z.t)record.length=z.t
+   record.push(c);S.step(z,c)
+ }
+ if(z.over||reading&&z.t>=record.length)stop()
+ paint()
+}
+function start(watch){
+ if(timer)clearInterval(timer)
+ if(watch&&z.t>=record.length)jump(0)
+ if(z.over&&!watch){stash={m,keys:record.slice()};jump(0)}
+ if(watch&&!record.length){mark('请先跑一次。');stop();paint();return}
+ reading=watch;timer=setInterval(tick,1000/+$('speed').value);paint()
+}
+function use(v){
+ stop();let r=S.practice(m,z.span,z.ext,v)
+ record=r.bits.slice();z=r;mark(v===0?refs[m]:v===1?'全程保持 D。':others[m]);paint()
+}
+$('seek').oninput=e=>jump(+e.target.value)
+$('go').onclick=()=>start(false);$('freeze').onclick=()=>{stop();paint()}
+$('zero').onclick=()=>select(m)
+$('once').onclick=()=>{if(timer){stop();paint()}else tick()}
+$('play').onclick=()=>start(true)
+$('ref').onclick=()=>use(0);$('rush').onclick=()=>use(1);$('alt').onclick=()=>use(2)
+$('span').oninput=$('ext').oninput=()=>select(m)
+$('debug').oninput=paint
+$('speed').onchange=()=>{if(timer)start(reading)}
+$('same').onclick=()=>{
+ if(!stash||stash.m!==m){mark('先跑一次或选参考操作，再调桥长。');return}
+ stop()
+ z=S.run(m,z.span,z.ext,stash.keys);record=z.bits.slice();paint();mark('沿上一个桥型的记录播放到第 '+z.t+' 拍。若动作已用尽，可接管继续。')
+}
+function press(n){if(!(down&n)&&timer&&!reading)latch|=n;down|=n;touch()}
+function lift(n){down&=~n;touch()}
+for(let b of list){
+ let n=+b.dataset.n
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(n)}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>lift(n)
+ b.oncontextmenu=e=>e.preventDefault()
+}
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ let k=e.key.toLowerCase()
+ if(k===' '){e.preventDefault();if(!e.repeat){if(timer){stop();paint()}else start(false)}}
+ else if(bits[k]){press(bits[k]);e.preventDefault()}
+}
+window.onkeyup=e=>lift(bits[e.key.toLowerCase()]||0)
+window.onblur=()=>{stop();paint()}
+$('save').onclick=()=>{
+ stop();paint()
+ let a=document.createElement('a'),v=S.data(z);v.keys=record
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(v)],{type:'application/json'}));a.download='span-'+m+'-'+z.span+'-'+z.ext+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)
+}
+$('read').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ stop();let file=e.target.files[0];e.target.value='';if(!file)return
+ try{
+   if(file.size>20000)throw Error('记录太大')
+   let u=S.read(JSON.parse(await file.text()))
+   $('span').value=u.span;$('ext').value=u.ext;select(u.m)
+   z=u;record=u.bits.slice();stash=null;mark('按文件内的桥长与动作重新演算。')
+ }catch(e){mark(e.message)}
+ paint()
+}
+select(0)
+</script></html>

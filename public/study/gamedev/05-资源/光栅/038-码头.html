@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>码头夜航 · 软件光栅化</title>
+<style>
+body{max-width:960px;margin:auto;padding:24px 4vw 50px;background:#0d2330;color:#fff4df;font:16px/1.6 system-ui,sans-serif}
+a{color:#eac778}h1{font-size:clamp(22px,5vw,37px);margin:20px 0 0}p{color:#bfced1;margin:9px 0 23px}
+canvas{width:100%;image-rendering:pixelated;background:#09202a;display:block;cursor:crosshair}
+section{display:flex;gap:15px 26px;align-items:center;flex-wrap:wrap;margin:21px 0}
+input{accent-color:#ea8860;vertical-align:middle}select,button{padding:7px 10px;font:inherit;background:#ffd383;border:0;color:#142b36;border-radius:4px}
+output{display:block;background:#1d3e49;border-left:4px solid #faa17f;padding:12px 16px;font-variant-numeric:tabular-nums}
+</style>
+<a href="../../开始阅读.html#038">第 038 章　/　回到正文</a>
+<h1>两条船，谁在前面？</h1>
+<p>让橙帆驶过白帆。交换提交顺序，再关掉深度测试。每次点击画面都能查看一个像素接过多少次候选颜色。</p>
+<canvas id="port" width="160" height="90" aria-label="由三角形和直线绘制的航船"></canvas>
+<section>
+<label>橙帆位置 <input id="move" type="range" min="27" max="133" value="67"></label>
+<label><input id="test" type="checkbox" checked> 深度测试</label>
+<label><input id="swap" type="checkbox"> 白帆先画</label>
+<select id="view" aria-label="输出通道"><option>最终颜色</option><option>深度，近处亮</option><option>覆盖次数</option></select>
+</section>
+<output id="read"></output>
+<p>白帆位于 0.65 附近，橙帆位于 0.30 附近。本场景深度越小越近，采用严格小于。覆盖统计包括被拒绝的候选，深度关闭时读数记录最后写入者。</p>
+<script>if(decodeURI(location.pathname).includes('/编写源稿/全书/'))document.querySelector('a').href='../../../../正式版/开始阅读.html#038'</script>
+<script src="038-Raster.js"></script>
+<script>
+const $=id=>document.getElementById(id),g=$('port').getContext('2d'),r=new Raster(160,90);
+let x=77,y=57;
+function draw(){
+  r.clear();
+  const test=$('test').checked,navy=[14,31,47],gold=[255,210,128];
+  function tri(a,b,c,z,k){r.triangle([...a,z],[...b,z],[...c,z],k,test)}
+  function quad(a,b,c,d,z,k){tri(a,b,c,z,k);tri(a,c,d,z,k)}
+  function band(y,b,k){quad([0,y],[160,y],[160,b],[0,b],.99,k)}
+  for(let i=0;i<55;i++)band(i,i+1,[30+i*3.5,47+i*1.6,78+i*.45]);
+  band(55,90,[24,71,84]);
+  for(let i=0;i<24;i++){
+    let arc=n=>[Math.round(37+12*Math.cos(n*Math.PI/12)),Math.round(34+12*Math.sin(n*Math.PI/12))];
+    tri([37,34],arc(i),arc(i+1),.95,gold);
+  }
+  for(let i=0;i<12;i++){
+    let s=i*15;
+    tri([s-14,55],[s+7,36+(i*13)%16],[s+29,55],.91-i*.001,[60,68+i,88]);
+  }
+  for(let i=0;i<38;i++){
+    let xx=i*37%158,yy=57+i*7%33;
+    quad([xx,yy],[xx+7,yy],[xx+7,yy+1],[xx,yy+1],.88,xx>25&&xx<48?[208,129,79]:[44,104,115]);
+  }
+  function boat(cx,cy,z,warm){
+    const hull=warm?[33,28,43]:[27,48,65],sail=warm?[242,102,55]:[255,236,191],shadow=warm?[171,52,40]:[209,162,118];
+    quad([cx-1,cy-37],[cx+1,cy-37],[cx+1,cy],[cx-1,cy],z+.02,hull);
+    tri([cx-2,cy-34],[cx-19,cy-6],[cx-2,cy-6],z,sail);
+    tri([cx+2,cy-31],[cx+17,cy-7],[cx+2,cy-7],z,shadow);
+    tri([cx-2,cy-34],[cx-7,cy-7],[cx-2,cy-6],z-.01,shadow);
+    quad([cx-24,cy-4],[cx+24,cy-4],[cx+17,cy+3],[cx-15,cy+3],z-.03,hull);
+    quad([cx-18,cy-5],[cx+21,cy-5],[cx+21,cy-4],[cx-18,cy-4],z-.04,gold);
+  }
+  const red=()=>boat(+$('move').value,71,.30,true),pale=()=>boat(86,64,.65,false);
+  if($('swap').checked){pale();red()}else{red();pale()}
+  r.line(0,77,50,89,.1,navy);r.line(0,78,50,90,.1,navy);
+  for(let i=0;i<4;i++)for(let k=0;k<3;k++)r.line(8+13*i+k,72+3*i,8+13*i+k,89,.09,navy);
+  const data=new Uint8ClampedArray(r.rgba),mode=$('view').selectedIndex;
+  for(let j=0;j<160*90;j++){
+    if(mode===1)data.fill(255*(1-r.depth[j]),j*4,j*4+3);
+    if(mode===2)data.set([r.cover[j]*43,31+r.cover[j]*19,98,255],j*4);
+  }
+  g.putImageData(new ImageData(data,160,90),0,0);
+  let j=y*160+x;
+  $('read').value='像素 ('+x+', '+y+')　　RGB '+r.rgba.slice(4*j,4*j+3).join(' / ')+'　　深度 '+r.depth[j].toFixed(3)+'　　候选 '+r.cover[j]+' 次';
+}
+$('port').onclick=e=>{let b=e.target.getBoundingClientRect();x=Math.min(159,Math.max(0,Math.floor(160*(e.clientX-b.x)/b.width)));y=Math.min(89,Math.max(0,Math.floor(90*(e.clientY-b.y)/b.height)));draw()};
+document.querySelectorAll('input,select').forEach(t=>t.oninput=draw);draw()
+</script></html>

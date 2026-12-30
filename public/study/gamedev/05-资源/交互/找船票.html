@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>找船票　·　文字目录和分卡台</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+input[type=text],input:not([type]),input[type=number],textarea{font:inherit;width:100%;padding:6px;min-width:0;border:1px solid #8c9992;background:#fffef9;color:#15343a;border-radius:3px}textarea{resize:vertical;min-height:64px}button[aria-pressed=true]{background:#14565c;color:white}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c54620;outline-offset:3px}button:disabled{opacity:.65;cursor:not-allowed}button:hover:enabled{box-shadow:inset 0 -3px #d3834e}summary{cursor:pointer}#config,#names,#list,#branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 15px}#branches button{text-align:left;padding:18px 12px;background:#f1eedf;font-size:18px}#place{color:#476369;margin:14px 0}#prompt{background:#15343a;color:#ffedc6;font:500 23px/1.65 serif;padding:22px}label{margin:5px 0}#names label{grid-template-columns:auto 1fr}#list{border-top:1px solid #aeb2aa;margin-top:8px;padding-top:8px}#list select{max-width:114px}#pairs div{padding:7px 1px;display:grid;grid-template-columns:1fr auto;gap:4px}#pairs b{display:block;background:#157373;height:5px;grid-column:1/3}#pairs{margin:15px 0}#answer{color:#88481f}#stats{font-size:13px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">171</em><span class="title">找船票</span><span class="note">文字目录和分卡台</span></h1>
+<nav><button id="tree" aria-pressed="true">01　只看文字找入口</button><button id="sort" aria-pressed="false">02　整理卡片</button><button id="save">保存两项练习</button></nav>
+<main><article>
+<div id="walk">
+<div id="config"><label>目录<select id="version"><option value="0">甲</option><option value="1">乙</option></select></label><label>任务<select id="job"><option value="0">一</option><option value="1">二</option><option value="2">三</option><option value="3">四</option></select></label></div>
+<p id="prompt"></p>
+<div id="place"></div><div id="branches"></div>
+<nav><button id="begin" class="primary">看完任务，开始</button><button id="up">返回上一层</button><button id="quit">找不到，放弃</button></nav>
+<div id="answer" role="status"></div>
+</div>
+<div id="deck" hidden><p>给组取名再分卡。可留在未定，先不看目录里的正式分组。每张卡只放一处。换次序不改变编号。</p>
+<div id="names"></div><div id="list"></div><nav><button id="order">打乱展示顺序</button><button id="next">封存这一套分法</button></nav>
+<p id="ok" role="status"></p>
+</div>
+</article><aside><div id="stats"></div><div id="sideTree"><h3>本页已结束的尝试</h3><div id="series"></div><small>时间包括读目录、操作与停留。重复同一题会记住位置，切换练习或页面失焦会标记中断。刷新前保存。</small></div>
+<div id="sideSort" hidden><label>比较来源<select id="data"><option value="0">教材六份模拟分法</option><option value="1">本页已封存的分法</option></select></label>
+<label>从哪张卡看<select id="pivot"></select></label><div id="pairs"></div><small>分母仅含两张卡都有归属的记录。右侧展示同组频数，不能把不同人的组号当作同名分类。</small></div>
+</aside></main>
+<script>
+const FerryTree=(()=>{
+const cards=['我的留座','当日时刻','我的船签','船签收支','同行邀请','队员就绪','副本进度','掉落记录','常用路线','屏幕文字大小','按键配置','断线帮助']
+const trees=[
+ [['玩法',[1,6,7]],['角色',[2,3,8]],['社交',[4,5]],['系统',[9,10,11,0]]],
+ [['出发与行程',[0,1,8]],['财物与收获',[2,3,7]],['结伴挑战',[4,5,6]],['设置与帮助',[9,10,11]]]
+]
+const jobs=[
+ ['你刚才为今晚那班船办过手续。队友问你现在有没有位子。你会去哪儿确认？',0],
+ ['昨天有两笔退还，你想核对每一笔的时间。你会去哪儿看？',3],
+ ['出发前，你想知道还有哪个同伴没点头。你会去哪儿找？',5],
+ ['你要把原来用空格做的动作换到鼠标侧键。你会去哪儿改？',10]
+]
+const examples=[
+ [0,0,1,1,2,2,2,1,0,3,3,3],
+ [0,0,0,1,2,2,2,1,0,3,3,3],
+ [1,0,1,1,2,2,2,2,0,3,3,3],
+ [0,0,1,1,2,2,2,2,0,3,3,0],
+ [0,1,0,0,2,2,2,0,1,3,3,3],
+ [1,1,0,0,2,2,2,2,1,3,3,3]
+]
+function pair(groups,a,b){
+ let n=0,k=0
+ for(let g of groups)if(Number.isInteger(g[a])&&Number.isInteger(g[b])&&g[a]>=0&&g[b]>=0){n++;if(g[a]===g[b])k++}
+ return {k,n}
+}
+function start(version,job){
+ if(!trees[version]||!jobs[job])throw Error('题号不存在')
+ return {version,job,branch:null,steps:[],result:null}
+}
+function move(s,value,ms=0){
+ if(s.result)throw Error('本题已结束')
+ let t=trees[s.version],goal=jobs[s.job][1],target=t.findIndex(b=>b[1].includes(goal))
+ let v={...s},state=s.branch,ok=false,first=s.steps[0]?.to??null,done=false
+ if(value==='quit')done=true
+ else if(value==='up'&&state!==null)v.branch=null
+ else if(Number.isInteger(value)&&state===null&&t[value]){v.branch=value;if(!s.steps.length)first=value}
+ else if(state!==null&&t[state][1].includes(value)){done=true;ok=value===goal}
+ else throw Error('不可达')
+ v.steps=s.steps.concat({kind:value==='quit'?'quit':value==='up'?'up':state===null?'branch':'leaf',to:value,ms})
+ if(done){
+  v.result={ok,firstOK:first===target,direct:ok&&s.steps.length===1,back:s.steps.filter(x=>x.kind==='up').length,quit:value==='quit',target,first,ms}
+ }
+ return v
+}
+function summary(rows){
+ let v=rows.filter(a=>a.result).map(a=>a.result)
+ return {n:v.length,first:v.filter(x=>x.firstOK).length,success:v.filter(x=>x.ok).length,direct:v.filter(x=>x.direct).length,giveup:v.filter(x=>x.quit).length}
+}
+return {cards,trees,jobs,examples,pair,start,move,summary}
+})()
+if(typeof module==='object')module.exports=FerryTree
+const $=id=>document.getElementById(id),lib=FerryTree
+let logs=[],session=null,instant=0,group=0,interrupted=false,sets=[],cards=lib.cards.map((q,i)=>i),bins=cards.map(()=>-1),names=Array(6).fill('')
+function node(kind,msg,host){
+ let n=document.createElement(kind);n.textContent=msg;host.append(n);return n
+}
+function render(){
+ let ver=+$('version').value,job=+$('job').value,t=lib.trees[ver],v=session,active=!!v&&!v.result
+ $('prompt').textContent=lib.jobs[job][0]
+ $('job').disabled=$('version').disabled=!!active
+ $('branches').replaceChildren()
+ $('up').hidden=!active||v.branch===null;$('quit').hidden=!active;$('begin').hidden=!!active
+ $('place').textContent=active?'大厅'+(v.branch===null?'':'　›　'+t[v.branch][0]):'目录收起'
+ if(active){
+  if(v.branch===null)t.forEach(([label],k)=>node('button',label,$('branches')).onclick=()=>advance(k))
+  else t[v.branch][1].forEach(k=>node('button',lib.cards[k],$('branches')).onclick=()=>advance(k))
+ }
+ let q=v?.result
+ $('answer').textContent=q?(q.quit?'放弃':q.ok?'找到':'本题目标不在这里')+'。目标路径　'+t[q.target][0]+' / '+lib.cards[lib.jobs[v.job][1]]+'。'+(q.firstOK?'首步正确。':'首步未中。')+'返回 '+q.back+' 次。'+(interrupted?'有中断。':''):'选到具体条目即结束，不确定时可在分类间退回。'
+ $('series').replaceChildren()
+ for(let a of logs.slice(-10).reverse()){
+  let r=a.result
+  node('p','甲乙'[a.version]+' / '+(a.job+1)+'　'+(r.quit?'放弃':r.direct?'直达':r.ok?'绕行到达':'选错')+'　'+(r.ms/1000).toFixed(1)+' s'+(a.interrupted?' 中断':''),$('series'))
+ }
+ $('stats').replaceChildren()
+ for(let k=0;k<2;k++){
+  let sum=lib.summary(logs.filter(x=>x.version===k))
+  node('div','甲乙'[k]+'　共 '+sum.n+'　首步 '+sum.first+'　直达 '+sum.direct+'　成功 '+sum.success+'　放弃 '+sum.giveup,$('stats'))
+ }
+}
+function advance(id){
+ session=lib.move(session,id,performance.now()-instant)
+ if(session.result)logs.push({...session,interrupted})
+ render();($('branches').firstChild||$('begin')).focus()
+}
+$('begin').onclick=()=>{interrupted=false;session=lib.start(+$('version').value,+$('job').value);render();instant=performance.now();$('branches').firstChild.focus()}
+$('up').onclick=()=>advance('up');$('quit').onclick=()=>advance('quit')
+$('version').onchange=$('job').onchange=()=>{session=null;render()}
+function mark(){if(session&&!session.result)interrupted=true}
+window.addEventListener('blur',mark)
+function fillBins(){
+ $('list').replaceChildren()
+ for(let k of cards){
+  let item=node('label',lib.cards[k],$('list')),sel=node('select','',item)
+  sel.dataset.key=k
+  node('option','未定',sel).value='-1'
+  for(let i=0;i<names.length;i++)node('option',(i+1)+' '+names[i],sel).value=i
+  sel.value=bins[k];sel.onchange=()=>{bins[k]=+sel.value;compare()}
+ }
+}
+function drawSort(){
+ $('names').replaceChildren()
+ for(let i=0;i<names.length;i++){
+  let f=node('input','',node('label','第 '+(i+1)+' 组',$('names')))
+  f.maxLength=12;f.value=names[i];f.placeholder='自取名称'
+  f.oninput=()=>{names[i]=f.value;fillBins()}
+ }
+ fillBins();compare()
+}
+function compare(){
+ let pivot=+$('pivot').value,rows=$('data').value==='0'?lib.examples:sets.map(s=>s.bins)
+ $('stats').textContent='当前分好 '+bins.filter(x=>x>=0).length+' / 12　已封存 '+sets.length+' 份'
+ $('pairs').replaceChildren()
+ let out=lib.cards.map((label,j)=>({label,j,...lib.pair(rows,pivot,j)})).filter(c=>c.j!==pivot)
+ out.sort((a,b)=>(b.n?b.k/b.n:-1)-(a.n?a.k/a.n:-1))
+ for(let a of out){
+  let r=node('div','',$('pairs'))
+  node('span',a.label,r);node('span',a.n?a.k+' / '+a.n:'无分母',r)
+  let s=node('b','',r);s.style.width=(a.n?100*a.k/a.n:0)+'%'
+ }
+}
+$('order').onclick=()=>{for(let i=11;i>0;i--){let k=Math.floor(Math.random()*(i+1));[cards[k],cards[i]]=[cards[i],cards[k]]}fillBins()}
+$('next').onclick=()=>{
+ let used=[...new Set(bins.filter(x=>x>=0))]
+ if(!used.length||used.some(x=>!names[x].trim())||new Set(used.map(x=>names[x].trim())).size!==used.length){$('ok').textContent='请先给已使用的组起不同的名字。';return}
+ sets.push({names:names.slice(),bins:bins.slice(),order:cards.slice()})
+ $('ok').textContent='封存第 '+sets.length+' 份，未定 '+bins.filter(x=>x<0).length+' 张。可继续。'
+ names.fill('');bins.fill(-1);$('data').value='1';drawSort()
+}
+for(let k=0;k<lib.cards.length;k++)node('option',lib.cards[k],$('pivot')).value=k
+$('pivot').onchange=$('data').onchange=compare
+function tab(n){
+ if(n===1)mark()
+ group=n;$('tree').setAttribute('aria-pressed',n===0);$('sort').setAttribute('aria-pressed',n===1)
+ $('walk').hidden=$('sideTree').hidden=!!n;$('deck').hidden=$('sideSort').hidden=!n
+ if(n)drawSort();else render()
+}
+$('tree').onclick=()=>tab(0);$('sort').onclick=()=>tab(1)
+$('save').onclick=()=>{
+ let u=URL.createObjectURL(new Blob([JSON.stringify({cards:lib.cards,jobs:lib.jobs,trees:lib.trees,logs,sets,draft:{names,bins,order:cards}},null,2)],{type:'application/json'})),a=document.createElement('a')
+ a.href=u;a.download='171-paths.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1800)
+}
+tab(0)
+</script></html>

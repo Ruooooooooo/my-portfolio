@@ -1,0 +1,23 @@
+{
+  "schema": "tide-map/1",
+  "map": {
+    "title": "带回朱鼓印",
+    "start": "E",
+    "exit": "K",
+    "water": 1,
+    "crank": "E",
+    "get": "G",
+    "road": [
+      "EF",
+      "JK"
+    ],
+    "low": [
+      "FG"
+    ],
+    "high": [
+      "FJ"
+    ],
+    "drift": []
+  },
+  "seq": ""
+}

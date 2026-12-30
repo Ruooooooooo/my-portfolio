@@ -1,0 +1,117 @@
+按编号找课签。每份只有一题。带着你的第一次作答，把课签整份贴给陪练的 AI。
+
+把画面给人的感觉说清楚
+B01　004　釉色没有换，为什么像换了一只碗   Interaction of Color
+B02　003　阴影为什么有时比亮面偏蓝   Color and Light
+B03　002　不存在的庙门怎样画得像真的   Imaginative Realism
+B04　061　补光一开，脸就平了   Digital Lighting and Rendering
+B05　051　做旧后还是一张脏贴图   3D Game Textures
+B06　184　一条街像同一堵墙复制十次   3D Game Environments
+B07　006　亮点太多，剪到下一镜不知道看哪   The Visual Story
+B08　100　漫画感只能靠网点吗   Understanding Comics
+
+一把尺子、一根轴和一个坐标系
+B09　009　一个滑杆如何控制不同量纲   Algebra and Trigonometry
+B10　011　目标在角色前面还是左边   3D Math Primer for Graphics and Game Development
+B11　012　点积得到的两个数为什么拼不回鼠标位移   Introduction to Linear Algebra
+B12　017　什么情况下投影系数恰好就是坐标   Linear Algebra Done Right
+B13　014　物体拉长以后，光为什么歪了   Foundations of Game Engine Development · Mathematics
+B14　017　从点云里找一个主要延伸方向   Mathematics for Machine Learning
+B15　018　从几次采样估出水面斜率   Calculus · Volume 1
+B16　022　水里的台阶怎么显得浅   University Physics · Volume 3
+
+从一帧画面追到一份源码
+B17　038　光栅化到底给哪几个格子涂色   GAMES101 现代计算机图形学入门
+B18　013　为什么子物体也跟着绕远处的点转   Introduction to Computer Graphics
+B19　039　图形学虎书该先读哪几章   Fundamentals of Computer Graphics
+B20　037　《实时渲染》太厚，从哪里进   Real-Time Rendering
+B21　042　一条水墨边怎样从直线长出毛边   The Book of Shaders
+B22　040　中文能看懂，代码却不知放哪   LearnOpenGL CN
+B23　057　金属球为什么照不出四周的亮窗   Learn OpenGL
+B24　112　URP 示例能编译，升级后为什么找不到入口   Introduction to the Universal Render Pipeline for advanced Unity creators
+
+让光有来处，也有可测的去向
+B25　115　第一张光追图先画什么   Ray Tracing in One Weekend
+B26　053　光通量能不能直接填进像素   The Graphics Codex
+B27　116　路径追踪加了样本仍然系统性偏暗   Physically Based Rendering
+B28　115　射线平行于盒子的一面会怎样   Ray Tracing Gems II
+B29　095　轮廓、色块和排线各自交代什么   Non-Photorealistic Rendering
+B30　160　水流穿过边界，调粘性有用吗   Fluid Simulation for Computer Graphics
+
+程序化起步，从改一处不碰其余处开始
+B31　088　水纹在动，轮廓为什么不动   GPU Gems
+B32　143　噪声拼接处为何有折痕   GPU Gems 2
+B33　087　一阵风怎样区分树干和叶尖   GPU Gems 3
+B34　136　为什么同一点需要两个 UV 值   Blender Manual
+B35　198　生成的房间挨着，为什么过不去   Procedural Content Generation in Games
+B36　144　一群鱼怎样各自转身又不散开   The Nature of Code
+
+程序与算法，先留下一份能重跑的输入
+B37　025　最短回家路如何从队列里找出来   Hello 算法
+B38　025　枚举一片地和找最近出口用一套走法吗   Algorithms
+B39　025　同一终点有两种路费怎样取舍   Introduction to Algorithms
+B40　158　两帧都没碰墙，中间穿过去了   Real-Time Collision Detection
+B41　032　输入记录为什么重放不出撤销   Game Programming Patterns
+B42　027　先点 A 再点 B，最后却显示 A   C# in Depth
+B43　028　三百张贴图先找哪几张   Python Crash Course
+B44　028　批处理扫到坏行该继续吗   Python 教程
+B45　125　每组 64 线程，65 个像素怎么办   CUDA by Example
+
+程序、美术、工具怎样一起改同一个功能
+B46　030　一个交互物进了场景该挂在哪里   Unity in Action
+B47　029　一帧中先更新什么   GAMES104 现代游戏引擎
+B48　029　角色卸载时谁还拿着材质   Game Engine Architecture
+B49　139　一改检查器就破坏老资产   Refactoring
+B50　035　怎样给另一个人交一次能退回的修改   Pro Git
+B51　140　工具能跑，怎样保证下次也能跑   Software Engineering at Google
+B52　235　最后一周还在发明玩法怎么办   A Playful Production Process
+
+动作、摄影和演出用同一段素材对话
+B53　151　一个动作为什么像漂过去   The Animator’s Survival Kit
+B54　155　为什么走路原地打滑   Game Anim
+B55　007　换了长焦，人物为什么仍然不够突出   Cinematography · Theory and Practice
+B56　222　一场递钥匙的戏需要几个镜头   Film Directing · Shot by Shot
+B57　225　玩家还在推摇杆时怎样交还镜头   Real Time Cameras
+B58　179　把平面按钮搬进三维后为什么变小了   Virtual Reality
+
+用一次失败把界面讲清楚
+B59　167　用户点了第二次，是没看见还是没生效   The Design of Everyday Things
+B60　171　第一次打开，入口叫什么才找得到   Don’t Make Me Think, Revisited
+B61　178　美术师每天用的批处理有哪些多余动作   About Face
+B62　173　按住再拖动会挡住谁   Mismatch
+B63　229　玩家跟教程做过却不会自己做   The Gamer’s Brain
+B64　228　背包该先画格子还是先画比较关系   Visualization Analysis and Design
+B65　177　图里增长翻倍，表里只多了一点   Fundamentals of Data Visualization
+
+试玩记录里能推断出什么
+B66　170　问“你喜欢吗”以后还能问什么   Interviewing Users
+B67　176　这次应该观察玩家还是看日志   Games User Research
+B68　190　作者一开口就把谜题讲完了   Playtesting Best Practices
+B69　019　十个人过八个，下一批也能过八个吗   OpenIntro Statistics
+B70　177　改版后只快了两秒，值得换吗   Quantifying the User Experience
+B71　208　玩家都留在游戏里，是否就说明改动有效   Trustworthy Online Controlled Experiments
+B72　180　识别玩家流失的模型看起来太准了   An Introduction to Statistical Learning
+
+从小白盒走到能反复玩的规则
+B73　187　第一张地编白盒需要多少美术   The Level Design Book
+B74　242　为什么远处看得到塔，走近反而找不到   An Architectural Approach to Level Design
+B75　247　用同一个动词能设计不同玩法吗   The Art of Game Design · A Book of Lenses
+B76　193　第一轮原型要做到什么程度   Game Design Workshop
+B77　246　玩家按下去后能不能看懂后果   Rules of Play
+B78　249　一条规则怎样影响体验   Elements of Game Design
+B79　250　原型中最该删掉哪一个系统   Designing Games
+
+一个敌人背后的动作、判断和经济
+B80　201　重击为什么听见了却没有打到的感觉   Game Feel
+B81　203　敌人绕一圈就忘了自己在追谁   AI for Games
+B82　197　守卫为什么在守门和追人间不断跳   Game AI Pro
+B83　206　平均伤害相同，能否把两把武器定成同价   Game Balance
+B84　207　奖励变多，仓库为什么还总是空的   Game Mechanics · Advanced Game Design
+B85　205　加快生产后，短缺为何更厉害   Thinking in Systems
+B86　204　一条看似友善的交易规则为何变成囤货   Advanced Game Design · A Systems Approach
+
+故事落地时要记住哪一次选择
+B87　257　角色有背景，没有当下的打算   Narrative Design
+B88　258　两条对话最后合并，前面的选择算不算数   The Game Narrative Toolbox
+B89　259　一间没人的屋子能不能让人读出发生过什么   Twisty Little Passages
+B90　260　写下动作后，世界为什么没有跟着变   The Inform Designer’s Manual
