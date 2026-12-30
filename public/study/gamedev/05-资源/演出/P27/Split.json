@@ -1,0 +1,203 @@
+{
+  "format": "board-222-v1",
+  "fps": 24,
+  "length": 1440,
+  "shots": [
+    {
+      "cam": 0,
+      "in": 0,
+      "out": 144,
+      "caption": "船靠了岸，岸上只有一盏灯。",
+      "id": "D01",
+      "key": 66,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 1,
+      "in": 144,
+      "out": 240,
+      "caption": "蓝鹭先看暗水，再朝岸上低头。",
+      "id": "D02",
+      "key": 176,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 2,
+      "in": 240,
+      "out": 336,
+      "caption": "红鹭看向它，视线停住。",
+      "id": "D03",
+      "key": 281,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 3,
+      "in": 336,
+      "out": 432,
+      "caption": "旧灯座还留着一把火。",
+      "id": "D04",
+      "key": 375,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 4,
+      "in": 432,
+      "out": 552,
+      "caption": "红鹭低头扣住横梁。",
+      "id": "D05",
+      "key": 511,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 5,
+      "in": 552,
+      "out": 672,
+      "caption": "灯离座，蓝鹭却不敢靠近。",
+      "id": "D06",
+      "key": 618,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 6,
+      "in": 672,
+      "out": 792,
+      "caption": "一阵风把灯芯压暗。",
+      "id": "D07",
+      "key": 744,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 7,
+      "in": 792,
+      "out": 888,
+      "caption": "守灯人用翼挡住风。",
+      "id": "D08",
+      "key": 866,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 8,
+      "in": 888,
+      "out": 984,
+      "caption": "看灯光与蓝鹭的回应。",
+      "id": "D09",
+      "key": 937,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 9,
+      "in": 984,
+      "out": 1104,
+      "caption": "两只喙终于同时伸向灯。",
+      "id": "D10",
+      "key": 1077,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 17,
+      "in": 1104,
+      "out": 1140,
+      "caption": "先让两只喙同框，再靠近锁扣。",
+      "id": "D11",
+      "key": 1139,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 10,
+      "in": 1140,
+      "out": 1224,
+      "caption": "再近一点，听横梁锁紧。",
+      "id": "D14",
+      "key": 1152,
+      "adjust": {
+        "zoom": 0.86,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 11,
+      "in": 1224,
+      "out": 1320,
+      "caption": "灯移进船，旧灯座空了。",
+      "id": "D12",
+      "key": 1274,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    },
+    {
+      "cam": 12,
+      "in": 1320,
+      "out": 1440,
+      "caption": "船走向画右。留下的人挥翼。",
+      "id": "D13",
+      "key": 1404,
+      "adjust": {
+        "zoom": 1,
+        "pan": 0,
+        "rise": 0
+      },
+      "ink": []
+    }
+  ]
+}

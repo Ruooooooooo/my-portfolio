@@ -1,0 +1,1012 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>渡灯　·　把最后一声交给你</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#raw{display:none}#stats{white-space:pre-line}#alert{color:#a73713}button:disabled{opacity:.48;cursor:default}button{padding:6px 9px}#talk{font-size:18px;min-height:62px;padding:12px 17px;color:#fff1bf;background:#15353d}.meter{background:#d9ded9;height:7px}#fill{background:#cc532b;height:100%}select{max-width:100%}#guide{font-size:16px;font-weight:600}aside p{font-size:14px}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#e9eaed;--paper:#dfe2e7;--line:#c2c6cb;--hot:#aa4125;--sub:#535865;--text:#202329;--fill:#303944}body{padding:0 clamp(16px,2vw,32px) 36px;max-width:1660px}
+body>h1{margin:0 clamp(-32px,-2vw,-16px);padding:11px clamp(16px,2vw,32px);font:600 17px/1.4 var(--ui);background:#1f2228;color:#fff;align-items:center;border:0}
+body>h1 .note{font-size:13px;color:#c1c6d1}body>h1 .no{color:#faaf61}
+main{gap:0}
+main>article{padding:18px 20px 14px 0}
+main>aside{background:#f4f5f6;padding:18px}
+main>article>canvas:first-child,main>article>.stage:first-child{background:#191a1d}
+nav button,nav select,button,select{background:#fff;padding:4px 8px;font-size:13px}
+label{font-size:14px;margin:9px 0}
+input[type=range]{accent-color:#c14d2f}
+textarea,aside input:not([type=range]):not([type=checkbox]){background:white;border-color:var(--line);color:var(--text)}
+#stats{background:none;border-bottom:1px solid #b5bdc3;margin-bottom:10px;padding:6px 4px 11px;font-size:13px;line-height:1.72}
+@media(max-width:940px){main>article{padding-right:0}main>aside{padding:14px}}
+@media(min-width:1200px){main{grid-template-columns:minmax(0,1fr) clamp(336px,28vw,426px)}}
+</style>
+<body class="" data-study="cinema"><h1><em class="no">225</em><span class="title">渡灯</span><span class="note">把最后一声交给你</span></h1>
+<main><article>
+<canvas id="raw" width="896" height="504" hidden></canvas>
+<canvas id="shot" width="896" height="504" aria-label="木鹭守灯试演"></canvas>
+<div id="talk" role="status"></div><div class="meter"><div id="fill"></div></div>
+<nav><button class="primary" id="cover">E　护灯</button><button id="leave">D　让灯归岸</button><button id="skip">X　跳过</button><button id="pause">P　播放</button></nav>
+<nav><button id="left">←　向左</button><button id="right">→　向右</button><button id="ring">E　对灯鸣笛</button></nav>
+<p id="guide"></p>
+</article><aside>
+<label>选择方式<select id="mode"><option value="hold">等我回答</option><option value="clock">限时四秒</option><option value="auto">自动护灯</option></select></label>
+<nav><button id="full">从片头</button><button id="wind" class="primary">从风起</button><button id="edge">窗口前一格</button></nav>
+<label>开启拟音（请先调低音量）<input type="checkbox" id="sound"></label>
+<p>点三个入口之一，所选方式才生效并重开本局。页面失焦自动暂停。按键请先松开再按。限时错过也有后续。无障碍体验可选等我回答或自动护灯。</p>
+<div id="stats"></div>
+<nav><button id="one">进 1 帧</button><button id="jump">进 96 帧</button><button id="finish">走到尾声</button></nav>
+<nav><button id="store">存记录</button><button id="load">读记录</button><input id="open" type="file" accept=".json" hidden></nav>
+<div id="alert" role="alert"></div><small>本地单场实验，另开一局会替换。存档时暂停。读回保留本机音量开关，按播放继续。</small>
+</aside></main>
+<script>
+const Kite=(()=>{
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k)
+ const dot=(a,b)=>a.reduce((t,v,i)=>t+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+ const norm=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>add(mul(a,1-t),mul(b,t))
+ const up=[0,1,0],tau=Math.PI*2
+ const boards=['#916039','#996842','#805233','#946743','#825737','#a07046']
+ const wood='#703f29',umber='#452a20',indigo='#284051',tile='#374653',brick='#956041',cream='#e6d5a9',linen='#ead4a7',lacquer='#be4526',stone='#978876',rope='#c89a5e',moss='#6b7949'
+ const tint=['#607a82','#b68648','#cc6443','#279080','#434952','#953b26','#8da69d','#bbd582']
+ const X=[1,0,0],Z=[0,0,1],sin=Math.sin,cos=Math.cos
+ function make(opts={}){
+  const state={}
+  let seed=973
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  let items=[],bounds=[],item
+  function group(name,layer){item={name,layer,faces:[]};items.push(item)}
+  function tri(a,b,c,color,flag=0,dir){
+   let n=cross(sub(b,a),sub(c,a))
+   if(Math.hypot(...n)<1e-7)return
+   if(dir&&dot(n,dir)<0){let tmp=b;b=c;c=tmp}
+   item.faces.push([...a,...b,...c,color,flag])
+  }
+  function quad(a,b,c,d,color,flag=0,dir){tri(a,b,c,color,flag,dir);tri(a,c,d,color,flag,dir)}
+  function prism(p,U,V,W,col,flag=0){
+   let v=[]
+   for(let i=0;i<8;i++)v.push(add(p,add(mul(U,i&1?1:-1),add(mul(V,i&2?1:-1),mul(W,i&4?1:-1)))))
+   for(let [a,b,c,d] of [[0,4,6,2],[1,3,7,5],[2,6,7,3],[0,1,5,4],[0,2,3,1],[4,5,7,6]]){
+    quad(v[a],v[b],v[c],v[d],col,flag,sub(v[a],p))
+   }
+  }
+  function box(x,y,z,w,h,d,col,flag=0,ang=0){
+   let c=Math.cos(ang),s=Math.sin(ang)
+   prism([x,y,z],[c*w*.5,0,s*w*.5],[0,h*.5,0],[-s*d*.5,0,c*d*.5],col,flag)
+  }
+  function beam(a,b,w,h,col,flag=0){
+   let axis=norm(sub(b,a)),v=norm(cross(Math.abs(axis[1])<.95?up:[1,0,0],axis)),y=cross(axis,v)
+   prism(mix(a,b,.5),mul(v,w/2),mul(y,h/2),mul(sub(b,a),.5),col,flag)
+  }
+  function cyl(a,b,r,col,N=8,flag=0,rt=r){
+   let k=norm(sub(b,a)),i=norm(cross(Math.abs(k[1])<.9?up:[1,0,0],k)),j=cross(k,i)
+   function point(t){return add(mul(i,Math.cos(t)),mul(j,Math.sin(t)))}
+   for(let l=0;l<N;l++){
+    let u=point(l*tau/N),v=point((l+1)*tau/N),A=add(a,mul(u,r)),B=add(a,mul(v,r)),C=add(b,mul(v,rt)),D=add(b,mul(u,rt))
+    quad(A,B,C,D,col,flag,u);tri(A,B,a,col,flag,mul(k,-1));tri(C,D,b,col,flag,k)
+   }
+  }
+  function post(x,z,lo,hi,r,col=wood,n=8){cyl([x,lo,z],[x,hi,z],r,col,n)}
+  function ring(x,y,z,r,w,col,n=16,axis=0){
+   let fn=t=>{let a=Math.cos(t)*r,b=Math.sin(t)*r;return axis===0?[x,y+a,z+b]:axis===1?[x+a,y,z+b]:[x+a,y+b,z]}
+   for(let i=0;i<n;i++)beam(fn(i*tau/n),fn((i+1)*tau/n),w,w,col)
+  }
+
+  function oval(p,size,col,flag=0,N=16,J=8){
+   const point=(a,b)=>add(p,[size[0]*cos(a)*cos(b),size[1]*sin(b),size[2]*sin(a)*cos(b)])
+   for(let i=0;i<N;i++)for(let j=0;j<J;j++){
+    let u=tau*i/N,v=tau*(i+1)/N,y=tau*(j/J-.5)*.5,z=tau*((j+1)/J-.5)*.5
+    quad(point(u,y),point(u,z),point(v,z),point(v,y),col,flag,sub(point((u+v)/2,(y+z)/2),p))
+   }
+  }
+  const gold='#d29543',pale='#ffdf91',coal='#191f2a',blood='#a9331c',smoke='#34425a',blue='#247984',rice='#ffe4bb',dark='#172836',red='#dc5531',ivory='#ffefcc',flame='#ffad4d'
+  function rod(a,b,r,c,n=10,t=r,flag=0){cyl(a,b,r,c,n,flag,t)}
+  function bolt(p,side,r=.06){
+   let a=add(p,[0,0,side*.032]),b=add(a,[0,0,side*.026])
+   rod(p,a,r,coal,12);rod(a,b,r*.76,gold,10,r*.66);rod(b,add(b,[0,0,.008*side]),r*.32,coal,8)
+  }
+  // 拟生木偶。各段有自己的枢轴，颈杆以单位长度建模，在运行时放到铰点之间。
+  function bird(id,jacket,cap,trim){
+   group(id+'Foot')
+   for(let f of [-1,1]){
+    let x=f*.116,z=f*.106
+    oval([x-.01,.038,z],[.125,.049,.067],coal,0,10,4)
+    for(let j=-1;j<=1;j++)rod([x,.031,z],[x+.172,.028,z+.065*j],.028,gold,7,.012)
+    let a=[x,.065,z],b=[x-.062,.266,z],c=[.07*f,.533,z]
+    rod(a,b,.031,coal);rod(b,c,.042,jacket);rod(add(b,[0,-.035,0]),add(b,[0,.035,0]),.052,gold)
+    bolt(b,f,.044)
+   }
+   group(id+'Chest')
+   // 前方沿局部 +X，脚与躯干在髋轴处相连。
+   oval([-.04,.045,0],[.39,.361,.245],jacket,0,18,10)
+   oval([.097,.035,0],[.305,.286,.22],ivory)
+   for(let i=-1;i<=1;i++){
+    let p=[-.18,.08,i*.055]
+    rod(p,[-.646+.12*Math.abs(i),.155+Math.abs(i)*.07,i*.126],.123,trim,8,.024)
+   }
+   for(let i=0;i<4;i++)rod([.107,.26+i*.02,0],[.142,.35+i*.017,0],.183-i*.008,i%2?jacket:trim,14,.17-i*.01)
+   for(let f of [-1,1]){
+    bolt([0,0,.238*f],f,.083)
+    rod([-.028,.27,f*.115],[-.47,.12,f*.23],.054,cap,6,.023)
+    rod([-.47,.12,f*.23],[-.601,.170,f*.20],.023,cap,6,.006)
+   }
+   for(let j=0;j<2;j++){
+    group(id+'Neck'+j)
+    rod([0,0,0],[1,0,0],.059,coal)
+    for(let i=0;i<3;i++)rod([.1+.27*i,0,0],[.32+.27*i,0,0],.071,j===1?rice:trim,12,.08)
+    for(let x of [.065,.91])rod([x,0,0],[x+.04,0,0],.083,gold)
+   }
+   group(id+'Pivot')
+   oval([0,0,0],[.115,.119,.108],cap,0,12,7)
+   for(let f of [-1,1])bolt([0,0,.081*f],f,.086)
+   for(let f of [-1,1]){
+    group(id+'Wing'+f)
+    oval([-.1,-.06,0],[.25,.19,.083],trim,0,12,6)
+    for(let k=0;k<5;k++){
+     let a=[-.045,-k*.039,f*.018],b=[-.56-.028*k,.109-k*.098,f*.047]
+     rod(a,b,.104-k*.008,k%2?jacket:trim,8,.019)
+     rod(mix(a,b,.77),mix(a,b,.83),.045,k===2?pale:gold,8,.043)
+    }
+    rod([.021,.056,f*.067],[-.31,-.08,f*.114],.025,gold,7,.012)
+    bolt([0,0,.076*f],f,.096)
+    group(id+'Plumes'+f)
+    for(let d=-3;d<=3;d++){
+     let p=[-.06,.047*d,-.066*f],q=[-.72+.038*d*d,.11*d,-.092*f]
+     rod(p,q,.091,d%2?jacket:trim,8,.011)
+     rod(mix(p,q,.78),mix(p,q,.836),.042,d===0?pale:gold,8,.033)
+    }
+    bolt([0,0,.01*f],f,.056)
+   }
+   group(id+'Head')
+   oval([-.021,.026,0],[.239,.227,.189],ivory,0,20,11)
+   oval([-.034,.154,0],[.204,.127,.184],cap,0,16,7)
+   rod([-.082,.21,0],[-.37,.30,0],.068,trim,8,.013)
+   rod([-.058,.228,-.012],[-.305,.357,-.011],.05,cap,8,.009)
+   rod([-.14,.235,.012],[-.4,.318,.012],.013,gold,7,.009)
+   for(let f of [-1,1]){
+    // 雕漆面具与眼睑
+    oval([.034,.042,.156*f],[.163,.121,.059],trim,0,16,8)
+    oval([.077,.052,.19*f],[.099,.101,.04],coal,0,16,8)
+    ring(.075,.049,.219*f,.078,.012,gold,20,2)
+    for(let j=0;j<3;j++)rod([-.164+j*.036,-.017,.153*f],[-.20+.038*j,-.09,.155*f],.011,cap,6,.005)
+   }
+   rod([.078,-.053,0],[.61,.001,0],.096,gold,8,.009)
+   rod([.095,-.006,0],[.613,.012,0],.073,coal,8,.004)
+   rod([.118,.008,0],[.596,.016,0],.065,trim,8,.005)
+   rod([.116,.058,0],[.61,.015,0],.012,pale,6,.004)
+   group(id+'Eyes')
+   for(let f of [-1,1]){
+    oval([0,0,.23*f],[.069,.072,.012],pale,3,16,7)
+    oval([.025,0,.243*f],[.039,.058,.013],coal,0,14,6)
+    oval([.041,.028,.255*f],[.014,.018,.009],ivory,3,9,5)
+   }
+  }
+  bird('Keeper',red,blood,'#722631')
+  bird('Pilot','#247d85',blue,'#123f58')
+  // 横提梁与悬灯分开。左右喙分别扣在横梁的两端。
+  group('Grip')
+  rod([-.17,0,0],[.17,0,0],.018,gold,10)
+  for(let f of [-1,1])ring(.132*f,0,0,.041,.013,pale,12,0)
+  group('Lamp')
+  ring(0,-.082,0,.079,.012,gold,16,2)
+  rod([0,-.18,0],[0,-.12,0],.041,coal)
+  rod([0,-.255,0],[0,-.16,0],.214,blood,12,.043)
+  rod([0,-.257,0],[0,-.238,0],.222,gold,12,.183)
+  oval([0,-.426,0],[.174,.222,.174],flame,1,12,9)
+  for(let i=0;i<12;i++){
+   let a=tau*i/12,e=[cos(a),0,sin(a)],point=(r,y)=>add(mul(e,r),[0,y,0])
+   for(let j=0;j<4;j++){
+    let p=k=>point(.182-.012*(k-2)**2,-.426+.091*(k-2))
+    rod(p(j),p(j+1),.007,j===3?gold:blood,5)
+   }
+  }
+  for(let v of [-.63,-.606,-.255])rod([0,v,0],[0,v+.024,0],.152,v===-.606?gold:coal,12)
+  rod([0,-.7,0],[0,-.627,0],.108,blood,12,.07)
+  rod([0,-.72,0],[0,-.69,0],.118,gold,12)
+  group('Skiff')
+  // 局部 y=0 为甲板，水线约在 -0.27
+  for(let j=-5;j<=6;j++){
+   let x=j*.182+.07,z=.66-.165*(Math.abs(j)/6)**3
+   box(x,-.025,0,.177,.05,2*z,boards[(j+6)%5])
+  }
+  for(let f of [-1,1])for(let j=-6;j<7;j++){
+   function p(j,h){let q=(j-.5)/6.5,u=Math.abs(q)**3;return [j*.204+.08,h+.14*u,f*(.736-.337*u+h*.53)]}
+   for(let i=0;i<3;i++){
+    let y=-.45+i*.18
+    quad(p(j,y),p(j+1,y),p(j+1,y+.18),p(j,y+.18),i===2?blue:i===1?dark:wood,0,[0,0,f])
+   }
+   beam(p(j,.09),p(j+1,.09),.073,.075,wood)
+   beam(p(j,.04),p(j+1,.04),.016,.014,pale)
+   if(j%3===0)beam(p(j,-.18),p(j,.1),.05,.06,gold)
+  }
+  for(let j of [-6,7])box(j*.204+.08,-.067,0,.06,.619,.87,wood)
+  for(let j of [-.865,.89])box(j,.047,0,.16,.08,1.36,'#b2703b')
+  box(.87,.18,-.175,.43,.36,.54,umber);box(.87,.38,-.175,.49,.079,.58,wood)
+  for(let i of [-1,1])box(.87+.128*i,.21,-.175,.035,.44,.59,gold)
+  rod([-.76,.103,.35],[.91,.17,.48],.033,'#edae66')
+  // 十字榫的旧栈桥
+  group('Dock')
+  for(let j=0;j<29;j++){
+   let x=-.327-j*.218
+   box(x,-.052,0,.21,.109,2.46+.07*rand(),boards[j%6])
+   for(let z of [-.94,.97])rod([x,.002,z],[x,.009,z],.018,coal,6)
+   for(let k=0;k<3;k++)box(x+.118*rand()-.06,.004,rand()*1.46-.73,.006,.005,.13+.21*rand(),'#713e2c')
+  }
+  for(let f of [-1,1])for(let i=0;i<5;i++){
+   let x=-.51-i*1.33,z=f*1.07,y=i===0?.145:.514
+   rod([x,-2,z],[x,y,z],.109,umber)
+   for(let j=0;j<3;j++)rod([x,y-.084+j*.024,z],[x,y-.065+j*.024,z],.119,j===1?gold:rope,10)
+   if(i>=2)for(let j=0;j<6;j++){let t=k=>[x+1.33*k/6,y-.135-.222*sin(Math.PI*k/6),z];rod(t(j),t(j+1),.026,rope,6)}
+  }
+  for(let z of [-.98,.98])box(-3.39,-.185,z,6.31,.18,.21,umber)
+  rod([-.62,0,.06],[-.62,.36,.06],.15,blood,12,.182)
+  for(let j of [.036,.31,.35])rod([-.62,j,.06],[-.62,j+.03,.06],.184,gold,12)
+  rod([-.62,.38,.06],[-.62,.4,.06],.219,dark,12)
+
+
+  group('Shore')
+  function pagoda(x,y,z,s,h){
+   let c=[brick,wood,blood,'#61504d'][Math.floor(rand()*4)]
+   box(x,y+.18*s,z,1.85*s,.43*s,1.69*s,umber)
+   for(let j=0;j<h;j++){
+    let u=1.45*(1-j*.13)*s,v=y+(.93+1.17*j)*s
+    box(x,v,z,u,s,u,c);box(x,v-.47*s,z,u*1.14,.13*s,u*1.14,smoke)
+    for(let side of [-1,1])for(let i=-1;i<2;i++){
+     box(x+i*u*.27,v+.08*s,z+side*(u*.5+.003),.16*u,.36*s,.028,rand()>.27?pale:dark,3)
+     box(x+side*(u*.5+.002),v+.08*s,z+i*u*.27,.021,.33*s,.14*u,rand()>.25?gold:dark,3)
+    }
+    let a=u*.74,b=v+.5*s
+    let c0=(i,j,f=1)=>[x+i*a*f,b+Math.abs(i*j)*s*.14+(1-f)*s*.59,z+j*a*f]
+    for(let k of [-1,1])for(let l of [-1,1]){
+     for(let t of [0,1]){
+      let A=c0(k,l),B=c0(t?k:0,t?0:l)
+      quad(A,B,c0(t?k:0,t?0:l,.24),c0(k,l,.24),tile,0,up)
+      beam(A,B,.071*s,.055*s,umber)
+     }
+     rod(c0(k,l),[x+k*a*1.15,b+s*.34,z+l*a*1.15],.041*s,tile,6,.015*s)
+    }
+   }
+   rod([x,y+h*1.17*s,z],[x,y+(h*1.17+.96)*s,z],.079*s,gold,6,.006)
+  }
+  for(let f of [-1,1]){
+   for(let j=-9;j<=9;j++){
+    let x=j*2.8+1.77*rand(),z=f*(13.5+2.2*rand()),s=.56+.67*rand()
+    if(f<0&&x>-.75&&x<9)continue
+    box(x,-.64,z,4,.97,4,smoke)
+    pagoda(x,-.22,z,s,j%7===4?3:1+Math.floor(rand()*2))
+    for(let k=0;k<3;k++){
+     let u=x+1.18*s,v=z+rand()*.7;let y=.12+k*.45
+     rod([u,y,v],[u,y+1.45*s,v],(.81-.13*k)*s,'#295053',6,.01)
+    }
+   }
+   for(let i=0;i<15;i++){
+    let x=-35+i*5+2*rand(),z=(25+7*rand())*f
+    let h=2.25+rand()*3.56
+    rod([x,-1.5,z],[x+3*rand(),h,z+.5],4+rand()*5,'#355469',7,.3+rand()*2)
+   }
+   for(let j=0;j<3;j++){
+    let x=3.92+j*1.53,z=f*(6.2+j*1.57)
+    rod([x,-.45,z],[x,.95+j*.27,z],.042,wood)
+    for(let i=0;i<3;i++)rod([x,.81+j*.27+.037*i,z],[x,.845+j*.27+.037*i,z],.052,gold)
+   }
+  }
+  pagoda(-6.88,-.24,-3.08,.975,3)
+  for(let j=0;j<3;j++){
+   let x=-3.68-j*.79,z=-.7+j*.15
+   box(x,.237,z,.59,.474,.71,wood);box(x,.48,z,.62,.052,.722,boards[1])
+   for(let f of [-1,1])box(x+.18*f,.236,z,.048,.56,.742,gold)
+  }
+  for(let j=0;j<12;j++){
+   let x=-6+j*1.28,y=3.23+.98*((j-6)/6)**2,z=-7.42
+   if(j!==11)rod([x,y,z],[x+1.28,3.23+.98*((j-5)/6)**2,z],.016,umber,5)
+   if(j===0||j===11)rod([x,-.4,z],[x,y+.27,z],.08,wood,8)
+   else if(j%3===0){
+    rod([x,y,z],[x,y-.217,z],.017,coal,6)
+    oval([x,y-.31,z],[.112,.165,.102],flame,3,8,4)
+    box(x,y-.455,z,.087,.045,.087,blood)
+   }else{
+    let f=i=>[x+i*.36,y-.02,z]
+    tri(f(-1),f(1),[x,y-.51,z+.163],j%2?blue:red,0,Z)
+   }
+  }
+  group('Water')
+  for(let i=-8;i<9;i++)for(let j=-7;j<8;j++){
+   let p=(u,v)=>[4*(i+u),-.37,4*(j+v)]
+   quad(p(0,0),p(0,1),p(1,1),p(1,0),blue,2,up)
+  }
+  return {items}
+ }
+
+
+ const capv=t=>Math.min(1,Math.max(t,0))
+ const ease=(t,a,b)=>{let u=capv((t-a)/(b-a));return u*u*(3-2*u)}
+ const remap=(v,list)=>{let q=list[0];for(let a of list.slice(1)){if(v<a[0])return q[1]+(a[1]-q[1])*ease(v,q[0],a[0]);q=a}return q[1]}
+ const mat=(p=[0,0,0],u=X,v=up,w=Z)=>[...u,0,...v,0,...w,0,...p,1]
+ const vec=(m,p)=>[0,1,2].map(i=>m[i]*p[0]+m[i+4]*p[1]+m[i+8]*p[2])
+ const pt=(m,p)=>add(m.slice(12,15),vec(m,p))
+ const combine=(m,t)=>mat(pt(m,t.slice(12,15)),vec(m,t.slice(0,3)),vec(m,t.slice(4,7)),vec(m,t.slice(8,11)))
+ const base=(p,side=1,s=1,roll=0,yaw=0,tilt=0)=>{
+  let v=[side*cos(yaw),0,sin(yaw)],w=cross(v,up)
+  let a=add(mul(v,cos(roll)),mul(up,sin(roll))),b=cross(w,a)
+  let c=add(mul(b,cos(tilt)),mul(w,sin(tilt)))
+  return mat(p,mul(a,s),mul(c,s),mul(cross(a,c),s))
+ }
+ const span=(p,q,side,s)=>{
+  let d=sub(q,p),w=norm(cross(d,Math.abs(norm(d)[0])<.04&&Math.abs(norm(d)[1])<.04?up:[-norm(d)[1],norm(d)[0],0]))
+  if(Math.hypot(...w)<.5)w=Z
+  return mat(p,d,mul(norm(cross(w,d)),s),mul(w,s))
+ }
+ function pose(t,o={}){
+  const saved=o.saved!==false,R=o.face??1,rock=o.rock??1,moved=o.depart!==false
+  let beats={}
+  const storm=ease(t,27.7,29.9)*(1-ease(t,35.3,42)),cover=ease(t,34.6,36.4)*(1-ease(t,39.7,42.5))
+  const glow=(o.power??1)*Math.max(.03,remap(t,[[0,1],[28.2,1],[29.33,.19],[30,.44],[31.2,.12],[35.3,.08],[37.2,saved?1.18:.03],[39,saved?.94:.03]])*(1+.049*sin(17.73*t)+storm*.26*sin(t*8.5)))
+  let glide=moved&&saved?3.47*ease(t,54,62):0
+  let heave=rock*(.028*sin(2.36*t)+.018*sin(3.8*t+.92)+storm*.062*sin(4.22*t))
+  let heel=rock*(.011*sin(2.78*t+.2)+storm*.048*sin(t*4.22+.54))
+  let boat=beats.Skiff=base([1.555+glide+(1-ease(t,0,6.5))*1.25,-.114+heave,0],1,1,heel)
+  let pilot=pt(boat,[0,0,0]),keeper=[-1.67,0,0],rest=[-.62,1.12,.06],table=[.133,1.474,.06]
+  let hold=add([-.405,1.468,.065],[.04*sin(1.62*t),.04*sin(1.76*t)+storm*.04*sin(8*t),0])
+  let grip=mix(rest,hold,ease(t,21.56,24.4))
+  if(saved){
+   grip=mix(grip,table,ease(t,41,45.7))
+   grip=mix(grip,pt(boat,[-.764,1.25,.04]),ease(t,51,53.66))
+  }else grip=mix(grip,rest,ease(t,41,46))
+  let sway=sin(6.27*t)*.152*(ease(t,21.56,22.65)*(1-ease(t,23,26)))+storm*(.196+.087*sin(t*5.72))*(1-cover*.8)
+  if(saved)sway+=sin(t*5.72)*.098*ease(t,51,51.4)*(1-ease(t,52,55))-.13*ease(t,54,55)*(1-ease(t,55,58))+.02*ease(t,54,55)*sin(4*t)
+  beats.Grip=mat(grip);beats.Lamp=base(grip,1,1,sway)
+  let tips={},eyes={},pivots={},reach={}
+  const blink=(ts)=>ts.reduce((lo,f)=>Math.min(lo,Math.min(1,Math.abs(t-f)/.138)),1)
+  function puppet(id,origin,side,s){
+   let red=side>0,f=red?1:-1,foot=red?mat(origin):combine(boat,base([0,0,0],-1,s))
+   beats[id+'Foot']=foot
+   let lean=red?remap(t,[[0,.02],[6,-.08],[10,.084],[14,.0],[21,-.21],[23,-.04],[27,.04],[30,.20],[34,-.12],[36,-.29],[40,-.15],[45,-.31],[50,-.24],[54,.075],[59,-.087]]):remap(t,[[0,.07],[6,-.09],[10,.0],[19,-.14],[25,.02],[31,.22],[34,-.22],[41,-.14],[47,-.26],[50,-.27],[53,-.07],[55,.07],[60,-.07]])
+   if(!saved)lean*=1-.68*ease(t,41,43)
+   let chest=beats[id+'Chest']=combine(foot,base([0,.543,0],1,1,lean+.016*sin(t*2.29)))
+   let hinge=pt(chest,[.114,.335,0]),aim=add(grip,[-side*.132,0,0])
+   let nod=red?remap(t,[[0,0],[5,.12],[8,-.17],[10,.034],[14,0],[16,-.24],[19,-.11],[22,0],[29,.03],[34,-.1],[39,0],[53,.02],[55,-.16],[56,.11],[58,.02]]):remap(t,[[0,0],[4,.18],[6,-.19],[7,.07],[9,-.20],[12,-.09],[17,.08],[24,-.08],[28,-.13],[30,.16],[33,-.27],[37,-.25],[40,.09],[44,-.04],[51,0],[56,.14],[58,-.084],[60,.11]])
+   let mood=R*nod
+   let idle=pt(foot,[.81+.035*sin(t*.87),1.65+mood+.04*sin(1.9*t),side*.031])
+   let carry=red?ease(t,18.1,21.08)*(1-ease(t,saved?50:46.4,saved?51:49)):saved?ease(t,44.5,47.32):0
+   if(!red&&!saved)idle=add(idle,[.126*ease(t,42,47),-.19*ease(t,43,47),0])
+   let tip=tips[id]=mix(idle,aim,carry)
+   let roll=red?(-.042+.76*mood+.085*sin(t*.85)):(-.075+.83*mood+.067*sin(t*1.33))
+   let pitch=roll+(red?-.437:-.403)*carry-.12*storm*R
+   let head=base([0,0,0],side,s,pitch,(red?.12:.17)*sin(1.25*t)*(1-carry),.054*R*sin(t*2))
+   let center=sub(tip,vec(head,[.61,.002,0]))
+   head.splice(12,3,...center);beats[id+'Head']=head
+   let lid=blink(red?[1,5.92,11,14.8,15.2,19.25,27.1,30,34.2,37,42.6,46,53,55,58]:[2,4.2,6.5,8.2,10.9,16.9,24.1,29.1,30.8,33.7,37.2,41.5,47,51.5,54,56.7])
+   let y=.052-R*storm*.021,dx=.069+R*.016*cos(t*1.26)
+   beats[id+'Eyes']=combine(head,mat([dx,y,0],X,[0,Math.max(.035,1-R*(1-lid)-.62*cover*R),0],Z))
+   eyes[id]=pt(head,[dx,y,.202*side])
+   let anchor=pt(head,[-.114,-.084,0]),D=sub(anchor,hinge),size=Math.hypot(...D)
+   let bend=norm(cross(side===1?Z:[0,0,-1],D)),sideLen=(red?.674:.79)*s
+   if(bend[0]*side>0)bend=mul(bend,-1)
+   let mid=add(mix(hinge,anchor,.5),mul(bend,Math.sqrt(Math.max(.00001,sideLen**2-size*size*.25))))
+   pivots[id]=mid;reach[id]=size/(sideLen*2)
+   beats[id+'Pivot']=base(mid,side,s)
+   beats[id+'Neck0']=span(hinge,mid,side,s)
+   beats[id+'Neck1']=span(mid,anchor,side,s)
+   for(let k of [-1,1]){
+    let raise=(red?cover*(k>0?1:.86):.17*storm)*(o.wing??1)
+    let wave=red?ease(t,53,54)*(1-ease(t,57.4,59.3))*(.55+.15*sin(t*5))*R:.12*ease(t,46,49)
+    beats[id+'Wing'+k]=combine(chest,base([.019,.178,.206*k],1,1,-.14-raise*2.81-wave*1.8+.05*sin(1.54*t),-k*(.13+.239*raise+wave*.42),.082*k))
+    let frame=beats[id+'Wing'+k]
+    let outer=combine(frame,base([-.552,-.045,.046*k],1,1,2.66-raise*2.5-wave*1.2,.05*k))
+    beats[id+'Plumes'+k]=outer
+   }
+  }
+  puppet('Keeper',keeper,1,1);puppet('Pilot',pilot,-1,.85)
+  return {t,saved,grip,light:pt(beats.Lamp,[0,-.426,0]),glow,storm,cover,beats,eyes,tips,reach,pivots,boat:pilot,keeper}
+ }
+
+
+ const shots=[
+ ['海埠全景',0,6,'船靠了岸，岸上只有一盏灯。'],
+ ['船头近景',6,10,'蓝鹭先看暗水，再朝岸上低头。'],
+ ['守渡近景',10,14,'红鹭看向它，视线停住。'],
+ ['灯座特写',14,18,'旧灯座还留着一把火。'],
+ ['叼起提梁',18,23,'红鹭低头扣住横梁。'],
+ ['双人中景',23,28,'灯离座，蓝鹭却不敢靠近。'],
+ ['风来',28,33,'一阵风把灯芯压暗。'],
+ ['护翼',33,37,'守灯人用翼挡住风。'],
+ ['望灯',37,41,'看灯光与蓝鹭的回应。'],
+ ['靠近',41,46,'两只喙终于同时伸向灯。'],
+ ['交接特写',46,51,'蓝鹭扣牢后，红鹭才放手。'],
+ ['收灯',51,55,'灯移进船，旧灯座空了。'],
+ ['目送全景',55,60,'船走向画右。留下的人挥翼。'],
+ ['越轴看蓝鹭',6,10,'从另一岸看同一只蓝鹭。'],
+ ['轴上过渡',0,60,'沿两只鸟的连线看过去。'],
+ ['绕轴长镜头',0,60,'持续拍到蓝鹭换边。'],
+ ['背面全景',0,60,'从对岸重建空间。'],
+ ['客观双人',0,60,'两只鸟与灯座都不切掉。']
+ ]
+ const order=shots.slice(0,13).map(([name,t,end,caption],i)=>({cam:i,in:t*24,out:end*24,caption}))
+ const indexAt=(f,list=order)=>Math.max(0,list.findIndex((q,i)=>q.in<=f&&(q.out>f||i===list.length-1)))
+ function camera(id,s,k=.5,o={}){
+  const {grip:H,boat:p,eyes:e}=s,b=p[0],y=p[1],blue=add(p,[-.138,1.273,0]),red=[-1.434,1.547,0],lamp=add(H,[0,-.285,0])
+  let eye,aim,fov
+  const set=(a,b,n)=>{eye=a;aim=b;fov=n}
+  switch(id){
+   case 0:set([2.16-2.16*k,2.19-.55*k,6.92-.99*k],[.68-.66*k,.98,0],39-2*k);break
+   case 1:case 13:set([b-1.07+.27*k,1.44, (id===13?-1:1)*(1.93-.21*k)],add(blue,[-.083,.034+.045*k,0]),38);break
+   case 2:set([-.29-.38*k,1.74,2.15-.136*k],add(red,[.01,-.013,0]),36);break
+   case 3:set([-1.119+.43*k,.71+.17*k,1.22],[-.62,.745,.065],44);break
+   case 4:set([-.244+.14*k,1.474+.125*k,2.36],mix([-.999,1.249,.035],add(lamp,[-.306,.125,0]),.78*k),45-3*k);break
+   case 5:set([-.39+.67*k,1.32+.11*k,4.197],[0,1.097,0],37);break
+   case 6:set([.144,.8+.35*k,2.23-.153*k],add(lamp,[-.058,.184,0]),44);break
+   case 7:set([-.019-.571*k,1.311+.128*k,2.997-.094*k],[-.986,1.374,.12],44);break
+   case 8:set([-.387+.75*k,1.289,3.62],[.23,1.306,0],39);break
+   case 9:set([1.474-.765*k,1.71,4.595-.754*k],[-.023,1.246,0],38);break
+   case 10:set([-.339+.38*k,1.693-.23*k,2.28],add(H,[.006,.016,0]),43);break
+   case 11:set([b-1.16+.28*k,1.296,3.05],add(p,[-.39,1.155,0]),45);break
+   case 12:set([.65+1.22*k,1.75+.74*k,6.294+1.26*k],[(b-1.67)*.48,.986,0],38);break
+   case 14:set([5.56,2.22,0],[0,1.18,0],40);break
+   case 15:set([5*sin(Math.PI*k),1.943+1.41*sin(Math.PI*k),5*cos(Math.PI*k)],[0,1.14,0],38);break
+   case 16:set([0,1.729,-5.79],[0,.94,0],36);break
+   default:set([0,1.704,5.25],[0,1.04,0],37)
+  }
+  let u=o.dx??0,v=o.dy??0,w=o.zoom??1
+  eye=add(eye,[u,v,0]);aim=add(aim,[o.pan||0,o.rise||0,0])
+  fov=Math.max(14,Math.min(110,fov*w))
+  const forward=norm(sub(aim,eye)),right=norm(cross(forward,up)),high=norm(cross(right,forward)),q=1/Math.tan(fov*Math.PI/360)
+  return {id,eye,aim,fov,forward,right,high,q}
+ }
+ function project(C,p,aspect=16/9){
+  let d=sub(p,C.eye),z=dot(d,C.forward)
+  return [.5+.5*C.q*dot(d,C.right)/(aspect*z),.5-.5*C.q*dot(d,C.high)/z,z]
+ }
+ function take(f,list=order,o={}){
+  let i=indexAt(f,list),clip=list[i],s=pose(f/24,o),C=camera(o.cam??clip.cam,s,capv((f-clip.in)/(clip.out-clip.in-1)),{...o,...clip.adjust})
+  return {s,C,clip,i}
+ }
+ return {make,pose,capv,base,mat,combine,vec,pt,norm,dot,sub,add,cross,mul,mix,project,shots,order,indexAt,take,camera,remap,ease}
+})()
+if(typeof module!=='undefined')module.exports=Kite
+// Nonmusical procedural foley. Fixed seed. Samples are in stereo at 48 kHz.
+const DockFoley=(()=>{
+ const rate=48000,per=2000
+ const notes=[
+ ['wood',32,.81,-.4,'旧桩受力'],
+ ['spray',80,1.34,.4,'船首水花'],
+ ['wood',135,.62,.42,'船帮触水'],
+ ['gear',165,.36,.35,'颈轴轻响'],
+ ['gear',272,.34,-.45,'抬头'],
+ ['wood',390,.32,-.22,'木座晃动'],
+ ['gear',466,.5,-.51,'低头'],
+ ['lock',511,.68,-.15,'左端扣住'],
+ ['wood',526,.45,-.27,'灯脚离座'],
+ ['air',679,1.47,.1,'风起'],
+ ['wood',724,.45,-.47,'灯架被吹'],
+ ['spray',739,1.18,.5,'浪过船底'],
+ ['air',826,.62,-.49,'翼片展开'],
+ ['gear',856,.64,-.51,'翼轴抵住'],
+ ['flame',881,1.31,-.26,'火苗回起'],
+ ['gear',1039,.38,.3,'伸颈'],
+ ['lock',1152,1,.11,'右端扣住'],
+ ['gear',1205,.5,-.19,'左端松开'],
+ ['wood',1274,.57,.42,'收灯'],
+ ['spray',1308,1.21,.64,'离岸'],
+ ['gear',1347,.29,-.52,'挥翼'],
+ ['spray',1386,.74,.81,'远去']
+ ]
+ const bound=x=>Math.min(1,Math.max(0,x)),ease=(t,a,b)=>{let x=bound((t-a)/(b-a));return x*x*(3-2*x)}
+ function random(seed){
+  return ()=>{seed=Math.imul(seed,1664525)+1013904223|0;return seed/2147483648}
+ }
+ function sea(n0,n,L,R,weather){
+  // 短窗口从更早几秒预热滤波器。初值差只在极短的起始段出现。
+  let lo=0,mid=0,high=0,br=0,b=0,ss=0,rr=0,slow=0
+  let noise=random(12021)
+  let k=0,start=Math.max(0,n0-rate)
+  for(;k<start;k++){noise();noise()}
+  for(let i=start;i<n0+n;i++){
+    let a=noise(),c=noise()
+    lo+=.023*(a-lo);mid+=.12*(a-mid);br+=.007*(a-br)
+    b+=.024*(c-b);high+=.21*(c-high);ss+=.07*(c-ss);slow+=.002*(c-slow)
+    let t=i/rate,storm=ease(t,27.17,30.5)*(1-ease(t,36.2,41.66))
+    let tide=.49+.29*Math.sin(1.25*t+.177*Math.sin(t*3.53))+.13*Math.sin(2.26*t+.42)
+    let base=weather*(.027+.021*tide),wind=weather*(.179+.065*Math.sin(t*4.3)+.023*Math.sin(t*11.2))*storm
+    let surge=(mid-lo)*.38*(.36+tide)+lo+br*.75,other=(high-b)*.17+ss*.61+b
+    if(i>=n0){
+      L[i-n0]+=(surge*.92+other*.22)*base+(lo*1.55+br*1.6+mid*.16+slow)*wind
+      R[i-n0]+=(surge*.49+other*.73)*base+(lo*1.16+b*.54+br*1.36+ss*.15+slow*1.2)*wind
+    }
+  }
+ }
+ function hit(arr,start,n0,force,pan,type,key){
+   let [L,R]=arr,l=L.length,g=Math.sqrt(.5-.5*pan)*force,h=Math.sqrt(.5+.5*pan)*force
+   let sigma=random(193*key+97801),t0=0,t1=0,t2=0,dry=0,rub=0,wave=0
+   let dur=type==='spray'?1.88:type==='air'?1.45:type==='gear'?.43:type==='wood'?.52:.68
+   if(start>=n0+l||start+rate*dur<n0)return
+   for(let i=0;i<rate*dur;i++){
+    let t=i/rate,a=sigma()
+    t0+=.051*(a-t0);t1+=.36*(a-t1);t2+=.012*(a-t2);dry+=.65*(a-dry);rub+=.16*(a-rub)
+    let y=0,tap=t-.039
+    if(type==='lock'){
+     let transient=(dry-t1)*.73+t1*.64
+     y=(transient+.183*Math.sin(16382*t+.2)*Math.exp(-40*t))*Math.exp(-t*273)
+     y+=.29*Math.sin(4044*t+.08)*Math.exp(-t*52)+.16*Math.sin(9621*t+.23)*Math.exp(-t*41)
+     if(tap>=0)y+=.57*(t1+.41*Math.sin(3032*tap))*Math.exp(-tap*131)
+    }else if(type==='wood'){
+     y=(.39*Math.sin(986*t)+.18*Math.sin(2761*t)+.43*t1)*Math.exp(-t*34)
+     y+=(t0+rub*.17)*Math.exp(-t*11)*.58
+    }else if(type==='gear'){
+     let r=(t1-t0)*(.26+.16*Math.sin(234*t+42*Math.sin(t*4)))
+     y=(r+.276*dry)*Math.exp(-t*20)+.27*(rub-t0)*Math.sin(541*t)*Math.exp(-t*10)
+     if(t>.093)y+=.24*t1*Math.exp(-(t-.093)*112)
+    }else if(type==='air'){
+     y=(1.56*t2+.71*t0+.12*rub)*Math.pow(Math.sin(t/dur*Math.PI),2)
+    }else if(type==='flame'){
+     y=(rub*.34+.52*t0+dry*.086)*ease(t,0,.082)*Math.exp(-t*6)
+    }else{
+     let gate=(.74+.16*Math.sin(26*t+Math.sin(t*18))+.12*Math.sin(14*t))
+     y=(t2+t0*.69+.19*t1)*gate*ease(t,0,.169)*Math.exp(-t*1.97)
+     if(i%733===0)wave=Math.max(0,sigma()-.58)*.87
+     y+=wave*t1*Math.exp(-t*1.7);wave*=.987
+    }
+    let j=i+start-n0;if(j>=0&&j<l){L[j]+=g*y;R[j]+=h*y}
+   }
+ }
+ function mix(from=0,to=1440,opt={}){
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<=from||to>1440)throw Error('声音区间不正确')
+  let n0=from*per,n=(to-from)*per,a=[new Float32Array(n),new Float32Array(n)]
+  let o={weather:1,body:1,lock:1,delay:0,saved:true,...opt}
+  if(o.weather)sea(n0,n,a[0],a[1],o.weather)
+  for(let [type,f,size,p] of notes){
+   if(!o.saved&&f>=881)continue
+   let v=type==='lock'?o.lock:['air','spray'].includes(type)?o.weather:o.body
+   if(v)hit(a,Math.round((f+(type==='lock'?o.delay:0))*per),n0,v*size,p,type,f)
+  }
+  if(!o.saved&&o.body)hit(a,46*rate,n0,.54*o.body,-.26,'wood',779)
+  let peak=0,sq=0
+  for(let j=0;j<n;j++){
+   let fade=Math.min(1,(j+n0)/4608,(rate*60-n0-j)/8600)
+   for(let v of a){
+    v[j]=.89*Math.tanh(v[j]*1.25)*fade
+    peak=Math.max(peak,Math.abs(v[j]));sq+=v[j]*v[j]
+   }
+  }
+  return {rate,from,to,L:a[0],R:a[1],peak,rms:Math.sqrt(sq/(n*2))}
+ }
+ function pcm(m){
+  let n=m.L.length,v=new DataView(new ArrayBuffer(44+n*4)),p=0
+  const w=s=>{for(let c of s)v.setUint8(p++,c.charCodeAt(0))}
+  const x=q=>{v.setUint32(p,q,true);p+=4},s=q=>{v.setUint16(p,q,true);p+=2}
+  w('RIFF');x(n*4+36);w('WAVEfmt ');x(16);s(1);s(2);x(rate);x(rate*4);s(4);s(16);w('data');x(n*4)
+  for(let i=0;i<n;i++){s(Math.round(32767*m.L[i]));s(Math.round(32767*m.R[i]))}
+  return v.buffer
+ }
+ return {rate,per,notes,mix,pcm}
+})()
+if(typeof module!=='undefined')module.exports=DockFoley
+
+// 《渡灯》终局由已提交的选择推导，不单存奖励或相机。
+const WindCue=(()=>{
+ const start=744,lock=792,end=840,last=1440,delay=24
+ function fresh(mode='hold',at=0){
+   if(!['hold','clock','auto'].includes(mode)||![0,672,743].includes(at))throw Error('练习入口错误')
+   return {schema:'quay/1',mode,f:at,cut:false,cause:'',mark:-1,pan:0,bell:false}
+ }
+ const saved=z=>z.cause!=='leave'&&z.cause!=='late'
+ const open=z=>!z.cause&&z.f>=start&&z.f<end
+ const held=z=>open(z)&&(z.cut||z.mode==='hold'&&z.f===lock)
+ const zone=z=>z.f<last?'film':z.f<last+delay?'follow':'play'
+ function record(z,cause){
+   if(z.cause)return
+   z.cause=cause;z.mark=z.f
+ }
+ function advance(z,n){
+   if(!Number.isSafeInteger(n)||n<0)throw Error('步长必须是非负整数')
+   if(held(z))return z
+   let target=Math.min(z.f+n,2880)
+   if(!z.cause){
+    if(z.mode==='hold'&&target>=lock){z.f=lock;return z}
+    if(z.mode==='auto'&&target>=lock){z.f=lock;record(z,'auto')}
+    if(target>=end&&!z.cause){z.f=end;record(z,'late')}
+   }
+   z.f=target;return z
+ }
+ function skip(z){
+   if(zone(z)!=='film'||z.cut)return z
+   z.cut=true
+   if(!z.cause){
+    z.f=Math.max(lock,z.f)
+    if(z.mode==='auto')record(z,'auto')
+    else return z
+   }
+   z.f=last;return z
+ }
+ function choice(z,take){
+   if(!open(z)||z.mode==='auto'||typeof take!=='boolean')return false
+   record(z,take?'cover':'leave')
+   if(z.cut)z.f=last
+   return true
+ }
+ function outcome(z){
+   let film=zone(z)==='film',ok=saved(z)
+   return {owner:film?'镜头':zone(z)==='follow'?'交还':'玩家',hud:!film,tag:film?'交接中':ok?'航灯归舟':'灯退回岸',tokens:+(!film&&ok),route:film?null:ok?'追船':'整修',done:z.bell}
+ }
+ const goal=z=>saved(z)?10:-7
+ function pan(z,d){
+   if(zone(z)!=='play'||![-1,1].includes(d)||z.bell)return false
+   z.pan=Math.min(16,Math.max(-16,z.pan+d));return true
+ }
+ function ring(z){
+   if(zone(z)!=='play'||Math.abs(goal(z)-z.pan)>1||z.bell)return false
+   z.bell=true;return true
+ }
+ function read(obj){
+   let z=typeof obj==='string'?JSON.parse(obj):obj
+   let ids=Object.keys(fresh()).sort().join()
+   if(!z||Object.keys(z).sort().join()!==ids||z.schema!=='quay/1'||!Number.isInteger(z.f)||z.f<0||z.f>2880||typeof z.bell!=='boolean'||typeof z.cut!=='boolean'||!Number.isInteger(z.mark)||!Number.isInteger(z.pan)||z.pan< -16||z.pan>16)throw Error('记录字段错误')
+   let x=fresh(z.mode)
+   if(z.mark>=0){
+    if(z.mark>z.f)throw Error('确认在未来')
+    advance(x,z.mark)
+    if(!x.cause&&['cover','leave'].includes(z.cause))choice(x,z.cause==='cover')
+   }
+   if(z.cut){
+     if(!x.cause){advance(x,z.f);if(x.f>=last)throw Error('跳过位置不符')}
+     if(x.cause&&z.f<last)throw Error('跳过后仍在放映')
+     skip(x)
+   }
+   if(x.f>z.f)throw Error('时间倒退')
+   advance(x,z.f-x.f)
+   for(let i=0;i<Math.abs(z.pan);i++)pan(x,Math.sign(z.pan))
+   if(z.bell)ring(x)
+   for(let k of Object.keys(x))if(x[k]!==z[k])throw Error('状态无法重放　'+k)
+   return x
+ }
+ return {fresh,advance,skip,choice,outcome,saved,open,held,zone,read,goal,ring,pan,lock,end,start,last,delay}
+})()
+if(typeof module!=='undefined')module.exports=WindCue
+
+function filmOptions(z){
+ let film=WindCue.zone(z)==='film',ok=WindCue.saved(z),t=z.f/24,frame=Math.min(1439,z.f)
+ let o={saved:ok,title:true}
+ if(!ok&&z.f>=984&&z.f<1320)o.cam=z.f<1104?5:z.f<1224?4:17
+ if(film)return {frame,o}
+ let s=Kite.pose(t,o)
+ let cam=Kite.camera(12,s,1),anchor=s.grip
+ let u=Kite.ease(z.f,1440,1464)
+ o.pan=(anchor[0]-cam.aim[0])*z.pan/WindCue.goal(z)
+ o.rise=(anchor[1]-cam.aim[1])*u;o.zoom=1-.19*u
+ return {frame:z.f,o}
+}
+const KiteShader={"vs":"#version 300 es\nprecision highp float;\nlayout(location=0)in vec3 vertex;\nlayout(location=1)in vec3 normal;\nlayout(location=2)in vec3 pigment;\nlayout(location=3)in float flag;\nlayout(location=4)in float joint;\nuniform mat4 world[28];\nuniform vec3 eye,right,high,front;\nuniform mat3 solar;\nuniform vec2 scale;\nuniform int stage;\nout vec3 P,N,albedo,V,local;\nflat out int kind;\nvoid main(){\n mat4 m=world[int(joint+.01)];P=(m*vec4(vertex,1.)).xyz;local=vertex;\n N=normalize(transpose(inverse(mat3(m)))*normal);albedo=pigment;kind=int(flag+.01);\n vec3 v=P-eye;\n float z=dot(v,front);\n V=solar*(P-vec3(0.,1.,0.));\n gl_Position=stage==1?vec4(V,1.):vec4(dot(v,right)*scale.x,dot(v,high)*scale.y,1.001*z-.10005,z);\n}","skyVs":"#version 300 es\nout vec2 v;\nvoid main(){v=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.;gl_Position=vec4(v,.9999,1.);}","sky":"#version 300 es\nprecision highp float;\nin vec2 v;\nuniform vec3 right,high,front;\nuniform vec2 scale;\nuniform float storm,seconds;\nout vec4 color;\nvoid main(){\n vec3 ray=normalize(front+right*(v.x/scale.x)+high*(v.y/scale.y));\n float h=ray.y,q=pow(clamp(h*2.4+.054,0.,1.),.68);\n vec3 c=mix(vec3(1.,.709,.432),vec3(.082,.242,.372),q);\n vec3 sun=normalize(vec3(.663,.27,-1.));\n float d=length(ray-sun);\n c+=vec3(.54,.35,.124)*exp(-d*5.5);\n c=mix(c,vec3(1.,.965,.755),1.-smoothstep(.081,.083,d));\n float w=ray.x+.18*ray.z+seconds*.0042;\n float cloud=sin(h*110.+3.*sin(6.*w)+1.8*sin(w*13.))+sin(29.*h+4.*sin(w*5.));\n c+=.094*vec3(1.,.91,.714)*smoothstep(1.1,1.32,cloud)*smoothstep(.07,.45,h);\n color=vec4(mix(c,c*vec3(.42,.54,.74),storm),1.);\n}","fs":"#version 300 es\nprecision highp float;\nin vec3 P,N,V,albedo,local;\nflat in int kind;\nuniform sampler2D depth;\nuniform vec3 lamp,eye,sun,boat;\nuniform float glow,seconds,storm,ink;\nuniform int proof;\nout vec4 color;\nfloat sat(float a){return clamp(a,0.,1.);}\nfloat shadow(vec3 p){\n if(any(greaterThan(abs(p),vec3(.992))))return 1.;\n vec3 q=.5+.5*p;\n float sum=0.;\n for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){\n  float d=texture(depth,q.xy+vec2(float(i),float(j))/1536.).r;\n  sum+=smoothstep(-.0006,.00065,d-q.z+.00078);\n }\n return sum/9.;\n}\nfloat noise(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711,.005837))));}\nvoid main(){\n vec3 n=normalize(N),v=normalize(eye-P),l=lamp-P;\n if(dot(n,v)<0.)n=-n;\n float dist=length(eye-P),r=length(l),h=sat(dot(n,sun)),f=shadow(V);\n float lambert=.31+.69*smoothstep(-.42,.77,dot(n,sun))*.53+.255*floor(3.99*h)/3.;\n float rim=pow(1.-sat(dot(v,n)),3.);\n float spot=glow/(1.+12.5*r*r);\n float occlusion=.74+.26*smoothstep(-.04,.63,P.y);\n vec3 pigment=albedo;\n float grain=.5+.5*sin(local.y*97.+2.1*sin(49.*local.x)+2.7*sin(local.z*16.)+.12*sin(local.x*390.));\n pigment*=1.-.059*smoothstep(.93,.998,grain);\n vec3 fill=mix(vec3(.67,.715,.855),vec3(.497,.595,.738),storm);\n vec3 lit=pigment*(fill*(.69+.195*n.y)+lambert*f*vec3(.77,.50,.28)*(1.-.78*storm));\n lit+=vec3(1.,.638,.244)*f*.22*pow(sat(dot(n,normalize(v+sun))),33.);\n lit+=vec3(1.,.533,.169)*(pigment+.37)*spot*(.22+1.62*sat(dot(l/max(r,.01),n)));\n lit=(lit+vec3(.091,.163,.17)*rim)*occlusion;\n if(kind==3)lit=mix(lit,pigment*vec3(1.24,1.01,.79),.83);\n if(kind==1)lit=mix(vec3(.32,.073,.032),vec3(1.41,.974,.35)*(1.-.21*rim),sat(glow));\n if(kind==2){\n  vec2 a=P.xz;\n  float w=sin(a.y*18.+a.x*1.374+seconds*1.91+2.44*sin(a.x*4.-seconds)+1.8*sin(a.y*4.+seconds*.35+a.x))*.5+.5;\n  float d=sin(42.8*a.y-2.7*a.x-seconds*2.1+sin(1.7*a.y+2.1*a.x))*.5+.5;\n  float b=smoothstep(.78,.87,w*d)*.099;\n  float fres=pow(1.-sat(v.y),2.);\n  vec3 body=mix(vec3(.052,.218,.294),vec3(.467,.648,.624),fres);\n  lit=(body+vec3(b))*(.57+.42*f)*(1.-storm*.39);\n  vec2 a0=boat.xz-a;\n  float rr=length(a0*vec2(.6,1.));\n  float wake=sin(46.*rr-seconds*7.5+a0.y*4.);\n  lit+=vec3(.98,.86,.57)*.43*smoothstep(.944,1.,wake)*smoothstep(.72,.88,rr)*(1.-smoothstep(.96,1.48,rr));\n  vec3 mirrorPos=vec3(lamp.x,-.74-lamp.y,lamp.z);\n  vec3 m=normalize(mirrorPos-P);\n  float q=length(v.xz+m.xz+vec2(.013,.091)*(w-.5));\n  lit+=vec3(1.,.62,.13)*glow*exp(-16.*q)*(.4+w*.6);\n }\n if(kind==0){\n  float hatching=smoothstep(.92,1.,sin((local.x+local.y*.55+local.z*.31)*317.));\n  float e=sat(fwidth(dot(v,n))*2.);\n  lit=mix(lit,vec3(.067,.091,.125),ink*(.112*(1.-f)*hatching+.32*e));\n }\n float haze=1.-exp(-max(0.,dist-4.38)*(.088+.061*storm));\n vec3 sky=mix(mix(vec3(.375,.568,.623),vec3(.803,.643,.574),smoothstep(12.,33.,dist)),vec3(.276,.389,.542),storm);\n lit=mix(lit,sky,haze);\n float z=dot(l,v);\n float bal=length(l-v*z);\n lit+=vec3(.32,.125,.031)*glow*exp(-bal*5.)*smoothstep(-.264,.066,z);\n if(proof==1)lit=.5+.5*n;\n if(proof==2)lit=vec3(f);\n if(proof==3)lit=vec3(spot);\n if(proof==4)lit=vec3(dot(lit,vec3(.2126,.7152,.0722)));\n lit=lit*1.054-vec3(.014,.009,.002);color=vec4(lit+(noise(gl_FragCoord.xy)-.5)*.014,1.);\n}","grade":"#version 300 es\nprecision highp float;\nin vec2 v;\nout vec4 color;\nuniform sampler2D image,stageZ;\nuniform vec2 viewport;\nuniform vec3 lantern;\nuniform float seconds,storm,aura,lens,dust,contrast;\nfloat sat(float x){return clamp(x,0.,1.);}\nfloat zline(vec2 uv){return .10005/(2.001-2.*texture(stageZ,uv).r);}\nfloat h(float p){return fract(sin(p*319.41)*1391.71);}\nfloat point(vec2 a,vec2 b){\n vec2 r=a-b;\n r.x*=viewport.x/viewport.y;\n return dot(r,r);\n}\nvoid main(){\n vec2 uv=v*.5+.5;\n float phase=seconds;\n float z=zline(uv),focus=max(1.52,lantern.z);\n vec3 c=texture(image,uv).rgb;\n // 背景柔焦。样本深度跨到近景时丢掉，避免前景颜色向远处拖出光边。\n float blur=lens*smoothstep(1.,9.,z-focus)*3.78*sat(4.7/focus);\n if(blur>.12){\n  vec3 sum=c;float n=1.;\n  for(int i=0;i<12;i++){\n   float a=float(i)*2.39996;\n   vec2 k=uv+vec2(cos(a),sin(a))*sqrt((float(i)+.5)/12.)*blur/vec2(960.,540.);\n   float w=smoothstep(.24,1.21,zline(k)-focus);\n   sum+=w*texture(image,k).rgb;n+=w;\n  }\n  c=sum/n;\n }\n // 风痕与沿堤漂浮的尘点\n float t=phase*.76,y=uv.y+.077*uv.x+.015*sin(uv.x*7.+t*2.);\n float d=floor(y*43.);\n float wind=abs(fract(y*43.)-.5);\n float life=h(d+73.);\n float speed=t*(.59+.44*life);\n float lengthwise=abs(fract(uv.x*.53-speed+h(d))-.5);\n float mist=(1.-smoothstep(.008,.065,wind))*(1.-smoothstep(.006,.19*life+.01,lengthwise))*step(.61,life);\n c+=mist*vec3(.124,.218,.256)*storm*sat((z-.77)*.72)*dust;\n for(int j=0;j<2;j++){\n  float i=float(j);\n  vec2 g=uv*vec2(10.,5.)*(1.+.76*i)+vec2(-.56*t,t*.232);\n  vec2 k=floor(g);\n  float m=h(k.x+k.y*71.+19.*i);\n  vec2 x=vec2(.49+.39*sin(m*399.+t*2.),.5+.38*cos(m*733.+t*2.1));\n  float f=dot(fract(g)-x,fract(g)-x);\n  c+=vec3(.37,.295,.144)*dust*step(.62,m)*exp(-f*6250.)*(.4+.6*sin(m*120.+t)*sin(m*120.+t))*(1.-storm);\n }\n vec2 p=lantern.xy;\n float inView=step(.0,p.x)*step(p.x,1.)*step(.0,p.y)*step(p.y,1.)*step(.1,lantern.z);\n float visible=smoothstep(-.32,-.13,zline(clamp(p,.0,1.))-lantern.z);\n float dist=point(uv,p)*max(lantern.z*lantern.z,.01);\n c+=vec3(.43,.196,.021)*aura*visible*inView*exp(-dist*7.22)*smoothstep(-.21,.12,z-lantern.z+.32);\n float lum=dot(c,vec3(.2126,.7152,.0722));\n vec3 toned=mix(vec3(lum),c,1.11);\n toned+=vec3(-.061,-.015,.016)*(1.-lum)+vec3(.087,.044,-.026)*lum;\n toned=clamp(toned*1.026-.005,.0,1.);\n toned*=1.-.118*dot(v,v);\n c=mix(c,toned,contrast);\n color=vec4(c,1.);\n}"};
+function KiteCine(canvas,glsl=KiteShader){
+ const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false})
+ if(!gl)throw Error('浏览器未打开 WebGL 2。可用附带的静帧、图纸与图集练习。')
+ const {norm,dot,cross,add,sub,mul}=Kite
+ let look=null,vao=null,buff=null,scene=null,ranges=[]
+ let D=1536
+ const compile=(vs,fs)=>{
+  let p=gl.createProgram()
+  for(let [source,type] of [[vs,gl.VERTEX_SHADER],[fs,gl.FRAGMENT_SHADER]]){
+   let sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh)
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+   gl.attachShader(p,sh);gl.deleteShader(sh)
+  }
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
+  let names={}
+  for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+   let info=gl.getActiveUniform(p,i)
+   names[info.name]=[gl.getUniformLocation(p,info.name),info.type]
+  }
+  return opt=>{
+   gl.useProgram(p)
+   for(let [key,[loc,type]] of Object.entries(names)){
+    let v=opt[key]
+    if(v===undefined)throw Error('missing '+key)
+    if(type===gl.FLOAT_VEC3)gl.uniform3fv(loc,v)
+    else if(type===gl.FLOAT_VEC2)gl.uniform2fv(loc,v)
+    else if(type===gl.FLOAT_MAT3)gl.uniformMatrix3fv(loc,false,v)
+    else if(type===gl.FLOAT_MAT4)gl.uniformMatrix4fv(loc,false,v)
+    else if(type===gl.FLOAT)gl.uniform1f(loc,v)
+    else gl.uniform1i(loc,v)
+   }
+  }
+ }
+
+ const pass=compile(glsl.vs,glsl.fs),pre=compile(glsl.vs,'#version 300 es\nprecision highp float;void main(){}'),sky=compile(glsl.skyVs,glsl.sky)
+ const items=Kite.make().items,num=items.reduce((s,q)=>s+q.faces.length,0),staticData=new Float32Array(num*3*11)
+ let ptr=0,water
+ items.forEach(({name,faces},i)=>{
+  if(name==='Water')water=ptr/11
+  for(let raw of faces){
+   let a=raw.slice(0,3),b=raw.slice(3,6),c=raw.slice(6,9),n=norm(cross(sub(b,a),sub(c,a))),v=parseInt(raw[9].slice(1),16)
+   let albedo=[v>>16,v>>8&255,v&255].map(x=>x/255)
+   for(let p of [a,b,c]){staticData.set([...p,...n,...albedo,raw[10],i],ptr);ptr+=11}
+  }
+ })
+ vao=gl.createVertexArray();gl.bindVertexArray(vao)
+ buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.bufferData(gl.ARRAY_BUFFER,staticData,gl.STATIC_DRAW)
+ for(let [j,len] of [3,3,3,1,1].entries()){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,len,gl.FLOAT,false,11*4,[0,3,6,9,10][j]*4)}
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,D,D,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
+ for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
+ for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST)
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0)
+ gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('深度图不可用')
+ const data=new Float32Array(448)
+ let stamp
+ const finish=compile(glsl.skyVs,glsl.grade)
+ const sceneMS=gl.createFramebuffer(),sceneTex=gl.createFramebuffer(),rbC=gl.createRenderbuffer(),rbD=gl.createRenderbuffer(),tc=gl.createTexture(),tz=gl.createTexture()
+ let lastW=0,lastH=0
+ function resize(){
+  const w=canvas.width,h=canvas.height
+  if(w===lastW&&h===lastH)return
+  let ms=Math.min(4,gl.getParameter(gl.MAX_SAMPLES))
+  gl.activeTexture(gl.TEXTURE0);gl.bindFramebuffer(gl.FRAMEBUFFER,sceneMS)
+  for(let [t,fmt,at] of [[rbC,gl.RGBA8,gl.COLOR_ATTACHMENT0],[rbD,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT]]){
+   gl.bindRenderbuffer(gl.RENDERBUFFER,t)
+   gl.renderbufferStorageMultisample(gl.RENDERBUFFER,ms,fmt,w,h)
+   gl.framebufferRenderbuffer(gl.FRAMEBUFFER,at,gl.RENDERBUFFER,t)
+  }
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('多重采样目标不可用')
+  gl.bindFramebuffer(gl.FRAMEBUFFER,sceneTex)
+  for(let [t,fmt,at,q,type,filter] of [[tc,gl.RGBA8,gl.COLOR_ATTACHMENT0,gl.RGBA,gl.UNSIGNED_BYTE,gl.LINEAR],[tz,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,gl.NEAREST]]){
+    gl.bindTexture(gl.TEXTURE_2D,t)
+    gl.texImage2D(gl.TEXTURE_2D,0,fmt,w,h,0,q,type,null)
+    for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
+    for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,filter)
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,at,gl.TEXTURE_2D,t,0)
+  }
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('色深纹理不可用')
+  lastW=w;lastH=h
+ }
+ function draw(s,C,o={}){
+  resize()
+  let sun=norm(o.sun??[.57,.95,-.62]),forward=mul(sun,-1),a=norm(cross(forward,[0,1,0])),b=cross(a,forward)
+  let solar=[0,1,2].flatMap(i=>[a[i]/6.2,b[i]/6.2,forward[i]/13])
+  let w=canvas.width,h=canvas.height
+  for(let i=0;i<items.length;i++)data.set(s.beats[items[i].name]||Kite.mat(),16*i)
+  let common={...C,front:C.forward,scale:[C.q*h/w,C.q],lamp:s.light,glow:s.glow,seconds:s.t,depth:0,storm:s.storm,solar,sun,boat:s.boat,ink:o.ink??1,proof:o.proof??0,'world[0]':data,stage:0}
+  gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(vao)
+  gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,D,D);gl.clear(gl.DEPTH_BUFFER_BIT)
+  pre({...common,stage:1});gl.drawArrays(gl.TRIANGLES,0,water)
+  gl.bindTexture(gl.TEXTURE_2D,tex);gl.bindFramebuffer(gl.FRAMEBUFFER,sceneMS);gl.viewport(0,0,w,h)
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null);sky(common);gl.drawArrays(gl.TRIANGLES,0,3)
+  gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(vao);pass(common);gl.drawArrays(gl.TRIANGLES,0,num*3)
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,sceneMS);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,sceneTex)
+  gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT,gl.NEAREST)
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tz);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tc)
+  gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null)
+  let p=Kite.project(C,s.light)
+  finish({viewport:[w,h],image:0,stageZ:1,lantern:[p[0],1-p[1],p[2]],seconds:s.t,storm:s.storm,aura:s.glow*(o.aura??1),lens:o.lens??1,dust:o.dust??1,contrast:o.contrast??1})
+  gl.drawArrays(gl.TRIANGLES,0,3)
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null)
+  let err=gl.getError();if(err)throw Error('绘制错误 '+err)
+ }
+ return {gl,num,draw}
+}
+function Movie224(stage,out){
+ const K=Kite,R=KiteCine(stage),g=out.getContext('2d')
+ const gauss=(x,t,w)=>Math.exp(-Math.pow((x-t)/w,2))
+ function glint(s,C,f,j,power){
+  if(!power)return
+  let target=K.add(s.grip,[j===1?-.132:.132,0,0]),mark=j===1?511:1152
+  let u=(f-mark)/24
+  if(u<0||u>.528||!s.saved&&j===2)return
+  let [x,y,z]=K.project(C,target);x*=1280;y*=720
+  let life=(1-u/.528)**2
+  g.save();g.globalCompositeOperation='lighter'
+  let a=g.createRadialGradient(x,y,1,x,y,66)
+  a.addColorStop(0,'#ffdc8e');a.addColorStop(1,'#ffbb4300')
+  g.globalAlpha=.76*life*power;g.fillStyle=a;g.fillRect(x-66,y-66,132,132)
+  for(let i=0;i<11;i++){
+   let t=i*2.39996,v=.38+.29*Math.sin(71*i)
+   const q=d=>K.project(C,K.add(target,[v*Math.cos(t)*d,v*(.82+Math.sin(t))*d-1.62*d*d,.17*Math.cos(t*2)*d]))
+   let b=q(u+.011),e=q(Math.max(0,u-.029))
+   g.beginPath();g.moveTo(b[0]*1280,b[1]*720);g.lineTo(e[0]*1280,e[1]*720)
+   g.strokeStyle=i%2?'#ff9f33':'#fce4ab';g.lineWidth=(i%3+1)*1.03;g.stroke()
+  }
+  g.translate(x,y);g.rotate(.12+u*.7)
+  let a1=53*Math.exp(-u*13.4)
+  g.fillStyle='#fff2d8';g.beginPath()
+  for(let i=0;i<8;i++){
+    let t=i*Math.PI/4,r=i%2?5*life:a1
+    g.lineTo(r*Math.cos(t),r*Math.sin(t))
+  }
+  g.fill();g.restore()
+ }
+ function show(f,opt={},list=K.order){
+   let {s,C,i,clip}=K.take(f,list,opt)
+   R.draw(s,C,opt)
+   g.setTransform(out.width/1280,0,0,out.height/720,0,0);g.drawImage(stage,0,0,1280,720)
+   for(let j=1;j<3;j++)glint(s,C,f,j,opt.hit??1)
+   if(opt.title&&f<133){
+    g.save()
+    g.globalAlpha=K.ease(f,4,25)*(1-K.ease(f,94,132))
+    let a=g.createLinearGradient(0,537,0,720)
+    a.addColorStop(0,'#14253c00');a.addColorStop(1,'#14253cca');g.fillStyle=a;g.fillRect(0,537,1280,183)
+    g.fillStyle='#fff3cf';g.font='bold 68px "STSong","SimSun",serif'
+    g.fillText('渡 灯',69,660)
+    g.strokeStyle='#ffd991';g.lineWidth=2;g.strokeRect(265,612,33,47)
+    g.fillStyle='#c8471e';g.fillRect(268,615,27,41)
+    g.fillStyle='#ffedb5';g.font='bold 17px serif';g.fillText('汐',273,632);g.fillText('渡',273,651)
+    g.restore()
+   }
+   return {s,C,i,clip}
+ }
+ return {R,show}
+}
+const $=id=>document.getElementById(id),G=WindCue,C=$('shot'),M=Movie224($('raw'),C),keys=new Set()
+let z=G.fresh('hold',672),on=false,rev=0,tick=0,base=0,begin=0,ctx=null,buffers=null,voices=[],loading=false
+const states={cover:'主动护灯',leave:'主动归岸',auto:'辅助护灯',late:'逾时归岸','':'未选'}
+function render(){
+ let {frame,o}=filmOptions(z)
+ let {s,C:cam,clip}=M.show(frame,o),open=G.open(z)&&z.mode!=='auto',hold=G.held(z),phase=G.zone(z),q=G.outcome(z)
+ let play=phase==='play'&&!z.bell,ready=play&&Math.abs(G.goal(z)-z.pan)<=1
+ let line=clip.caption
+ if(z.f>=744&&z.f<840)line=z.cause?states[z.cause]+'，等风过去。':z.mode==='auto'?'风要来了，守灯人会替你护灯。':'风要吹灭纸灯。护住它，还是把灯放回岸上？'
+ if(!G.saved(z)&&z.f>=840)line=z.f<984?'翼片撑了一下，火苗没能挺住。':z.f<1104?'红鹭收颈，把灯放回木座。':z.f<1320?'蓝鹭没有伸喙，大家都留在渡口。':'要再等一个天亮。'
+ if(phase!=='film'){
+   let g=C.getContext('2d'),x=C.width/2,y=C.height/2
+   g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.arc(x,y,G.saved(z)?35:13,0,7);g.lineWidth=5;g.strokeStyle='#16343f';g.stroke();g.lineWidth=3;g.strokeStyle=ready?'#8df8d8':'#ffeeac';g.stroke()
+   g.fillStyle='#fff';g.fillRect(x-2,y-2,4,4);g.restore()
+   line=z.bell?(q.tokens?'船上的灯回应了你。新航线已记下。':'整修的信号已经传回岸上。'):phase==='follow'?'镜头回到你手里。':ready?'听得见了。按 E 鸣笛。':'按左右，把画面中央的圆环转向'+(q.tokens?'右侧船上的提梁。':'左侧木座上的提梁。')
+ }
+ if($('talk').textContent!==line)$('talk').textContent=line
+ $('guide').textContent=phase==='film'?hold?'已等候，时间不再减少。选择后可继续。':open?(z.mode==='clock'?'还剩 '+((840-z.f)/24).toFixed(2)+' 秒，超时灯归岸。':'可直接选，也可等镜头停下。'):'E 或 D 选择　P 暂停　X 跳过　未选时跳过会停下来（自动模式除外）':phase==='follow'?'需要 24 帧交还。暂停时按 P 或进 96 帧。':z.bell?'尾声已完成。可存记录或换方式再来一遍。':ready?'已对准，按 E。':'转动镜头　差 '+Math.abs(G.goal(z)-z.pan)+' 格　'+(G.goal(z)<z.pan?'向左':'向右')
+ $('fill').style.width=(open&&z.mode==='clock'&&!hold?(840-z.f)/96*100:z.f/1440*100>100?100:z.f/1440*100)+'%'
+ $('stats').textContent='F'+z.f+'　'+(on?'播放':hold?'等候':'暂停')+'　'+({clock:'限时',auto:'自动',hold:'等我'})[z.mode]+'\n'+states[z.cause]+(z.mark>=0?' F'+z.mark:'')+(z.cut?'　跳过':'')+'\n'+q.owner+'掌镜　'+(q.hud?'可见':'隐藏')+'界面\n'+q.tag+'　航签 '+q.tokens+'　'+(q.route||'未归还')
+ $('cover').disabled=$('leave').disabled=!open
+ $('pause').disabled=hold||loading||z.f===2880
+ $('pause').textContent=loading?'备声中':on?'P　暂停':'P　播放'
+ $('left').disabled=$('right').disabled=!play
+ $('ring').disabled=!ready
+ $('skip').disabled=phase!=='film'||z.cut
+ for(let k of ['one','jump','finish'])$(k).disabled=hold||z.f===2880
+}
+function stop(){
+ rev++;loading=false;cancelAnimationFrame(tick);on=false
+ for(let v of voices){try{v.src.stop()}catch{}v.src.disconnect();v.gain.disconnect()}
+ voices=[]
+}
+function branch(){
+ if(!voices.length)return
+ let active=G.saved(z)?0:1
+ voices.forEach(({gain},i)=>{gain.gain.value=+(i===active)})
+}
+function time(){return $('sound').checked&&ctx?ctx.currentTime:performance.now()*.001}
+async function start(){
+ stop()
+ if(G.held(z)||z.f===2880){render();return}
+ let id=rev
+ $('alert').textContent=''
+ try{
+  if($('sound').checked&&z.f<1440){
+   loading=true;render()
+   ctx??=new AudioContext({sampleRate:48000})
+   await ctx.resume()
+   if(id!==rev)return
+   if(!buffers)buffers=[true,false].map(saved=>{
+     let m=DockFoley.mix(0,1440,{saved}),b=ctx.createBuffer(2,m.L.length,48000)
+     b.copyToChannel(m.L,0);b.copyToChannel(m.R,1);return b
+   })
+   voices=buffers.map(b=>{
+    let src=ctx.createBufferSource(),gain=ctx.createGain()
+    src.buffer=b;src.connect(gain);gain.connect(ctx.destination);return {src,gain}
+   })
+   branch()
+  }
+  base=z.f;begin=time()+(voices.length?.06:0)
+  voices.forEach(v=>v.src.start(begin,z.f/24))
+  loading=false;on=true;render()
+  function loop(){
+   if(id!==rev)return
+   let n=base+Math.floor(Math.max(0,time()-begin)*24)-z.f
+   if(n>0){
+     let old=z.cause
+     G.advance(z,n)
+     if(old!==z.cause)branch()
+     if(G.held(z)||z.f===2880){stop();render();return}
+     render()
+   }
+   tick=requestAnimationFrame(loop)
+  }
+  tick=requestAnimationFrame(loop)
+ }catch(e){stop();$('alert').textContent='播放受阻，请关拟音再试。'+e.message;render()}
+}
+async function signal(){
+ if(!$('sound').checked)return
+ try{
+  ctx??=new AudioContext({sampleRate:48000});await ctx.resume()
+  let b=ctx.createBuffer(1,20160,48000),a=b.getChannelData(0),src=ctx.createBufferSource(),p=0,w=0
+  for(let i=0;i<a.length;i++){
+    let u=i/a.length
+    p+=(.038+.019*(1-Math.exp(-18*u))-.005*u)
+    w+=.34*(Math.random()-.5-w)
+    a[i]=.15*Math.sin(u*Math.PI)**.67*(.46*Math.sin(p)+.16*Math.sin(1.99*p)+w)
+  }
+  src.buffer=b;src.connect(ctx.destination);src.start()
+ }catch{ $('alert').textContent='本机未能启动声音，尾声已记下。' }
+}
+function act(what){
+ if(what==='pause'){if(on||loading){stop();render()}else start();return}
+ if(what==='skip'){let run=on;stop();G.skip(z);if(run&&!G.held(z))start();else render();return}
+ if(['cover','leave'].includes(what)){
+   let wait=G.held(z),cut=z.cut
+   if(G.choice(z,what==='cover')){branch();if(wait||cut){start();return}}
+ }else if(what==='ring'){if(G.ring(z)){stop();signal()}}
+ else if(what==='left'||what==='right')G.pan(z,what==='left'?-1:1)
+ render()
+}
+for(let key of ['cover','leave','skip','pause','left','right','ring'])$(key).onclick=()=>act(key)
+for(let [k,n] of [['one',1],['jump',96],['finish',null]])$(k).onclick=()=>{stop();G.advance(z,n??Math.max(0,1464-z.f));render()}
+for(let [k,n] of [['full',0],['wind',672],['edge',743]])$(k).onclick=()=>{stop();z=G.fresh($('mode').value,n);render();if(k!=='edge')start()}
+$('sound').onchange=()=>{if(on)start();else{stop();render()}}
+function suspend(){stop();keys.clear();render()}
+window.addEventListener('blur',suspend)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||['SELECT','INPUT'].includes(e.target.tagName)||e.isComposing)return
+ let k={KeyE:G.zone(z)==='play'?'ring':'cover',KeyD:'leave',KeyP:'pause',KeyX:'skip',ArrowLeft:'left',ArrowRight:'right'}[e.code]
+ if(!k)return
+ e.preventDefault()
+ if(keys.has(e.code)||e.repeat)return
+ keys.add(e.code)
+ if(!$(k).disabled)act(k)
+})
+window.addEventListener('keyup',e=>keys.delete(e.code))
+$('store').onclick=()=>{
+ stop();render()
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(z,null,2)],{type:'application/json'}));a.download='Wind-'+z.f+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+$('load').onclick=()=>{stop();render();$('open').click()}
+$('open').onchange=async e=>{
+ let file=e.target.files[0];e.target.value='';if(!file)return
+ stop();let id=rev
+ try{
+  if(file.size>4096)throw Error('记录太大')
+  let x=G.read(await file.text())
+  if(rev!==id)return
+  z=x;$('mode').value=z.mode;$('alert').textContent='已读，当前暂停。'
+ }catch(e){if(rev===id)$('alert').textContent='保留原局。'+e.message}
+ render()
+}
+render()
+</script></html>

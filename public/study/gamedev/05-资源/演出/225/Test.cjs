@@ -1,0 +1,31 @@
+const G=require('./Rules.cjs'),assert=require('node:assert/strict')
+let n=0,c=0
+function check(z){assert.deepEqual(G.read(JSON.stringify(z)),z);n++}
+for(let mode of ['hold','clock','auto'])for(let t=710;t<1467;t++)for(let cut of [false,true])for(let key of [null,false,true]){
+ let z=G.fresh(mode)
+ G.advance(z,t)
+ let a=G.fresh(mode)
+ for(let f=0;f<t;f++)G.advance(a,1)
+ assert.deepEqual(z,a);c++
+ if(cut)G.skip(z)
+ check(z)
+ let was=z.cause,ok=G.choice(z,key)
+ if(was)assert.equal(z.cause,was)
+ if(ok)assert.ok(!G.choice(z,!key))
+ check(z)
+ G.advance(z,1730)
+ check(z)
+ if(G.held(z))G.choice(z,false)
+ G.advance(z,1700);check(z)
+ assert.ok(z.f>=1464)
+ let b=G.outcome(z)
+ G.skip(z);G.choice(z,true);G.choice(z,false)
+ assert.deepEqual(G.outcome(z),b)
+ assert.ok(!G.ring(z))
+ for(let i=0;i<Math.abs(G.goal(z));i++)G.pan(z,Math.sign(G.goal(z)))
+ check(z)
+ assert.ok(G.ring(z));check(z);assert.ok(!G.ring(z))
+}
+let z=G.fresh('clock')
+for(let bad of [{f:745,mark:743,cause:'cover'},{f:840},{cut:true,f:1400},{f:746,bell:true},{f:792,pan:4},{mark:740,f:732},{schema:'quay/2'},{tokens:10},{f:3001}])assert.throws(()=>G.read({...z,...bad}))
+console.log(c,'cases',n,'readbacks',9,'invalid')
