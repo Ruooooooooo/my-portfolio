@@ -1,0 +1,240 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>校片室</title><style>
+*{box-sizing:border-box}:root{color-scheme:dark;--desk:#181b1c;--ink:#f5f1e7;--quiet:#b2b5b2;--hit:#f6ba65;--line:#4b504f;--mono:Consolas,'SFMono-Regular',monospace;--song:Georgia,'Songti SC',SimSun,serif}
+body{width:min(91%,1176px);background:var(--desk);color:var(--ink);font:15px/1.75 'Microsoft YaHei',sans-serif;margin:auto;padding:3.7vh 0}
+button,summary,input,textarea,select{color:inherit;background:transparent;border:0;line-height:inherit;font:inherit}button,summary,select{cursor:pointer}button{padding:5px 0;border-bottom:1px solid transparent}button:focus-visible,canvas:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--hit);outline-offset:4px}button:hover,summary:hover{color:var(--hit)}nav,header,.top,figcaption,.meta,footer,.dialogh{display:flex;align-items:center;justify-content:space-between;gap:1em}header{padding-bottom:21px;margin-bottom:25px;border-bottom:1px solid var(--line)}h1,h2,h3{margin:0;font:normal 30px/1.48 var(--song)}h1{letter-spacing:.14em}.top{gap:38px}.top button{color:var(--quiet);font-size:14px}.top button:hover{color:var(--hit)}nav b,nav small{font:19px var(--mono)}nav small{color:var(--quiet);font-size:16px;margin-left:-.6em}header nav button{font-size:22px;padding:0 6px}header nav{gap:18px}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(350px,1fr);gap:6%;align-items:start}
+section{background:#0f1112}figure{margin:0}#holder{position:relative;max-width:100%;margin:0 auto;isolation:isolate;overflow:hidden}#frame{display:block;background:#292c2b;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}#frame.small{image-rendering:pixelated}#frame:focus-visible{outline-offset:-3px}#warn{position:absolute;inset:0;padding:2em;color:var(--hit);background:var(--desk)}
+#cursor,.loupe:after{position:absolute;display:block;content:"";width:calc(100% / 21);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);outline:1px solid #faf6e9;box-shadow:0 0 0 2px #282425b3;pointer-events:none}#cursor{border-radius:100%;width:20px;outline:1.5px solid #ffcb77;box-shadow:0 0 0 2.4px #180e08af,inset 0 0 0 1px #180e0880}#cursor:before{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;transform:translate(-50%,-50%);background:#ffcb77;box-shadow:0 0 0 1px #2513089c}
+figcaption{padding:13px 1px 0;color:var(--quiet);background:var(--desk);font-size:14px}figcaption nav{gap:clamp(9px,2.1vw,28px)}[aria-pressed=true]{color:var(--hit);border-color:var(--hit)}
+aside{min-width:0;padding-top:3px}#group{color:var(--hit);font-size:14px;letter-spacing:.05em}h2{margin:13px 0 10px;text-wrap:balance;font-size:clamp(24px,2.18vw,32px)}p{margin:12px 0;line-height:1.94;color:#d2d4cf}#plan{min-height:3.7em;margin-bottom:24px}.meta{font:14px var(--mono);color:var(--quiet);margin-top:1.3em;padding-top:19px;border-top:1px solid var(--line)}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:17px 0 26px}
+.meters>div{display:flex;gap:14px;align-items:center}
+.loupe{min-width:65px;width:min(43%,88px);aspect-ratio:1;position:relative}
+.loupe canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background:#2d302c}
+.meters p{margin:0;line-height:1.65;font-size:13px;color:var(--quiet)}output{display:block;color:var(--ink);font:15px/1.4 var(--mono);word-spacing:-.08em}
+details{border-top:1px solid var(--line)}summary{font:18px/1.5 var(--song);list-style:none;padding:16px 0}summary::-webkit-details-marker{display:none}summary:after{content:'＋';float:right;color:var(--hit)}details[open] summary:after{content:'−'}details[open] summary{padding-bottom:4px}
+#meter,#where{color:var(--quiet);font-size:13px}#where{margin-left:15px}textarea{width:100%;padding:10px 12px;background:#101212;resize:vertical;margin-top:15px}#save{color:var(--hit);margin-bottom:14px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;color:var(--quiet);font-size:13px;flex-wrap:wrap}#file{font:14px var(--mono)}dialog{background:#202423;width:min(610px,95vw);max-height:87dvh;border:0;padding:0 clamp(18px,3.6vw,42px) 24px;color:inherit}dialog::backdrop{background:#060709b0}.dialogh{background:#202423;z-index:1;position:sticky;top:0;padding:18px 0 8px;border-bottom:1px solid var(--line)}.dialogh button{color:var(--hit);white-space:nowrap}input{min-width:0;flex:1;padding:5px 0}input:focus{outline:0}#catalog button{display:flex;gap:20px;width:100%;padding:9px 0;text-align:left}#catalog b{color:var(--quiet);font:15px/1.8 var(--mono)}h3{font-size:22px;margin:1em 0 .5em}.dialogh h3{margin:0}#catalog h3{border-bottom:1px solid var(--line);padding-bottom:.25em}#catalog [aria-current=true],#catalog [aria-current=true] b{color:var(--hit)}
+select{padding:2px 4px;color:var(--hit);max-width:100%;border-bottom:1px solid var(--hit)}option{background:var(--desk);color:var(--ink)}table{width:100%;border-collapse:collapse;text-align:left;font:14px/1.75 var(--mono);margin:.8em 0}td,th{font-weight:400;color:var(--quiet);border-bottom:1px solid var(--line);padding:7px 0}td{color:var(--ink)}#trace small{display:block;color:var(--quiet);margin:12px 0;line-height:1.8;font-size:13px}#trace button{color:var(--hit)}
+@media(min-width:901px) and (max-height:810px){body{width:min(92%,1100px);padding-top:15px}header{margin-bottom:18px;padding-bottom:12px}#holder{max-width:min(100%,calc(100svh - 175px))}footer{margin-top:20px}}
+@media(max-width:1100px){main{gap:4%}.meters>div{gap:10px}.meters p{font-size:13px}output{font-size:13px}.loupe{min-width:58px}.meters{gap:4%}}
+@media(max-width:900px){body{width:min(92%,595px);padding:15px 0}main{display:flex;flex-direction:column;gap:0}header{padding-bottom:10px;margin-bottom:18px}h1{font-size:26px}section,aside{width:100%}#holder{max-width:485px}figcaption{padding-top:6px}aside{padding-top:17px}#group{font-size:13px}#plan{min-height:0;margin-bottom:12px}h2{font-size:25px;margin:6px 0}p{margin:4px 0 10px}footer{gap:8px;margin-top:14px}footer span:nth-child(2){display:none}.meta{margin-top:12px}.meters{margin-bottom:18px}.top{gap:15px}header nav{gap:12px}}
+@media(max-width:430px){header nav button{font-size:18px;padding:0 3px}h1{font-size:23px;letter-spacing:.03em}nav b,nav small{font-size:14px}header nav{gap:9px}.top{gap:12px}figcaption{font-size:13px;gap:8px}#method{gap:13px}.meters>div{flex-direction:column;align-items:start;gap:3px}.meters p{width:100%}output{font-size:13px}.loupe{width:100%;max-width:112px}#file{font-size:12px}h2{font-size:23px}summary{font-size:17px}.meta{font-size:13px}#trace{font-size:14px}table{font-size:12px}#where{display:block;margin:0 0 8px}}
+output{font-size:14px;word-spacing:0;white-space:nowrap}
+.loupe{min-width:62px;width:min(87px,calc(100% - 126px))}
+@media(min-width:901px){section{position:sticky;top:20px}}
+@media(min-height:670px) and (min-width:901px){#holder{max-width:min(100%,calc(100svh - 164px))}}
+@media(max-width:1060px){.meters>div{flex-direction:column;align-items:start;gap:5px}.loupe{width:100px}.meters p{width:100%}}
+@media(max-width:360px){#method{gap:9px}output{font-size:13px}#trace table{font-size:12px}}
+@media(max-height:620px){section{position:static}}
+</style></head><body>
+<header><div class="top"><h1>校片室</h1><button type="button" id="open">选片 <span aria-hidden="true">＋</span></button></div>
+<nav><button id="back" aria-label="上一组">←</button><b id="num"></b> <small>/ 60</small><button id="next" aria-label="下一组">→</button></nav></header>
+<dialog id="find"><div class="dialogh"><input type="search" placeholder="搜画面、原因或章号" autocomplete="off" aria-label="搜题" id="search"><button id="close" autofocus>关闭</button></div><div id="catalog"></div></dialog>
+<main><section><figure>
+<div id="holder"><canvas width="512" height="512" id="frame" aria-label="点击选取像素。按方向键移动取样点，按住空格临时查看对照图。" tabIndex="0"></canvas><i id="cursor"></i><span id="warn" role="alert" hidden></span></div>
+<figcaption><nav id="method" aria-label="显示方式"><button data-show="a" aria-pressed="true">原片</button><button data-show="b">对照</button><button data-show="d">差值 ×4</button><button data-show="c">分界</button></nav><button id="restart">定位差异</button></figcaption></figure></section>
+<aside><div id="group"></div><h2 id="subject"></h2><p id="plan"></p>
+<div class="meta"><span id="xy"></span><span>RGBA · 8 位</span></div><div class="meters">
+<div><div class="loupe"><canvas width="21" height="21" id="before"></canvas></div><p>原片 <output id="v1"></output></p></div>
+<div><div class="loupe"><canvas width="21" height="21" id="after"></canvas></div><p>对照 <output id="v2"></output></p></div>
+</div>
+<details id="answer"><summary>查这次的制作记录</summary><p id="result"></p><div id="trace"></div><p id="review"></p><p id="meter"></p></details>
+<details id="notes"><summary>记下我的判断</summary><textarea rows="4" id="memo" placeholder="我怀疑哪一步？换什么条件可以推翻它？" maxlength="6000" aria-label="排查笔记"></textarea><button id="save">取走这次记录</button><span id="where"></span></details>
+</aside></main>
+<footer><span id="file"></span><span>点图取样　·　方向键微调　·　图上按住空格换片</span><button id="guide">读数说明</button></footer>
+<dialog id="help"><div class="dialogh"><h3>怎样读这份片子</h3><button id="ok">关闭</button></div>
+<p>先在原片上选一处，再看放大的同一点。放大镜每边 21 个像素，中间一格就是读数。画幅以外填暗底。焦点在画面上时按方向键移动一格，按住 Shift 一起走十格。分界模式沿着测点左右拼接，左边原片，右边对照。</p>
+<p>读数取原 PNG 的八位 RGBA，坐标从左上角的 (0,0) 起。图像按透明度合成在深底上，透明区域仍可能有原始 RGB 值。差值按三个颜色通道分别取绝对差，乘四并截到 255，强制不透明。没有转回线性光。</p>
+<p>定位差异会找 15×15 内色差总量最大的区域，再取区域中单点差最大的一个位置。每点差用 RGB 三路绝对差的最大值。两张颜色相同的图从正中开始。不保证选中的点能解释成因。</p>
+<p>选片题目来自书中实验。对照里也有教学近似、美术变体和理想参照。第 59、60 组另有 D3D11 软件设备的逐次绘制读数。笔记在此页打开期间暂存，关闭前可另存文本。</p></dialog>
+<script>
+const batch=[{"k":"01","group":"第一卷底片　一个像素从哪儿来","ref":"039","a":"039-1","b":"039-0","title":"黄栏杆中间折了一段","doit":"找同一个三角形的边界，关闭图案、只画 UV 方格。","why":"用屏幕重心直接插值纹理坐标，斜面上会错。分别插值属性除以 w 和 1/w 再相除。","how":"把桥面转到正对镜头。三顶点 w 相同时两种算法应该重合。","w":448,"h":448,"x":126,"y":179,"peak":237,"alpha":0,"changed":52821},{"k":"02","group":"第一卷底片　一个像素从哪儿来","ref":"043","a":"043-1","b":"043-0","title":"地面远处多了一层花纹","doit":"近处先对一块砖，再往灭点走。看花纹频率有没有反着变慢。","why":"强制零级让一个像素在许多细格中只挑一小处。改成按足迹使用三线性采样。","how":"镜头慢推半块砖，留一份逐帧录像，比较高频区的闪动和远处标线。","w":448,"h":448,"x":166,"y":39,"peak":213,"alpha":0,"changed":174198},{"k":"03","group":"第一卷底片　一个像素从哪儿来","ref":"043","a":"043-2","b":"043-3","title":"每隔一块砖就有一道糊缝","doit":"暂时输出采样级别。看突变是否恰好沿 UV 折回线。","why":"折回后的相邻坐标从约 1 跳到 0。提早对连续坐标取导，再携带这组梯度采样。","how":"把折回位置挪半格。如果脏边跟着图集的小图边界走，再单查边距与低级纹理。","w":448,"h":448,"x":306,"y":171,"peak":169,"alpha":0,"changed":11144},{"k":"04","group":"第一卷底片　一个像素从哪儿来","ref":"044","a":"044-1","b":"044-0","title":"圆窗外的风景穿过木柱","doit":"先看木柱深度，再单看模板写入。哪一步把甲点放进了圆窗？","why":"这里有木柱深度，遮罩却跳过深度比较。让遮罩只给通过深度的样本写模板。","how":"在 (161,137) 复读颜色。再让木柱不写深度，做出近似症状但换一种起因。","w":448,"h":448,"x":168,"y":361,"peak":180,"alpha":0,"changed":15990},{"k":"05","group":"第一卷底片　一个像素从哪儿来","ref":"044","a":"044-4","b":"044-0","title":"海景涂出了圆框","doit":"查看圆外一角的模板值，再跟踪画海的那一次绘制。","why":"海景阶段忽略了模板，前面的圆形标记没能限制落点。恢复参考值和比较。","how":"角落 (2,2) 应保留底色。再让另一个物件写不同模板值，防止误认所有非零标记。","w":448,"h":448,"x":0,"y":243,"peak":226,"alpha":0,"changed":113294},{"k":"06","group":"第一卷底片　一个像素从哪儿来","ref":"045","a":"045-3","b":"045-0","title":"半透明灯纸连亮面都发暗","doit":"把透明度固定成一半，记录进入混合器前的 RGB 和源因子。","why":"已预乘的颜色又乘 Alpha，贡献从 0.5 变成 0.25。保留预乘，源因子改为 One。","how":"在黑底和亮底上分别对照直通色加 SrcAlpha。不要用抬高亮度硬补边缘。","w":448,"h":448,"x":177,"y":255,"peak":65,"alpha":0,"changed":69339},{"k":"07","group":"第一卷底片　一个像素从哪儿来","ref":"045","a":"045-1","b":"045-0","title":"两盏灯单看一样，重叠处换了颜色","doit":"只对调两次绘制的顺序，同时取一处单独覆盖和一处双重覆盖。","why":"源覆盖目标的透明混合一般不可交换。这里按红灯在前的设计先青后红。","how":"检查 (224,200) 与 (120,197)。若平面交叉，单一物件排序本来就不够。","w":448,"h":448,"x":203,"y":130,"peak":67,"alpha":0,"changed":20350},{"k":"08","group":"第一卷底片　一个像素从哪儿来","ref":"046","a":"046-1","b":"046-0","title":"旗边在动，亮暗像一张硬纸","doit":"把相位停住，先对齐两张剪影，再看法线图。","why":"顶点位置沿波形变了，受光仍按静止平面计算。用变形后两根切向的叉积更新法线。","how":"冻结灯光，只改变波相位。再冻结波形转灯，避免把另画的亮条当作受光。","w":480,"h":480,"x":405,"y":346,"peak":105,"alpha":0,"changed":69478},{"k":"09","group":"第一卷底片　一个像素从哪儿来","ref":"046","a":"046-2","b":"046-0","title":"旗子一拐弯就露出直边","doit":"先关灯画剪影。数一个波峰到下一波峰之间实际有几个顶点。","why":"4×2 的分段只能把少数顶点连成折线。保持波形公式，换到 48×16。","how":"缩小到远景，寻找更少分段也能通过的距离。不要把最高网格密度带到所有 LOD。","w":480,"h":480,"x":402,"y":174,"peak":255,"alpha":255,"changed":71161},{"k":"10","group":"第一卷底片　一个像素从哪儿来","ref":"047","a":"047-2","b":"047-3","title":"半球两侧的砖被拉成长条","doit":"只用顶投影查看接近竖直的表面。把三轴权重画成 RGB。","why":"从上看，许多表面点挤在一起。依朝向混合三向投影，让侧面用能展开它的轴。","how":"再看斜面上是否出现重影。指数太高时会把双像变成接缝。","w":448,"h":448,"x":165,"y":178,"peak":225,"alpha":0,"changed":103996},{"k":"11","group":"第二卷底片　铜器和窗光","ref":"052","a":"052-3","b":"052-6","title":"同一只门环，左右背板的凸凹相反","doit":"分开标记 UV 镜像岛与普通岛。先看平法线，再换沿副切线倾斜的测试向量。","why":"镜像半边的切线基手性丢了。用正确的符号重建副切线，负缩放也要算进来。","how":"保留两块未镜像的参照。整张翻绿能改坏原本正确的一侧。","w":512,"h":512,"x":399,"y":411,"peak":199,"alpha":0,"changed":120528},{"k":"12","group":"第二卷底片　铜器和窗光","ref":"054","a":"054-3","b":"054-4","title":"沿用指数 16，新高光宽了一圈","doit":"锁定相机和入射光，先检查指数作用于反射向量还是半程向量。","why":"Blinn 的半程角与 Phong 的反射夹角不同。这个小角度例把指数从 16 试到 64。","how":"换掠射角和更宽亮斑。四倍是局部近似，不能保证积分与峰值都一致。","w":448,"h":448,"x":197,"y":194,"peak":78,"alpha":0,"changed":69300},{"k":"13","group":"第二卷底片　铜器和窗光","ref":"055","a":"055-5","b":"055-6","title":"门环掠射一带亮得扎眼","doit":"保持粗糙度和菲涅耳不变，分别查看微面密度与遮蔽。","why":"省略了微面遮蔽掩蔽 G。补回与分布、粗糙度约定匹配的项，检查是否已经合并进可见性。","how":"从正面转到掠射，查线性峰值和白炉响应。不要在色调映射后倒推 G。","w":448,"h":448,"x":110,"y":150,"peak":197,"alpha":0,"changed":21169},{"k":"14","group":"第二卷底片　铜器和窗光","ref":"056","a":"056-3","b":"056-0","title":"握过的铜和粗糙背板互换了质感","doit":"挑两处已知摩擦程度不同的点，比较通道中两值的大小关系。","why":"把粗糙度当成光滑度。按输入约定做一次 1−r，恢复材质间的排序。","how":"再整体加 0.19 粗糙度。次序翻转与整体变钝要能分开辨认。","w":512,"h":512,"x":248,"y":409,"peak":155,"alpha":0,"changed":250593},{"k":"15","group":"第二卷底片　铜器和窗光","ref":"057","a":"057-9","b":"057-3","title":"只开一盏灯，金属背面几乎消失","doit":"不改金属度，给暗处加一块会被反射到的亮窗。","why":"单个直射方向只满足少量镜面路径。为它提供环境照明，检查漫反射和镜面各自贡献。","how":"只旋转环境，不动灯。跟着窗户移动的部分才来自那份反射。","w":512,"h":512,"x":188,"y":393,"peak":219,"alpha":0,"changed":262144},{"k":"16","group":"第二卷底片　铜器和窗光","ref":"057","a":"057-6","b":"057-4","title":"已经调粗糙，窗格仍像刀口一样锐利","doit":"检查环境贴图查的是哪一级，不要只看最终 BRDF 查表结果。","why":"镜面只取了一个锐利方向。让粗糙度参与环境预滤层选择，再配套使用积分表。","how":"给同一亮条拍四档粗糙度，比较宽度与峰值，排除导入时丢了层级。","w":512,"h":512,"x":172,"y":401,"peak":112,"alpha":0,"changed":262053},{"k":"17","group":"第二卷底片　铜器和窗光","ref":"058","a":"058-2","b":"058-3","title":"浮雕像一层层叠起的纸壳","doit":"固定步数为八，找视线刚由高度面上方走到下方的相邻两个点。","why":"一旦穿过就立刻停止，输出只落在离散层。用两端残差估算首次越过的位置。","how":"斜视时与更细步进的参考对照。插值不能补回整段跳过的薄脊。","w":512,"h":512,"x":412,"y":191,"peak":183,"alpha":0,"changed":102024},{"k":"18","group":"第二卷底片　铜器和窗光","ref":"063","a":"063-3","b":"063-4","title":"没有污渍，地板却铺满黑斑","doit":"先固定 128 光图，给平面上三处标记光空间深度差。","why":"自遮挡来自存储点与接收点错位。只改光向偏移，从 0 到 0.058 米，观察斑纹。","how":"再观察杆脚。能清掉平面误判的数值也可能拉开真阴影。","w":512,"h":512,"x":31,"y":229,"peak":90,"alpha":0,"changed":78702},{"k":"19","group":"第二卷底片　铜器和窗光","ref":"063","a":"063-5","b":"063-11","title":"木杆和影子之间留了一条亮缝","doit":"把偏移减回去。留意接触处暗缝何时回到杆脚，以及哪片斜面先出现黑点。","why":"偏移过大会把遮挡一起抹掉。对照图配合分辨率、较小光向与法线偏移，是组合方案。","how":"回原分辨率只改偏移。再逐一恢复其余参数，不能拿组合对照证明单项收益。","w":512,"h":512,"x":359,"y":313,"peak":90,"alpha":0,"changed":3479},{"k":"20","group":"第二卷底片　铜器和窗光","ref":"064","a":"064-6","b":"064-1","title":"PCF 半径加大，木板跟着变黑","doit":"用同一平面做接收者，只比较用中心深度与邻点平面估计的结果。","why":"倾斜表面的查询深度随位置变。用平面梯度修正邻点的接收深度。","how":"把窗口移到柱脚交界。跨物体时不能把梯度当作另一片面的斜率。","w":512,"h":512,"x":468,"y":301,"peak":52,"alpha":0,"changed":181617},{"k":"21","group":"第二卷底片　铜器和窗光","ref":"064","a":"064-5","b":"064-1","title":"明暗交界突然整块开关","doit":"记录四个邻居的深度，先做四次比较，再试一次平均深度的比较。","why":"先模糊深度丢了分布。将算法改成先比较再滤亮暗结果。","how":"近远深度各两个，阈值在两组之间来回移动。正确 PCF 在这个窗口应保持一半。","w":512,"h":512,"x":495,"y":238,"peak":89,"alpha":0,"changed":45487},{"k":"22","group":"第二卷底片　铜器和窗光","ref":"065","a":"065-3","b":"065-4","title":"箱子旁有暗影，最里面的缝却偏亮","doit":"把相机深度与完整几何的短射线查询对照。先找屏幕深度没存到的面。","why":"屏幕只带回当前可见表面。对照使用场景几何作有限方向参考，能找到另一批遮挡。","how":"转相机，不动箱子。参考仍有采样误差，差值里的每个点不一定都来自缺面。","w":448,"h":448,"x":104,"y":278,"peak":187,"alpha":0,"changed":49683},{"k":"23","group":"第二卷底片　铜器和窗光","ref":"068","a":"068-2","b":"068-3","title":"红色间接光到画面边缘少一截","doit":"关闭直接显示，只看这一次反射。把相机外的红墙位置标在平面图上。","why":"屏幕信息无法提供隐藏面的颜色。用实际几何求交作来源对照，查看可达位置。","how":"让红墙进出相机视锥，保持收光点和灯不变。观察缺失与离散噪声的区别。","w":448,"h":448,"x":25,"y":259,"peak":175,"alpha":0,"changed":82619},{"k":"24","group":"第二卷底片　铜器和窗光","ref":"069","a":"069-1","b":"069-0","title":"水里的杆子断掉，天空也没有了","doit":"保留同一视角，先看命中掩码，再把镜面路径画回场景。","why":"屏幕反射缺画外和被盖住的部分。对照从地板直接求交，展示缺失范围。","how":"实际方案给未命中位置加探针或平面反射，再测相机平移时的接缝。","w":448,"h":448,"x":385,"y":306,"peak":183,"alpha":0,"changed":152974},{"k":"25","group":"第二卷底片　铜器和窗光","ref":"069","a":"069-2","b":"069-3","title":"窗户倒影像贴在远天上","doit":"球探针中心与地板采样点不重合。把反射线延长到房间盒的墙面。","why":"忽略了近处视差。让采样方向从探针中心指向盒上交点，近似移动观察位置。","how":"拿柱子和墙各一处复测。单个盒子只能代表一组边界。","w":448,"h":448,"x":411,"y":214,"peak":175,"alpha":0,"changed":46667},{"k":"26","group":"第二卷底片　铜器和窗光","ref":"070","a":"070-0","b":"070-2","title":"纸灯和太阳都变成扁平白块","doit":"在输出之前先减曝光，查亮区内部是否还有层次。","why":"直接截到 0～1 会把多档高光压成同一个数。这里换一条带肩部的映射曲线作对照。","how":"同时保留暗书封与彩灯色相。若中间缓冲已截白，末端曲线无法找回信息。","w":448,"h":448,"x":270,"y":71,"peak":29,"alpha":0,"changed":200704},{"k":"27","group":"第二卷底片　铜器和窗光","ref":"071","a":"071-4","b":"071-1","title":"实墙后面也有一整片光雾","doit":"先看从光到空气采样点的遮挡，再看空气到相机的透射。","why":"只算眼睛到点的衰减，忽略灯到点是否能穿墙。给入射散射加光路可见性。","how":"分别遮住窗和遮住镜头，应该改变两段不同的路径。","w":448,"h":448,"x":427,"y":2,"peak":143,"alpha":0,"changed":200704},{"k":"28","group":"第二卷底片　铜器和窗光","ref":"071","a":"071-7","b":"071-8","title":"光柱里排着好几道窗框","doit":"固定六步，把所有像素共用的中点偏移换成逐像素错开。","why":"稀疏步进的相位同步形成层纹。抖动把结构误差摊成噪声。","how":"比较更细步进，并录静止与运动。噪声更碎不保证积分均值更准。","w":448,"h":448,"x":354,"y":149,"peak":86,"alpha":0,"changed":117392},{"k":"29","group":"第三卷底片　人像","ref":"074","a":"074-10","b":"074-11","title":"皮肤柔和了，眼线和发饰也糊了","doit":"单看参与扩散的区域，区分材质底色、漫反射照明、镜面和背景。","why":"模糊了整张成片。改为限制在皮肤内传播漫反射照明，再恢复局部颜色和高光。","how":"让一缕头发压过脸，检查槽位遮罩与深度差。眼中的小亮点不应跟着扩散。","w":512,"h":512,"x":101,"y":255,"peak":189,"alpha":0,"changed":183941},{"k":"30","group":"第三卷底片　人像","ref":"075","a":"075-10","b":"075-9","title":"虹膜挪动，小白点也被拖走","doit":"锁灯和眼表，只平移虹膜图案。换一次只动灯的对照。","why":"高光画进了虹膜。将它还给前方角膜界面按反射关系计算。","how":"再试真眼球旋转。平移虹膜这个简化测试不涵盖整个眼球外形变化。","w":512,"h":512,"x":153,"y":241,"peak":209,"alpha":0,"changed":1050},{"k":"31","group":"第三卷底片　人像","ref":"076","a":"076-0","b":"076-5","title":"头发像一串亮塑料珠","doit":"找发梢方向，再看每片亮点是否只绕各自局部法线打转。","why":"普通各向同性小亮斑太强调发块。示范让反射响应参考根梢方向，跨束组织亮区。","how":"锁头转灯，再转头不动灯。检查相邻发片的切向符号、分缝和发尾。","w":512,"h":512,"x":238,"y":126,"peak":119,"alpha":0,"changed":66803},{"k":"32","group":"第三卷底片　人像","ref":"077","a":"077-11","b":"077-12","title":"缩小人物，衣料像爬满小虫","doit":"同一件衣服先看原图，再把织纹周期换算成最终屏幕像素。","why":"高频织纹落到采样极限附近，对照减掉无法稳定表达的高频。","how":"录慢速推进，量高低频切换处的亮度跳变。单帧只能看见混叠迹象。","w":96,"h":96,"x":54,"y":43,"peak":22,"alpha":0,"changed":3712},{"k":"33","group":"第三卷底片　人像","ref":"078","a":"078-5","b":"078-6","title":"背光的两级颜色挤到了一起","doit":"把朝向信号的负半段单独画出来，再看 Ramp 查表横坐标。","why":"过早把点积下限钳到零。按有符号范围重映射后再查分组色带。","how":"在 −0.7 与 −0.2 两点各留一次读数。确认下一道遮挡合成没再挤掉层次。","w":512,"h":512,"x":331,"y":288,"peak":72,"alpha":0,"changed":145166},{"k":"34","group":"第三卷底片　人像","ref":"079","a":"079-7","b":"079-5","title":"灯换到脸另一边，鼻影却没换边","doit":"把光向转进头部局部空间，只翻水平分量。观察采样图案本身。","why":"本组关掉了镜像开关，另一侧沿用同一方向阈值。对照恢复该侧的镜像约定。","how":"沿额头正前方来回扫，再越过头顶。接近竖直方向要处理水平投影退化。","w":512,"h":512,"x":335,"y":312,"peak":65,"alpha":0,"changed":26785},{"k":"35","group":"第三卷底片　人像","ref":"080","a":"080-3","b":"080-6","title":"一条白带横穿发髻，看不出发束","doit":"单独看主带、适用区域和发向响应，找发髻有没有被纳入主带。","why":"只在局部高度截等宽条带。对照联合改弯曲、区域和分束宽度，符合这幅人物的用光稿。","how":"每次撤销一项，判断发髻、两鬓与刘海分别受谁控制。不把这一种美术判断当成物理要求。","w":512,"h":512,"x":381,"y":118,"peak":127,"alpha":0,"changed":40890},{"k":"36","group":"第三卷底片　人像","ref":"081","a":"081-3","b":"081-1","title":"加了描边，大片皮肤被涂黑","doit":"分开渲染原模型、外壳正面、外壳背面，保留深度比较。","why":"把外扩壳的前面也留在了角色前方。本例仅保留外壳背面。","how":"试负缩放和薄发片，检查实际绕序、剔除以及壳是否从缝里穿出。","w":512,"h":512,"x":57,"y":472,"peak":228,"alpha":0,"changed":115115},{"k":"37","group":"第三卷底片　人像","ref":"082","a":"082-0","b":"082-1","title":"进了黄昏船舱，肩章和眼白像自发光","doit":"用环境中一块浅木板当参照，先把角色补光归零。","why":"角色留着转台的独立照明。改用室内外环境关系后，高亮缓和，暗发轮廓却也变弱。","how":"接着看人物和木墙的交界，给不同部位单独写验收条件，别以整张更暗为目标。","w":560,"h":560,"x":412,"y":336,"peak":104,"alpha":0,"changed":99541},{"k":"38","group":"第四卷底片　风、岸和天空","ref":"084","a":"084-2","b":"084-3","title":"贴在玻璃的标记也印上了窗框","doit":"把标记的投影范围和可接收材质各输出一张。","why":"世界投影同时覆盖了邻近几何。把投影与接收材质标记相交。","how":"把同一窗子平移到隔壁，另看边框、窗内物体与标记是否应当跟随。","w":560,"h":560,"x":318,"y":205,"peak":144,"alpha":0,"changed":3892},{"k":"39","group":"第四卷底片　风、岸和天空","ref":"085","a":"085-2","b":"085-3","title":"近处石壁出现一排竖着的木纹","doit":"固定石头旋转模型，检查顶投影轴在陡坡上的足迹。","why":"单轴在侧面接近退化。按表面方向混合三组投影，使岩石侧面得到有效坐标。","how":"再查倾斜接缝和法线方向。如果物体会移动，检查纹理是否在表面滑动。","w":560,"h":560,"x":87,"y":286,"peak":100,"alpha":0,"changed":248963},{"k":"40","group":"第四卷底片　风、岸和天空","ref":"086","a":"086-15","b":"086-0","title":"草尖很细，地上的影子却是方片","doit":"把相机与投影所用的叶片遮罩并排，看阈值是不是两边都执行。","why":"写阴影深度时漏掉透明裁剪。让投影阶段也采样相同形状并丢弃空白处。","how":"近看叶尖，退到 Mip 切换距离后看覆盖率，再吹一次风检查两边变形是否一致。","w":560,"h":560,"x":208,"y":498,"peak":95,"alpha":0,"changed":35962},{"k":"41","group":"第四卷底片　风、岸和天空","ref":"086","a":"086-8","b":"086-10","title":"草地里散落许多黑卡片","doit":"只标出正背面。第一张刻意把背面压黑以方便查位置。","why":"先区分卡片朝向与实际着色法线。第二张用整团受光的近似，暂时关掉背光项。","how":"分别检查正背符号、法线分布和透光。两图改变了多个条件，不能直接归因于一个开关。","w":560,"h":560,"x":153,"y":21,"peak":169,"alpha":0,"changed":113731},{"k":"42","group":"第四卷底片　风、岸和天空","ref":"087","a":"087-5","b":"087-3","title":"风一吹，草根像在土面滑冰","doit":"冻结踩踏，用相同植株在两帧里标出根部与顶端。","why":"风位移没有根部约束。按从根到尖的高度权重平方衰减，根部回到零。","how":"在半高处测相对位移 1/4，检查导入 UV 从哪一端开始，以及投影是否也固定根部。","w":560,"h":560,"x":94,"y":103,"peak":222,"alpha":0,"changed":136049},{"k":"43","group":"第四卷底片　风、岸和天空","ref":"088","a":"088-4","b":"088-2","title":"水边起伏，高光却像一整块亮布","doit":"看水面上不同波相位处的法线，比较高光方向。","why":"保持了平静水面的固定法线。按带水平位移的参数曲面求切向，再叉乘。","how":"把水平位移关掉做一个特例。查是否把网格上的坐标和位移后的世界坐标混用。","w":512,"h":512,"x":327,"y":217,"peak":137,"alpha":0,"changed":145625},{"k":"44","group":"第四卷底片　风、岸和天空","ref":"088","a":"088-6","b":"088-5","title":"浪头附近网格翻面","doit":"只看网格和朝下的法线。记录每组水平位移、振幅和波数。","why":"水平压缩太强可让映射折叠。此例减小参数，用方向导数和叉积核实。","how":"逐步逼近保守界。越界只表示失去保证，仍需定位真实翻折的位置和时间。","w":512,"h":512,"x":141,"y":301,"peak":214,"alpha":0,"changed":132264},{"k":"45","group":"第四卷底片　风、岸和天空","ref":"089","a":"089-11","b":"089-9","title":"贴水看，远处池底还像正上方一样清楚","doit":"标出入水点与池底命中点，量光在水中的路程。","why":"衰减直接用了垂直深度。两米水深、折射角 40.52° 时，斜程约 2.63 米。","how":"法线入射时两种算法应相同。再保持角度只改水深，检查长度单位。","w":512,"h":512,"x":410,"y":426,"peak":22,"alpha":0,"changed":159088},{"k":"46","group":"第四卷底片　风、岸和天空","ref":"091","a":"091-22","b":"091-21","title":"改了空气颗粒，夕阳颜色还是旧的","doit":"保留新的大气参数，将原先查表路径同新参数直接积分对照。","why":"查表数据记录了旧消光条件。对照用一致参数的积分，查缓存键和重建触发。","how":"重建后比太阳盘、地平线和天顶。保留步进精度的误差界，别只查正中。","w":448,"h":448,"x":248,"y":344,"peak":7,"alpha":0,"changed":142886},{"k":"47","group":"第四卷底片　风、岸和天空","ref":"092","a":"092-10","b":"092-11","title":"云里一层层台阶跟着画幅排列","doit":"同一低步数，把起始位置从全屏固定改为逐像素错开。","why":"八段取样一起错过窄密度区。抖动分散规则条纹，保留随机误差。","how":"加一张高步数参照，分别量区域平均与时间闪烁。两种问题不能只用一帧判断。","w":448,"h":448,"x":247,"y":260,"peak":115,"alpha":0,"changed":130472},{"k":"48","group":"第四卷底片　风、岸和天空","ref":"094","a":"094-2","b":"094-0","title":"近处栏杆旁边，远海跟着黑一圈","doit":"先看带符号散焦半径，再对照邻域里哪些样本属于前景。","why":"背景大半径卷进了清晰的前景。对照启用深度保护，减少跨层污染。","how":"重拍海平线和扶手前后两侧。保护过强也可能让背景出现一圈过清的细缝。","w":512,"h":512,"x":319,"y":256,"peak":71,"alpha":0,"changed":11872},{"k":"49","group":"第五卷底片　风格、合成和重建","ref":"095","a":"095-10","b":"095-13","title":"颜色数量少了，水面反而碎了","doit":"读一条水面亮度剖线，在上面画出分档阈值。","why":"小幅起伏频繁越界，分档放大了差别。先做按位置的平滑再分档，与原图对照只看水区。","how":"统计水区强跳变，另外查白帆。平滑过头会把边缘也吃掉。","w":768,"h":768,"x":257,"y":344,"peak":230,"alpha":0,"changed":103382},{"k":"50","group":"第五卷底片　风格、合成和重建","ref":"098","a":"098-17","b":"098-16","title":"前面的灯帽上出现后支架的线","doit":"绕模型走一小段，先关线看表面深度，再逐点检查线的深度。","why":"只抽取几何边，没去掉被前面物体挡住的部分。对照按可见性删去隐藏线。","how":"选一条两端可见、中段穿过灯帽的边。只查端点不够。","w":600,"h":601,"x":261,"y":207,"peak":229,"alpha":0,"changed":21001},{"k":"51","group":"第五卷底片　风格、合成和重建","ref":"103","a":"103-27","b":"103-22","title":"海港的笔触正横切着轮廓","doit":"在岸边选一小段，先画亮度梯度，再画沿边缘的切向。","why":"笔路取了横穿结构的方向。让长轴顺着主要结构走，注意方向正负代表同一轴。","how":"用一条斜线和一个完全平整的色块复验。平坦处方向不可靠，要有退路。","w":768,"h":768,"x":246,"y":240,"peak":216,"alpha":0,"changed":589564},{"k":"52","group":"第五卷底片　风格、合成和重建","ref":"104","a":"104-11","b":"104-10","title":"鱼鳞一边露白，另一边挤出深色重影","doit":"关掉刀痕，看青版与暖版的边缘移动是否相反。","why":"示例把套色位移 Delta 推到 8，换到 0 核对套准。保留少量错版可以是风格决定。","how":"换一倍输出分辨率，说明想保留的是纸面比例还是像素数。检查最小可读鱼鳞。","w":768,"h":768,"x":468,"y":470,"peak":190,"alpha":0,"changed":12854},{"k":"53","group":"第五卷底片　风格、合成和重建","ref":"105","a":"105-2","b":"105-3","title":"船帆移过栏杆，后面拖一片旧颜色","doit":"先检查运动方向，再查新露出的背景在上一帧被谁占据。","why":"按运动找到了坐标，却没判断上一帧能不能用。对照拒绝失效历史。","how":"只保留几何运动，再只变颜色。遮挡检验和外观变化保护需要两种证据。","w":640,"h":360,"x":160,"y":202,"peak":148,"alpha":0,"changed":39360},{"k":"54","group":"第五卷底片　风格、合成和重建","ref":"106","a":"106-22","b":"106-1","title":"印满花纹，马尾轮廓反倒看不清了","doit":"先缩到最终显示尺寸，标出需要先读到的三处轮廓。","why":"第一稿让花样到处竞争。后稿控制位置与强弱，给主体边缘留出间隔。是多项改动的美术比较。","how":"在海港与近处航灯上移用同一方案，逐项关掉保护，检查它有没有学习一张图的特例。","w":560,"h":560,"x":452,"y":31,"peak":52,"alpha":0,"changed":176669},{"k":"55","group":"第五卷底片　风格、合成和重建","ref":"107","a":"107-2","b":"107-3","title":"噪点擦掉，灯架也跟着软了","doit":"分开统计窄边附近与平坦区，别先看整幅平均。","why":"高斯只按距离投票，双边还按明度差抑制跨边混合。","how":"换成同亮度、不同零件的边界。明度不再足够，可试部件、法线或深度作额外向导。","w":256,"h":256,"x":94,"y":163,"peak":196,"alpha":0,"changed":59548},{"k":"56","group":"第五卷底片　风格、合成和重建","ref":"114","a":"114-0-0","b":"114-2-0","title":"选中灯具，前面横板也长出金线","doit":"对比场景深度与选中物件深度。取生成边的邻居和最终落点各一个。","why":"只有编号只能说明某处有灯。来源可见、落点也没被更近表面挡住才保留外边。","how":"在 (128,138) 查横板与灯两层深度，再让灯完全进入遮挡。效果图来自教材实现。","w":256,"h":256,"x":165,"y":117,"peak":218,"alpha":0,"changed":136},{"k":"57","group":"第五卷底片　风格、合成和重建","ref":"116","a":"116-3-32","b":"116-2-32","title":"两种采样一起开，屋子亮了近一倍","doit":"把材质方向碰到灯与主动采灯两种贡献分开输出，检查哪些路径两边都能产生。","why":"把两份对同一积分的估计直接相加，重复记账。对照按 MIS 权重分配贡献。","how":"比较整图均值约 0.2795 与 0.1395，再加样本。单个像素受噪声影响，不要求恰好两倍。","w":144,"h":108,"x":91,"y":39,"peak":158,"alpha":0,"changed":8925},{"k":"58","group":"第五卷底片　风格、合成和重建","ref":"117","a":"117-P90-1","b":"117-P90-0","title":"正面拟合很准，侧面目标却偏了","doit":"把训练视角与未见过的侧视图分开。第二张是目标，用它读偏差。","why":"正面观测没有约束沿视线的深度，许多位置投到同一处。换更复杂的拟合器仍可能重合。","how":"补一个有基线的独立视角重新估计，用留下的第三个视角查位置误差。","w":144,"h":144,"x":42,"y":63,"peak":205,"alpha":0,"changed":18526},{"k":"59","group":"第六卷底片　两张一模一样的画","ref":"044","a":"044-1","b":"044-2","title":"两张圆窗都穿柱，能断定是同一个故障吗","doit":"别急着放大图。查两份画面在木柱绘完后的深度值。","why":"第一份让遮罩不比深度。第二份让木柱不写深度。最终颜色逐点相同，中间状态不同。","how":"只在第一份恢复深度比较，再到第二份只恢复柱子写入。借第 04 案的正确图验证。","w":448,"h":448,"x":224,"y":224,"peak":0,"alpha":0,"changed":0},{"k":"60","group":"第六卷底片　两张一模一样的画","ref":"045","a":"045-0","b":"045-2","title":"两盏灯颜色分毫不差，能断定混合配置一样吗","doit":"在混合前查看红灯片元颜色和源因子。","why":"第一份预乘加 One，第二份直通加 SrcAlpha。这里两条路表达同一个覆盖公式，最终八位颜色逐点相同。","how":"错配一次源因子，到第 06 案看变暗。再试边界过滤和透明底色，不能把此例推广到所有纹理。","w":448,"h":448,"x":224,"y":224,"peak":0,"alpha":0,"changed":0}],runs={"044-0":{"timeline":[{"name":"044-Pillar","pixels":[{"px":[161,137],"value":[101,56,37,255],"depth":0.2,"stencil":0},{"px":[281,151],"value":[29,48,72,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"044-Mask","pixels":[{"px":[161,137],"value":[101,56,37,255],"depth":0.2,"stencil":0},{"px":[281,151],"value":[29,48,72,255],"depth":1,"stencil":1},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"044-Window","pixels":[{"px":[161,137],"value":[101,56,37,255],"depth":0.2,"stencil":0},{"px":[281,151],"value":[255,234,181,255],"depth":1,"stencil":1},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]}],"states":[{"shader":"044-Pillar","z":0.2,"write":true},{"shader":"044-Mask","z":0.5,"channels":0,"stencil":{"ref":1,"cmp":8,"mask":1,"read":1,"pass":3}},{"shader":"044-Window","z":0.7,"test":8,"stencil":{"ref":1,"cmp":3,"mask":0,"read":1}}],"rgba":"214072aa17a6cf68630c8788949e8b04193c225959f3c78d47c5f6c2239659bf"},"044-1":{"timeline":[{"name":"044-Pillar","pixels":[{"px":[161,137],"value":[101,56,37,255],"depth":0.2,"stencil":0},{"px":[281,151],"value":[29,48,72,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"044-Mask","pixels":[{"px":[161,137],"value":[101,56,37,255],"depth":0.2,"stencil":1},{"px":[281,151],"value":[29,48,72,255],"depth":1,"stencil":1},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"044-Window","pixels":[{"px":[161,137],"value":[164,140,136,255],"depth":0.2,"stencil":1},{"px":[281,151],"value":[255,234,181,255],"depth":1,"stencil":1},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]}],"states":[{"shader":"044-Pillar","z":0.2,"write":true},{"shader":"044-Mask","z":0.5,"channels":0,"stencil":{"ref":1,"cmp":8,"mask":1,"read":1,"pass":3},"test":8},{"shader":"044-Window","z":0.7,"test":8,"stencil":{"ref":1,"cmp":3,"mask":0,"read":1}}],"rgba":"6dc9882cddbb87e81650990182e0989db40e8db1146a77ff368afcfaa4161926"},"044-2":{"timeline":[{"name":"044-Pillar","pixels":[{"px":[161,137],"value":[101,56,37,255],"depth":1,"stencil":0},{"px":[281,151],"value":[29,48,72,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"044-Mask","pixels":[{"px":[161,137],"value":[101,56,37,255],"depth":1,"stencil":1},{"px":[281,151],"value":[29,48,72,255],"depth":1,"stencil":1},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"044-Window","pixels":[{"px":[161,137],"value":[164,140,136,255],"depth":1,"stencil":1},{"px":[281,151],"value":[255,234,181,255],"depth":1,"stencil":1},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]}],"states":[{"shader":"044-Pillar","z":0.2,"write":false},{"shader":"044-Mask","z":0.5,"channels":0,"stencil":{"ref":1,"cmp":8,"mask":1,"read":1,"pass":3}},{"shader":"044-Window","z":0.7,"test":8,"stencil":{"ref":1,"cmp":3,"mask":0,"read":1}}],"rgba":"6dc9882cddbb87e81650990182e0989db40e8db1146a77ff368afcfaa4161926"},"045-0":{"timeline":[{"name":"045-Lantern","pixels":[{"px":[224,200],"value":[34,165,189,255],"depth":1,"stencil":0},{"px":[120,197],"value":[29,48,72,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"045-Lantern","pixels":[{"px":[224,200],"value":[203,133,129,255],"depth":1,"stencil":0},{"px":[120,197],"value":[202,87,57,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]}],"states":[{"shader":"045-Lantern","z":0.6,"vals":[0,0.6,0.23,1],"blend":"premul"},{"shader":"045-Lantern","z":0.4,"vals":[1,0.6,-0.23,1],"blend":"premul"}],"rgba":"229ed57179b8976999445e348172fbd89fd73fc10fae38221fd3faf38f797e27","red":[{"px":[224,200],"value":[0.5880000591278076,0.08399999141693115,0.015600014477968216,0.6000000238418579],"depth":1,"stencil":0},{"px":[120,197],"value":[0.5880000591278076,0.08399999141693115,0.015600014477968216,0.6000000238418579],"depth":1,"stencil":0},{"px":[2,2],"value":[0,0,0,0],"depth":1,"stencil":0}]},"045-2":{"timeline":[{"name":"045-Lantern","pixels":[{"px":[224,200],"value":[34,165,189,255],"depth":1,"stencil":0},{"px":[120,197],"value":[29,48,72,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"045-Lantern","pixels":[{"px":[224,200],"value":[203,133,129,255],"depth":1,"stencil":0},{"px":[120,197],"value":[202,87,57,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]}],"states":[{"shader":"045-Lantern","z":0.6,"vals":[0,0.6,0.23,0],"blend":"straight"},{"shader":"045-Lantern","z":0.4,"vals":[1,0.6,-0.23,0],"blend":"straight"}],"rgba":"229ed57179b8976999445e348172fbd89fd73fc10fae38221fd3faf38f797e27","red":[{"px":[224,200],"value":[0.9800000190734863,0.13999998569488525,0.026000022888183594,0.6000000238418579],"depth":1,"stencil":0},{"px":[120,197],"value":[0.9800000190734863,0.13999998569488525,0.026000022888183594,0.6000000238418579],"depth":1,"stencil":0},{"px":[2,2],"value":[0.9800000190734863,0.13999998569488525,0.026000022888183594,0],"depth":1,"stencil":0}]},"045-3":{"timeline":[{"name":"045-Lantern","pixels":[{"px":[224,200],"value":[28,132,153,255],"depth":1,"stencil":0},{"px":[120,197],"value":[29,48,72,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]},{"name":"045-Lantern","pixels":[{"px":[224,200],"value":[161,105,103,255],"depth":1,"stencil":0},{"px":[120,197],"value":[161,71,53,255],"depth":1,"stencil":0},{"px":[2,2],"value":[29,48,72,255],"depth":1,"stencil":0}]}],"states":[{"shader":"045-Lantern","z":0.6,"vals":[0,0.6,0.23,1],"blend":"straight"},{"shader":"045-Lantern","z":0.4,"vals":[1,0.6,-0.23,1],"blend":"straight"}],"rgba":"491d09bc3b9a4ac9b28a6996a02ba51b4b8a29f67834d0ccb42555c8addface8","red":[{"px":[224,200],"value":[0.5880000591278076,0.08399999141693115,0.015600014477968216,0.6000000238418579],"depth":1,"stencil":0},{"px":[120,197],"value":[0.5880000591278076,0.08399999141693115,0.015600014477968216,0.6000000238418579],"depth":1,"stencil":0},{"px":[2,2],"value":[0,0,0,0],"depth":1,"stencil":0}]}}
+function times(){
+ const lamp=case8.ref==='045',r=$('trace')
+ r.replaceChildren()
+ if(!['04','06','59','60'].includes(case8.k))return
+ const bar=node('label',lamp?'红灯取样　':'舷窗取样　')
+ const opts=lamp?['两灯重叠','只有红灯','舱壁']:['柱子挡窗','太阳','窗外墙壁']
+ const pt=document.createElement('select')
+ opts.forEach((s,k)=>pt.add(new Option(s+'　('+runs[lamp?'045-0':'044-0'].timeline[0].pixels[k].px.join(', ')+')',k)))
+ bar.append(pt);r.append(bar)
+ const result=node('div'),b=node('button','定位到取样点')
+ r.append(result,b)
+ const read=()=>{
+  const i=Number(pt.value),rows=lamp?[['配置','源红 × 因子','青灯后 R','红灯后 R']]:[['配置','柱后 Z','遮罩后 S','成片 RGB']]
+  let keys=lamp?['045-0','045-2','045-3']:['044-0','044-1','044-2']
+  const names=lamp?['预乘','直通','错配']:['正常','总通过','不写入']
+  for(let [j,k] of keys.entries()){
+    let seq=runs[k].timeline.map(d=>d.pixels[i])
+    if(!lamp)rows.push([names[j],seq[0].depth.toFixed(1),seq[1].stencil,seq[2].value.slice(0,3).join(' ')])
+    else{
+      let rgba=runs[k].red[i].value,factor=j?rgba[3].toFixed(1):'1'
+      rows.push([names[j],rgba[0].toFixed(3)+' × '+factor,seq[0].value[0],seq[1].value[0]])
+    }
+  }
+  result.replaceChildren()
+  const table=node('table')
+  rows.forEach((v,i)=>{let tr=node('tr');for(let col of v)tr.append(node(i?'td':'th',col));table.append(tr)})
+  result.append(table,node('small',lamp?'D3D11 WARP 读数。源红从关闭混合的浮点目标另测，后两列为每次画完后的八位红通道。源红是线性量，需要合成目标色并编码后才能和后两列比较。':'D3D11 WARP 读数。总通过指遮罩深度测试总通过，不写入指木柱未写深度。Z 为画完柱子的深度。S 为画完遮罩的模板整数。'))
+ }
+ pt.onchange=read
+ b.onclick=()=>{let p=runs[lamp?'045-0':'044-0'].timeline[0].pixels[+pt.value].px;locate(...p);$('frame').focus({preventScroll:true});$('holder').scrollIntoView({block:'center'})}
+ read()
+}
+const $=id=>document.getElementById(id)
+function node(tag,t){let n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n}
+const loaded=new Map(),stage=$('frame'),pen=stage.getContext('2d')
+const pending=new Map(),notes=new Map()
+let ticket=0,case8,images,mode='a',space=false,xx=0,yy=0
+window.openFrame=function(id,encoded){
+ let a=pending.get(id)
+ if(a){pending.delete(id);a.resolve(encoded)}
+}
+async function readFrame(id,w,h){
+ if(loaded.has(id))return loaded.get(id)
+ let load=(async()=>{
+   const encoded=await new Promise((resolve,reject)=>{
+     let s=node('script');s.src='A08/Film/'+id+'.js'
+     pending.set(id,{resolve,reject})
+     s.onerror=()=>{pending.delete(id);reject(new Error(id+' 读入失败。请保留 A08 文件夹。'));s.remove()}
+     s.onload=()=>{if(pending.has(id)){pending.delete(id);reject(new Error('无法识别底片 '+id))}s.remove()}
+     document.head.append(s)
+   })
+   const zip=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+   const d=new DecompressionStream('deflate')
+   const stream=new Blob([zip]).stream().pipeThrough(d)
+   const arr=new Uint8ClampedArray(await new Response(stream).arrayBuffer())
+   if(arr.length!==w*h*4)throw new Error('尺寸不匹配')
+   for(let y=0;y<h;y++)for(let j=y*w*4+4,end=(y+1)*w*4;j<end;j++)arr[j]=(arr[j]+arr[j-4])&255
+   return new ImageData(arr,w,h)
+ })()
+ loaded.set(id,load)
+ try{
+   const out=await load
+   for(let k of loaded.keys())if(loaded.size>6&&!pending.has(k)&&k!==case8.a&&k!==case8.b)loaded.delete(k)
+   return out
+ }catch(err){loaded.delete(id);throw err}
+}
+function delta(a,b){
+ let d=new ImageData(a.width,a.height)
+ for(let i=0;i<a.data.length;i+=4){
+   for(let z=i;z<i+3;z++)d.data[z]=Math.abs(a.data[z]-b.data[z])*4
+   d.data[i+3]=255
+ }
+ return d
+}
+function at(img,x,y){
+ const i=(y*img.width+x)*4
+ return Array.from(img.data.subarray(i,i+4))
+}
+function lens(src,el){
+ const c=el.getContext('2d')
+ c.clearRect(0,0,21,21);c.putImageData(src,10-xx,10-yy)
+}
+function draw8(){
+ if(!images)return
+ let m=space?'b':mode
+ if(m==='c'){
+   pen.putImageData(images.a,0,0)
+   pen.putImageData(images.b,0,0,xx,0,stage.width-xx,stage.height)
+   pen.fillStyle='#ffca75';pen.fillRect(xx,0,1,stage.height)
+ }else pen.putImageData(images[m],0,0)
+ for(let n of document.querySelectorAll('[data-show]'))n.setAttribute('aria-pressed',String(n.dataset.show===m))
+}
+function locate(x,y){
+ if(!images)return
+ xx=Math.min(stage.width-1,Math.max(0,Math.floor(x)))
+ yy=Math.min(stage.height-1,Math.max(0,Math.floor(y)))
+ $('cursor').style.left=(xx+.5)*100/stage.width+'%'
+ $('cursor').style.top=(yy+.5)*100/stage.height+'%'
+ $('xy').textContent='x '+xx+'　y '+yy
+ $('v1').textContent=at(images.a,xx,yy).join(' ')
+ $('v2').textContent=at(images.b,xx,yy).join(' ')
+ lens(images.a,$('before'));lens(images.b,$('after'))
+ if(mode==='c')draw8()
+}
+function reset8(){locate(case8.x,case8.y)}
+function setMode(m){space=false;mode=m;draw8()}
+function title(q){return q.group.split('　')[1]+'　/　第 '+q.ref+' 章'}
+async function render8(){
+ const hash=Number(location.hash.slice(1)),index=hash>=1&&hash<=batch.length&&Number.isInteger(hash)?hash-1:29
+ const token=++ticket,q=case8=batch[index]
+ images=null;mode='a';space=false;stage.dataset.ready='';stage.setAttribute('aria-busy','true')
+ document.title=q.k+'　'+q.title+' · 校片室'
+ $('warn').hidden=true
+ $('num').textContent=q.k;$('group').textContent=title(q)
+ $('subject').textContent=q.title;$('plan').textContent=q.doit
+ $('answer').open=false;$('notes').open=false;$('cursor').style.visibility='hidden'
+ $('result').textContent=q.why;$('review').textContent=q.how;times()
+ $('meter').textContent='全幅 '+q.w+' × '+q.h+'，有 '+q.changed.toLocaleString('zh-CN')+' 个像素的 RGB 改变，占 '+(100*q.changed/q.w/q.h).toFixed(2)+'%。颜色单通道最大差 '+q.peak+'，Alpha 最大差 '+q.alpha+'。'
+ $('file').textContent=q.a+'.png　/　'+q.b+'.png'
+ $('memo').value=notes.get(q.k)||'';$('where').textContent=''
+ stage.width=q.w;stage.height=q.h;stage.classList.toggle('small',q.w<320)
+ for(let k of ['before','after'])$(k).getContext('2d').clearRect(0,0,21,21)
+ for(let k of ['xy','v1','v2'])$(k).textContent='…'
+ try{
+   if(!window.DecompressionStream)throw new Error('这里需要支持 DecompressionStream 的浏览器。也可打开手册中的原图链接。')
+   const [a,b]=await Promise.all([q.a,q.b].map(f=>readFrame(f,q.w,q.h)))
+   if(token!==ticket)return
+   images={a,b,d:delta(a,b)}
+   draw8();reset8()
+   $('cursor').style.visibility='visible';stage.dataset.ready=q.k
+ }catch(err){if(token===ticket){$('warn').hidden=false;$('warn').textContent=err.message}}
+ finally{if(token===ticket)stage.setAttribute('aria-busy','false')}
+}
+function move(dir){location.hash=batch[(Number(case8.k)-1+dir+batch.length)%batch.length].k}
+function pick(e){
+ let r=stage.getBoundingClientRect()
+ locate((e.clientX-r.left)*stage.width/r.width,(e.clientY-r.top)*stage.height/r.height)
+}
+stage.onpointerdown=e=>{stage.focus({preventScroll:true});stage.setPointerCapture(e.pointerId);pick(e)}
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))pick(e)}
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return
+ if(e.code==='Space'&&!/BUTTON|SUMMARY/.test(e.target.tagName)){
+   e.preventDefault();if(!e.repeat){space=true;draw8()}
+ }
+ if(e.target===stage&&e.key.startsWith('Arrow')){
+   e.preventDefault()
+   let f=e.shiftKey?10:1
+   locate(xx+f*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),yy+f*((e.key==='ArrowDown')-(e.key==='ArrowUp')))
+ }
+ if(!e.repeat&&[',','.'].includes(e.key))move(e.key===','?-1:1)
+}
+window.addEventListener('keyup',e=>{if(e.code==='Space'&&space){space=false;draw8()}})
+window.addEventListener('blur',()=>{space=false;draw8()})
+$('restart').onclick=()=>{reset8();stage.focus({preventScroll:true})}
+for(let b of document.querySelectorAll('[data-show]'))b.onclick=()=>{setMode(b.dataset.show);stage.focus({preventScroll:true})}
+$('back').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+function catalog(){
+ const root=$('catalog'),words=$('search').value.trim().toLowerCase().split(/\s+/)
+ root.replaceChildren();let group
+ for(let q of batch){
+  const all=[q.k,q.ref,q.group,q.title,q.doit,q.why,q.how].join(' ').toLowerCase()
+  if(!words.every(t=>all.includes(t)))continue
+  if(group!==q.group){group=q.group;root.append(node('h3',group))}
+  let b=node('button');b.append(node('b',q.k),node('span',q.title));b.setAttribute('aria-current',String(q===case8))
+  b.onclick=()=>{$('find').close();location.hash=q.k;scrollTo(0,0)}
+  root.append(b)
+ }
+ if(!root.hasChildNodes())root.append(node('p','没有匹配的片子。试试“接缝”或章号。'))
+ $('find').scrollTop=0
+}
+$('open').onclick=()=>{$('search').value='';catalog();$('find').showModal();$('search').focus()}
+$('search').oninput=catalog
+$('close').onclick=()=>$('find').close()
+$('guide').onclick=()=>$('help').showModal()
+$('ok').onclick=()=>$('help').close()
+$('memo').oninput=()=>{notes.set(case8.k,$('memo').value);$('where').textContent='仅本次打开期间保留'}
+$('save').onclick=()=>{
+ if(!images)return
+ let a=node('a')
+ const entry=['校片室　'+case8.k+'　'+case8.title,title(case8),$('file').textContent,$('xy').textContent,'原片 RGBA '+$('v1').textContent,'对照 RGBA '+$('v2').textContent,'',case8.doit,$('memo').value]
+ if($('answer').open)entry.push('','制作记录',case8.why,case8.how,$('meter').textContent)
+ const url=URL.createObjectURL(new Blob(['\ufeff'+entry.join('\r\n')],{type:'text/plain;charset=utf-8'}))
+ a.href=url;a.download='校片-'+case8.k+'-'+xx+'-'+yy+'.txt';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+window.addEventListener('hashchange',render8)
+render8()
+</script></body></html>

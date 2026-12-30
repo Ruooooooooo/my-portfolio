@@ -1,0 +1,12 @@
+{
+  "schema": "case-1",
+  "cfg": {
+    "type": "bridge-2",
+    "need": 2,
+    "hold": 3,
+    "grace": 2,
+    "requiresKey": true
+  },
+  "mode": "rush",
+  "sequence": "777008"
+}

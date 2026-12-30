@@ -1,0 +1,145 @@
+[
+  {
+    "name": "Scene",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 2772,
+      "peak": 241.5598,
+      "mean": 104.28177186479273
+    }
+  },
+  {
+    "name": "Before",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 2329,
+      "peak": 250.39279999999997,
+      "mean": 137.1821102870167
+    }
+  },
+  {
+    "name": "Mask",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 0,
+      "peak": 161.5066,
+      "mean": 9.466575076410697
+    }
+  },
+  {
+    "name": "Ink",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 39877,
+      "peak": 254.99999999999997,
+      "mean": 41.1171565561473
+    }
+  },
+  {
+    "name": "Point",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 124892,
+      "peak": 254.99999999999997,
+      "mean": 41.16562293765768
+    }
+  },
+  {
+    "name": "Delta",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 0,
+      "peak": 190.99999999999997,
+      "mean": 17.331742493213294
+    }
+  },
+  {
+    "name": "Axes",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 14272,
+      "peak": 236.58899999999997,
+      "mean": 50.56118545978045
+    }
+  },
+  {
+    "name": "Bridge",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 3534,
+      "peak": 241.5598,
+      "mean": 95.83613043668815
+    }
+  },
+  {
+    "name": "Dock",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 0,
+      "peak": 220.11939999999998,
+      "mean": 94.24787151104033
+    }
+  },
+  {
+    "name": "Far",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 559,
+      "peak": 241.5598,
+      "mean": 120.86134277421941
+    }
+  },
+  {
+    "name": "Move",
+    "stats": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 214698
+    },
+    "measure": {
+      "bright": 2743,
+      "peak": 241.5598,
+      "mean": 104.13312903123953
+    }
+  }
+]

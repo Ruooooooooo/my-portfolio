@@ -1,0 +1,1057 @@
+{
+  "runs": {
+    "044-0": {
+      "timeline": [
+        {
+          "name": "044-Pillar",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                101,
+                56,
+                37,
+                255
+              ],
+              "depth": 0.2,
+              "stencil": 0
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "044-Mask",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                101,
+                56,
+                37,
+                255
+              ],
+              "depth": 0.2,
+              "stencil": 0
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "044-Window",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                101,
+                56,
+                37,
+                255
+              ],
+              "depth": 0.2,
+              "stencil": 0
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                255,
+                234,
+                181,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "shader": "044-Pillar",
+          "z": 0.2,
+          "write": true
+        },
+        {
+          "shader": "044-Mask",
+          "z": 0.5,
+          "channels": 0,
+          "stencil": {
+            "ref": 1,
+            "cmp": 8,
+            "mask": 1,
+            "read": 1,
+            "pass": 3
+          }
+        },
+        {
+          "shader": "044-Window",
+          "z": 0.7,
+          "test": 8,
+          "stencil": {
+            "ref": 1,
+            "cmp": 3,
+            "mask": 0,
+            "read": 1
+          }
+        }
+      ],
+      "rgba": "214072aa17a6cf68630c8788949e8b04193c225959f3c78d47c5f6c2239659bf"
+    },
+    "044-1": {
+      "timeline": [
+        {
+          "name": "044-Pillar",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                101,
+                56,
+                37,
+                255
+              ],
+              "depth": 0.2,
+              "stencil": 0
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "044-Mask",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                101,
+                56,
+                37,
+                255
+              ],
+              "depth": 0.2,
+              "stencil": 1
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "044-Window",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                164,
+                140,
+                136,
+                255
+              ],
+              "depth": 0.2,
+              "stencil": 1
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                255,
+                234,
+                181,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "shader": "044-Pillar",
+          "z": 0.2,
+          "write": true
+        },
+        {
+          "shader": "044-Mask",
+          "z": 0.5,
+          "channels": 0,
+          "stencil": {
+            "ref": 1,
+            "cmp": 8,
+            "mask": 1,
+            "read": 1,
+            "pass": 3
+          },
+          "test": 8
+        },
+        {
+          "shader": "044-Window",
+          "z": 0.7,
+          "test": 8,
+          "stencil": {
+            "ref": 1,
+            "cmp": 3,
+            "mask": 0,
+            "read": 1
+          }
+        }
+      ],
+      "rgba": "6dc9882cddbb87e81650990182e0989db40e8db1146a77ff368afcfaa4161926"
+    },
+    "044-2": {
+      "timeline": [
+        {
+          "name": "044-Pillar",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                101,
+                56,
+                37,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "044-Mask",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                101,
+                56,
+                37,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "044-Window",
+          "pixels": [
+            {
+              "px": [
+                161,
+                137
+              ],
+              "value": [
+                164,
+                140,
+                136,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                281,
+                151
+              ],
+              "value": [
+                255,
+                234,
+                181,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 1
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "shader": "044-Pillar",
+          "z": 0.2,
+          "write": false
+        },
+        {
+          "shader": "044-Mask",
+          "z": 0.5,
+          "channels": 0,
+          "stencil": {
+            "ref": 1,
+            "cmp": 8,
+            "mask": 1,
+            "read": 1,
+            "pass": 3
+          }
+        },
+        {
+          "shader": "044-Window",
+          "z": 0.7,
+          "test": 8,
+          "stencil": {
+            "ref": 1,
+            "cmp": 3,
+            "mask": 0,
+            "read": 1
+          }
+        }
+      ],
+      "rgba": "6dc9882cddbb87e81650990182e0989db40e8db1146a77ff368afcfaa4161926"
+    },
+    "045-0": {
+      "timeline": [
+        {
+          "name": "045-Lantern",
+          "pixels": [
+            {
+              "px": [
+                224,
+                200
+              ],
+              "value": [
+                34,
+                165,
+                189,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                120,
+                197
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "045-Lantern",
+          "pixels": [
+            {
+              "px": [
+                224,
+                200
+              ],
+              "value": [
+                203,
+                133,
+                129,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                120,
+                197
+              ],
+              "value": [
+                202,
+                87,
+                57,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "shader": "045-Lantern",
+          "z": 0.6,
+          "vals": [
+            0,
+            0.6,
+            0.23,
+            1
+          ],
+          "blend": "premul"
+        },
+        {
+          "shader": "045-Lantern",
+          "z": 0.4,
+          "vals": [
+            1,
+            0.6,
+            -0.23,
+            1
+          ],
+          "blend": "premul"
+        }
+      ],
+      "rgba": "229ed57179b8976999445e348172fbd89fd73fc10fae38221fd3faf38f797e27",
+      "red": [
+        {
+          "px": [
+            224,
+            200
+          ],
+          "value": [
+            0.5880000591278076,
+            0.08399999141693115,
+            0.015600014477968216,
+            0.6000000238418579
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        },
+        {
+          "px": [
+            120,
+            197
+          ],
+          "value": [
+            0.5880000591278076,
+            0.08399999141693115,
+            0.015600014477968216,
+            0.6000000238418579
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        },
+        {
+          "px": [
+            2,
+            2
+          ],
+          "value": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        }
+      ]
+    },
+    "045-2": {
+      "timeline": [
+        {
+          "name": "045-Lantern",
+          "pixels": [
+            {
+              "px": [
+                224,
+                200
+              ],
+              "value": [
+                34,
+                165,
+                189,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                120,
+                197
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "045-Lantern",
+          "pixels": [
+            {
+              "px": [
+                224,
+                200
+              ],
+              "value": [
+                203,
+                133,
+                129,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                120,
+                197
+              ],
+              "value": [
+                202,
+                87,
+                57,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "shader": "045-Lantern",
+          "z": 0.6,
+          "vals": [
+            0,
+            0.6,
+            0.23,
+            0
+          ],
+          "blend": "straight"
+        },
+        {
+          "shader": "045-Lantern",
+          "z": 0.4,
+          "vals": [
+            1,
+            0.6,
+            -0.23,
+            0
+          ],
+          "blend": "straight"
+        }
+      ],
+      "rgba": "229ed57179b8976999445e348172fbd89fd73fc10fae38221fd3faf38f797e27",
+      "red": [
+        {
+          "px": [
+            224,
+            200
+          ],
+          "value": [
+            0.9800000190734863,
+            0.13999998569488525,
+            0.026000022888183594,
+            0.6000000238418579
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        },
+        {
+          "px": [
+            120,
+            197
+          ],
+          "value": [
+            0.9800000190734863,
+            0.13999998569488525,
+            0.026000022888183594,
+            0.6000000238418579
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        },
+        {
+          "px": [
+            2,
+            2
+          ],
+          "value": [
+            0.9800000190734863,
+            0.13999998569488525,
+            0.026000022888183594,
+            0.0
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        }
+      ]
+    },
+    "045-3": {
+      "timeline": [
+        {
+          "name": "045-Lantern",
+          "pixels": [
+            {
+              "px": [
+                224,
+                200
+              ],
+              "value": [
+                28,
+                132,
+                153,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                120,
+                197
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        },
+        {
+          "name": "045-Lantern",
+          "pixels": [
+            {
+              "px": [
+                224,
+                200
+              ],
+              "value": [
+                161,
+                105,
+                103,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                120,
+                197
+              ],
+              "value": [
+                161,
+                71,
+                53,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            },
+            {
+              "px": [
+                2,
+                2
+              ],
+              "value": [
+                29,
+                48,
+                72,
+                255
+              ],
+              "depth": 1.0,
+              "stencil": 0
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "shader": "045-Lantern",
+          "z": 0.6,
+          "vals": [
+            0,
+            0.6,
+            0.23,
+            1
+          ],
+          "blend": "straight"
+        },
+        {
+          "shader": "045-Lantern",
+          "z": 0.4,
+          "vals": [
+            1,
+            0.6,
+            -0.23,
+            1
+          ],
+          "blend": "straight"
+        }
+      ],
+      "rgba": "491d09bc3b9a4ac9b28a6996a02ba51b4b8a29f67834d0ccb42555c8addface8",
+      "red": [
+        {
+          "px": [
+            224,
+            200
+          ],
+          "value": [
+            0.5880000591278076,
+            0.08399999141693115,
+            0.015600014477968216,
+            0.6000000238418579
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        },
+        {
+          "px": [
+            120,
+            197
+          ],
+          "value": [
+            0.5880000591278076,
+            0.08399999141693115,
+            0.015600014477968216,
+            0.6000000238418579
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        },
+        {
+          "px": [
+            2,
+            2
+          ],
+          "value": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "depth": 1.0,
+          "stencil": 0
+        }
+      ]
+    }
+  },
+  "headers": {
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Core.hlsl": "a5db51769b7523ea6df31ae2c8e0539bda60d016301db761fa5a2045a3f94afb",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Common.hlsl": "807cd191090789c52a970fcf6bf43e2f146acd1c9d0619d67192a49ee31a6ec5",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/API/D3D11.hlsl": "ffb4512b928a9076f291e72561333ccc818a199c9493b3eb2ef4374353a23258",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/API/Validate.hlsl": "3134db504d40f1a1fbf300af43fbf8c7ba62937dab96e873c998b20546be9b0d",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Macros.hlsl": "0c9abad195fe375b0cda5356a25d3b0321489523e538f2f7e448f63af74de32b",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Random.hlsl": "279181f35a54b7441d8ffb6a3b15d6287b3791713e2d3f6d8c2e89053c9fe730",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/CommonDeprecated.hlsl": "10f3f46f71a001c77c5a80deee7d6b6710e10c5e2fcb6b63eafc1a036bca7c6d",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Packing.hlsl": "66bd5db6cb668fae361de1b76ce5bdef9c1e33920d7d0f2dace184b9db38c399",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Version.hlsl": "7712221f6a5d67235080a7e5a11b83b2a51c641f1b6cee4b73a702af33adde59",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Input.hlsl": "bfc83a0d635387b676465b8353b555da25d048908a42b7b29dfc8df4da5bc6c8",
+    "com.unity.render-pipelines.universal-config@14.0.10/Runtime/ShaderConfig.cs.hlsl": "386f4b4362ac4b158b3b87c94d571e12ddb22d078a6016cd2eebd64df098c9a4",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/ShaderTypes.cs.hlsl": "f48eb2e6338da6e9aef933f1b42533b459308f728cde48dac8fa5cfa21f53bad",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Deprecated.hlsl": "6c53531607bbd5d137d7beee827eab5a311d0010d727f6f6aa14667829812cad",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/UnityInput.hlsl": "aab0753efdc59d3e5209ad43eaa5b8a3ac5e5610a1c52b92a6d72b6697fe91be",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/UnityInstancing.hlsl": "3921810fe7fc749a9aeb9eef91bb5b4d2b1bea62579bf1b6e25297b326811f9b",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/UniversalDOTSInstancing.hlsl": "fb4923a1663942bfb79974e5702a540b932fdca524c5c755f1d993b611b261a1",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/SpaceTransforms.hlsl": "0aacff0beed31acf46ae46547a93fc8802421da08b8e97c811c0e69aef1a2e66",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/ShaderVariablesFunctions.hlsl": "03a795160f2fc2fd6b9485cfb7fb48a28b70ff2e079b6069047ae8add3e08e1b",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/ShaderVariablesFunctions.deprecated.hlsl": "87423aab757b97e99f1b8905d7980c527aac8134efe2f9ca66cbecbddf5e0c24",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Debug/DebuggingCommon.hlsl": "8f02af75d476385d5ce6d84b97fef77e87be1752f9136d81f6a4e5c0ec5fb92b",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Debug/DebugViewEnums.cs.hlsl": "f6f90bd7f7547a44cb5aed73c2b031cba9969c19a3f5e9b9783651fef6975764"
+  }
+}

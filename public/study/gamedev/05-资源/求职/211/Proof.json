@@ -1,0 +1,1807 @@
+[
+  {
+    "k": "bare",
+    "i": 0,
+    "check": {
+      "rack": null,
+      "overlap": [],
+      "meets": [],
+      "footprint": [],
+      "tri": 0
+    },
+    "lamp": {
+      "v": [
+        0.24,
+        1.74,
+        8.53,
+        3,
+        6
+      ],
+      "base": 1893,
+      "live": 1893,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 92730
+    }
+  },
+  {
+    "k": "bare",
+    "i": 1,
+    "check": {
+      "rack": null,
+      "overlap": [],
+      "meets": [],
+      "footprint": [],
+      "tri": 0
+    },
+    "lamp": {
+      "v": [
+        0,
+        1.6,
+        0,
+        5,
+        7
+      ],
+      "base": 837,
+      "live": 837,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 92730
+    }
+  },
+  {
+    "k": "bare",
+    "i": 2,
+    "check": {
+      "rack": null,
+      "overlap": [],
+      "meets": [],
+      "footprint": [],
+      "tri": 0
+    },
+    "lamp": {
+      "v": [
+        2.25,
+        1.6,
+        10,
+        0,
+        7
+      ],
+      "base": 2367,
+      "live": 2367,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 92730
+    }
+  },
+  {
+    "k": "bare",
+    "i": 3,
+    "check": {
+      "rack": null,
+      "overlap": [],
+      "meets": [],
+      "footprint": [],
+      "tri": 0
+    },
+    "lamp": {
+      "v": [
+        0.29,
+        1.39,
+        9.1,
+        -28,
+        4
+      ],
+      "base": 4727,
+      "live": 4727,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 92730
+    }
+  },
+  {
+    "k": "bare",
+    "i": 4,
+    "check": {
+      "rack": null,
+      "overlap": [],
+      "meets": [],
+      "footprint": [],
+      "tri": 0
+    },
+    "lamp": {
+      "v": [
+        3.12,
+        1.65,
+        14.6,
+        -134,
+        1
+      ],
+      "base": 0,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 45,
+      "triangles": 92730
+    }
+  },
+  {
+    "k": "gate",
+    "i": 0,
+    "check": {
+      "rack": {
+        "x": 1,
+        "z": 10.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.6436781609195409,
+          "leave": 0.9706959706959708,
+          "p": [
+            2.1572413793103467,
+            9.900000000000002
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.24,
+        1.74,
+        8.53,
+        3,
+        6
+      ],
+      "base": 1893,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "gate",
+    "i": 1,
+    "check": {
+      "rack": {
+        "x": 1,
+        "z": 10.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.6436781609195409,
+          "leave": 0.9706959706959708,
+          "p": [
+            2.1572413793103467,
+            9.900000000000002
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0,
+        1.6,
+        0,
+        5,
+        7
+      ],
+      "base": 837,
+      "live": 837,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "gate",
+    "i": 2,
+    "check": {
+      "rack": {
+        "x": 1,
+        "z": 10.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.6436781609195409,
+          "leave": 0.9706959706959708,
+          "p": [
+            2.1572413793103467,
+            9.900000000000002
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        2.25,
+        1.6,
+        10,
+        0,
+        7
+      ],
+      "base": 2367,
+      "live": 227,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "gate",
+    "i": 3,
+    "check": {
+      "rack": {
+        "x": 1,
+        "z": 10.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.6436781609195409,
+          "leave": 0.9706959706959708,
+          "p": [
+            2.1572413793103467,
+            9.900000000000002
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.29,
+        1.39,
+        9.1,
+        -28,
+        4
+      ],
+      "base": 4727,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "gate",
+    "i": 4,
+    "check": {
+      "rack": {
+        "x": 1,
+        "z": 10.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.6436781609195409,
+          "leave": 0.9706959706959708,
+          "p": [
+            2.1572413793103467,
+            9.900000000000002
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        3.12,
+        1.65,
+        14.6,
+        -134,
+        1
+      ],
+      "base": 0,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "trap",
+    "i": 0,
+    "check": {
+      "rack": {
+        "x": 3.1,
+        "z": 11.6,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.8275862068965522,
+          "leave": 1,
+          "p": [
+            2.6593103448275874,
+            10.700000000000001
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        },
+        {
+          "enter": 0,
+          "leave": 0.235955056179775,
+          "p": [
+            3.13,
+            11.45
+          ],
+          "label": "Dye_Rack",
+          "step": 3
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.24,
+        1.74,
+        8.53,
+        3,
+        6
+      ],
+      "base": 1893,
+      "live": 1893,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "trap",
+    "i": 1,
+    "check": {
+      "rack": {
+        "x": 3.1,
+        "z": 11.6,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.8275862068965522,
+          "leave": 1,
+          "p": [
+            2.6593103448275874,
+            10.700000000000001
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        },
+        {
+          "enter": 0,
+          "leave": 0.235955056179775,
+          "p": [
+            3.13,
+            11.45
+          ],
+          "label": "Dye_Rack",
+          "step": 3
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0,
+        1.6,
+        0,
+        5,
+        7
+      ],
+      "base": 837,
+      "live": 837,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "trap",
+    "i": 2,
+    "check": {
+      "rack": {
+        "x": 3.1,
+        "z": 11.6,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.8275862068965522,
+          "leave": 1,
+          "p": [
+            2.6593103448275874,
+            10.700000000000001
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        },
+        {
+          "enter": 0,
+          "leave": 0.235955056179775,
+          "p": [
+            3.13,
+            11.45
+          ],
+          "label": "Dye_Rack",
+          "step": 3
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        2.25,
+        1.6,
+        10,
+        0,
+        7
+      ],
+      "base": 2367,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "trap",
+    "i": 3,
+    "check": {
+      "rack": {
+        "x": 3.1,
+        "z": 11.6,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.8275862068965522,
+          "leave": 1,
+          "p": [
+            2.6593103448275874,
+            10.700000000000001
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        },
+        {
+          "enter": 0,
+          "leave": 0.235955056179775,
+          "p": [
+            3.13,
+            11.45
+          ],
+          "label": "Dye_Rack",
+          "step": 3
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.29,
+        1.39,
+        9.1,
+        -28,
+        4
+      ],
+      "base": 4727,
+      "live": 4727,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "trap",
+    "i": 4,
+    "check": {
+      "rack": {
+        "x": 3.1,
+        "z": 11.6,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [
+        {
+          "enter": 0.8275862068965522,
+          "leave": 1,
+          "p": [
+            2.6593103448275874,
+            10.700000000000001
+          ],
+          "label": "Dye_Rack",
+          "step": 2
+        },
+        {
+          "enter": 0,
+          "leave": 0.235955056179775,
+          "p": [
+            3.13,
+            11.45
+          ],
+          "label": "Dye_Rack",
+          "step": 3
+        }
+      ],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        3.12,
+        1.65,
+        14.6,
+        -134,
+        1
+      ],
+      "base": 0,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "fit",
+    "i": 0,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.24,
+        1.74,
+        8.53,
+        3,
+        6
+      ],
+      "base": 1893,
+      "live": 1893,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "fit",
+    "i": 1,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0,
+        1.6,
+        0,
+        5,
+        7
+      ],
+      "base": 837,
+      "live": 837,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "fit",
+    "i": 2,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        2.25,
+        1.6,
+        10,
+        0,
+        7
+      ],
+      "base": 2367,
+      "live": 2367,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "fit",
+    "i": 3,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.29,
+        1.39,
+        9.1,
+        -28,
+        4
+      ],
+      "base": 4727,
+      "live": 4727,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "fit",
+    "i": 4,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        3.12,
+        1.65,
+        14.6,
+        -134,
+        1
+      ],
+      "base": 0,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "side",
+    "i": 0,
+    "check": {
+      "rack": {
+        "x": -1.2,
+        "z": 11.5,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": true,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.24,
+        1.74,
+        8.53,
+        3,
+        6
+      ],
+      "base": 1893,
+      "live": 1893,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "side",
+    "i": 1,
+    "check": {
+      "rack": {
+        "x": -1.2,
+        "z": 11.5,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": true,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0,
+        1.6,
+        0,
+        5,
+        7
+      ],
+      "base": 837,
+      "live": 837,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "side",
+    "i": 2,
+    "check": {
+      "rack": {
+        "x": -1.2,
+        "z": 11.5,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": true,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        2.25,
+        1.6,
+        10,
+        0,
+        7
+      ],
+      "base": 2367,
+      "live": 2367,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "side",
+    "i": 3,
+    "check": {
+      "rack": {
+        "x": -1.2,
+        "z": 11.5,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": true,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.29,
+        1.39,
+        9.1,
+        -28,
+        4
+      ],
+      "base": 4727,
+      "live": 4727,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "side",
+    "i": 4,
+    "check": {
+      "rack": {
+        "x": -1.2,
+        "z": 11.5,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": true,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        3.12,
+        1.65,
+        14.6,
+        -134,
+        1
+      ],
+      "base": 0,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "cheap",
+    "i": 0,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": false
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          144
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 1032
+    },
+    "lamp": {
+      "v": [
+        0.24,
+        1.74,
+        8.53,
+        3,
+        6
+      ],
+      "base": 1893,
+      "live": 1893,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 94794
+    }
+  },
+  {
+    "k": "cheap",
+    "i": 1,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": false
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          144
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 1032
+    },
+    "lamp": {
+      "v": [
+        0,
+        1.6,
+        0,
+        5,
+        7
+      ],
+      "base": 837,
+      "live": 837,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 94794
+    }
+  },
+  {
+    "k": "cheap",
+    "i": 2,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": false
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          144
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 1032
+    },
+    "lamp": {
+      "v": [
+        2.25,
+        1.6,
+        10,
+        0,
+        7
+      ],
+      "base": 2367,
+      "live": 2367,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 94794
+    }
+  },
+  {
+    "k": "cheap",
+    "i": 3,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": false
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          144
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 1032
+    },
+    "lamp": {
+      "v": [
+        0.29,
+        1.39,
+        9.1,
+        -28,
+        4
+      ],
+      "base": 4727,
+      "live": 4727,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 94794
+    }
+  },
+  {
+    "k": "cheap",
+    "i": 4,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 0,
+        "depth": 2.3,
+        "turn": false,
+        "rich": false
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          144
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 1032
+    },
+    "lamp": {
+      "v": [
+        3.12,
+        1.65,
+        14.6,
+        -134,
+        1
+      ],
+      "base": 0,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 94794
+    }
+  },
+  {
+    "k": "red",
+    "i": 0,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 2,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.24,
+        1.74,
+        8.53,
+        3,
+        6
+      ],
+      "base": 1893,
+      "live": 1893,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "red",
+    "i": 1,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 2,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0,
+        1.6,
+        0,
+        5,
+        7
+      ],
+      "base": 837,
+      "live": 837,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "red",
+    "i": 2,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 2,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        2.25,
+        1.6,
+        10,
+        0,
+        7
+      ],
+      "base": 2367,
+      "live": 2367,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "red",
+    "i": 3,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 2,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        0.29,
+        1.39,
+        9.1,
+        -28,
+        4
+      ],
+      "base": 4727,
+      "live": 4727,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  },
+  {
+    "k": "red",
+    "i": 4,
+    "check": {
+      "rack": {
+        "x": -1.1,
+        "z": 11.8,
+        "h": 3.4,
+        "palette": 2,
+        "depth": 2.3,
+        "turn": false,
+        "rich": true
+      },
+      "overlap": [],
+      "meets": [],
+      "footprint": [
+        [
+          "Dye_Rack",
+          296
+        ],
+        [
+          "Dye_Panels",
+          3780
+        ],
+        [
+          "Dye_Bath",
+          592
+        ]
+      ],
+      "tri": 4668
+    },
+    "lamp": {
+      "v": [
+        3.12,
+        1.65,
+        14.6,
+        -134,
+        1
+      ],
+      "base": 0,
+      "live": 0,
+      "width": 1152,
+      "height": 648
+    },
+    "out": {
+      "passes": 2,
+      "calls": 51,
+      "triangles": 102066
+    }
+  }
+]
