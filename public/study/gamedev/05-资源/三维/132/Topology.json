@@ -1,0 +1,5540 @@
+{
+  "K01_Plinth_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Skirt_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_07": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_08": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_09": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K01_Deck_10": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Post_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Boot_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Capital_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Post_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Boot_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Capital_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_SideRail_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Brace_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Brace_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Post_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Boot_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_07": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_08": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_09": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Capital_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Post_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Boot_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_10": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_11": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Collar_12": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Capital_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_SideRail_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Brace_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Brace_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Tie_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K02_Tie_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Back_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SidePanel_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_07": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_08": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_09": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SideStripe_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SideStripe_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SideStripe_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SidePanel_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_10": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_11": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_12": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_13": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_14": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_15": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_16": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_17": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Wainscot_18": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SideStripe_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SideStripe_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_SideStripe_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_MapBorder_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Map_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_FerryRoute_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_FerryRoute_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_FerryRoute_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_FerryRoute_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Station_01": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 104,
+      "E": 196,
+      "F": 94,
+      "corners": 392,
+      "tri": 204,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Station_02": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 104,
+      "E": 196,
+      "F": 94,
+      "corners": 392,
+      "tri": 204,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Station_03": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 104,
+      "E": 196,
+      "F": 94,
+      "corners": 392,
+      "tri": 204,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Legend_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Legend_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_Legend_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K03_WaterPatch_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_CounterCore_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_07": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_08": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_09": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_10": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_11": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_12": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Panel_13": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Apron_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Ledger_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_LedgerEdge_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Support_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Support_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_ServicePost_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_LowerFrame_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_ServicePost_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_LowerFrame_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_TopFrame_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Valance_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Emblem_01": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Valance_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Emblem_02": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Valance_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Emblem_03": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Valance_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Emblem_04": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Valance_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Emblem_05": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Shelf_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Cubby_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Drawer_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Pull_01": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Cubby_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Drawer_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Pull_02": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Cubby_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Drawer_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Pull_03": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Cubby_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Drawer_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Pull_04": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Cubby_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Drawer_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Pull_05": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Cubby_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Drawer_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K04_Pull_06": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Roof_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_07": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_08": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_09": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_10": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_11": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_12": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_13": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_14": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_15": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Fascia_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_ShadowLip_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Roof_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_16": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_17": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_18": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_19": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_20": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_21": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_22": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_23": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_24": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_25": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_26": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_27": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_28": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_29": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Rib_30": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Fascia_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_ShadowLip_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Gable_01": {
+    "input": {
+      "V": 6,
+      "E": 9,
+      "F": 5,
+      "corners": 18,
+      "tri": 8,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 42,
+      "E": 81,
+      "F": 41,
+      "corners": 162,
+      "tri": 80,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Gable_02": {
+    "input": {
+      "V": 6,
+      "E": 9,
+      "F": 5,
+      "corners": 18,
+      "tri": 8,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 42,
+      "E": 81,
+      "F": 41,
+      "corners": 162,
+      "tri": 80,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_Ridge_01": {
+    "input": {
+      "V": 32,
+      "E": 48,
+      "F": 18,
+      "corners": 96,
+      "tri": 60,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 96,
+      "E": 176,
+      "F": 82,
+      "corners": 352,
+      "tri": 188,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_EndCap_01": {
+    "input": {
+      "V": 32,
+      "E": 48,
+      "F": 18,
+      "corners": 96,
+      "tri": 60,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 96,
+      "E": 176,
+      "F": 82,
+      "corners": 352,
+      "tri": 188,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K05_EndCap_02": {
+    "input": {
+      "V": 32,
+      "E": 48,
+      "F": 18,
+      "corners": 96,
+      "tri": 60,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 96,
+      "E": 176,
+      "F": 82,
+      "corners": 352,
+      "tri": 188,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Hanger_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_SunTrim_01": {
+    "input": {
+      "V": 80,
+      "E": 120,
+      "F": 42,
+      "corners": 240,
+      "tri": 156,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 240,
+      "E": 440,
+      "F": 202,
+      "corners": 880,
+      "tri": 476,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Sun_01": {
+    "input": {
+      "V": 80,
+      "E": 120,
+      "F": 42,
+      "corners": 240,
+      "tri": 156,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 240,
+      "E": 440,
+      "F": 202,
+      "corners": 880,
+      "tri": 476,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Disk_01": {
+    "input": {
+      "V": 48,
+      "E": 72,
+      "F": 26,
+      "corners": 144,
+      "tri": 92,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 144,
+      "E": 264,
+      "F": 122,
+      "corners": 528,
+      "tri": 284,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_07": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K06_Waves_08": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_TicketTray_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Ticket_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Ticket_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Ticket_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Stamp_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Hook_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Lamp_01": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Cap_01": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Cap_02": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_01": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_03": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_04": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Tassel_01": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Hook_02": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Lamp_02": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Cap_03": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Cap_04": {
+    "input": {
+      "V": 24,
+      "E": 36,
+      "F": 14,
+      "corners": 72,
+      "tri": 44,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 72,
+      "E": 132,
+      "F": 62,
+      "corners": 264,
+      "tri": 140,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_05": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_06": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_07": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Wire_08": {
+    "input": {
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "corners": 24,
+      "tri": 12,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 56,
+      "E": 108,
+      "F": 54,
+      "corners": 216,
+      "tri": 108,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  },
+  "K07_Tassel_02": {
+    "input": {
+      "V": 20,
+      "E": 30,
+      "F": 12,
+      "corners": 60,
+      "tri": 36,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    },
+    "evaluated": {
+      "V": 140,
+      "E": 270,
+      "F": 132,
+      "corners": 540,
+      "tri": 276,
+      "boundary": [],
+      "nonManifoldEdge": [],
+      "badVertex": [],
+      "nonContiguous": [],
+      "tinyFaceLocal": []
+    }
+  }
+}
