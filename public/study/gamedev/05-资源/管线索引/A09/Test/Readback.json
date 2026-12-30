@@ -1,0 +1,738 @@
+{
+  "forward": [
+    {
+      "limit": 1,
+      "perObject": 0,
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 1,
+      "perObject": 1,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 1,
+      "perObject": 2,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 1,
+      "perObject": 4,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 1,
+      "perObject": 6,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 1,
+      "perObject": 8,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 1,
+      "perObject": 10,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 4,
+      "perObject": 0,
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 4,
+      "perObject": 1,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 4,
+      "perObject": 2,
+      "actual": [
+        2.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "limit": 4,
+      "perObject": 4,
+      "actual": [
+        4.0,
+        4.0,
+        15.0,
+        6.0
+      ]
+    },
+    {
+      "limit": 4,
+      "perObject": 6,
+      "actual": [
+        4.0,
+        4.0,
+        15.0,
+        6.0
+      ]
+    },
+    {
+      "limit": 4,
+      "perObject": 8,
+      "actual": [
+        4.0,
+        4.0,
+        15.0,
+        6.0
+      ]
+    },
+    {
+      "limit": 4,
+      "perObject": 10,
+      "actual": [
+        4.0,
+        4.0,
+        15.0,
+        6.0
+      ]
+    },
+    {
+      "limit": 8,
+      "perObject": 0,
+      "actual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 8,
+      "perObject": 1,
+      "actual": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "limit": 8,
+      "perObject": 2,
+      "actual": [
+        2.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "limit": 8,
+      "perObject": 4,
+      "actual": [
+        4.0,
+        4.0,
+        15.0,
+        6.0
+      ]
+    },
+    {
+      "limit": 8,
+      "perObject": 6,
+      "actual": [
+        6.0,
+        6.0,
+        63.0,
+        15.0
+      ]
+    },
+    {
+      "limit": 8,
+      "perObject": 8,
+      "actual": [
+        8.0,
+        8.0,
+        255.0,
+        28.0
+      ]
+    },
+    {
+      "limit": 8,
+      "perObject": 10,
+      "actual": [
+        8.0,
+        8.0,
+        255.0,
+        28.0
+      ]
+    }
+  ],
+  "plus": [
+    {
+      "offset": 0,
+      "shift": 0,
+      "lo": 0,
+      "hi": 7,
+      "matched": 65536,
+      "histogram": [
+        6561,
+        17496,
+        20412,
+        13608,
+        5670,
+        1512,
+        252,
+        24,
+        1
+      ],
+      "examples": [
+        {
+          "tile": 255,
+          "z": 0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 13,
+          "z": 7,
+          "actual": [
+            0.0,
+            2.0,
+            5.0,
+            2.0
+          ],
+          "ids": [
+            0,
+            2
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 11,
+          "actual": [
+            0.0,
+            2.0,
+            9.0,
+            3.0
+          ],
+          "ids": [
+            0,
+            3
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 12,
+          "actual": [
+            0.0,
+            2.0,
+            12.0,
+            5.0
+          ],
+          "ids": [
+            2,
+            3
+          ]
+        },
+        {
+          "tile": 240,
+          "z": 85,
+          "actual": [
+            0.0,
+            2.0,
+            80.0,
+            10.0
+          ],
+          "ids": [
+            4,
+            6
+          ]
+        },
+        {
+          "tile": 0,
+          "z": 255,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 255,
+          "z": 255,
+          "actual": [
+            0.0,
+            8.0,
+            255.0,
+            28.0
+          ],
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pixels": "211e5474a9e23f486491543c9fe3262323d95a7a7f2a13bcfb12f8a0dbe0f688"
+    },
+    {
+      "offset": 2,
+      "shift": 0,
+      "lo": 0,
+      "hi": 7,
+      "matched": 65536,
+      "histogram": [
+        6561,
+        17496,
+        20412,
+        13608,
+        5670,
+        1512,
+        252,
+        24,
+        1
+      ],
+      "examples": [
+        {
+          "tile": 255,
+          "z": 0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 13,
+          "z": 7,
+          "actual": [
+            0.0,
+            2.0,
+            20.0,
+            6.0
+          ],
+          "ids": [
+            2,
+            4
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 11,
+          "actual": [
+            0.0,
+            2.0,
+            36.0,
+            7.0
+          ],
+          "ids": [
+            2,
+            5
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 12,
+          "actual": [
+            0.0,
+            2.0,
+            48.0,
+            9.0
+          ],
+          "ids": [
+            4,
+            5
+          ]
+        },
+        {
+          "tile": 240,
+          "z": 85,
+          "actual": [
+            0.0,
+            2.0,
+            320.0,
+            14.0
+          ],
+          "ids": [
+            6,
+            8
+          ]
+        },
+        {
+          "tile": 0,
+          "z": 255,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 255,
+          "z": 255,
+          "actual": [
+            0.0,
+            8.0,
+            1020.0,
+            44.0
+          ],
+          "ids": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "pixels": "037d27c890a1ef703a3713dd4c8fc409209fa69d9f454d09c7f485f113895c3d"
+    },
+    {
+      "offset": 2,
+      "shift": 28,
+      "lo": 0,
+      "hi": 7,
+      "matched": 65536,
+      "histogram": [
+        6561,
+        17496,
+        20412,
+        13608,
+        5670,
+        1512,
+        252,
+        24,
+        1
+      ],
+      "examples": [
+        {
+          "tile": 255,
+          "z": 0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 13,
+          "z": 7,
+          "actual": [
+            0.0,
+            2.0,
+            16385.0,
+            62.0
+          ],
+          "ids": [
+            30,
+            32
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 11,
+          "actual": [
+            0.0,
+            2.0,
+            16386.0,
+            63.0
+          ],
+          "ids": [
+            30,
+            33
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 12,
+          "actual": [
+            0.0,
+            2.0,
+            3.0,
+            65.0
+          ],
+          "ids": [
+            32,
+            33
+          ]
+        },
+        {
+          "tile": 240,
+          "z": 85,
+          "actual": [
+            0.0,
+            2.0,
+            20.0,
+            70.0
+          ],
+          "ids": [
+            34,
+            36
+          ]
+        },
+        {
+          "tile": 0,
+          "z": 255,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 255,
+          "z": 255,
+          "actual": [
+            0.0,
+            8.0,
+            49215.0,
+            268.0
+          ],
+          "ids": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "pixels": "067eb1e0159374dd8eaad0fcb4be4b7e3abd44b7c798a14e9754eae9e718162d"
+    },
+    {
+      "offset": 2,
+      "shift": 28,
+      "lo": 2,
+      "hi": 5,
+      "matched": 65536,
+      "histogram": [
+        20736,
+        27648,
+        13824,
+        3072,
+        256,
+        0,
+        0,
+        0,
+        0
+      ],
+      "examples": [
+        {
+          "tile": 255,
+          "z": 0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 13,
+          "z": 7,
+          "actual": [
+            0.0,
+            1.0,
+            1.0,
+            32.0
+          ],
+          "ids": [
+            32
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 11,
+          "actual": [
+            0.0,
+            1.0,
+            2.0,
+            33.0
+          ],
+          "ids": [
+            33
+          ]
+        },
+        {
+          "tile": 13,
+          "z": 12,
+          "actual": [
+            0.0,
+            2.0,
+            3.0,
+            65.0
+          ],
+          "ids": [
+            32,
+            33
+          ]
+        },
+        {
+          "tile": 240,
+          "z": 85,
+          "actual": [
+            0.0,
+            1.0,
+            4.0,
+            34.0
+          ],
+          "ids": [
+            34
+          ]
+        },
+        {
+          "tile": 0,
+          "z": 255,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ids": []
+        },
+        {
+          "tile": 255,
+          "z": 255,
+          "actual": [
+            0.0,
+            4.0,
+            15.0,
+            134.0
+          ],
+          "ids": [
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ],
+      "pixels": "3ef9ff948fbbeaa8a6980295d74c1ebdff4223e68244b8620b7efa791c4c98f3"
+    }
+  ],
+  "headers": {
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Core.hlsl": "a5db51769b7523ea6df31ae2c8e0539bda60d016301db761fa5a2045a3f94afb",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Common.hlsl": "807cd191090789c52a970fcf6bf43e2f146acd1c9d0619d67192a49ee31a6ec5",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/API/D3D11.hlsl": "ffb4512b928a9076f291e72561333ccc818a199c9493b3eb2ef4374353a23258",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/API/Validate.hlsl": "3134db504d40f1a1fbf300af43fbf8c7ba62937dab96e873c998b20546be9b0d",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Macros.hlsl": "0c9abad195fe375b0cda5356a25d3b0321489523e538f2f7e448f63af74de32b",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Random.hlsl": "279181f35a54b7441d8ffb6a3b15d6287b3791713e2d3f6d8c2e89053c9fe730",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/CommonDeprecated.hlsl": "10f3f46f71a001c77c5a80deee7d6b6710e10c5e2fcb6b63eafc1a036bca7c6d",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Packing.hlsl": "66bd5db6cb668fae361de1b76ce5bdef9c1e33920d7d0f2dace184b9db38c399",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Version.hlsl": "7712221f6a5d67235080a7e5a11b83b2a51c641f1b6cee4b73a702af33adde59",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Input.hlsl": "bfc83a0d635387b676465b8353b555da25d048908a42b7b29dfc8df4da5bc6c8",
+    "com.unity.render-pipelines.universal-config@14.0.10/Runtime/ShaderConfig.cs.hlsl": "386f4b4362ac4b158b3b87c94d571e12ddb22d078a6016cd2eebd64df098c9a4",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/ShaderTypes.cs.hlsl": "f48eb2e6338da6e9aef933f1b42533b459308f728cde48dac8fa5cfa21f53bad",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Deprecated.hlsl": "6c53531607bbd5d137d7beee827eab5a311d0010d727f6f6aa14667829812cad",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/UnityInput.hlsl": "aab0753efdc59d3e5209ad43eaa5b8a3ac5e5610a1c52b92a6d72b6697fe91be",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/UnityInstancing.hlsl": "3921810fe7fc749a9aeb9eef91bb5b4d2b1bea62579bf1b6e25297b326811f9b",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/UniversalDOTSInstancing.hlsl": "fb4923a1663942bfb79974e5702a540b932fdca524c5c755f1d993b611b261a1",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/SpaceTransforms.hlsl": "0aacff0beed31acf46ae46547a93fc8802421da08b8e97c811c0e69aef1a2e66",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/ShaderVariablesFunctions.hlsl": "03a795160f2fc2fd6b9485cfb7fb48a28b70ff2e079b6069047ae8add3e08e1b",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/ShaderVariablesFunctions.deprecated.hlsl": "87423aab757b97e99f1b8905d7980c527aac8134efe2f9ca66cbecbddf5e0c24",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Debug/DebuggingCommon.hlsl": "8f02af75d476385d5ce6d84b97fef77e87be1752f9136d81f6a4e5c0ec5fb92b",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Debug/DebugViewEnums.cs.hlsl": "f6f90bd7f7547a44cb5aed73c2b031cba9969c19a3f5e9b9783651fef6975764",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Lighting.hlsl": "28a86e8729343faa9d79dde8897c962745cb885a68678c8b9c4bafe445b6626b",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/BRDF.hlsl": "2bb23a00f3deffceb93a1a8d9a47d5ae255100fe2b5933f3eaa21ec2952a40a2",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/BSDF.hlsl": "66c90ff2f32fe659e7aea4ce088ea82de168e230b68f0d63eac5f7b2cc6095f4",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Color.hlsl": "dd6ee15809d30191c86f8e93687e88ef885e4cbcc519afa919c012f0d48d0f2b",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/ACES.hlsl": "0a1a17ac73272e836c4735226fa9a6c17929e9da94e03ac26b7fd1940d914474",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/CommonMaterial.hlsl": "503a738f50270690da37fc625ff35ba4e1cd841e2ccef26988d21358a642027e",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/SurfaceData.hlsl": "789c20cdfaa4f9578770e999d75adec5dbd337d93d5718056013636ed19af039",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Debug/Debugging3D.hlsl": "b7fe369c506be5d56ecc63c584aada4eb8ae040f990022d41dda280295d65d0e",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/GlobalIllumination.hlsl": "0787071c92561c076615c157fb2f786ae9c2db6b5001666be8cdf599ca6f42bc",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/EntityLighting.hlsl": "af427aa09a41fd3bfd4841827afc8d74460102895dc01c86d62357d78c6462b7",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/SphericalHarmonics.hlsl": "d821605458b41f7c929927cc639d1913fc77149738a8a390485704be78ce5ee3",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/ImageBasedLighting.hlsl": "9688c418b56e8e4bc2b0d257e5ce21a9822077dc1827ce6c220abf309e32006c",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/CommonLighting.hlsl": "b4db2ddbc4f0609a10e131c2d1a29c553073a170d111026f506702077fc01c80",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Sampling/Sampling.hlsl": "ccae42e27cd5e6fa845eb852a77f8845bc2a84d2f833c6b67abc9e3869f9d295",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Sampling/Fibonacci.hlsl": "b52c83b3cd3f84cb1372ab69660ef2702aa90a08fb7cd901baa759e566aaacaf",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Sampling/Hammersley.hlsl": "c517159b33915ae755a02f4d13e3ed649d1f42260e2d25efee7b90ddc487259f",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/RealtimeLights.hlsl": "9860d9ac205e8e1dbb89f7e6f630b78995b37a4a2f57db2409dc4cf04a7a672a",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/AmbientOcclusion.hlsl": "3a8e7b937be09c524d552361414aaa893582cda4f284cc8cf3942d0a019facbd",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Shadows.hlsl": "3ef813846dc066c294186470f4260b53f24c2aee49f5f98c154565f4a83a8844",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/Shadow/ShadowSamplingTent.hlsl": "9b4a24d6e81544bfbcad79be3a1e3cc6072e4e6d77c15b5c9356c65bf57a3767",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/GlobalSamplers.hlsl": "55524dcc286ade0e1cc73ec09e8d0f1fce14ba5c001a52280ffa31ebf28a30cb",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Shadows.deprecated.hlsl": "78105fe21545c4ce1b980a5c2d3593fdd033f3e756fc2f6da56e1fb33096ab12",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/LightCookie/LightCookie.hlsl": "2660a79e9653764b9567923994fbc83d52b3ee16a574471e7c729293870bf772",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/LightCookie/LightCookieInput.hlsl": "bd9383ceee2cfe1b41d54b07c126a9a89f2ac18519be7b47815be45be4e0a73a",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/LightCookie/LightCookieTypes.hlsl": "e72f8359e539e3a69dcd3b772fe27587830e883a5e9c73b1a183c95d5f3562fb",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/UnityTypes.hlsl": "c63be00e04bf36eb4455df64f722f0423979005ff0c3b78f2599ca92ca0a9140",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/Clustering.hlsl": "758b8770ff8e48bc5e1c41a9aede8c63ed661e43a63645c614e57adf0d744967",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/DBuffer.hlsl": "fb713ec272a24b2345bdbe00e0aba95d14eda3b119918fd7c8a49eac8508efdc",
+    "com.unity.render-pipelines.universal@14.0.12/ShaderLibrary/DecalInput.hlsl": "7d05a2431d8b2c2aa633c617ac149fdbe6f74d3e773e34944dcfb93146d39036",
+    "com.unity.render-pipelines.core@14.0.12/ShaderLibrary/FoveatedRendering.hlsl": "9d275b860901b3286aa9ec9e73115c33b1b492befa1410c3325b4dd4d4875d7c"
+  }
+}

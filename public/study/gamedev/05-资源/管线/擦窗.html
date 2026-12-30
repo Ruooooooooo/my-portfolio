@@ -1,0 +1,375 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擦窗　·　哪些邻居能来帮忙</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#pair,#detail{display:grid;grid-template-columns:1fr 1fr;gap:10px}#detail{align-items:center}canvas{image-rendering:pixelated}#pair canvas{cursor:crosshair;margin-top:6px}#probe{white-space:nowrap}label{margin:10px 0}#detail{margin:6px 0}#detail canvas{max-width:170px} @media(max-width:520px){#pair{grid-template-columns:1fr}main{display:flex;flex-direction:column}article,aside{width:100%}}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#2265a5;--text:#142333;--line:#c2cfd8;--bg:#f8fbfc;--paper:#e9f1f6;--fill:#19466d}
+body>h1{font-size:21px}body>h1 .no{color:var(--fill)}
+button,select{background:#fff}
+#stats{background:none;border-top:2px solid #366e9e;padding-inline:0}
+</style>
+<body class="" data-study="blue"><h1><em class="no">107</em><span class="title">擦窗</span><span class="note">哪些邻居能来帮忙</span></h1>
+<main><article>
+<div id="pair">
+<section>输入<canvas id="orig" width="256" height="256"></canvas></section>
+<section id="result"><span id="label"></span><canvas id="art" width="256" height="256"></canvas></section>
+</div><nav><button id="bar">灯架边</button><button id="spot">一个坏点</button><button id="reset">还原</button><button id="save">保存右图</button></nav>
+<div id="stats"></div>
+<footer><small>点图探查。左上为 (0,0)。边界只含四邻域内部件不同的点。误差用线性 RGB 的均方根，画面显示时才裁切。固定噪声序列，图像与读数可复现。</small></footer></article>
+<aside>
+<label>处理<select id="mode"><option>直通</option><option>方框均值</option><option>高斯</option><option selected>亮度双边</option><option>同部件高斯</option></select></label>
+<label>右图<select id="view"><option>输出</option><option>绝对误差 ×4</option><option>边界分区</option><option>干净参照</option></select></label>
+<div id="knobs"></div>
+<section id="detail"><canvas id="kernel" width="238" height="238"></canvas><small id="probe"></small></section>
+<small>局部图中，面积相同的格子越亮，权重越高。红框为中心。换位置或参数再读一遍。</small></aside></main>
+<script>
+// 098 • No dependencies. Object is in right-handed space and looks along +Z.
+// The viewer uses an orthographic camera, y points up in raster buffers.
+function Lantern98(){
+const tau=Math.PI*2,{sin,cos,abs,max,min,floor,ceil,sqrt,hypot,PI}=Math
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),unit=a=>a.map(x=>x/max(1e-10,hypot(...a)))
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+const sat=x=>max(0,min(1,x)),rad=t=>t*PI/180
+function model(n=32){
+ const P=[],F=[],E=new Map()
+ const point=v=>P.push(v)-1
+ function tri(a,b,c,id){
+   let r=cross(sub(P[b],P[a]),sub(P[c],P[a])),len=hypot(...r)
+   if(len<1e-8)return
+   let k=F.push({v:[a,b,c],n:unit(r),id})-1
+   for(let [u,v] of [[a,b],[b,c],[c,a]]){
+      let key=min(u,v)+','+max(u,v)
+      if(!E.has(key))E.set(key,{a:u,b:v,f:[]})
+      E.get(key).f.push(k)
+   }
+ }
+ function run(rows,cols,f,id,cap=true){
+   let r=Array.from({length:rows},(_,j)=>Array.from({length:cols},(_,i)=>point(f(i/cols,j))))
+   for(let j=1;j<rows;j++)for(let i=0;i<cols;i++){
+      let a=r[j-1],b=r[j],k=(i+1)%cols
+      tri(a[i],a[k],b[k],id);tri(a[i],b[k],b[i],id)
+   }
+   if(cap)for(let j of [0,rows-1]){
+      let v=r[j],m=point([0,1,2].map(t=>v.reduce((s,k)=>s+P[k][t]/cols,0)))
+      v.forEach((a,i)=>{let b=v[(i+1)%cols];if(j===0)tri(m,b,a,id);else tri(m,a,b,id)})
+   }
+ }
+ function lathe(profile,id,cols=n,x=0,z=0){
+  run(profile.length,cols,(u,j)=>[x+sin(tau*u)*profile[j][0],profile[j][1],z+cos(tau*u)*profile[j][0]],id)
+ }
+ // Plinth, dark inset, brass ring, milk glass and cap.
+ lathe([[.306,-.75],[.344,-.729],[.349,-.672],[.306,-.648],[.298,-.591],[.265,-.527],[.258,-.49]],0)
+ lathe([[.301,-.634],[.321,-.626],[.321,-.599],[.301,-.593]],1)
+ lathe([[.263,-.534],[.318,-.514],[.318,-.476],[.282,-.457]],1)
+ let glass=Array.from({length:14},(_,i)=>[.228+.037*sin(PI*i/13),-.46+.702*i/13])
+ lathe(glass,2)
+ for(let y of [-.361,-.164,.067,.205])lathe([[.26,y-.013],[.276,y-.007],[.276,y+.007],[.26,y+.013]],1)
+ lathe([[.275,.229],[.324,.242],[.324,.277],[.309,.299],[.17,.363],[.159,.396]],0)
+ lathe([[.135,.364],[.143,.47],[.192,.485],[.193,.512],[.136,.54],[.111,.591],[.071,.616]],1)
+ lathe([[.142,.405],[.148,.417],[.148,.441],[.142,.452]],3)
+ lathe([[.065,.615],[.069,.634],[.044,.658],[.023,.684]],0,16)
+ for(let i=0;i<4;i++){let u=(i+.5)/4*tau
+    lathe([[.016,-.482],[.025,-.456],[.016,-.388],[.016,.188],[.025,.223],[.02,.245]],0,10,.27*sin(u),.27*cos(u))
+ }
+ // The handle is swept around a semicircle. A shared angular index closes each tube.
+ run(43,10,(u,j)=>{
+    let angle=(j/42*1.15-.075)*PI
+    let w=.382+.018*cos(tau*u)
+    return [w*cos(angle),.322+w*sin(angle)*1.33,.018*sin(tau*u)]
+ },1)
+ for(let s of [-1,1])lathe([[.048,.186],[.048,.293],[.033,.333]],1,10,.348*s,0)
+ // Each side of the switch has a distinct material identity.
+ lathe([[.04,-.678],[.054,-.639],[.04,-.568]],3,12,.084,.306)
+ const edges=[...E.values()]
+ let counts=[0,0,0,0]
+ for(let e of edges){
+    counts[min(e.f.length,3)]++
+    if(e.f.length===2){
+      let a=F[e.f[0]],b=F[e.f[1]]
+      e.cos=min(1,max(-1,dot(a.n,b.n)));e.angle=Math.acos(e.cos)*180/PI
+    }
+ }
+ return {P,F,edges,counts}
+}
+function render(mesh,{side=640,yaw=23,pitch=15,cut=32,width=2.8,mode=0,bias=.002,hide=true,precise=true,zoom=.55}={}){
+ let m=side*zoom,{P,F,edges}=mesh
+ let c=cos(rad(yaw)),s=sin(rad(yaw)),a=cos(rad(pitch)),b=sin(rad(pitch))
+ function rotate([x,y,z]){let w=x*s+z*c;return [x*c-z*s,a*y-b*w,b*y+a*w]}
+ let screen=P.map(p=>{let [x,y,z]=rotate(sub(p,[0,.025,0]));return [side*.5+m*x,side*.5+m*y,z]})
+ let fs=F.map(f=>rotate(f.n)),ori=fs.map(n=>n[2]),size=side*side
+ let z=new Float32Array(size).fill(-2),idx=new Int32Array(size).fill(-1)
+ const cells=ceil(side/8),lists=Array.from({length:cells*cells},()=>[]),planes=[]
+ function nearer(X,Y,Z,i,j){
+   for(let k of lists[(X>>3)+cells*(Y>>3)]){
+     if(k===i||k===j)continue
+     let {p,e,f,det}=planes[k]
+     let u=X-p[0],v=Y-p[1]
+     let l=(u*f[1]-v*f[0])/det,h=(v*e[0]-u*e[1])/det
+     if(l<0||h<0||l+h>1)continue
+     if(p[2]+l*e[2]+h*f[2]>Z+bias)return true
+   }
+   return false
+ }
+ // Rasterize at pixel centres. Larger view z means nearer.
+ for(let k=0;k<F.length;k++){
+  if(ori[k]<=1e-6)continue
+  let [p,q,r]=F[k].v.map(v=>screen[v]),e=sub(q,p),f=sub(r,p),det=e[0]*f[1]-e[1]*f[0]
+  if(det<=1e-7)continue
+  let x0=max(0,floor(min(p[0],q[0],r[0]))),x1=min(side-1,ceil(max(p[0],q[0],r[0])))
+  let y0=max(0,floor(min(p[1],q[1],r[1]))),y1=min(side-1,ceil(max(p[1],q[1],r[1])))
+  if(precise){
+    planes[k]={p,e,f,det}
+    for(let j=y0>>3;j<=(y1>>3);j++)for(let i=x0>>3;i<=(x1>>3);i++)lists[i+j*cells].push(k)
+  }
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    let u=x+.5-p[0],v=y+.5-p[1]
+    let l=(u*f[1]-v*f[0])/det,h=(v*e[0]-u*e[1])/det
+    if(l<0||h<0||l+h>1)continue
+    let d=p[2]+l*e[2]+h*f[2],t=x+side*y
+    if(d>z[t]){z[t]=d;idx[t]=k}
+  }
+ }
+ let lines=[],counts=[0,0,0,0],pass=0,tested=0
+ for(let e of edges){
+    if(e.f.length>2)continue
+    let [i,j]=e.f,A=ori[i]>1e-6,B=j!=null&&ori[j]>1e-6
+    let t=j==null?2:A!==B?0:(A&&e.angle>=cut)?1:3
+    if(t===3&&mode!==2)continue
+    if(t===1&&mode===1)continue
+    counts[t]++
+    let p=screen[e.a],d=sub(screen[e.b],p),L=hypot(d[0],d[1])
+    if(L<.01)continue
+    let steps=max(1,ceil(L*1.55)),start=-1
+    const segment=(u,v)=>lines.push({a:[p[0]+d[0]*u,side-p[1]-d[1]*u],b:[p[0]+d[0]*v,side-p[1]-d[1]*v],t,w:width*[1,.56,.83,.19][t]})
+    for(let k=0;k<steps;k++){
+       let u=(k+.5)/steps,X=p[0]+d[0]*u,Y=p[1]+d[1]*u,Z=p[2]+d[2]*u
+       let x=floor(X),y=floor(Y),visible=false
+       if(x>=0&&x<side&&y>=0&&y<side){
+         let h=x+y*side
+         // Edges bordering the first-hit face are kept even when the sample centre is slightly off the edge.
+         visible=!hide||(precise?!nearer(X,Y,Z,i,j):(idx[h]===i||idx[h]===j||Z+bias>=z[h]))
+       }
+       if(visible&&start<0)start=k
+       if(!visible&&start>=0){segment(start/steps,k/steps);start=-1}
+       pass+=+visible;tested++
+    }
+    if(start>=0)segment(start/steps,1)
+ }
+ const colors=[[.09,.157,.183],[.67,.306,.086],[1.,.763,.368],[.661,.062,.024]]
+ const light=unit([-.68,.78,.65])
+ let shades=fs.map((n,k)=>{
+    let id=F[k].id,bright=max(0,dot(light,n)),glow=id===2
+    let l=glow?.89+.1*bright:.263+.756*bright
+    let spec=glow?0:.46*Math.pow(max(0,dot(n,unit([-.372,.43,1]))),42)
+    return colors[id].map((x,i)=>sat(x*l+spec))
+ })
+ let enc=c=>Math.round(255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055))
+ function pixel(x,y,what=0){
+    let h=x+side*y,k=idx[h],valid=k>=0
+    if(what===1){let v=valid?Math.round((.5+.45*z[h])*255):0;return [v,v,v,255]}
+    if(what===2)return valid?[...fs[k].map(q=>Math.round((q*.5+.5)*255)),255]:[128,128,128,255]
+    if(what===3)return [valid?(F[k].id+1)*51:0,0,0,255]
+    if(!valid)return [241,233,211,255]
+    let t=.95+.095*sin(y*.21+x*.015)
+    return [...shades[k].map(q=>enc(min(1,q*t))),255]
+ }
+ return {z,idx,lines,counts,pass,tested,pixel,side}
+}
+const inks=['#152a36','#8f412d','#1b8078','#8e9693']
+function svg(result,mono=false){
+ let {lines,side}=result,paths=new Map()
+ for(let e of lines){
+   let t=e.t
+   if(!paths.has(t))paths.set(t,{d:'',w:e.w})
+   let pair=p=>p.map(v=>v.toFixed(2)).join(' ')
+   paths.get(t).d+='M'+pair(e.a)+'L'+pair(e.b)
+ }
+ let a='<svg xmlns="http://www.w3.org/2000/svg" width="'+side+'" height="'+side+'" viewBox="0 0 '+side+' '+side+'">'
+ for(let t of [3,1,2,0])if(paths.has(t)){
+    let p=paths.get(t)
+    a+='<path id="class'+t+'" fill="none" stroke="'+inks[mono?0:t]+'" stroke-width="'+p.w.toFixed(3)+'" stroke-linecap="round" d="'+p.d+'"/>'
+ }
+ return a+'</svg>'
+}
+return {model,render,svg,inks}
+}
+if(typeof module!=="undefined")module.exports=Lantern98
+// 107. Input row 0 at top, RGBA = unbounded linear RGB and exact part ID (0..4).
+function Bench107(model,n=256){
+ const {min,max,floor,exp,sqrt,round,abs,log,sin,cos}=Math,N=n*n
+ const geo=model.render(model.model(32),{side:n,cut:32})
+ const clean=new Float32Array(N*4),boundary=new Uint8Array(N)
+ const decode=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4
+ const at=(x,y)=>(min(n-1,max(0,y))*n+min(n-1,max(0,x)))*4
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    let i=at(x,y),c=geo.pixel(x,n-1-y),id=geo.pixel(x,n-1-y,3)[0]/51
+    for(let j=0;j<3;j++)clean[i+j]=decode(c[j]/255)
+    clean[i+3]=id
+ }
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    let i=at(x,y)
+    for(let p of [at(x-1,y),at(x+1,y),at(x,y-1),at(x,y+1)])
+        if(clean[p+3]!==clean[i+3])boundary[i/4]=1
+ }
+ function input(noise=.06,seed=531,point=false){
+    const f=new Float32Array(clean)
+    const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)+.5)/4294967296
+    for(let i=0;i<N*4;i+=4){
+       let t=noise*sqrt(-2*log(rand()))*cos(rand()*6.2831853)
+       for(let j=0;j<3;j++)f[i+j]+=t
+    }
+    if(point)for(let j=0;j<3;j++)f[at(n>>1,n>>1)+j]=.019
+    return f
+ }
+ function settings(opt={}){
+    let {r=3,s=1.6,q=.095,mode=3}=opt
+    let spatial=[],inv=1/(2*q*q)
+    for(let t=-r;t<=r;t++)spatial.push(mode===1?1:exp(-t*t/(2*s*s)))
+    return {r,s,q,mode,spatial,inv}
+ }
+ function atPixel(src,x,y,state,dst,trace){
+    let {r,mode,spatial:k,inv}=state
+    let i=at(x,y),id=src[i+3],L=src[i]*.2126+src[i+1]*.7152+src[i+2]*.0722
+    let den=0,a=0,b=0,c=0
+    for(let h=-r;h<=r;h++)for(let u=-r;u<=r;u++){
+       let p=at(x+u,y+h),w=k[h+r]*k[u+r]
+       if(mode===0)w=h||u?0:1
+       if(mode===3){
+          let d=src[p]*.2126+src[p+1]*.7152+src[p+2]*.0722-L
+          w*=exp(-d*d*inv)
+       }
+       if(mode===4&&src[p+3]!==id)w=0
+       den+=w;a+=src[p]*w;b+=src[p+1]*w;c+=src[p+2]*w
+       if(trace)trace.push([u,h,w,p])
+    }
+    dst[i]=a/den;dst[i+1]=b/den;dst[i+2]=c/den;dst[i+3]=id
+    return den
+ }
+ function run(src,opt={}){
+    let state=settings(opt),dst=new Float32Array(src.length)
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)atPixel(src,x,y,state,dst)
+    return dst
+ }
+ function metric(out){
+    let sum=[0,0],num=[0,0]
+    for(let i=0;i<N;i++)for(let j=0;j<3;j++){
+       let b=boundary[i],d=clean[i*4+j]-out[i*4+j]
+       sum[b]+=d*d;num[b]++
+    }
+    return [sqrt((sum[0]+sum[1])/(num[0]+num[1])),sqrt(sum[0]/num[0]),sqrt(sum[1]/num[1]),num[1]/3]
+ }
+ function inspect(src,x,y,opt){
+    let data=[],out=new Float32Array(src.length),den=atPixel(src,x,y,settings(opt),out,data)
+    return {data,den,i:at(x,y),out}
+ }
+ function picture(out,view=0){
+    let p=new Uint8ClampedArray(out.length)
+    for(let k=0;k<N;k++){
+       let i=k*4
+       for(let j=0;j<3;j++){
+          let v=max(0,out[i+j])
+          if(view===1)v=4*abs(clean[i+j]-out[i+j])
+          if(view===2)v=boundary[k]?[.89,.199,.027][j]:.014
+          p[i+j]=255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)
+       }
+       p[i+3]=255
+    }
+    return p
+ }
+ return {n,clean,boundary,at,input,run,inspect,metric,picture}
+}
+if(typeof module!=='undefined')module.exports=Bench107
+const bench=Bench107(Lantern98()),$=id=>document.getElementById(id)
+let x=91,y=132,point=false,src,out,opts
+const list=[['noise','噪声标准差',0,.18,.005,.06],['r','半径',1,6,1,3],['s','空间尺度',.2,4,.1,1.6],['q','亮度尺度',.01,.4,.005,.095]]
+$('knobs').innerHTML=list.map(([k,name,min,max,step,value])=>'<label>'+name+'<output id="'+k+'V"></output><input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join('')
+function show(){
+ let v=$('view').selectedIndex
+ $('label').textContent=$('view').selectedOptions[0].text
+ for(let [id,data] of [['orig',bench.picture(src)],['art',bench.picture(v===3?bench.clean:out,v)]]){
+   let c=$(id).getContext('2d');c.putImageData(new ImageData(data,256),0,0)
+   c.strokeStyle='#191d20';c.lineWidth=2;c.strokeRect(x-6,y-6,13,13)
+   c.strokeStyle='#ffe089';c.lineWidth=1;c.strokeRect(x-5.5,y-5.5,12,12)
+ }
+ let {data,den,i,out:o}=bench.inspect(src,x,y,opts),k=$('kernel').getContext('2d'),w=238/(opts.r*2+1)
+ k.fillStyle='#173642';k.fillRect(0,0,238,238)
+ for(let [u,v,t] of data){let a=(opts.r+u)*w,b=(opts.r+v)*w
+    k.fillStyle='rgba(255,224,148,'+Math.sqrt(t)+')';k.fillRect(a+1,b+1,w-2,w-2)
+    if(!u&&!v){k.lineWidth=3;k.strokeStyle='#f25d2a';k.strokeRect(a+2,b+2,w-4,w-4)}
+ }
+ let text='('+x+', '+y+') 部件 '+src[i+3]+'<br>输入 R　'+src[i].toFixed(4)+'<br>输出 R　'+o[i].toFixed(4)+'<br>权重和　'+den.toFixed(3)+'<br>中心占比 '+(100/den).toFixed(2)+'%'
+ $('probe').innerHTML=text
+}
+function update(){
+ opts={mode:$('mode').selectedIndex}
+ for(let [k] of list){opts[k]=+$(k).value;$(k+'V').value=$(k).value}
+ src=bench.input(opts.noise,531,point)
+ out=bench.run(src,opts)
+ let a=bench.metric(src),b=bench.metric(out)
+ $('stats').innerHTML=['全图','非边界','边界'].map((l,j)=>l+'　'+a[j].toFixed(5)+' → '+b[j].toFixed(5)).join('<br>')+'<br>边界 '+b[3]+' 像素　中心坏点'+(point?'已加入':'关闭')
+ show()
+}
+for(let k of ['orig','art'])$(k).onclick=e=>{
+ let r=e.target.getBoundingClientRect()
+ x=Math.max(0,Math.min(255,Math.floor((e.clientX-r.left)*256/r.width)))
+ y=Math.max(0,Math.min(255,Math.floor((e.clientY-r.top)*256/r.height)))
+ show()
+}
+for(let e of document.querySelectorAll('input,select'))e.oninput=update
+$('view').oninput=show
+function preset(bad){
+ for(let [k,a,b,c,d,value] of list)$(k).value=value
+ x=bad?128:91;y=bad?128:132;point=bad
+ $('mode').selectedIndex=3;$('view').selectedIndex=0;update()
+}
+$('reset').onclick=$('bar').onclick=()=>preset(false)
+$('spot').onclick=()=>preset(true)
+$('save').onclick=()=>{
+ let a=document.createElement('a'),c=document.createElement('canvas');c.width=c.height=256
+ let v=$('view').selectedIndex;c.getContext('2d').putImageData(new ImageData(bench.picture(v===3?bench.clean:out,v),256),0,0)
+ a.download='擦窗-'+$('mode').selectedIndex+'-'+v+'.png';a.href=c.toDataURL();a.click()
+}
+update()
+</script></html>

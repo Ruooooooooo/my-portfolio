@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先认清分母　·　栈桥版本复盘</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+h3{margin:0 0 8px}#warn{color:#ab3419}#reason,#errors{font-size:14px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;text-align:left;margin:9px 0}td,th{padding:5px 1px;font-size:14px;border-bottom:1px solid #d3d5c7;overflow-wrap:anywhere}#stats{line-height:1.7}nav button{font-size:14px}#user{max-width:160px}#detail{table-layout:fixed}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#204ab2;--fill:#21499e;--line:#d9dce4;--sub:#535967;--paper:#eff3fa;--text:#1e2634}
+body{max-width:1410px;padding-top:27px}
+body>h1{font:700 clamp(20px,1.95vw,30px)/1.55 var(--ui);border-bottom:2px solid #212530;gap:12px}
+body>h1 .no{order:4;margin-left:auto;color:var(--sub)}
+main{gap:22px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--ui)}
+th,td{border:none;border-bottom:1px solid #d7dce4;padding:7px 9px}
+th{background:var(--paper);color:var(--text);font-size:13px;font-weight:600}
+tbody tr:hover{background:#eff2f6}
+button,select{border-color:#cdd3df}
+aside>label,aside p{font-size:14px}
+#stats{border-left:2px solid var(--fill);padding:11px 15px;font:14px/1.8 var(--ui);margin:10px 0}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{padding:5px 8px;border:1px solid #bac3ce;border-radius:2px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,450px)}}
+@media(min-width:1220px){main>aside:first-child{order:0}}@media(max-width:620px){body>h1 .note{order:5}body>h1 .no{order:2}body>h1{gap:7px 11px}body>h1 .title{font-size:22px}}
+</style>
+<body class="" data-study="shelf"><h1><em class="no">208</em><span class="title">先认清分母</span><span class="note">栈桥版本复盘</span></h1>
+<main><article>
+<nav><select id="mode" aria-label="样本"><option value="field">分层比例不同</option><option value="balanced">两边各半</option><option value="dirty">重复与顺序错乱</option><option value="ratio">B 组少 30 人</option></select>
+<button id="open">读本地 JSON</button><input type="file" id="file" accept=".json" hidden>
+<button id="save">存原始表</button><button id="export">存分析</button></nav>
+<div id="stats"></div>
+<canvas id="chart" width="1500" height="585"></canvas>
+<label>统一到的新手比例<output id="out"></output><input type="range" id="weight" min="0" max="100" step="5" value="50"></label>
+<table id="compare"></table>
+<small>先固定分母。按每位进入者第一场当天同场次有序事件计数。次日回访仅在已观察到次日的进入者中计。示例全为合成记录，存分析会保留读入事件。请只载入匿名练习数据。</small>
+</article><aside>
+<h3>检查事件</h3><div id="errors"></div>
+<p id="warn" role="status"></p>
+<label>查看个体<select id="user"></select></label>
+<table id="detail"></table>
+<p id="reason"></p>
+<small>相同 ID 同内容只留一次。相同 ID 不同内容整组隔离。用户无进入或分组不一致则排出。相同时间按步骤顺序。到账多记只作为待核对信号。</small>
+</aside></main>
+<script>
+const PierStudy=(()=>{
+ const kinds=['join','battle','win','credit','board','active']
+ const labels=['进入','出战','破门','到账','修桥','活跃']
+ const sign=s=>typeof s==='string'&&/^[A-Za-z0-9_.-]{1,50}$/.test(s)
+ function mock(mode='field'){
+  let data={format:'pier-events-v1',until:2,plan:'half',synthetic:true,events:[]}
+  let out=data.events
+  for(let arm of ['A','B']){
+   let count=mode==='ratio'&&arm==='B'?70:100
+   for(let i=0;i<count;i++){
+    let fresh=mode==='balanced'?i<50:i<(arm==='A'?20:80)
+    let offset=mode==='balanced'?50:arm==='A'?20:80
+    let part=fresh?offset:100-offset,index=fresh?i:i-offset
+    let success=index<Math.round(part*(arm==='A'?(fresh?.3:.7):(fresh?.4:.8)))
+    let u=arm+(i+1),run='G'+u,d=i<90?0:2
+    let push=(kind,t,day=d,suffix='')=>out.push({id:u+'-'+kind+suffix,u,run,day,t,arm,skill:fresh?'new':'old',kind})
+    push('join',0);push('battle',10)
+    if(success){
+      push('win',40)
+      if(i%5!==0){
+       push('credit',50)
+       if(i%3!==0)push('board',60)
+      }
+    }
+    if(d===0&&i%10<(arm==='A'?4:5))push('active',0,1)
+    if(mode==='dirty'&&i===1){
+     if(arm==='B')push('credit',55,d,'-again')
+     push('win',40)
+    }
+   }
+  }
+  if(mode==='dirty'){
+   let b=out.find(x=>x.u==='A2'&&x.kind==='win');out.push({...b,id:'orphan',u:'NoJoin',run:'no'})
+   let row=out.find(x=>x.u==='B3'&&x.kind==='battle');out.push({...row,t:11})
+   let flow=out.find(x=>x.u==='A2'&&x.kind==='board');flow.t=45
+   out.push({...b,id:'other',u:'B12',run:'GB12',arm:'A'})
+  }
+  data.events.reverse()
+  return data
+ }
+ function clean(data){
+  if(!data||data.format!=='pier-events-v1'||!['half','observe'].includes(data.plan)||!Number.isInteger(data.until)||data.until<0||data.until>5000||!Array.isArray(data.events)||data.events.length>50000)throw Error('检查格式、截止日和事件数')
+  let pool=new Map(),dup=0,bad=new Set(),format=0,invalid=[]
+  for(let r of data.events){
+   if(!r||!sign(r.id)||!sign(r.u)||!sign(r.run)||!kinds.includes(r.kind)||!['A','B'].includes(r.arm)||!['new','old'].includes(r.skill)||!Number.isInteger(r.day)||r.day<0||r.day>data.until||!Number.isInteger(r.t)||r.t<0||r.t>86399){format++;continue}
+   let {id,u,run,day,t,arm,skill,kind}=r
+   let key=JSON.stringify([u,run,day,t,arm,skill,kind])
+   if(pool.has(id)){if(pool.get(id).key===key)dup++;else bad.add(id)}
+   else pool.set(id,{key,r:{id,u,run,day,t,arm,skill,kind}})
+  }
+  let by=new Map()
+  for(let [id,{r}] of pool)if(!bad.has(id)){let rows=by.get(r.u)||[];rows.push(r);by.set(r.u,rows)}
+  let people=[],double=[],broken=[]
+  for(let [u,rows] of by){
+   rows.sort((a,b)=>a.day-b.day||a.t-b.t||kinds.indexOf(a.kind)-kinds.indexOf(b.kind)||a.id.localeCompare(b.id))
+   let join=rows.find(x=>x.kind==='join')
+   if(!join||rows.some(x=>x.arm!==join.arm||x.skill!==join.skill||x.day<join.day)){invalid.push(u);continue}
+   let recovered=rows.some(x=>x.kind==='active'&&x.day===join.day+1),mature=join.day<data.until
+   let p=1,credits=new Map()
+   for(let r of rows){
+    if(r.day!==join.day||r.run!==join.run||r.kind==='join'||r.kind==='active')continue
+    if(r.kind==='credit')credits.set(r.run,(credits.get(r.run)||0)+1)
+    let n=kinds.indexOf(r.kind)
+    if(n===p)p++;else if(n>p)broken.push([u,r.id,kinds[p]])
+   }
+   if((credits.get(join.run)||0)>1)double.push(u)
+   people.push({u,run:join.run,arm:join.arm,skill:join.skill,day:join.day,stage:p,mature,recovered,rows})
+  }
+  people.sort((a,b)=>a.u.localeCompare(b.u,'en',{numeric:true}))
+  return {people,issues:{dup,conflicts:[...bad],format,invalid,double,broken}}
+ }
+ function group(people,arm,skill='all'){
+  let members=people.filter(q=>q.arm===arm&&(skill==='all'||q.skill===skill))
+  let counts=kinds.slice(0,5).map((k,i)=>members.filter(x=>x.stage>i).length)
+  let n=counts[0],m=members.filter(x=>x.mature),d=m.filter(x=>x.recovered).length
+  return {arm,skill,counts,n,rate:n?counts[2]/n:null,mature:m.length,d1:d,ret:m.length?d/m.length:null}
+ }
+ const normalize=(newRate,oldRate,w)=>newRate==null||oldRate==null?null:newRate*w+oldRate*(1-w)
+ function analyze(data,wt=.5){
+  if(!Number.isFinite(wt)||wt<0||wt>1)throw Error('检查权重')
+  let {people,issues}=clean(data)
+  let arms=['A','B'].map(k=>{
+   let old=group(people,k,'old'),fresh=group(people,k,'new'),total=group(people,k)
+   return {old,fresh,total,value:normalize(fresh.rate,old.rate,wt)}
+  })
+  let n=people.length,srm=data.plan==='half'&&n?(arms[0].total.n-arms[1].total.n)**2/n:null
+  return {people,issues,arms,wt,srm}
+ }
+ return {kinds,labels,mock,clean,group,normalize,analyze}
+})()
+if(typeof module!=='undefined')module.exports=PierStudy
+const S=PierStudy,$=id=>document.getElementById(id),pc=x=>x==null?'—':(100*x).toFixed(1)+'%'
+let d,cur
+function grid(id,arr){
+ let t=$(id);t.replaceChildren()
+ arr.forEach((row,i)=>{let tr=t.insertRow();for(let x of row){let c=document.createElement(i===0?'th':'td');c.textContent=String(x);tr.append(c)}})
+}
+function chart(){
+ let a=$('chart').getContext('2d')
+ a.setTransform(1.5,0,0,1.5,0,0)
+ function rect(x,y,w,h,c){a.fillStyle=c;a.fillRect(x,y,w,h)}
+ function text(s,x,y,n,c='#163c46',f='left'){a.fillStyle=c;a.font='600 '+n+'px "Microsoft YaHei UI"';a.textAlign=f;a.textBaseline='middle';a.fillText(s,x,y)}
+ let cols=['#1f6963','#b04e2c'],mx=Math.max(1,...cur.arms.map(z=>z.total.n))
+ rect(0,0,1000,390,'#f2edde')
+ text('首场当天　/　按顺序到达该步的人数',18,27,20)
+ text('A',413,27,19,cols[0]);text('B',452,27,19,cols[1])
+ text('破门率　/　先拆人群，再调比例',573,27,20)
+ for(let i=0;i<5;i++){
+  text(S.labels[i],20,79+63*i,19)
+  cur.arms.forEach((q,k)=>{let n=q.total.counts[i],y=56+i*63+k*24
+   rect(90,y,363,19,'#dcdacb');rect(90,y,363*n/mx,19,cols[k]);text(n,461,y+10,17,cols[k])
+  })
+ }
+ ;['合计','新手','熟手','统一后'].forEach((s,j)=>{
+  text(s,554,87+81*j,18)
+  cur.arms.forEach((q,k)=>{
+   let n=[q.total.rate,q.fresh.rate,q.old.rate,q.value][j],y=62+j*81+k*26
+   rect(628,y,257,21,'#dcdacb')
+   if(n!=null)rect(628,y,n*257,21,cols[k])
+   text(pc(n),899,y+10,17,cols[k])
+  })
+ })
+}
+function detail(){
+ let u=cur.people[+$('user').value]
+ if(!u){$('detail').replaceChildren();$('reason').textContent='没有可用样本';return}
+ let rows=u.rows.slice(0,90).map(x=>[x.day+' / '+x.t,S.labels[S.kinds.indexOf(x.kind)],x.run])
+ grid('detail',[['日 / 秒','事件','场次'],...rows])
+ $('reason').textContent=u.u+' · '+(u.skill==='new'?'新':'熟')+' · 最后有效步骤 '+S.labels[u.stage-1]+' · 次日 '+(u.mature?u.recovered?'有':'无':'未到观察日')+(u.rows.length>90?'。仅展示前 90 条。':'')
+}
+function loadData(data,from){
+ let result=S.analyze(data,+$('weight').value/100)
+ cur=result;d=data
+ let prev=$('user').selectedOptions[0]?.text
+ $('user').replaceChildren()
+ for(let [j,p] of cur.people.entries())$('user').add(new Option(p.u,j))
+ if(!from&&prev){let j=cur.people.findIndex(p=>p.u===prev);if(j>=0)$('user').selectedIndex=j}
+ let I=cur.issues,join=q=>q.slice(0,8).join('、')||'无'
+ $('errors').textContent='完全重复 '+I.dup+'。冲突 '+join(I.conflicts)+'。坏行 '+I.format+'。排除账户 '+join(I.invalid)+'。多条到账 '+join(I.double)+'。顺序缺步 '+I.broken.length+' 条。分流 χ² '+(cur.srm==null?'未定一半':cur.srm.toFixed(3))+'。'
+ $('warn').textContent=I.format||I.invalid.length||I.conflicts.length||I.broken.length||I.double.length?'先核对事件与交易，暂停版本判断。':cur.srm>3.841?'计划各半时出现比例警示。先查分配和丢失。':'检查分层构成与记录来源。差异本身不说明因果。'
+ render()
+}
+function render(){
+ let w=+$('weight').value/100
+ cur.wt=w
+ for(let v of cur.arms)v.value=S.normalize(v.fresh.rate,v.old.rate,w)
+ $('out').textContent=pc(w)
+ $('stats').textContent=(d.synthetic?'合成记录':'本地导入')+' '+d.events.length+' 条，保留 '+cur.people.length+' 人　'+cur.arms.map(q=>q.total.arm+' '+pc(q.total.rate)+' → 统一后 '+pc(q.value)).join('　')
+ grid('compare',[['版本','新手破门','熟手破门','次日回访','回访率'],...cur.arms.map(z=>[z.total.arm,z.fresh.counts[2]+'/'+z.fresh.n,z.old.counts[2]+'/'+z.old.n,z.total.d1+'/'+z.total.mature,pc(z.total.ret)])])
+ chart();detail()
+}
+$('mode').onchange=()=>loadData(S.mock($('mode').value),true)
+$('weight').oninput=render
+$('user').onchange=detail
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ try{let f=$('file').files[0];if(!f)return;if(f.size>8e6)throw Error('文件超过 8 MB')
+ loadData(JSON.parse(await f.text()),true)}
+ catch(e){$('warn').textContent='导入未成功。'+e.message}
+ finally{$('file').value=''}
+}
+function save(name,v){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('save').onclick=()=>save('原始事件',d);$('export').onclick=()=>save('版本复盘',cur)
+loadData(S.mock(),true)
+</script></html>

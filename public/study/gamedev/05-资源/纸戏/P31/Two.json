@@ -1,0 +1,278 @@
+{
+ "v": "show-house/1",
+ "name": "借风还伞",
+ "events": [
+  {
+   "op": "save",
+   "parent": 0,
+   "q": {
+    "v": "pull-wire/1",
+    "stage": {
+     "v": "pull-stage/2",
+     "sun": 0,
+     "parts": [
+      {
+       "id": 4,
+       "kind": 1,
+       "x": 256,
+       "y": 482,
+       "s": 88,
+       "r": 0,
+       "dx": 0,
+       "dy": 0,
+       "spin": 0,
+       "h": 0,
+       "drive": 0
+      },
+      {
+       "id": 1,
+       "kind": 0,
+       "x": 801,
+       "y": 478,
+       "s": 76,
+       "r": 0,
+       "dx": 0,
+       "dy": 0,
+       "spin": 0,
+       "h": 0,
+       "drive": 1
+      },
+      {
+       "id": 2,
+       "kind": 3,
+       "x": 762,
+       "y": 367,
+       "s": 85,
+       "r": 0,
+       "dx": -526,
+       "dy": -14,
+       "spin": -360,
+       "h": 224,
+       "drive": 0
+      },
+      {
+       "id": 3,
+       "kind": 6,
+       "x": 838,
+       "y": 262,
+       "s": 85,
+       "r": 0,
+       "dx": -218,
+       "dy": -125,
+       "spin": 23,
+       "h": 24,
+       "drive": 0
+      }
+     ]
+    },
+    "rules": [
+     {
+      "id": 1,
+      "when": "tap",
+      "a": 3,
+      "b": 0,
+      "test": 0,
+      "doit": 0,
+      "cap": 1
+     },
+     {
+      "id": 2,
+      "when": "cross",
+      "a": 44,
+      "b": 0,
+      "test": 0,
+      "doit": 5,
+      "cap": 1
+     },
+     {
+      "id": 3,
+      "when": "land",
+      "a": 2,
+      "b": 4,
+      "test": 1,
+      "doit": 2,
+      "cap": 1
+     },
+     {
+      "id": 4,
+      "when": "return",
+      "a": 0,
+      "b": 0,
+      "test": 3,
+      "doit": 4,
+      "cap": 1
+     },
+     {
+      "id": 5,
+      "when": "return",
+      "a": 0,
+      "b": 0,
+      "test": 3,
+      "doit": 6,
+      "cap": 1
+     },
+     {
+      "id": 6,
+      "when": "return",
+      "a": 0,
+      "b": 0,
+      "test": 3,
+      "doit": 1,
+      "cap": 1
+     }
+    ],
+    "goal": 2
+   }
+  },
+  {
+   "op": "submit",
+   "id": 1
+  },
+  {
+   "op": "review",
+   "id": 1,
+   "reason": 0
+  },
+  {
+   "op": "show",
+   "id": 1,
+   "scope": 1
+  },
+  {
+   "op": "save",
+   "parent": 1,
+   "q": {
+    "v": "pull-wire/1",
+    "stage": {
+     "v": "pull-stage/2",
+     "sun": 0,
+     "parts": [
+      {
+       "id": 4,
+       "kind": 1,
+       "x": 256,
+       "y": 482,
+       "s": 88,
+       "r": 0,
+       "dx": 0,
+       "dy": 0,
+       "spin": 0,
+       "h": 0,
+       "drive": 0
+      },
+      {
+       "id": 1,
+       "kind": 0,
+       "x": 801,
+       "y": 478,
+       "s": 76,
+       "r": 0,
+       "dx": 0,
+       "dy": 0,
+       "spin": 0,
+       "h": 0,
+       "drive": 1
+      },
+      {
+       "id": 2,
+       "kind": 3,
+       "x": 762,
+       "y": 367,
+       "s": 85,
+       "r": 0,
+       "dx": -526,
+       "dy": -14,
+       "spin": -360,
+       "h": 224,
+       "drive": 0
+      },
+      {
+       "id": 3,
+       "kind": 6,
+       "x": 838,
+       "y": 262,
+       "s": 85,
+       "r": 0,
+       "dx": -218,
+       "dy": -125,
+       "spin": 23,
+       "h": 24,
+       "drive": 0
+      }
+     ]
+    },
+    "rules": [
+     {
+      "id": 1,
+      "when": "tap",
+      "a": 3,
+      "b": 0,
+      "test": 0,
+      "doit": 0,
+      "cap": 1
+     },
+     {
+      "id": 2,
+      "when": "cross",
+      "a": 44,
+      "b": 0,
+      "test": 0,
+      "doit": 5,
+      "cap": 1
+     },
+     {
+      "id": 3,
+      "when": "land",
+      "a": 2,
+      "b": 4,
+      "test": 1,
+      "doit": 2,
+      "cap": 1
+     },
+     {
+      "id": 4,
+      "when": "land",
+      "a": 2,
+      "b": 4,
+      "test": 1,
+      "doit": 4,
+      "cap": 1
+     },
+     {
+      "id": 5,
+      "when": "return",
+      "a": 0,
+      "b": 0,
+      "test": 3,
+      "doit": 6,
+      "cap": 1
+     },
+     {
+      "id": 6,
+      "when": "return",
+      "a": 0,
+      "b": 0,
+      "test": 3,
+      "doit": 1,
+      "cap": 1
+     }
+    ],
+    "goal": 2
+   }
+  },
+  {
+   "op": "submit",
+   "id": 2
+  },
+  {
+   "op": "review",
+   "id": 2,
+   "reason": 0
+  },
+  {
+   "op": "show",
+   "id": 2,
+   "scope": 2
+  }
+ ]
+}

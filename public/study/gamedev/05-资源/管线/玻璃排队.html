@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玻璃排队　·　从清屏追到最后一片</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">P14</em><span class="title">玻璃排队</span><span class="note">从清屏追到最后一片</span></h1>
+<main><article><canvas id="stage" width="480" height="270"></canvas><nav><button id="reset" class="primary">查两片玻璃的重合处</button></nav><div id="stats"></div><p>点击画面读像素。灰度表示写色次数时，下面的 RGB 仍是合成结果。相机看向 +Z，蓝片远、橙片近。深度只记通过测试且允许写深度的表面。</p><small>教学用正交软件场景。方块用矩形代替，椭球法线简化，排序故障直接交换两片。它可预测绘制顺序，无法证明引擎的实际排序键。</small></article>
+<aside><label>停止位置<select id="cut"><option>清屏</option><option>不透明后</option><option>第一片玻璃后</option><option selected>两片玻璃后</option></select></label>
+<label>显示<select id="mode"><option>颜色</option><option>法线</option><option>写色次数</option></select></label>
+<label>保留灯笼<input type="checkbox" id="layer" checked></label>
+<label>提交透明物<input type="checkbox" id="glass" checked></label>
+<label>近处先画<input type="checkbox" id="rev"></label>
+<label>透明也写深度<input type="checkbox" id="write"></label></aside></main>
+<script>
+// Orthographic queue model for the P14 scene. No Unity runtime.
+function Port14(){
+ const {max,min,hypot,sqrt,round}=Math
+ const L=hypot(.45,.74,.62),lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+ const srgb=c=>255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)
+ const jade=[.046,.47,.44],ink=[.069,.1,.17],gold=[1,.72,.32],red=[.92,.21,.08]
+ function render(options={}){
+   let {rev=false,glass=true,write=false,cut=3,mode=0,layer=true}=options
+   const w=480,h=270,N=w*h,data=new Uint8ClampedArray(4*N),depth=new Float32Array(N).fill(1e4),col=new Float32Array(3*N),count=new Uint8Array(N)
+   for(let i=0;i<N;i++)col.set([lin(.035),lin(.11),lin(.18)],3*i)
+   function draw(x,y,z,sx,sy,tint,ball=false,a=1){
+      tint=tint.map(lin)
+      for(let py=0;py<h;py++)for(let px=0;px<w;px++){
+         let u=((px+.5-240)/50-x)/sx,v=((135-py-.5)/50+1.4-y)/sy
+         if(Math.abs(u)>.5||Math.abs(v)>.5)continue
+         let j=py*w+px,q=4*(u*u+v*v)
+         if(ball&&q>1)continue
+         let nx=ball?2*u:0,ny=ball?2*v:0,nz=ball?-sqrt(1-q):-1
+         let d=7+z+(ball?sx*.5*nz:0)
+         if(d>depth[j])continue
+         if(a===1||write)depth[j]=d
+         count[j]++
+         let ndl=(-.45*nx+.74*ny-.62*nz)/L,k=.52+(ndl>=.03?.26:0)+(ndl>=.54?.22:0)
+         for(let m=0;m<3;m++){
+            let src=mode===0?tint[m]*k:[nx,ny,nz][m]*.5+.5
+            col[3*j+m]=col[3*j+m]*(1-a)+src*a
+         }
+      }
+   }
+   if(cut>0){
+     draw(0,-.2,1,7,.3,jade);draw(-1,2.74,1,3,.24,red)
+     for(let i=0;i<2;i++)draw(-2+i*2.08,1.2,1,.2,3,ink)
+     draw(2.16,2.43,2,1.41,1.41,gold,true)
+     if(layer)draw(-.935,1.77,.9,.9,1.16,gold,true)
+   }
+   let blue=[-.14,1.15,-.5,2.65,1.8,[.07,.48,.98],false,.5],orange=[.65,1.48,-1.5,2.47,1.66,[1,.33,.06],false,.5]
+   if(cut>1&&glass)draw(...(rev?orange:blue))
+   if(cut>2&&glass)draw(...(rev?blue:orange))
+   for(let j=0;j<N;j++){
+      for(let k=0;k<3;k++)data[4*j+k]=srgb(mode===2?min(1,count[j]*.24):col[3*j+k])
+      data[4*j+3]=255
+   }
+   return {data,w,h,depth,count,col}
+ }
+ return {render}
+}
+if(typeof module!=='undefined')module.exports=Port14
+const $=id=>document.getElementById(id),lab=Port14()
+let frame,x=266,y=135
+function inspect(){
+  let j=y*480+x
+  $('stats').textContent='('+x+', '+y+')　线性 RGB '+Array.from(frame.col.slice(3*j,3*j+3),v=>v.toFixed(4)).join(' / ')+'　写色 '+frame.count[j]+' 次　深度 '+(frame.depth[j]>100?'未写':frame.depth[j].toFixed(2))
+  let c=$('stage').getContext('2d')
+  c.putImageData(new ImageData(frame.data,480,270),0,0);c.strokeStyle='#fff2b2';c.strokeRect(x-4.5,y-4.5,9,9)
+}
+function run(){
+ frame=lab.render({cut:$('cut').selectedIndex,rev:$('rev').checked,glass:$('glass').checked,write:$('write').checked,layer:$('layer').checked,mode:$('mode').selectedIndex});inspect()
+}
+$('stage').onclick=e=>{let r=e.target.getBoundingClientRect();x=Math.min(479,Math.floor(480*(e.clientX-r.left)/r.width));y=Math.min(269,Math.floor(270*(e.clientY-r.top)/r.height));inspect()}
+$('reset').onclick=()=>{x=266;y=135;$('mode').selectedIndex=0;$('cut').selectedIndex=3;$('rev').checked=$('write').checked=false;$('glass').checked=$('layer').checked=true;run()}
+for(let e of document.querySelectorAll('input,select'))e.oninput=run
+run()
+</script></html>

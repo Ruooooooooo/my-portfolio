@@ -1,0 +1,1986 @@
+{
+  "data": [
+    {
+      "id": "01",
+      "chapter": "111",
+      "q": "补光照在墙上，没照到巡灯员",
+      "task": "在 Forward 路径中放两盏方向光和一个点光。锁曝光，让灯与人先使用相同渲染层。",
+      "goal": "记录玩家相机中的灯光列表、筛选后的本物体灯数和至少一个通过层测试的样本。然后改一个物体的渲染层，不动灯。",
+      "points": [
+        {
+          "file": "pipe",
+          "line": 670,
+          "token": "Cull",
+          "label": "灯有没有进入候选",
+          "note": "相机整理可见物体和灯。先找本次相机剔除的结果，后面多次沿用它。镜头、遮挡和灯范围要和抓帧时一致。",
+          "key": "01-01"
+        },
+        {
+          "file": "pipe",
+          "line": 1620,
+          "token": "GetMainLightIndex",
+          "label": "主灯到底指谁",
+          "note": "先读开头的早退。允许逐像素主灯时，看可见方向光中有没有指定太阳，余下路径比较强度。这里不会让点光靠亮度抢到主灯名额。",
+          "key": "01-02"
+        },
+        {
+          "file": "pipe",
+          "line": 1490,
+          "token": "InitializeLightData",
+          "label": "剩余灯能分几路",
+          "note": "记录可见数、主灯索引、附加灯模式和每物体上限。禁用附加灯与灯根本不可见会呈现相近结果。",
+          "key": "01-03"
+        },
+        {
+          "file": "fl",
+          "line": 595,
+          "token": "SetupPerObjectLightIndices",
+          "label": "灯索引是全局的还是局部的",
+          "note": "留心函数一开始的 Forward+ 分支。常规前向才继续重排逐物体灯的索引，把主灯从额外列表排除。",
+          "key": "01-04"
+        },
+        {
+          "file": "fl",
+          "line": 400,
+          "token": "AdditionalLightsPixel",
+          "label": "有没有编译正在走的那条路",
+          "note": "对照逐顶点、逐像素和 Forward+ 的开关条件。这里只设置关键字，自写材质还需要保留相应变体。",
+          "key": "01-05"
+        },
+        {
+          "file": "rt",
+          "line": 296,
+          "token": "GetAdditionalLightsCount",
+          "label": "物体真正能问多少次",
+          "note": "看标准前向分支中两个上限取小。用 4 和 6 试，循环只有四席。先别把这一行移植到 Forward+。",
+          "key": "01-06"
+        },
+        {
+          "file": "rt",
+          "line": 200,
+          "token": "GetPerObjectLightIndex",
+          "label": "取第几盏灯",
+          "note": "把物体自己的序号映射到附加灯数据。0 代表当前物体表里的第一项。另一个物体的第一项可能不同。",
+          "key": "01-07"
+        },
+        {
+          "file": "rt",
+          "line": 177,
+          "token": "DistanceAttenuation",
+          "label": "已经取到，为什么贡献接近零",
+          "note": "分别查看距离衰减和聚光锥衰减，保持位置不动只转灯，再试只平移。到这里还没涵盖后续阴影。",
+          "key": "01-08"
+        },
+        {
+          "file": "pbr",
+          "line": 328,
+          "token": "IsMatchingLightLayer",
+          "label": "在材质累加前再查一道筛选",
+          "note": "启用灯光层时，实际灯掩码要和网格掩码有交集。通过后检查 N·L、阴影与高光开关。逐顶点路径在文件前段另有一处。",
+          "key": "01-09"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chapter": "111",
+      "q": "换成 Forward+，为什么灯数为零却还有光",
+      "task": "只看逐像素附加灯。先手算屏幕候选 13 与深度候选 7 共同保留哪些位。",
+      "goal": "给一个手写 for 循环和包内循环同样的输入。记返回值、实际进入次数和索引。加两盏额外方向灯，重新比较。",
+      "points": [
+        {
+          "file": "tr",
+          "line": 147,
+          "token": "_FORWARD_PLUS",
+          "label": "材质有没有入口",
+          "note": "先找前向 Pass 中这条变体声明，再到运行时查看实际选择。只看灯光函数的定义还看不见编译开关。",
+          "key": "02-01"
+        },
+        {
+          "file": "hlsl",
+          "line": 8,
+          "token": "_FORWARD_PLUS",
+          "label": "为什么逐像素段还会被编译",
+          "note": "顺着这个条件看它打开附加灯逻辑、取消逐顶点分支，并导出内部判断。区分源材质关键字和包含文件内部的宏。",
+          "key": "02-02"
+        },
+        {
+          "file": "fl",
+          "line": 212,
+          "token": "m_LightCount",
+          "label": "方向光先拿走哪几项",
+          "note": "前段方向灯从局部灯分簇里分开，主光再从方向光数量里扣掉。追踪剩下的额外方向灯数量。",
+          "key": "02-03"
+        },
+        {
+          "file": "fl",
+          "line": 386,
+          "token": "SetGlobalConstantBuffer",
+          "label": "谁把候选表送到像素程序",
+          "note": "连续看两份掩码缓冲和三组参数。记下每块有几个 32 位字，以及深度索引怎样缩放。",
+          "key": "02-04"
+        },
+        {
+          "file": "inp",
+          "line": 126,
+          "token": "URP_FP_ZBIN_SCALE",
+          "label": "数字落在哪个通道",
+          "note": "把上一步的三个向量解开。区分深度格比例、方向灯计数、横向块数和每块字数。它们并不都表示灯数。",
+          "key": "02-05"
+        },
+        {
+          "file": "rt",
+          "line": 296,
+          "token": "GetAdditionalLightsCount",
+          "label": "为什么读到零",
+          "note": "找到第 300 行。在这个编译分支，函数直接给零。下一步读调用它的上下文，观察这个返回值是否真的控制了后面的迭代。",
+          "key": "02-06"
+        },
+        {
+          "file": "rt",
+          "line": 44,
+          "token": "LIGHT_LOOP_BEGIN",
+          "label": "先看熟悉的前向循环",
+          "note": "同一个宏在普通桌面前向路径展开为有计数上限的 for 循环。在文件里向上找，Forward+ 那一份用的是另一种写法。",
+          "key": "02-07"
+        },
+        {
+          "file": "pbr",
+          "line": 307,
+          "token": "URP_FP_DIRECTIONAL_LIGHTS_COUNT",
+          "label": "谁照顾其余方向光",
+          "note": "内置 PBR 路径先单独遍历额外方向光，再进入局部灯循环。只搬下面的宏会少掉前面这一段。",
+          "key": "02-08"
+        },
+        {
+          "file": "rt",
+          "line": 36,
+          "token": "LIGHT_LOOP_BEGIN",
+          "label": "看调用展开之后",
+          "note": "本分支取的是名为 inputData 的结构，依赖归一化屏幕坐标与世界位置。使用迭代器，输出序号还要跳过方向光。",
+          "key": "02-09"
+        },
+        {
+          "file": "cl",
+          "line": 25,
+          "token": "ClusterInit",
+          "label": "一列一行怎样定位",
+          "note": "找屏幕块的二维编号、视向深度的变换、深度格头。透视与正交的深度坐标选择不同，不能直接把相机深度贴进来。",
+          "key": "02-10"
+        },
+        {
+          "file": "cl",
+          "line": 95,
+          "token": "ClusterNext",
+          "label": "两张候选表相交",
+          "note": "先限制起止位，再找集合中一位并清走。读完一个字继续找下一个。拿第 30 与 32 号做一次跨字测试。",
+          "key": "02-11"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chapter": "112",
+      "q": "堆叠了两台相机，谁真正画了这一遍",
+      "task": "给 Base 和 Overlay 各放一件不同的参照物。禁用编辑器预览干扰，记录两台相机各自的渲染器。",
+      "goal": "按当前帧顺序写出哪台相机继承了数据，哪台最终解析输出。只改叠加相机，检查自己的效果会不会画两次。",
+      "points": [
+        {
+          "file": "pipe",
+          "line": 370,
+          "token": "RenderCameraStack",
+          "label": "入口有几类相机",
+          "note": "先找普通游戏相机的分支，再看 Scene View 等其他相机走向。编辑器出现的次数不宜直接带进游戏统计。",
+          "key": "03-01"
+        },
+        {
+          "file": "pipe",
+          "line": 717,
+          "token": "RenderCameraStack",
+          "label": "找到真正的相机堆叠",
+          "note": "沿着对 Base 的检查，查看渲染器是否支持堆叠、列表里是否有失效或不兼容的相机。",
+          "key": "03-02"
+        },
+        {
+          "file": "cam",
+          "line": 517,
+          "token": "scriptableRenderer",
+          "label": "相机指向哪个 Renderer",
+          "note": "对照相机自身索引、默认索引和无效选择的回退。先确认你改的那份数据就是这台相机的。",
+          "key": "03-03"
+        },
+        {
+          "file": "asset",
+          "line": 878,
+          "token": "GetRenderer",
+          "label": "资源与实例是两件事",
+          "note": "从已配置的 Renderer Data 选择运行时实例，观察无效索引和重建路径。脚本持有的旧引用可能已经不对应本帧。",
+          "key": "03-04"
+        },
+        {
+          "file": "pipe",
+          "line": 826,
+          "token": "InitializeCameraData",
+          "label": "先记录基础相机",
+          "note": "看初始化时交进来的最终解析标记，注意它取决于本帧是否真的堆叠。后面还有相机专属设置。",
+          "key": "03-05"
+        },
+        {
+          "file": "pipe",
+          "line": 914,
+          "token": "InitializeAdditionalCameraData",
+          "label": "叠加相机改写哪些量",
+          "note": "从基础数据复制出来，再覆盖当前相机需要改变的部分。比较相机、矩阵、资源需求和最后一台标记。",
+          "key": "03-06"
+        },
+        {
+          "file": "core",
+          "line": 744,
+          "token": "resolveFinalTarget",
+          "label": "谁把图交给最终目标",
+          "note": "别拿相机类型直接代替该字段。单相机、堆叠最后一台和中间台的职责不同。",
+          "key": "03-07"
+        },
+        {
+          "file": "pipe",
+          "line": 601,
+          "token": "RenderSingleCamera",
+          "label": "每台各走一次",
+          "note": "找相机数据里的渲染器、剔除参数与后面的实际绘制。调试时按相机名和事件名一起过滤。",
+          "key": "03-08"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chapter": "112",
+      "q": "我的 Renderer Feature 为什么没有跑",
+      "task": "先用一个把画面染成纯色的最小 Pass，随后才接回灯光与采样。",
+      "goal": "区分未创建、未入队、执行但未写到屏幕、被后面覆盖四种结果。记录每种结果第一条能说明问题的证据。",
+      "points": [
+        {
+          "file": "feat",
+          "line": 23,
+          "token": "Create",
+          "label": "分清资源准备与逐相机执行",
+          "note": "可能多次创建。寻找初始化时创建的材质与 Pass，再核对重复初始化和清理策略。",
+          "key": "04-01"
+        },
+        {
+          "file": "pipe",
+          "line": 677,
+          "token": "AddRenderPasses",
+          "label": "何时给功能入队的机会",
+          "note": "这行在相机剔除和整理渲染数据之后，经典路径的渲染器 Setup 之前。此时不能想当然地抓已分配好的目标。",
+          "key": "04-02"
+        },
+        {
+          "file": "sr",
+          "line": 1381,
+          "token": "AddRenderPasses",
+          "label": "功能有没有被跳过",
+          "note": "看上方条件以及空项处理。确认 Renderer 选中了该功能、功能处于激活状态，自己的相机过滤也允许它。",
+          "key": "04-03"
+        },
+        {
+          "file": "sr",
+          "line": 1278,
+          "token": "EnqueuePass",
+          "label": "功能究竟添了哪一遍",
+          "note": "在自定义功能中查是否真的入队，记录实例身份和事件。只 new 出 Pass 并不会自动绘制。",
+          "key": "04-04"
+        },
+        {
+          "file": "rend",
+          "line": 597,
+          "token": "GetRenderPassInputs",
+          "label": "声明需要的输入",
+          "note": "按队列反查颜色、深度、法线等输入。把需求放得太晚会让资源决策错过它。",
+          "key": "04-05"
+        },
+        {
+          "file": "sr",
+          "line": 1110,
+          "token": "SetupRenderPasses",
+          "label": "哪一步可以接管已分配的目标",
+          "note": "沿当前执行路径查看给 Feature 的第二次回调。在这里获取当台相机有效的附件引用，区分借用与拥有。",
+          "key": "04-06"
+        },
+        {
+          "file": "sr",
+          "line": 2094,
+          "token": "OnCameraSetup",
+          "label": "每台相机要准备什么",
+          "note": "在活动队列中逐项准备。临时附件要跟随当前描述符，别把上一台相机的尺寸复制过来。",
+          "key": "04-07"
+        },
+        {
+          "file": "sr",
+          "line": 1142,
+          "token": "SortStable",
+          "label": "入队顺序就是执行顺序吗",
+          "note": "先按事件稳定排序。相同事件还要看先后入队，接着分成几个执行区间。",
+          "key": "04-08"
+        },
+        {
+          "file": "sr",
+          "line": 1507,
+          "token": "Execute",
+          "label": "锁定命令真正写出的地方",
+          "note": "到单遍检查执行与附件，跟踪它提交的命令。还要记录输入是否被覆盖、输出是否被后续最终合成采用。",
+          "key": "04-09"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chapter": "040",
+      "q": "同一份网格，无光照能画，Lit 却消失",
+      "task": "先确认目标的可见层、材质队列与绘制标签。再对比配置的渲染路径和当前实际路径。",
+      "goal": "复制一份最小材质，只改一个标签或一个队列。对两份记录所属绘制、深度测试和写出颜色。",
+      "points": [
+        {
+          "file": "data",
+          "line": 256,
+          "token": "renderingMode",
+          "label": "拿到配置值",
+          "note": "Renderer Data 的目标路径先作为请求保留。先写明 Forward、Forward+ 或 Deferred，再看本帧的决策。",
+          "key": "05-01"
+        },
+        {
+          "file": "rend",
+          "line": 81,
+          "token": "renderingModeActual",
+          "label": "正在执行哪条路径",
+          "note": "调试显示、线框、平台支持和叠加情况可能让延迟请求回退。用帧事件检查有无 G-buffer。",
+          "key": "05-02"
+        },
+        {
+          "file": "data",
+          "line": 204,
+          "token": "opaqueLayerMask",
+          "label": "排除几何筛选",
+          "note": "物件层与照明用的渲染层用途不同。这里先看不透明过滤，再去看邻近的透明过滤。",
+          "key": "05-03"
+        },
+        {
+          "file": "draw",
+          "line": 103,
+          "token": "FilteringSettings",
+          "label": "队列和层如何进绘制",
+          "note": "层与 RenderQueue 共同筛对象。把目标改成透明队列可能只是把它送去了更晚的绘制。",
+          "key": "05-04"
+        },
+        {
+          "file": "draw",
+          "line": 133,
+          "token": "ShaderTagId",
+          "label": "查可接受的标签",
+          "note": "看默认构造给出的候选，同时确认当前调用是否用了另一个显式列表。自定义 LightMode 未必落在其中。",
+          "key": "05-05"
+        },
+        {
+          "file": "tr",
+          "line": 99,
+          "token": "UniversalForward",
+          "label": "从材质另一头对上标签",
+          "note": "在 SubShader 下找匹配 Pass。Pass 名、LightMode 标签和编译入口是三个位置，名字好记也不能代替标签匹配。",
+          "key": "05-06"
+        },
+        {
+          "file": "draw",
+          "line": 227,
+          "token": "CreateDrawingSettings",
+          "label": "名单怎样交给绘制器",
+          "note": "检查排序、标签和覆盖材质。即使物件入选，另一个材质也可能接管输出。",
+          "key": "05-07"
+        },
+        {
+          "file": "draw",
+          "line": 240,
+          "token": "DrawRenderers",
+          "label": "这次提交里有它吗",
+          "note": "看调试分支与常规提交。若有事件却没有可见样本，转入深度、剔除、裁剪和颜色写掩码检查。",
+          "key": "05-08"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chapter": "052",
+      "q": "换上一块镜像铜板，凸凹怎么反了",
+      "task": "用一张指向副切线的法线贴图，放两块几何相同、UV 方向相反的板。先关额外法线细节。",
+      "goal": "保留对象变换符号、切线 w、三根基向量和最终世界法线。比较非均匀缩放、镜像 UV、负缩放三次各改一处。",
+      "points": [
+        {
+          "file": "lf",
+          "line": 146,
+          "token": "GetVertexNormalInputs",
+          "label": "两根输入从哪里来",
+          "note": "从对象空间的法线和带符号的切线进入顶点处理。看材质编译时切线是否真的跨阶段传递。",
+          "key": "06-01"
+        },
+        {
+          "file": "sv",
+          "line": 30,
+          "token": "GetVertexNormalInputs",
+          "label": "基向量谁决定正反",
+          "note": "在带切线的重载里找法线、切线和叉乘结果。拆开看切线第四分量与负尺度的符号，别把它们互相替代。",
+          "key": "06-02"
+        },
+        {
+          "file": "st",
+          "line": 199,
+          "token": "TransformObjectToWorldNormal",
+          "label": "非均匀缩放的另一路",
+          "note": "比较假定均匀缩放与一般情形对逆矩阵的使用。在纸上验证变换后法线仍垂直于切平面。",
+          "key": "06-03"
+        },
+        {
+          "file": "surface",
+          "line": 39,
+          "token": "SampleNormal",
+          "label": "凹凸图何时还原",
+          "note": "检查是否编译了法线贴图，贴图如何解包，是否需要强度。测试用真正的中性法线，不要拿纯白填补。",
+          "key": "06-04"
+        },
+        {
+          "file": "li",
+          "line": 267,
+          "token": "SampleNormal",
+          "label": "这条法线还在切线空间",
+          "note": "先在表面数据里认出贴图给的方向，继续查是否叠加细节法线。这个值不能直接拿去与世界光向点乘。",
+          "key": "06-05"
+        },
+        {
+          "file": "lf",
+          "line": 68,
+          "token": "InitializeInputData",
+          "label": "进片元以后如何重建",
+          "note": "看实际关键字下如何组成切线基，并把法线从切线空间转到世界空间。定位归一化发生在插值前还是后。",
+          "key": "06-06"
+        },
+        {
+          "file": "ln",
+          "line": 130,
+          "token": "SampleNormal",
+          "label": "第二条绘制也读到同样法线吗",
+          "note": "查看深度法线 Pass 所处的分支。若正面受光正确，描边却错，检查这个 Pass 有没有使用相同法线，是否经过另一种打包。",
+          "key": "06-07"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "chapter": "056",
+      "q": "同一个粗糙度，为什么和手算高光对不上",
+      "task": "带上 A06 的固定像素，约定 BaseColor 的色域、金属度、朝向与光强。核对标准 Lit 的非清漆分支。",
+      "goal": "交一条从纹理通道到完整直射的数值链。注明哪项只剩一个标量，哪一步已乘反射色，哪一步才乘光强与入射余弦。",
+      "points": [
+        {
+          "file": "li",
+          "line": 134,
+          "token": "SampleMetallicSpecGloss",
+          "label": "光滑度到底从哪里来",
+          "note": "金属工作流、镜面工作流和以基础色 Alpha 存光滑度会选不同输入。先核对材质变体，再决定读 Alpha 的对象。",
+          "key": "07-01"
+        },
+        {
+          "file": "li",
+          "line": 249,
+          "token": "InitializeStandardLitSurfaceData",
+          "label": "材质把哪些量送进片元",
+          "note": "沿输出的基础色、金属度、镜面色、光滑度、法线、遮蔽与自发光走一遍。检查常量与贴图的乘积。",
+          "key": "07-02"
+        },
+        {
+          "file": "lf",
+          "line": 234,
+          "token": "UniversalFragmentPBR",
+          "label": "到达完整光照入口",
+          "note": "上面先构建 SurfaceData 与 InputData。保留这两份输入作分界，之后的问题不一定出在采样。",
+          "key": "07-03"
+        },
+        {
+          "file": "pbr",
+          "line": 267,
+          "token": "InitializeBRDFData",
+          "label": "把材质参数改写成计算量",
+          "note": "确认进入哪个重载，预乘 Alpha、清漆和高光开关会影响后续。用金属度 0 与 1 校正两端。",
+          "key": "07-04"
+        },
+        {
+          "file": "brdf",
+          "line": 86,
+          "token": "InitializeBRDFData",
+          "label": "工作流分岔口",
+          "note": "对照镜面工作流直接提供反射色与金属工作流从基色插值。不要在已经乘过扩散系数的地方再扣一次金属度。",
+          "key": "07-05"
+        },
+        {
+          "file": "mat",
+          "line": 50,
+          "token": "PerceptualSmoothnessToPerceptualRoughness",
+          "label": "先翻转还是先平方",
+          "note": "这里看光滑度与感知粗糙度的关系。同文件再搜 PerceptualRoughnessToRoughness，记两者经过了几次变换。",
+          "key": "07-06"
+        },
+        {
+          "file": "brdf",
+          "line": 63,
+          "token": "roughness",
+          "label": "为什么极小值忽然不变",
+          "note": "看真实粗糙度与它的平方如何各自设下限。拿两次略低于下限的输入验证是否落在同一结果。",
+          "key": "07-07"
+        },
+        {
+          "file": "brdf",
+          "line": 183,
+          "token": "DirectBRDFSpecular",
+          "label": "高光公式给的是哪一部分",
+          "note": "固定 NoH 与 LoH，把分母、归一化和精度保护分开读。该函数的标量还不包含整盏灯的颜色。",
+          "key": "07-08"
+        },
+        {
+          "file": "pbr",
+          "line": 52,
+          "token": "DirectBRDFSpecular",
+          "label": "镜面色在调用处接回",
+          "note": "回到调用者，找镜面颜色和漫反射相加的位置，再找光强、衰减与余弦如何进入辐亮度。对照 A06 的两列。",
+          "key": "07-09"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "chapter": "067",
+      "q": "白球经过红墙，为什么只有一部分染红",
+      "task": "场景里有静墙、会动的球和一个窗形高光。分别禁用实时灯、环境反射，保留对应对照。",
+      "goal": "记录静墙的光照贴图坐标、球上的 SH 路径和镜面查询的方向。主动旋转法线和移动物体，分开验证。",
+      "points": [
+        {
+          "file": "lf",
+          "line": 177,
+          "token": "OUTPUT_SH",
+          "label": "顶点阶段留下了什么",
+          "note": "先确认当前变体会不会写 SH，再看输出插值器。带光照贴图的物体可能沿另一条路走。",
+          "key": "08-01"
+        },
+        {
+          "file": "lf",
+          "line": 110,
+          "token": "SAMPLE_GI",
+          "label": "片元从哪条路填 bakedGI",
+          "note": "看上一处动态光照贴图分支和这里普通调用的实参差异。不要看到字段名就认定来自某一张贴图。",
+          "key": "08-02"
+        },
+        {
+          "file": "gi",
+          "line": 132,
+          "token": "SAMPLE_GI",
+          "label": "宏选择哪份输入",
+          "note": "沿是否定义静态、动态光照贴图两组开关，找当前组合。没有光照贴图时还要看 SH 计算分工。",
+          "key": "08-03"
+        },
+        {
+          "file": "gi",
+          "line": 54,
+          "token": "SampleSHPixel",
+          "label": "朝向如何改变探针结果",
+          "note": "比较全顶点、混合和更多片元计算。法线扰动和探针位置插值描述的是两种变化。",
+          "key": "08-04"
+        },
+        {
+          "file": "bake",
+          "line": 272,
+          "token": "SampleDirectionalLightmap",
+          "label": "方向贴图要和哪条法线相遇",
+          "note": "在有方向数据的路径检查贴图解码和方向响应。另搜 SampleSingleLightmap，把无方向输入放在旁边。",
+          "key": "08-05"
+        },
+        {
+          "file": "pbr",
+          "line": 286,
+          "token": "MixRealtimeAndBakedGI",
+          "label": "实时主灯和烘焙如何合并",
+          "note": "从这里跳到实现，核对此变体有无减去主灯的操作。不要默认所有混合模式都逐项直接相加。",
+          "key": "08-06"
+        },
+        {
+          "file": "gi",
+          "line": 353,
+          "token": "GlobalIllumination",
+          "label": "漫反射与镜面分家",
+          "note": "给漫反射输入一个常量，角度仍会变化的部分检查镜面反射与菲涅耳。找环境遮蔽在何处乘回。",
+          "key": "08-07"
+        },
+        {
+          "file": "gi",
+          "line": 280,
+          "token": "GlossyEnvironmentReflection",
+          "label": "反射方向取哪份环境",
+          "note": "看按位置混合、盒投影和环境反射关闭分支。用同一窗口移动探针中心，另测粗糙度层级。",
+          "key": "08-08"
+        },
+        {
+          "file": "brdf",
+          "line": 167,
+          "token": "EnvironmentBRDF",
+          "label": "两路如何重新合成",
+          "note": "环境反射与直射的镜面响应在不同函数里。把两份单独输出，避免用一份直射高光公式解释整片环境。",
+          "key": "08-09"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "chapter": "063",
+      "q": "阳光下栏杆有阴影，叶片却成了方块",
+      "task": "先把主灯改为一盏方向光。摆一块实板、一张裁剪草片和一个可以移动的接收面。",
+      "goal": "交一帧投影深度图、一帧接收者所在级联和一帧最终衰减。说明叶片形状在哪一步已经丢失，哪些偏移只改变位置。",
+      "points": [
+        {
+          "file": "rend",
+          "line": 855,
+          "token": "m_MainLightShadowCasterPass",
+          "label": "这一帧真的安排了主灯投影吗",
+          "note": "看入队条件与之前的 Setup 结果。存在空图的兼容路径时，即使有资源也未必画了几何。",
+          "key": "09-01"
+        },
+        {
+          "file": "caster",
+          "line": 128,
+          "token": "GetShadowCasterBounds",
+          "label": "候选里有没有投影物",
+          "note": "检查剔除、灯索引、投影开关与范围。第一关没有投影物时，材质内部颜色不会替它生成深度。",
+          "key": "09-02"
+        },
+        {
+          "file": "caster",
+          "line": 142,
+          "token": "ExtractDirectionalLightMatrix",
+          "label": "每一级有哪些视图范围",
+          "note": "沿级联循环看视图、投影、分割球和图集切片。级联编号与图集上的像素位置需要映射。",
+          "key": "09-03"
+        },
+        {
+          "file": "su",
+          "line": 278,
+          "token": "GetShadowBias",
+          "label": "偏移在哪里换算",
+          "note": "从灯型、投影和切片分辨率估计纹素尺度。查软影与光源类型分支，不把面板数值直接当作世界距离。",
+          "key": "09-04"
+        },
+        {
+          "file": "bt",
+          "line": 44,
+          "token": "ApplyShadowBias",
+          "label": "偏移作用在什么位置",
+          "note": "检查顶点的世界位置和世界法线，跟着偏移后的坐标进光源投影。风动叶片要送进变形后的位置。",
+          "key": "09-05"
+        },
+        {
+          "file": "bt",
+          "line": 74,
+          "token": "Alpha",
+          "label": "方块影的首要检查",
+          "note": "在阴影片元看裁剪关键字、基础图 Alpha、阈值和 UV。主绘制裁掉叶外部分，投影也要做相应判断。",
+          "key": "09-06"
+        },
+        {
+          "file": "caster",
+          "line": 272,
+          "token": "SetupMainLightShadowReceiverConstants",
+          "label": "接收者怎样找到投影",
+          "note": "找世界到阴影矩阵、级联信息与图尺寸如何绑定。矩阵有值还要确认它属于这台相机和这盏灯。",
+          "key": "09-07"
+        },
+        {
+          "file": "sh",
+          "line": 305,
+          "token": "ComputeCascadeIndex",
+          "label": "这里用哪一级",
+          "note": "从世界点到分割球判断，再读 TransformWorldToShadowCoord。注意屏幕空间阴影分支的坐标含义不同。",
+          "key": "09-08"
+        },
+        {
+          "file": "sh",
+          "line": 335,
+          "token": "MainLightRealtimeShadow",
+          "label": "屏幕阴影还是光图",
+          "note": "先沿宏看是否采实时阴影，再查屏幕纹理与比较采样的条件。确认透明表面的分支。",
+          "key": "09-09"
+        },
+        {
+          "file": "sh",
+          "line": 269,
+          "token": "SampleShadowmap",
+          "label": "滤波与强度何时进入",
+          "note": "顺着硬比较、软影质量、强度和出界处理。可见度不准和轮廓几何缺失要在不同位置改。",
+          "key": "09-10"
+        },
+        {
+          "file": "sh",
+          "line": 424,
+          "token": "MainLightShadow",
+          "label": "实时与烘焙怎么接",
+          "note": "检查距离淡出、阴影遮罩与混合。试在远处换级别和越过阴影距离，分别记录两类变化。",
+          "key": "09-11"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "chapter": "064",
+      "q": "点光一多，为什么有几盏不再投影",
+      "task": "先用一个聚光灯和一个同分辨率的点光。让它们都照到地面，再逐个添灯。",
+      "goal": "统计切片需求、图集尺寸、每个实际分配到的分辨率和未分到的灯。最后才检查像素处的阴影混合。",
+      "points": [
+        {
+          "file": "rend",
+          "line": 858,
+          "token": "m_AdditionalLightsShadowCasterPass",
+          "label": "附加灯投影与主灯分开",
+          "note": "确认对应功能和质量档开关，别拿主光的级联图当成所有光源共享的一张。",
+          "key": "10-01"
+        },
+        {
+          "file": "more",
+          "line": 156,
+          "token": "GetPunctualLightShadowSlicesCount",
+          "label": "每盏灯占几个面",
+          "note": "比较点光和聚光。点光需要多个方向的切片，不能把灯数直接当作图块数。",
+          "key": "10-02"
+        },
+        {
+          "file": "more",
+          "line": 314,
+          "token": "EstimateScaleFactorNeededToFitAllShadows",
+          "label": "分配预算够不够",
+          "note": "查可用面积、请求分辨率和缩小因子。面积恰好足够也要看切片布局与最小尺寸约束。",
+          "key": "10-03"
+        },
+        {
+          "file": "more",
+          "line": 331,
+          "token": "AtlasLayout",
+          "label": "排布如何影响有效分辨率",
+          "note": "选一盏实灯，沿它的请求跟到图集坐标。记录被缩小还是没拿到位置。",
+          "key": "10-04"
+        },
+        {
+          "file": "more",
+          "line": 704,
+          "token": "GetShadowCasterBounds",
+          "label": "有名额还有投影物吗",
+          "note": "同一盏灯下先确认剔除结果，把空灯与布局挤掉的灯分开。再看附近的聚光和点光矩阵提取。",
+          "key": "10-05"
+        },
+        {
+          "file": "more",
+          "line": 976,
+          "token": "RenderShadowSlice",
+          "label": "真正提交哪一面",
+          "note": "逐项看切片索引、视图与深度目标。只有一个方向错时，单查对应面的方向与边界。",
+          "key": "10-06"
+        },
+        {
+          "file": "more",
+          "line": 1004,
+          "token": "SetupAdditionalLightsShadowReceiverConstants",
+          "label": "接收端需要重排信息",
+          "note": "追踪灯到阴影数据的索引、偏移和参数布局。不要把 CPU 可见列表序号直接当作图集块号。",
+          "key": "10-07"
+        },
+        {
+          "file": "rt",
+          "line": 273,
+          "token": "AdditionalLightShadow",
+          "label": "这次读灯有没有请求阴影",
+          "note": "比较几个 GetAdditionalLight 重载。有的先返回默认衰减，带阴影参数的路径才会继续查询。",
+          "key": "10-08"
+        },
+        {
+          "file": "sh",
+          "line": 350,
+          "token": "AdditionalLightRealtimeShadow",
+          "label": "最后核对面与比较参数",
+          "note": "找到点光面选择、无有效切片时的处理及深度比较。再回调用处区分阴影衰减和距离衰减。",
+          "key": "10-09"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "chapter": "044",
+      "q": "特效要相机深度，为什么多画了一次物体",
+      "task": "场景先只画不透明方块与一束透明火苗。为火苗加深度淡出，把读取事件逐步提前。",
+      "goal": "截一份预先画深度的事件与一份后复制的事件。标哪一次是实际写入，哪张只是只读副本。平台无法触发一条路径时写下门槛。",
+      "points": [
+        {
+          "file": "cam",
+          "line": 478,
+          "token": "requiresDepthTexture",
+          "label": "相机要求了什么",
+          "note": "先核对使用管线默认还是本相机覆盖。即便相机没主动要，其他功能也能提出要求。",
+          "key": "11-01"
+        },
+        {
+          "file": "pass",
+          "line": 376,
+          "token": "ConfigureInput",
+          "label": "功能何时报需求",
+          "note": "找到自定义 Pass 声明的输入标记，以及它发生在入队之前还是之后。检查标记合并，别把前一次需求覆盖。",
+          "key": "11-02"
+        },
+        {
+          "file": "rend",
+          "line": 1459,
+          "token": "needsDepth",
+          "label": "汇总不止看深度这一项",
+          "note": "读队列中的 Depth、Normal、Color 和 Motion。追踪最早的消费者，尤其留意它是在主要绘制之前还是之后。",
+          "key": "11-03"
+        },
+        {
+          "file": "rend",
+          "line": 687,
+          "token": "requiresDepthPrepass",
+          "label": "预绘还是复制",
+          "note": "从需要深度和当前能否复制两件事读起，继续往下找法线、编辑器、延迟和深度预填对结果的修订。",
+          "key": "11-04"
+        },
+        {
+          "file": "rend",
+          "line": 1622,
+          "token": "CanCopyDepth",
+          "label": "平台允许复制吗",
+          "note": "在本机目标上核对 MSAA、深度格式、拷贝和解析能力。没有走你期望的分支时，保留这个布尔判断的依据。",
+          "key": "11-05"
+        },
+        {
+          "file": "dp",
+          "line": 15,
+          "token": "k_ShaderTagId",
+          "label": "预绘会选哪份材质代码",
+          "note": "顺着深度专用 Pass 标签，查自写材质是否有匹配绘制。看看过滤范围有没有包含目标透明物件。",
+          "key": "11-06"
+        },
+        {
+          "file": "tr",
+          "line": 309,
+          "token": "DepthOnly",
+          "label": "深度和主绘制的轮廓是否一致",
+          "note": "沿材质里的深度专用入口查 Alpha、顶点风动和剔除方式。只在主绘制加位移会导致两次几何不一致。",
+          "key": "11-07"
+        },
+        {
+          "file": "cd",
+          "line": 184,
+          "token": "BlitTexture",
+          "label": "复制路径实际搬了什么",
+          "note": "先看源、目标和采样数相关关键字，再看专用拷贝材质。复制已经存在的深度不会补画遗漏的透明表面。",
+          "key": "11-08"
+        },
+        {
+          "file": "dep",
+          "line": 8,
+          "token": "SampleSceneDepth",
+          "label": "着色器拿到的深度域",
+          "note": "按当前视图归一化 UV 采样，留意立体渲染变换。这里的返回值还不能直接当成米。",
+          "key": "11-09"
+        },
+        {
+          "file": "cm",
+          "line": 1327,
+          "token": "ComputeWorldSpacePosition",
+          "label": "如何反推世界点",
+          "note": "对好平台的设备深度约定和逆视投影。挑一个已知平面，用顶点世界点实测重建误差，别仅靠看起来像法线的彩色图。",
+          "key": "11-10"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "chapter": "065",
+      "q": "开 SSAO 才出现一圈黑边",
+      "task": "把同一张薄片从背景移到栏杆前。分别用场景法线纹理和深度重建法线，保持半径一致。",
+      "goal": "至少比较一次遮蔽原值和最终合成。画出深度跳变、法线来源与模糊范围，分清错误在哪一步首次出现。",
+      "points": [
+        {
+          "file": "ao",
+          "line": 124,
+          "token": "AddRenderPasses",
+          "label": "功能是否为本相机入队",
+          "note": "检查材质、设置与 Setup 返回值，再看它何时 Enqueue。以真实帧事件里的名称核对。",
+          "key": "12-01"
+        },
+        {
+          "file": "ao",
+          "line": 253,
+          "token": "AfterOpaque",
+          "label": "是在表面受光时参与，还是画完再叠",
+          "note": "先分延迟与前向，再看 AfterOpaque 对执行事件的选择。两条路径对颜色和遮蔽的解释不同。",
+          "key": "12-02"
+        },
+        {
+          "file": "ao",
+          "line": 268,
+          "token": "ConfigureInput",
+          "label": "从哪里取法线",
+          "note": "检查选的是 Depth 还是 Normal。后者会改变渲染器对预绘的判断。看下面的实际分支，不按面板文案推断。",
+          "key": "12-03"
+        },
+        {
+          "file": "dn",
+          "line": 22,
+          "token": "k_DepthNormals",
+          "label": "谁参与法线预绘",
+          "note": "核对支持的标签列表和过滤条件。有的网格在主绘制可见，深度法线里却缺了一块。",
+          "key": "12-04"
+        },
+        {
+          "file": "norm",
+          "line": 8,
+          "token": "SampleSceneNormals",
+          "label": "贴图中的方向怎样还原",
+          "note": "查是否需要解包八面体法线。确认输出空间，避免把显示用的 0～1 颜色直接代入点积。",
+          "key": "12-05"
+        },
+        {
+          "file": "ssao",
+          "line": 342,
+          "token": "SampleNormal",
+          "label": "深度法线和重建分开读",
+          "note": "对照从贴图取与从深度邻域重建。到 ReconstructNormal 找邻居选择，跨深度断层尤其容易出现假斜面。",
+          "key": "12-06"
+        },
+        {
+          "file": "ssao",
+          "line": 355,
+          "token": "SSAO",
+          "label": "原始遮蔽在这里生成",
+          "note": "跟一个中心点进入采样循环，核对半径、投影、权重和过远处的提前退出。先关模糊再判断偏差。",
+          "key": "12-07"
+        },
+        {
+          "file": "ssao",
+          "line": 463,
+          "token": "Blur",
+          "label": "选择的是哪一种模糊",
+          "note": "此处查法线保护，文件下部另有高斯和 Kawase。到 C# 的 GetPassOrder 核对当前质量档真正执行了哪一种。",
+          "key": "12-08"
+        },
+        {
+          "file": "aoh",
+          "line": 23,
+          "token": "GetScreenSpaceAmbientOcclusion",
+          "label": "直接与间接如何分配",
+          "note": "看纹理读取被哪些编译条件包围，并分别检查两项系数。若开启后叠加，改走实际合成处，不生搬这条调用链。",
+          "key": "12-09"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "chapter": "112",
+      "q": "折射看不到前一层玻璃，屏幕角落又被拉伸",
+      "task": "在方格墙前放两张透明片。把颜色来源和 UV 问题拆开，每次只换一项。",
+      "goal": "第一次指出取图事件时哪层还没画。第二次做一张四角标记图，比较两种渲染比例与两个相机视口。",
+      "points": [
+        {
+          "file": "rend",
+          "line": 844,
+          "token": "copyColorPass",
+          "label": "不透明色副本何时需要",
+          "note": "查相机的 Opaque Texture 与功能的颜色输入要求，并继续看平台和相机条件。相机颜色附件与它的副本是两份资源。",
+          "key": "13-01"
+        },
+        {
+          "file": "rend",
+          "line": 1171,
+          "token": "m_CopyColorPass",
+          "label": "画面是什么时刻的快照",
+          "note": "从 Setup 的源和目标找到复制，核查排序后的事件和后面的透明绘制。不能指望副本反映其生成后才写入的玻璃。",
+          "key": "13-02"
+        },
+        {
+          "file": "opa",
+          "line": 185,
+          "token": "BlitCameraTexture",
+          "label": "复制是否降采样了",
+          "note": "下看几种降采样路径和滤波方式。边界本来就少了一半样本时，调法线强度救不了轮廓。",
+          "key": "13-03"
+        },
+        {
+          "file": "op",
+          "line": 8,
+          "token": "SampleSceneColor",
+          "label": "最终采的是哪张图",
+          "note": "核对不透明纹理与 UV 变换。想要前一层玻璃，需设计新的分层绘制或中间副本，并计入带宽。",
+          "key": "13-04"
+        },
+        {
+          "file": "tex",
+          "line": 176,
+          "token": "SetReferenceSize",
+          "label": "视口变小，分配是否也变小",
+          "note": "看尺寸记录、最大分配和本帧有效区域。RTHandle 的物理大小可能大于实际使用的视口。",
+          "key": "13-05"
+        },
+        {
+          "file": "ru",
+          "line": 596,
+          "token": "ReAllocateIfNeeded",
+          "label": "什么变化需要重分配",
+          "note": "核查所用重载的描述符、采样、尺寸和过滤。为普通临时颜色贴图去掉不必要的深度与多采样附件。",
+          "key": "13-06"
+        },
+        {
+          "file": "sample",
+          "line": 46,
+          "token": "BlitCameraTexture",
+          "label": "从包内示例回到自己代码",
+          "note": "看输入什么时候设置、输出怎样申请和绑定、材质用第几遍。借来的相机目标由所属方管理，示例的生命周期需逐项核实。",
+          "key": "13-07"
+        },
+        {
+          "file": "blit",
+          "line": 377,
+          "token": "BlitCameraTexture",
+          "label": "尺度在哪里传给着色器",
+          "note": "读这一系列重载，追到实际接受材质和遍号的一条。区分自动求比例与自己传缩放偏移。",
+          "key": "13-08"
+        },
+        {
+          "file": "bpix",
+          "line": 58,
+          "token": "_BlitScaleBias",
+          "label": "最后检查角落坐标",
+          "note": "从全屏三角的原始坐标跟到缩放偏移。如果前一步已经换算，自己再乘一遍就会只采到一角。",
+          "key": "13-09"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "chapter": "111",
+      "q": "切到延迟后，定制高光丢了",
+      "task": "摆两只铜球，一只走 Lit，一只只在前向片元里改高光。先确认本帧实际在用 Deferred。",
+      "goal": "指出自定义信息写到哪张附件、多少位、如何取出和参与逐灯计算。如果无法表达，给出一条只走前向的验证方案。",
+      "points": [
+        {
+          "file": "defer",
+          "line": 428,
+          "token": "IsRuntimeSupportedThisFrame",
+          "label": "本帧真能跑延迟吗",
+          "note": "先与 renderer 的实际模式决策合看，排除不支持、调试与回退。数一数当前所需的颜色附件。",
+          "key": "14-01"
+        },
+        {
+          "file": "rend",
+          "line": 1404,
+          "token": "EnqueueDeferred",
+          "label": "把阶段排回时间线",
+          "note": "找到 G-buffer、可能的深度复制、延迟光照和仅前向绘制。透明物体另外追踪。检验排序后的顺序。",
+          "key": "14-02"
+        },
+        {
+          "file": "gb",
+          "line": 132,
+          "token": "s_ShaderTagUniversalGBuffer",
+          "label": "哪一遍负责填表",
+          "note": "查 G-buffer 绘制使用的标签、材质类型与模板状态。这里不会自动执行你写在另一个前向 Pass 的代码。",
+          "key": "14-03"
+        },
+        {
+          "file": "tr",
+          "line": 231,
+          "token": "UniversalGBuffer",
+          "label": "对应材质入口",
+          "note": "看与前向 Pass 不同的片元入口、编译条件和关键字。不要把两段共享的贴图读取当成完整的共享着色。",
+          "key": "14-04"
+        },
+        {
+          "file": "lg",
+          "line": 222,
+          "token": "BRDFDataToGbuffer",
+          "label": "哪些结果已经在材质阶段算完",
+          "note": "沿调用前的表面数据、烘焙项与自发光往下看。某些光照先落在附件里，逐灯阶段还会继续添加。",
+          "key": "14-05"
+        },
+        {
+          "file": "ubg",
+          "line": 174,
+          "token": "BRDFDataToGbuffer",
+          "label": "通道还够用吗",
+          "note": "按编译条件画一份打包表。跟踪法线编码、光滑度和标记位。自定义字段不能随手覆盖其他功能占用的分量。",
+          "key": "14-06"
+        },
+        {
+          "file": "defer",
+          "line": 143,
+          "token": "GetGBufferFormat",
+          "label": "把通道换成存储成本",
+          "note": "按索引检查真实格式，结合可选的阴影、渲染层和深度附件。用有效分辨率估下限，再去抓帧核实际分配。",
+          "key": "14-07"
+        },
+        {
+          "file": "dl",
+          "line": 42,
+          "token": "ExecuteDeferredPass",
+          "label": "材质之后谁负责逐灯",
+          "note": "看调用转到 DeferredLights，再按灯型找模板阶段。把点光与方向光分别截一次。",
+          "key": "14-08"
+        },
+        {
+          "file": "def",
+          "line": 307,
+          "token": "BRDFDataFromGbuffer",
+          "label": "读取方能不能还原",
+          "note": "先定位材质分支，再看从几张图恢复 BRDF 与调用光照。封装里没有的信息，读取时不会自己出现。",
+          "key": "14-09"
+        },
+        {
+          "file": "rend",
+          "line": 1434,
+          "token": "m_RenderOpaqueForwardOnlyPass",
+          "label": "只让特殊材质走前向",
+          "note": "查这一路的可接受标签和深度法线要求。少数特殊材质可以单独处理，要检查额外绘制和 SSAO 是否完整。",
+          "key": "14-10"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "chapter": "110",
+      "q": "镜头停下后，衣角为什么还有重影",
+      "task": "先让镜头静止，仅使披风顶点运动。再冻结披风，只让镜头平移。保留当前与上一帧。",
+      "goal": "记录一个布角从上一帧的 UV 到本帧的差，以及按速度反查时的符号。最后只改一次历史重置或拒绝策略。",
+      "points": [
+        {
+          "file": "taa",
+          "line": 382,
+          "token": "ValidateAndWarn",
+          "label": "先核验 TAA 条件",
+          "note": "按本版检查函数看无效条件，去帧事件确认实际执行。面板里选了一项并不保证它生效。",
+          "key": "15-01"
+        },
+        {
+          "file": "taa",
+          "line": 301,
+          "token": "CalculateJitterMatrix",
+          "label": "抖动加在什么位置",
+          "note": "追踪帧序号、分辨率和投影矩阵。区分采样抖动与物体本身移动，静止几何不能每帧平白增加相同抖动速度。",
+          "key": "15-02"
+        },
+        {
+          "file": "rend",
+          "line": 1486,
+          "token": "requiresMotionVectors",
+          "label": "谁要求生成运动向量",
+          "note": "看 TAA 是否主动提出了速度需求，以及这份需求如何连带深度。与手写功能的 Motion 输入作区分。",
+          "key": "15-03"
+        },
+        {
+          "file": "mv",
+          "line": 118,
+          "token": "DrawCameraMotionVectors",
+          "label": "先画镜头，再画物体",
+          "note": "先给出相机贡献，再检查下一步的物件覆盖与过滤。镜头正确、披风错误时集中检查后者。",
+          "key": "15-04"
+        },
+        {
+          "file": "mr",
+          "line": 80,
+          "token": "positionCSNoJitter",
+          "label": "上一帧是哪套顶点",
+          "note": "查去抖动矩阵、上一帧对象矩阵和上一位置输入。自写风动要确认上一相位有没有被真正使用。",
+          "key": "15-05"
+        },
+        {
+          "file": "mr",
+          "line": 135,
+          "token": "velocity",
+          "label": "速度从哪儿指向哪儿",
+          "note": "查裁剪除法、当前减上一帧、Y 方向与 NDC 到 UV 的比例。非均匀光栅分支另看。",
+          "key": "15-06"
+        },
+        {
+          "file": "aa",
+          "line": 40,
+          "token": "GetVelocityWithOffset",
+          "label": "还原历史坐标之前变过号吗",
+          "note": "这里会对存下的速度取负。若屏幕 x 从 0.3 到 0.4，当前 0.4 往回应查 0.3。",
+          "key": "15-07"
+        },
+        {
+          "file": "aa",
+          "line": 354,
+          "token": "historyUv",
+          "label": "查到坐标以后仍要判断可信度",
+          "note": "继续检查历史采样、邻域限制与当前帧混合。颜色钳制能掩盖错误，不能证明运动向量正确。",
+          "key": "15-08"
+        },
+        {
+          "file": "taa",
+          "line": 449,
+          "token": "resetHistoryFrames",
+          "label": "相机切换为什么只错一帧",
+          "note": "对照历史重置计数和当前帧权重，再检查同帧重复绘制、读回历史和下一次更新。额外相机会改变判断。",
+          "key": "15-09"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "chapter": "108",
+      "q": "走进屋里光晕没变，换相机却突然变了",
+      "task": "摆一盏能超过阈值的灯，准备同一路径进出局部 Volume。锁住灯的辐亮度，分别换相机与体积触发点。",
+      "goal": "把实际权重、混合得到的 Bloom 参数、预过滤输入和叠加后结果列成一条链。确认是体积没命中还是滤波没产生亮部。",
+      "points": [
+        {
+          "file": "pipe",
+          "line": 985,
+          "token": "UpdateVolumeFramework",
+          "label": "此刻是谁在更新体积栈",
+          "note": "检查当前相机的数据、更新策略和触发变换。两台相机的位置相同不代表使用了同一组体积。",
+          "key": "16-01"
+        },
+        {
+          "file": "vol",
+          "line": 431,
+          "token": "Update",
+          "label": "区域、距离和权重从哪儿来",
+          "note": "读层过滤、全局与局部分支，再看效果体积与相机触发点的距离。记下实际更新的栈。",
+          "key": "16-02"
+        },
+        {
+          "file": "vol",
+          "line": 320,
+          "token": "OverrideData",
+          "label": "哪几个属性会被改写",
+          "note": "进入有效组件，比较覆盖标记和混合所用的权重。值写进 Profile 不保证每个参数都参与本次混合。",
+          "key": "16-03"
+        },
+        {
+          "file": "rend",
+          "line": 657,
+          "token": "applyPostProcessing",
+          "label": "后处理有没有进入计划",
+          "note": "分别查当前相机与整组相机的开关。预览、堆叠和最终输出状态也会影响后续安排。",
+          "key": "16-04"
+        },
+        {
+          "file": "pp",
+          "line": 281,
+          "token": "GetComponent",
+          "label": "拿到哪份 Bloom",
+          "note": "在执行处查从哪个栈取组件，再确认是否激活。用本帧值，避免只看资源文件中的默认参数。",
+          "key": "16-05"
+        },
+        {
+          "file": "pp",
+          "line": 1064,
+          "token": "SetupBloom",
+          "label": "亮部金字塔从哪一级开始",
+          "note": "追踪预过滤、降采样与回升过程。记源大小、阈值换算、软过渡、迭代次数和实际格式。",
+          "key": "16-06"
+        },
+        {
+          "file": "bloom",
+          "line": 55,
+          "token": "FragPrefilter",
+          "label": "同一个亮点能否留进来",
+          "note": "检查夹取和阈值处理。用一条宽色块与一个单像素点对比，区分亮度限制和空间稀释。",
+          "key": "16-07"
+        },
+        {
+          "file": "ub",
+          "line": 206,
+          "token": "BloomTint",
+          "label": "光晕以何种顺序合成",
+          "note": "看上面如何取纹理、处理强度，并继续看后面的颜色分级。亮部提取时与最后显示时可能已不是同一色域。",
+          "key": "16-08"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "chapter": "070",
+      "q": "截帧里颜色正确，最后的显示却发灰",
+      "task": "先输出灰阶和彩色光斑。写下项目色彩空间、目标是否 sRGB、HDR 输出和后处理顺序。",
+      "goal": "给灰片取三次读数，分别来自分级前、最后屏幕拷贝之前、显示编码之后。明确哪些值可以直接相减。",
+      "points": [
+        {
+          "file": "rend",
+          "line": 666,
+          "token": "generateColorGradingLUT",
+          "label": "会不会先生成查找表",
+          "note": "从当前相机到全栈后处理状态，查看本次是否需要颜色分级的中间资源。",
+          "key": "17-01"
+        },
+        {
+          "file": "lut",
+          "line": 143,
+          "token": "GetComponent",
+          "label": "色调映射如何参与分级",
+          "note": "与上下文里白平衡、色彩滤镜和曲线一起看。查 HDR 或 LDR LUT 的选择，别给两条路径同时再加一个手写曲线。",
+          "key": "17-02"
+        },
+        {
+          "file": "ub",
+          "line": 240,
+          "token": "ApplyColorGrading",
+          "label": "输入查表前经过了什么",
+          "note": "定位曝光补偿、内部查找表和外部表的参数，向上找光晕、向下找输出转换。外部表也要核对编码。",
+          "key": "17-03"
+        },
+        {
+          "file": "rend",
+          "line": 1238,
+          "token": "applyFinalPostProcessing",
+          "label": "后面还有没有一次处理",
+          "note": "查看 FXAA、上采样、TAA 锐化与最后一台相机的关系。这里的“最后”还不必然等于 FinalBlit。",
+          "key": "17-04"
+        },
+        {
+          "file": "rend",
+          "line": 1245,
+          "token": "resolvePostProcessingToCameraTarget",
+          "label": "能不能直接交给屏幕",
+          "note": "捕获、后续自定义遍和另一段最终处理可能让结果继续留在中间图。",
+          "key": "17-05"
+        },
+        {
+          "file": "pp",
+          "line": 1348,
+          "token": "RenderFinalPass",
+          "label": "后续材质拿到了哪些关键字",
+          "note": "记录缩放路径、色彩转换和最终目标类型，确认下一份 Shader 真被执行。",
+          "key": "17-06"
+        },
+        {
+          "file": "post",
+          "line": 94,
+          "token": "_LINEAR_TO_SRGB_CONVERSION",
+          "label": "查显式编码",
+          "note": "在此变体里需要线性转 sRGB 时，查转换发生在屏幕处理的哪一边。并排看目标自身的格式转换。",
+          "key": "17-07"
+        },
+        {
+          "file": "fb",
+          "line": 206,
+          "token": "FinalBlit",
+          "label": "还有一次拷贝时才看这里",
+          "note": "核对最终视口、源句柄、材质、HDR 与 Y 翻转选择。若帧里没有这一步，回到上游找直接输出。",
+          "key": "17-08"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "chapter": "048",
+      "q": "编辑器里有灯，构建后只有某个质量档不亮",
+      "task": "选一份自定义 Lit，列出指定质量档实际会用的管线资源和 Renderer。先查同一台机器的构建日志。",
+      "goal": "区分根本没声明变体、构建未保留、运行时没启用、启用了但光源数据没取到四种情况。给每种情况一个观察点。",
+      "points": [
+        {
+          "file": "tr",
+          "line": 137,
+          "token": "_ADDITIONAL_LIGHTS_VERTEX",
+          "label": "材质声明了哪些候选",
+          "note": "看多选还是互斥，列出实际需要的逐顶点与逐像素情况。后面的 Forward+ 是另一组声明。",
+          "key": "18-01"
+        },
+        {
+          "file": "bp",
+          "line": 215,
+          "token": "OnPreprocessBuild",
+          "label": "构建前谁收集需求",
+          "note": "沿实际目标和 Development Build 标记向下读。编辑器即时运行与玩家构建的输入并不相同。",
+          "key": "18-02"
+        },
+        {
+          "file": "bp",
+          "line": 238,
+          "token": "GatherShaderFeatures",
+          "label": "是否启用裁剪",
+          "note": "看全局设置、后处理和未使用功能的收集。不要误以为找到一项全局开关就能解释所有变体。",
+          "key": "18-03"
+        },
+        {
+          "file": "bp",
+          "line": 397,
+          "token": "GetSupportedShaderFeaturesFromAssets",
+          "label": "哪些管线资源参与",
+          "note": "查本次构建可见的资源集合，尤其是不同质量档和渲染器组合。确认自写功能怎样表露需求。",
+          "key": "18-04"
+        },
+        {
+          "file": "bp",
+          "line": 885,
+          "token": "forwardPlusPrefilteringMode",
+          "label": "只用 Forward+ 和混用的区别",
+          "note": "沿 Remove、SelectOnly、Select 三个分支各造一个配置，预言哪些关键字组合该进入下一步。",
+          "key": "18-05"
+        },
+        {
+          "file": "pc",
+          "line": 99,
+          "token": "SelectIf",
+          "label": "过滤规则挂在哪里",
+          "note": "这个字段附近几项特性描述如何筛选关键字。它是预过滤的一步，不能拿它当成最后编译清单。",
+          "key": "18-06"
+        },
+        {
+          "file": "fl",
+          "line": 402,
+          "token": "ForwardPlus",
+          "label": "最后看运行时",
+          "note": "记录真正设置的关键字、相机与 Pass，和帧调试里的实际变体比较。变体存在而开关错了，重新打包没有针对性。",
+          "key": "18-07"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "chapter": "113",
+      "q": "找到了 RenderGraph 文件，为什么断点从未停下",
+      "task": "基线固定在 URP 14.0.12。先查当前程序集是否编入该分支，未启用时只做源码阅读和纸上图，不要直接改包。",
+      "goal": "分别画出经典路径与图路径，标明两者分开的位置。说明声明读取、实际执行和某一遍被裁剪各发生在哪一段。",
+      "points": [
+        {
+          "file": "pipe",
+          "line": 304,
+          "token": "RENDER_GRAPH_ENABLED",
+          "label": "先看编译门槛",
+          "note": "宏存在时还会读取资源设置。另一支直接关闭。仅看到包内有相关文件，不足以证明你的构建正在走图路径。",
+          "key": "19-01"
+        },
+        {
+          "file": "pipe",
+          "line": 679,
+          "token": "useRenderGraph",
+          "label": "实际决策点",
+          "note": "分开跟到记录与执行图，或经典的 renderer.Setup 和 Execute。不要把两个分支串成一帧。",
+          "key": "19-02"
+        },
+        {
+          "file": "rg",
+          "line": 14,
+          "token": "RecordAndExecuteRenderGraph",
+          "label": "建立一次执行的上下文",
+          "note": "找本帧的命令缓冲、相机、上下文与作用域。与 Core 层同名接口对照，认清谁在组织任务。",
+          "key": "19-03"
+        },
+        {
+          "file": "rgr",
+          "line": 228,
+          "token": "OnRecordRenderGraph",
+          "label": "把相机画面拆成几个阶段",
+          "note": "追进前置、主要和后置三个区域。找到你在经典路径中熟悉的深度、天空、颜色与透明绘制。",
+          "key": "19-04"
+        },
+        {
+          "file": "graph",
+          "line": 460,
+          "token": "ImportTexture",
+          "label": "外部资源从哪里来",
+          "note": "对照下面的 CreateTexture。导入的目标往往还要被图外使用，生命周期不能按普通临时句柄理解。",
+          "key": "19-05"
+        },
+        {
+          "file": "graph",
+          "line": 613,
+          "token": "AddRenderPass",
+          "label": "在记录阶段留下哪些信息",
+          "note": "找声明输入与输出的 Builder、PassData 和执行函数。仅创建句柄不足以表达这次谁读谁写。",
+          "key": "19-06"
+        },
+        {
+          "file": "graph",
+          "line": 1373,
+          "token": "CompileRenderGraph",
+          "label": "编译图的顺序",
+          "note": "追踪资源使用计数、未使用遍裁减和同步分析。不要把它和编译 HLSL 理解成同一个动作。",
+          "key": "19-07"
+        },
+        {
+          "file": "graph",
+          "line": 895,
+          "token": "CullUnusedPasses",
+          "label": "什么工作可能消失",
+          "note": "从最终被读取或外部可见的结果倒追。没有有效消费者的临时写入可能被裁掉，同时要检查副作用与显式裁剪设置。",
+          "key": "19-08"
+        },
+        {
+          "file": "graph",
+          "line": 1465,
+          "token": "ExecuteCompiledPass",
+          "label": "什么时候命令才真的录入",
+          "note": "这里核查资源准备和真正的渲染函数调用。对照第 113 章的小图，再画一张删去诊断读取后的版本。",
+          "key": "19-09"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "chapter": "072",
+      "q": "灯只照人不照墙，能不能让墙上的物件还投影",
+      "task": "准备角色、地面和一个投影小物件。对象保持相机可见，单独更改渲染层和阴影层。实例化情况另测。",
+      "goal": "为主光与点光各交一张三行记录。写清物件是否进入相机、是否接收这盏直射、是否参与这盏灯的投影。",
+      "points": [
+        {
+          "file": "pipe",
+          "line": 1518,
+          "token": "supportsLightLayers",
+          "label": "当前后端支持吗",
+          "note": "实际支持取决于设备与资源设置。先核对这条门槛，再诊断层掩码。下面聚焦内置 Lit 的前向路径。",
+          "key": "20-01"
+        },
+        {
+          "file": "extra",
+          "line": 165,
+          "token": "renderingLayers",
+          "label": "光能照到哪些层",
+          "note": "取灯光附加数据中的渲染层。从面板改一位，追踪存下的数值与同步调用。",
+          "key": "20-02"
+        },
+        {
+          "file": "extra",
+          "line": 297,
+          "token": "renderingLayerMask",
+          "label": "为什么阴影层能单设",
+          "note": "启用自定义阴影层时，底层 Light 的掩码从另一组字段同步。照明的附加数据仍有自己的来源。",
+          "key": "20-03"
+        },
+        {
+          "file": "caster",
+          "line": 250,
+          "token": "useRenderingLayerMaskTest",
+          "label": "太阳的投影筛选",
+          "note": "查看主光的 ShadowDrawingSettings。核对光投影剔除和片元接收光照的判断不在同一阶段。",
+          "key": "20-04"
+        },
+        {
+          "file": "more",
+          "line": 970,
+          "token": "useRenderingLayerMaskTest",
+          "label": "点光的投影筛选",
+          "note": "再核对额外光。即使掩码允许投影，仍要满足投影物范围、阴影开关和图集分配。",
+          "key": "20-05"
+        },
+        {
+          "file": "fl",
+          "line": 490,
+          "token": "renderingLayers",
+          "label": "光照着色用哪个掩码",
+          "note": "从附加灯数据取渲染层，经过有效位过滤。对照上面同步给底层投影的字段。",
+          "key": "20-06"
+        },
+        {
+          "file": "tr",
+          "line": 166,
+          "token": "renderinglayer",
+          "label": "实例化还传了吗",
+          "note": "查声明是否允许传递实例渲染层。再核对本批是否用了这种实例化，分开处理不同批处理路径。",
+          "key": "20-07"
+        },
+        {
+          "file": "lf",
+          "line": 138,
+          "token": "UNITY_TRANSFER_INSTANCE_ID",
+          "label": "实例序号沿途有没有丢",
+          "note": "比较顶点阶段设置与传递、片元阶段恢复。自写材质缺任一步都可能读到别的物体数据。",
+          "key": "20-08"
+        },
+        {
+          "file": "inst",
+          "line": 342,
+          "token": "unity_RenderingLayer",
+          "label": "实例值怎样取出",
+          "note": "检查当前编译分支里的缓冲布局和宏展开。其他布局可能在附近的分支定义同名字段。",
+          "key": "20-09"
+        },
+        {
+          "file": "sv",
+          "line": 522,
+          "token": "GetMeshRenderingLayer",
+          "label": "网格最终报告什么",
+          "note": "给两份实例不同的位，单独把取到的掩码画成调试色。确认顶点与片元读到的身份匹配。",
+          "key": "20-10"
+        },
+        {
+          "file": "pbr",
+          "line": 294,
+          "token": "IsMatchingLightLayer",
+          "label": "是否参与主灯直射",
+          "note": "用 0011 和 0100 比一次，再把第二项换成 0010。光照不相交时，环境光、自发光和别的灯仍可能使它可见。",
+          "key": "20-11"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "pipe": {
+      "rel": "Runtime/UniversalRenderPipeline.cs",
+      "pkg": "u",
+      "sha": "5a8d48bb05c0ad95514e1d48c017ba3deee3c2152c7bd0087d3fe676a7c37fa6"
+    },
+    "fl": {
+      "rel": "Runtime/ForwardLights.cs",
+      "pkg": "u",
+      "sha": "491208544680d204cb395814b473ee2287487d9e9b4b0e6a9fe95e8a118feaf6"
+    },
+    "rt": {
+      "rel": "ShaderLibrary/RealtimeLights.hlsl",
+      "pkg": "u",
+      "sha": "9860d9ac205e8e1dbb89f7e6f630b78995b37a4a2f57db2409dc4cf04a7a672a"
+    },
+    "pbr": {
+      "rel": "ShaderLibrary/Lighting.hlsl",
+      "pkg": "u",
+      "sha": "28a86e8729343faa9d79dde8897c962745cb885a68678c8b9c4bafe445b6626b"
+    },
+    "tr": {
+      "rel": "Shaders/Lit.shader",
+      "pkg": "u",
+      "sha": "123d3d4a5f1092c1ee1566916907a44300d94723e354576b90de4dd2d1600e4a"
+    },
+    "hlsl": {
+      "rel": "ShaderLibrary/Core.hlsl",
+      "pkg": "u",
+      "sha": "a5db51769b7523ea6df31ae2c8e0539bda60d016301db761fa5a2045a3f94afb"
+    },
+    "inp": {
+      "rel": "ShaderLibrary/Input.hlsl",
+      "pkg": "u",
+      "sha": "bfc83a0d635387b676465b8353b555da25d048908a42b7b29dfc8df4da5bc6c8"
+    },
+    "cl": {
+      "rel": "ShaderLibrary/Clustering.hlsl",
+      "pkg": "u",
+      "sha": "758b8770ff8e48bc5e1c41a9aede8c63ed661e43a63645c614e57adf0d744967"
+    },
+    "cam": {
+      "rel": "Runtime/UniversalAdditionalCameraData.cs",
+      "pkg": "u",
+      "sha": "6f8f197a784efe69a56ef14d8d0025579b1ae59f5f5e310bf790d05566b6205f"
+    },
+    "asset": {
+      "rel": "Runtime/Data/UniversalRenderPipelineAsset.cs",
+      "pkg": "u",
+      "sha": "4c78450e30866be89173297c866d2af9ec69fd75a5ad8a829fdd59e432f968e0"
+    },
+    "core": {
+      "rel": "Runtime/UniversalRenderPipelineCore.cs",
+      "pkg": "u",
+      "sha": "1e16749ed5606e151fcb5e65dbfecba641c544b8448b171e070dfb7cbeaf9bb8"
+    },
+    "feat": {
+      "rel": "Runtime/ScriptableRendererFeature.cs",
+      "pkg": "u",
+      "sha": "ac767233a46bfff3550d630ea10da835209b6c0d240e242ca0d88e5ef55c24cb"
+    },
+    "sr": {
+      "rel": "Runtime/ScriptableRenderer.cs",
+      "pkg": "u",
+      "sha": "fed0ea2b87ba25a1b331a2f751f76724fccfc106ea253b05ee4747275f131d6e"
+    },
+    "rend": {
+      "rel": "Runtime/UniversalRenderer.cs",
+      "pkg": "u",
+      "sha": "fdd7dfcd1b11b818af52518e210710b68b9b88b89c161ae79a6fd08e1316a4b6"
+    },
+    "data": {
+      "rel": "Runtime/UniversalRendererData.cs",
+      "pkg": "u",
+      "sha": "91c3f8a5a3b135ebb6aae02c9dbb7b6e47b3ff31a0c222a99a1924b3175560da"
+    },
+    "draw": {
+      "rel": "Runtime/Passes/DrawObjectsPass.cs",
+      "pkg": "u",
+      "sha": "cc8c071221e0e1bb7b9a159bd3c402e6c8027ca82ca0e0e6372eca189b26b4a8"
+    },
+    "lf": {
+      "rel": "Shaders/LitForwardPass.hlsl",
+      "pkg": "u",
+      "sha": "cd692a43b0876562200a0d08a678471a6ec66d12a4eaf7d10884368dcca8b736"
+    },
+    "sv": {
+      "rel": "ShaderLibrary/ShaderVariablesFunctions.hlsl",
+      "pkg": "u",
+      "sha": "03a795160f2fc2fd6b9485cfb7fb48a28b70ff2e079b6069047ae8add3e08e1b"
+    },
+    "st": {
+      "rel": "ShaderLibrary/SpaceTransforms.hlsl",
+      "pkg": "c",
+      "sha": "0aacff0beed31acf46ae46547a93fc8802421da08b8e97c811c0e69aef1a2e66"
+    },
+    "surface": {
+      "rel": "ShaderLibrary/SurfaceInput.hlsl",
+      "pkg": "u",
+      "sha": "e3d29668f42c1b5607fd466737c54a50e1b87fef5b4ac290242f931b7dff043b"
+    },
+    "li": {
+      "rel": "Shaders/LitInput.hlsl",
+      "pkg": "u",
+      "sha": "b24b978e05dc41594240b8e4f56dbec6babe41d72675633d38aaa8b5d6308b38"
+    },
+    "ln": {
+      "rel": "Shaders/LitDepthNormalsPass.hlsl",
+      "pkg": "u",
+      "sha": "9d0ba88a8ca6ede91c6e0d1a464c44d8654f20641fd5605b065629c0d0cf1301"
+    },
+    "brdf": {
+      "rel": "ShaderLibrary/BRDF.hlsl",
+      "pkg": "u",
+      "sha": "2bb23a00f3deffceb93a1a8d9a47d5ae255100fe2b5933f3eaa21ec2952a40a2"
+    },
+    "mat": {
+      "rel": "ShaderLibrary/CommonMaterial.hlsl",
+      "pkg": "c",
+      "sha": "503a738f50270690da37fc625ff35ba4e1cd841e2ccef26988d21358a642027e"
+    },
+    "gi": {
+      "rel": "ShaderLibrary/GlobalIllumination.hlsl",
+      "pkg": "u",
+      "sha": "0787071c92561c076615c157fb2f786ae9c2db6b5001666be8cdf599ca6f42bc"
+    },
+    "bake": {
+      "rel": "ShaderLibrary/EntityLighting.hlsl",
+      "pkg": "c",
+      "sha": "af427aa09a41fd3bfd4841827afc8d74460102895dc01c86d62357d78c6462b7"
+    },
+    "caster": {
+      "rel": "Runtime/Passes/MainLightShadowCasterPass.cs",
+      "pkg": "u",
+      "sha": "8001201153e4198dd991ad3f9f4e748883ddefe13f0a3401c3ccdad55868f2fb"
+    },
+    "su": {
+      "rel": "Runtime/ShadowUtils.cs",
+      "pkg": "u",
+      "sha": "e7fa7acf1123faacfb58bbfdc72a4d7a5a15edfec5dee4deaf3b800d997fa7bf"
+    },
+    "bt": {
+      "rel": "Shaders/ShadowCasterPass.hlsl",
+      "pkg": "u",
+      "sha": "27fdd7c9c459b6c66d7dce3ea8d15a05e8245e7b94f7f1ddaead82a39ef473fe"
+    },
+    "sh": {
+      "rel": "ShaderLibrary/Shadows.hlsl",
+      "pkg": "u",
+      "sha": "3ef813846dc066c294186470f4260b53f24c2aee49f5f98c154565f4a83a8844"
+    },
+    "more": {
+      "rel": "Runtime/Passes/AdditionalLightsShadowCasterPass.cs",
+      "pkg": "u",
+      "sha": "764437de7abb7398aab61d39250880f84c475a217cbfc9d2ee74071af8c01a92"
+    },
+    "pass": {
+      "rel": "Runtime/Passes/ScriptableRenderPass.cs",
+      "pkg": "u",
+      "sha": "95229745e1be43c23a5137a0e27bb152f5f0ead9ef9f04d794cfc5afd2a7b175"
+    },
+    "dp": {
+      "rel": "Runtime/Passes/DepthOnlyPass.cs",
+      "pkg": "u",
+      "sha": "ce8308d040316ab18febef950cc3950e7c7b07386daa310895265cc99be1d9ea"
+    },
+    "cd": {
+      "rel": "Runtime/Passes/CopyDepthPass.cs",
+      "pkg": "u",
+      "sha": "7f86c92e254d5b063b470ddfb7e316e1e24acdff84168d5c50eba1fb4501aa60"
+    },
+    "dep": {
+      "rel": "ShaderLibrary/DeclareDepthTexture.hlsl",
+      "pkg": "u",
+      "sha": "a1260dc8d6ef8b94a56bd4b97f0de13e1e2f682634e3b8cd90a1bc97d620f0dc"
+    },
+    "cm": {
+      "rel": "ShaderLibrary/Common.hlsl",
+      "pkg": "c",
+      "sha": "807cd191090789c52a970fcf6bf43e2f146acd1c9d0619d67192a49ee31a6ec5"
+    },
+    "ao": {
+      "rel": "Runtime/RendererFeatures/ScreenSpaceAmbientOcclusion.cs",
+      "pkg": "u",
+      "sha": "7d26d009000c8120617d45f2a36e234fd12952b8abd19dba95524ec63590db54"
+    },
+    "dn": {
+      "rel": "Runtime/Passes/DepthNormalOnlyPass.cs",
+      "pkg": "u",
+      "sha": "4908279efa36db6fbef9cd3b44ebb1c0f49c6901647de8105fa9860043439c01"
+    },
+    "norm": {
+      "rel": "ShaderLibrary/DeclareNormalsTexture.hlsl",
+      "pkg": "u",
+      "sha": "bc8bb8dcf5dfa14944192e34acd7c0c946accb8f3f8813f83821983a2b184d0a"
+    },
+    "ssao": {
+      "rel": "ShaderLibrary/SSAO.hlsl",
+      "pkg": "u",
+      "sha": "bd64ec71998893e8a721fe064fe23b8588f75bc127bc712817ec8e3114ad7f6f"
+    },
+    "aoh": {
+      "rel": "ShaderLibrary/AmbientOcclusion.hlsl",
+      "pkg": "u",
+      "sha": "3a8e7b937be09c524d552361414aaa893582cda4f284cc8cf3942d0a019facbd"
+    },
+    "opa": {
+      "rel": "Runtime/Passes/CopyColorPass.cs",
+      "pkg": "u",
+      "sha": "4c5a8cf59466e46684788cb63c226da7f7d703b33b64717cf2a052cab83ced7e"
+    },
+    "op": {
+      "rel": "ShaderLibrary/DeclareOpaqueTexture.hlsl",
+      "pkg": "u",
+      "sha": "ce0a75202d2b61add1312d1a9f55d5bb11287c1e5ec0b9a81e66ddfebccce3f7"
+    },
+    "tex": {
+      "rel": "Runtime/Textures/RTHandleSystem.cs",
+      "pkg": "c",
+      "sha": "f05e4a5de0de58cc93570cf9f9aabb7807396965a07efdbc36fda9904c0e01e8"
+    },
+    "ru": {
+      "rel": "Runtime/RenderingUtils.cs",
+      "pkg": "u",
+      "sha": "be0db696787713f024494f487c03b73e042026de6dc077abdbb1f68fc52ba65f"
+    },
+    "sample": {
+      "rel": "Samples~/URPPackageSamples/RendererFeatures/BlitToRTHandle/BlitToRTHandlePass.cs",
+      "pkg": "u",
+      "sha": "b4890e7567074b1f069572e88a3c89a48d7227f70354020eddf420a55da5b502"
+    },
+    "blit": {
+      "rel": "Runtime/Utilities/Blitter.cs",
+      "pkg": "c",
+      "sha": "b65e0c2f316e245c7cc595f400d75a7f9e1908b998eef227cfc1feea44960402"
+    },
+    "bpix": {
+      "rel": "Runtime/Utilities/Blit.hlsl",
+      "pkg": "c",
+      "sha": "ecce9d7b8ffbfd97143ab2a022eb0dacf7b43caccc033ca4017938752a90c84b"
+    },
+    "defer": {
+      "rel": "Runtime/DeferredLights.cs",
+      "pkg": "u",
+      "sha": "5fce5cf65cdb07e95804fdaaf9113bb9e85938c35c32672a31f9ed0c6a8960c5"
+    },
+    "gb": {
+      "rel": "Runtime/Passes/GBufferPass.cs",
+      "pkg": "u",
+      "sha": "df156f82ef61e79b122d89c173632e73599136079f8f56d8e25f4c0694113f44"
+    },
+    "lg": {
+      "rel": "Shaders/LitGBufferPass.hlsl",
+      "pkg": "u",
+      "sha": "b16eb351e77a67ee780ba089d31561360f171804d0570be0795eee7bce1cbc15"
+    },
+    "ubg": {
+      "rel": "ShaderLibrary/UnityGBuffer.hlsl",
+      "pkg": "u",
+      "sha": "4171bdd829a27d578c24348aeec01be9c9ef984b84493f42eb5b9ebeffa0ae96"
+    },
+    "dl": {
+      "rel": "Runtime/Passes/DeferredPass.cs",
+      "pkg": "u",
+      "sha": "34bbae973ce3b57523f8b4918786e8dc77c533000f2af1ecacfbb1452cae8cb1"
+    },
+    "def": {
+      "rel": "Shaders/Utils/StencilDeferred.hlsl",
+      "pkg": "u",
+      "sha": "7d318e365e4662037d39d4ff0cfa8e2ff984c046a302f1c0df99a931ba0956cc"
+    },
+    "taa": {
+      "rel": "Runtime/TemporalAA.cs",
+      "pkg": "u",
+      "sha": "53f4669be8f224a40845c141ec1fc302ce20da4c3d452d3dca9e9b4ef04707e3"
+    },
+    "mv": {
+      "rel": "Runtime/Passes/MotionVectorRenderPass.cs",
+      "pkg": "u",
+      "sha": "186d08f0d7f8e2456e2312c438e9f9469c62e65ff57401ec7bc03b63e056df03"
+    },
+    "mr": {
+      "rel": "Shaders/ObjectMotionVectors.shader",
+      "pkg": "u",
+      "sha": "f5e63515f2fe1586494e60fc8b467d69cf63e3bed16bec51f355702eca2ba82a"
+    },
+    "aa": {
+      "rel": "Shaders/PostProcessing/TemporalAA.hlsl",
+      "pkg": "u",
+      "sha": "2910643a65fe180b85c744a49b479b5d78a24e531a9e40aa5deb7a9a7c208787"
+    },
+    "vol": {
+      "rel": "Runtime/Volume/VolumeManager.cs",
+      "pkg": "c",
+      "sha": "f0cc266efe2208435ca657056f7c880a4d3f85ce002558e11ab8433af61edb9f"
+    },
+    "pp": {
+      "rel": "Runtime/Passes/PostProcessPass.cs",
+      "pkg": "u",
+      "sha": "011d06c9654a7e95e07a6d0f9ff5614a8f2f1943d3b466282954a8a56d0dad21"
+    },
+    "bloom": {
+      "rel": "Shaders/PostProcessing/Bloom.shader",
+      "pkg": "u",
+      "sha": "d03921c41befca1f98b904c3ec2585fa10226aa6965831bc17b4a048c3161d43"
+    },
+    "ub": {
+      "rel": "Shaders/PostProcessing/UberPost.shader",
+      "pkg": "u",
+      "sha": "483cf46eedd1f3226fd5ad43bd4c51aa7f8ffe3858803483cbc6f2de8c4b418b"
+    },
+    "lut": {
+      "rel": "Runtime/Passes/ColorGradingLutPass.cs",
+      "pkg": "u",
+      "sha": "d646bf71f77603c38299fd00bd95c51cba3b911cfba09e74789419538957d471"
+    },
+    "post": {
+      "rel": "Shaders/PostProcessing/FinalPost.shader",
+      "pkg": "u",
+      "sha": "26e3ad25a37ff693ec389cfa1d96f96ff7897618d1656da86669edf6093a1948"
+    },
+    "fb": {
+      "rel": "Runtime/Passes/FinalBlitPass.cs",
+      "pkg": "u",
+      "sha": "d46024e997e4cc2b7b3488d63f623dc26acea3f33996194495658ccc0f827f8a"
+    },
+    "bp": {
+      "rel": "Editor/ShaderBuildPreprocessor.cs",
+      "pkg": "u",
+      "sha": "f5f38fab13316d75e01e06bb6996b21b84df57b071dbd881fee40974558859d3"
+    },
+    "pc": {
+      "rel": "Runtime/Data/UniversalRenderPipelineAssetPrefiltering.cs",
+      "pkg": "u",
+      "sha": "6c3ca1f1e02c21a67c81f15c992c7d6bf79cd62b2b700723e78c8da5cb7d8a52"
+    },
+    "rg": {
+      "rel": "Runtime/UniversalRenderPipelineRenderGraph.cs",
+      "pkg": "u",
+      "sha": "6f02b5ee7d6cac89212ba629e784809efacf9572db25cdf73d32d83b13bebea2"
+    },
+    "rgr": {
+      "rel": "Runtime/UniversalRendererRenderGraph.cs",
+      "pkg": "u",
+      "sha": "12c58385fbc75d65b79dd001f633399624c70c96a4b5c5ee70024848abcb89d1"
+    },
+    "graph": {
+      "rel": "Runtime/RenderGraph/RenderGraph.cs",
+      "pkg": "c",
+      "sha": "d9853b8bbec38f7e1568887027e39bdfee33d33dc5c5ed410ce21684b9cc0796"
+    },
+    "extra": {
+      "rel": "Runtime/UniversalAdditionalLightData.cs",
+      "pkg": "u",
+      "sha": "4591216922bff9e3a62caca9d9fa2fa937b276456a3dab46fb1718526cbb0ad5"
+    },
+    "inst": {
+      "rel": "ShaderLibrary/UnityInstancing.hlsl",
+      "pkg": "c",
+      "sha": "3921810fe7fc749a9aeb9eef91bb5b4d2b1bea62579bf1b6e25297b326811f9b"
+    }
+  }
+}

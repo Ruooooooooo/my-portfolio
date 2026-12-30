@@ -1,0 +1,153 @@
+{
+  "sha256": "119548d32492bf0e7a68af87bb2dbc52137b8ebc0d03b50377f79a9e8d6a9cf8",
+  "parts": [
+    {
+      "name": "Leaf",
+      "vertices": 96,
+      "triangles": 48,
+      "area_m2": 0.09387994355240425
+    },
+    {
+      "name": "Lacquer",
+      "vertices": 2216,
+      "triangles": 1108,
+      "area_m2": 0.03718531912864351
+    },
+    {
+      "name": "Inlay",
+      "vertices": 3720,
+      "triangles": 2120,
+      "area_m2": 0.008198060522308344
+    },
+    {
+      "name": "Silk",
+      "vertices": 760,
+      "triangles": 380,
+      "area_m2": 0.002400072462702421
+    }
+  ],
+  "paper": {
+    "texels_per_m": [
+      3137.2525352263697,
+      3137.2602563949313
+    ],
+    "occupancy": 0.4405980025730237,
+    "smallest_border_px": 20.078432083129883
+  },
+  "full": {
+    "kept": 121,
+    "samples": 961,
+    "peak_mm": 0.016021847532168853,
+    "at_s": 1.1583333333333334,
+    "crease": 1,
+    "edge": "outer",
+    "key_peak_mm": 4.225672001201275e-05,
+    "length_delta_mm": 9.71445146547012e-14,
+    "above_01mm": 0,
+    "rest_min_m": [
+      -0.31241005659103394,
+      -0.09053489565849304,
+      -0.017000000923871994
+    ],
+    "rest_max_m": [
+      0.31241005659103394,
+      0.3199999928474426,
+      0.003599999938160181
+    ],
+    "motion_min_m": [
+      -0.31241005659103394,
+      -0.09053489565849304,
+      -0.017000000923871994
+    ],
+    "motion_max_m": [
+      0.31241005659103394,
+      0.32560163380708085,
+      0.03328266552715056
+    ]
+  },
+  "sparser": [
+    {
+      "kept": 61,
+      "samples": 961,
+      "peak_mm": 0.06403154872272308,
+      "at_s": 1.15,
+      "crease": 1,
+      "edge": "outer",
+      "key_peak_mm": 3.5684757482279394e-05,
+      "length_delta_mm": 1.1796119636642288e-13,
+      "above_01mm": 0
+    },
+    {
+      "kept": 31,
+      "samples": 961,
+      "peak_mm": 0.25611287042883235,
+      "at_s": 1.1666666666666667,
+      "crease": 1,
+      "edge": "outer",
+      "key_peak_mm": 3.570412254738642e-05,
+      "length_delta_mm": 9.020562075079397e-14,
+      "above_01mm": 422
+    },
+    {
+      "kept": 21,
+      "samples": 961,
+      "peak_mm": 0.5757450616564735,
+      "at_s": 1.15,
+      "crease": 1,
+      "edge": "outer",
+      "key_peak_mm": 3.544070377239651e-05,
+      "length_delta_mm": 8.326672684688674e-14,
+      "above_01mm": 647
+    },
+    {
+      "kept": 11,
+      "samples": 961,
+      "peak_mm": 2.2807274390505796,
+      "at_s": 1.1,
+      "crease": 1,
+      "edge": "outer",
+      "key_peak_mm": 3.219325653280869e-05,
+      "length_delta_mm": 9.020562075079397e-14,
+      "above_01mm": 819
+    },
+    {
+      "kept": 5,
+      "samples": 961,
+      "peak_mm": 13.888123082935888,
+      "at_s": 1.25,
+      "crease": 1,
+      "edge": "outer",
+      "key_peak_mm": 3.19241304502782e-05,
+      "length_delta_mm": 9.020562075079397e-14,
+      "above_01mm": 950
+    },
+    {
+      "kept": 3,
+      "samples": 961,
+      "peak_mm": 42.54458530577425,
+      "at_s": 1.5,
+      "crease": 1,
+      "edge": "outer",
+      "key_peak_mm": 3.19241304502782e-05,
+      "length_delta_mm": 9.020562075079397e-14,
+      "above_01mm": 958
+    },
+    {
+      "kept": 2,
+      "samples": 961,
+      "peak_mm": 129.79427069498632,
+      "at_s": 1.0,
+      "crease": 1,
+      "edge": "outer",
+      "key_peak_mm": 1.9557119595999302e-05,
+      "length_delta_mm": 9.020562075079397e-14,
+      "above_01mm": 959
+    }
+  ],
+  "caught": {
+    "TEXCOORD_0": "texture correspondence",
+    "WEIGHTS_0": "only single joint allowed",
+    "JOINTS_0": "rigid triangle",
+    "idx": "degenerate triangle"
+  }
+}

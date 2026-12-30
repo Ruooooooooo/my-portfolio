@@ -1,0 +1,30 @@
+{
+ "A": {
+  "responses": 4,
+  "done": 1,
+  "stars": 3,
+  "bins": [
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  "average": 2.6666666666666665,
+  "reports": 1
+ },
+ "B": {
+  "responses": 1,
+  "done": 1,
+  "stars": 1,
+  "bins": [
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "average": 4,
+  "reports": 0
+ }
+}

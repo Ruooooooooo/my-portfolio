@@ -1,0 +1,379 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四相　·　借三帧补画</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+#art{image-rendering:pixelated}label{margin:10px 0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--hot:#2265a5;--text:#142333;--line:#c2cfd8;--bg:#f8fbfc;--paper:#e9f1f6;--fill:#19466d}
+body>h1{font-size:21px}body>h1 .no{color:var(--fill)}
+button,select{background:#fff}
+#stats{background:none;border-top:2px solid #366e9e;padding-inline:0}
+</style>
+<body class="" data-study="blue"><h1><em class="no">110</em><span class="title">四相</span><span class="note">借三帧补画</span></h1>
+<main><article>
+<canvas id="art" width="320" height="180" aria-label="四相时域重建结果"></canvas>
+<nav><button id="static">静止补齐</button><button id="leak">盲用</button><button id="reset" class="primary">默认</button><button id="replace">实测处替换</button><button id="native">原尺寸</button><button id="change">变色</button></nav>
+<label>查看<select id="view"><option>输出</option><option>本帧空间重建</option><option>参照</option><option>绝对误差 ×4</option><option>本帧更新格</option><option>历史处理</option><option>历史实际权重</option></select></label>
+<div id="stats"></div><p id="which"></p>
+<small>历史处理图的红色表示拒绝，蓝色表示收紧颜色。每次从所选帧往前取固定长度，松开滑块重新演算。关闭偏移后用空间插值填满输出。没有来自下一帧的信息。</small>
+<nav><button id="next">下一帧</button><button id="save">保存 PNG</button></nav></article>
+<aside>
+<label>输入<select id="scale"><option>宽高各一半</option><option>原尺寸</option></select></label>
+<label>历史<select id="mode"><option>不用</option><option>原位盲用</option><option>只按运动</option><option>再查身份</option><option selected>再收紧颜色</option></select></label>
+<label>结束帧<output id="frameV"></output><input type="range" id="frame" min="20" max="114" value="37"></label>
+<label>参与帧数<output id="stepsV"></output><input type="range" id="steps" min="1" max="16" value="8"></label>
+<label>更新格的旧画面比例<output id="weightV"></output><input type="range" id="weight" min="0" max="1" value=".78" step=".01"></label>
+<label>四相位采样<input type="checkbox" id="jitter" checked></label>
+<label>冻结世界在第 37 帧<input type="checkbox" id="still"></label>
+<label>第 37 帧右帆变色<input type="checkbox" id="flash"></label>
+<label>变色时清除右帆历史<input type="checkbox" id="reactive"></label>
+<label>运动方向反过来<input type="checkbox" id="reverse"></label>
+<small>清除右帆历史需要选择查身份或收紧颜色。右帆为原红色的大帆。</small></aside></main>
+<script>
+// 105 • Directly evaluable layers, exact translation + uniform scale correspondence.
+// Canvas origin at the top left, pixel centres at (x+.5,y+.5). No half-texel guessing.
+function Motion105(W=320,H=180){
+const {cos,sin,abs,min,max,exp,floor,hypot,sqrt,PI}=Math,tau=2*PI,num=W*H
+const clamp=(x,a,b)=>min(max(x,a),b),sat=x=>clamp(x,0,1)
+const colors=[[0,0,0],[.536,.725,.76],[.945,.844,.599],[.145,.372,.401],[.056,.293,.345],[.771,.156,.076],[.035,.082,.115],[.019,.046,.067],[.912,.733,.385],[.881,.559,.143]]
+function frame(n,mag=1){
+ const t=n/60,x=18.52*sin(t*1.63)+.93*n
+ let z=mag*(1.+.19*cos(1.83*t))
+ return {n,z,x,sky:x*.117,land:x*.34,water:x,post:x*1.41,
+         boat:67.+2.36*n-.67*x,high:111+2.47*sin(.083*n)}
+}
+function projection(data,t){
+ let {z,boat,high}=data
+ if(t===5||t===6||t===8||t===9)return [boat,high,z]
+ if(t===7)return [226-data.post,0,1]
+ return [-(t===4?data.water:(t===3?data.land:data.sky)),0,1]
+}
+function coord(s,x,y){
+ let u=x+s.sky
+ let r=x-s.boat,v=(y-s.high)/s.z,h=r/s.z
+ let post=x+s.post-226
+ if((abs(post)<7&&y>36)||(abs(post)<10&&y>29&&y<46)
+       || (y>126&&y<134)||(abs(post+115)<5&&y>67)||(abs(post-114)<5&&y>48)){
+    return 7
+ }
+ if(v>0&&v<17&&abs(h)<53-v*.86)return 6
+ 
+ if(abs(h)<1.62&&v> -79&&v<2)return 6
+ if(v< -6&&v> -76&&h>2&&h<2+(v+76)*.64)return 5
+ if(v< -8&&v> -67&&h< -2&&h> -2-(v+67)*.59)return 8
+ if(y>99)return 4
+ let m=x+s.land
+ if(y>83+12*sin(m*.052)+3*sin(.12*m)+2*cos(.27*m))return 3
+ if((u-239)**2+(y-46)**2<21*21)return 2
+ return 1
+}
+function hatching(u,k,foot){
+ if(foot<.00001)return u-floor(u)<k?1:0
+ const a=u-.5*foot,b=u+.5*foot,A=floor(a),B=floor(b)
+ return (B*k+min(k,b-B)-A*k-min(k,a-A))/foot
+}
+function build(n,options={}){
+ let {period=3.7,anchor=2,filter=true,mag=1}=options
+ const s=frame(n,mag),locals=Array.from({length:10},(_,i)=>projection(s,i))
+ const id=new Uint8Array(num),mask=new Float32Array(num),raw=new Float32Array(num*3)
+ const base=new Float32Array(num)
+ const z=new Float32Array(num)
+ for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){
+    let X=x+.5,Y=y+.5,t=id[k]=coord(s,X,Y),a=locals[t]
+    let u=(X-a[0])/a[2],v=(Y-a[1])/a[2],color=colors[t]
+    let factor=1,m=0
+    if(t===5||t===8){
+       let pos=anchor===0?X:(anchor===1?X+s.water:u)
+       let step=1/(period*(anchor===2?s.z:1))
+       m=hatching(pos/period+.17,.43,filter?step:0)
+       factor=1.-.626*m
+    }
+    if(t===1){factor=.71+.32*Y/100+.09*sin(Y*.31+u*.013)}
+    if(t===4){factor=.86+.18*sin(.09*u+floor(Y*.47)*1.37)
+       let light=sat(1-abs(u-235)/37)
+       if(sin(u*.147+floor(Y*.57)*4.16)>.67-light*.54)color=[.326+.56*light,.499+.26*light,.487+.063*light]
+    }
+    if(t===3)factor=.88+.14*cos(u*.08)
+    if(t===7)factor=.77+.19*cos(u*2.18)
+    if(t===6&&v>3&&v<6)color=colors[9]
+    mask[k]=m
+    z[k]=[99,95,95,55,22,12,12,3,12,12][t]
+    for(let c=0;c<3;c++)raw[k*3+c]=color[c]*factor
+    let test=hatching(u/period+.17,.43,1/(period*s.z))
+    base[k]=test
+ }
+ return {n,s,locals,id,z,mask,raw,base}
+}
+function process(scene,last,options={}){
+ let {history=.84,mode=3,mag=1}=options
+ let out=new Float32Array(num*3),flag=new Uint8Array(num),mx=new Float32Array(num),my=new Float32Array(num)
+ let count=0,errors=0,leaks=0,invalid=0,used=0,alias=0,aliasN=0,wrong=0
+ let {s,id,raw,z}=scene
+ for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){
+   let t=id[k],a=scene.locals[t],b=last?last.locals[t]:a
+   let oldX=((x+.5)-a[0])*b[2]/a[2]+b[0]-.5
+   let oldY=((y+.5)-a[1])*b[2]/a[2]+b[1]-.5
+   let X=mode===1?x:oldX,Y=mode===1?y:oldY
+   mx[k]=x-oldX;my[k]=y-oldY
+   let p=floor(X),q=floor(Y),near=p+q*W,u=X-p,v=Y-q
+   let within=last&&p>=0&&p+1<W&&q>=0&&q+1<H,valid=!!within
+   if(within){
+     for(let r of [near,near+1,near+W,near+W+1]){
+        if(last.id[r]!==t||abs(last.z[r]-z[k])>.25)valid=false
+     }
+   }
+   if(t===5||t===8){
+     alias+=abs(scene.base[k]-scene.mask[k]);aliasN++
+   }
+   let accept=mode>0&&within&&(mode!==3||valid),h=accept?history:0
+   if(!valid)invalid++
+   if(accept&&!valid)wrong++
+   if(accept)used++
+   flag[k]=valid?1:0
+   let e=0
+   for(let j=0;j<3;j++){
+      let col=raw[k*3+j]
+      if(accept){
+         let g=last.out
+         let o=near*3+j
+         let sample=(g[o]*(1-u)+g[o+3]*u)*(1-v)+(g[o+3*W]*(1-u)+g[o+3*W+3]*u)*v
+         col=col*(1-h)+h*sample
+      }
+      e+=abs(col-raw[k*3+j])/3
+      out[k*3+j]=col
+   }
+   if(!valid){leaks+=e;count++}
+   errors+=e
+ }
+ return Object.assign(scene,{out,flag,mx,my,stats:{invalid,used,wrong,edgeError:leaks/max(1,count),mean:errors/num,
+    sailArea:aliasN,hatchError:alias/max(1,aliasN)}})
+}
+function render(n,options={},steps=7){
+ let last=null
+ for(let j=max(0,n-steps);j<=n;j++)last=process(build(j,options),last,options)
+ return last
+}
+function picture(s,view=0){
+ let result=new Uint8ClampedArray(num*4)
+ for(let k=0;k<num;k++){
+    let t=s.id[k]
+    for(let j=0;j<3;j++){
+       let i=k*3+j,c=s.out[i]
+       if(view===1)c=s.raw[i]
+       if(view===2)c=Math.pow(sat([.5+s.mx[k]/11,.5+s.my[k]/11,.28][j]),2.2)
+       if(view===3)c=s.flag[k]?.048:[.98,.286,.054][j]
+       if(view===4)c=s.mask[k]
+       if(view===5)c=abs(s.out[i]-s.raw[i])*4
+       if(view===6)c=(t===5||t===8)?abs(s.mask[k]-s.base[k]):.009
+       result[k*4+j]=round255(c)
+    }
+    result[k*4+3]=255
+ }
+ return result
+}
+function round255(v){return 255*(v<=.0031308?12.92*sat(v):1.055*sat(v)**(1/2.4)-.055)}
+return {W,H,frame,build,process,render,picture,hatching,projection,coord}
+}
+if(typeof module!=='undefined')module.exports=Motion105
+// 110. Full-resolution TAA or 2x per-axis temporal reconstruction.
+// Four phases of samples. The unjittered history uses output pixel centres.
+function Ferry110(geometry){
+ const W=320,H=180,N=W*H
+ const {abs,min,max,sin,cos,round,floor,sqrt}=Math
+ const clamp=(x,u=0,v=1)=>min(max(u,x),v),frac=x=>x-floor(x)
+ const lut=[[0,0,0],[.37,.62,.73],[1,.85,.56],[.077,.246,.282],[.036,.219,.28],
+ [.934,.173,.042],[.03,.083,.093],[.016,.024,.04],[.99,.615,.169]]
+ const phases=[[-.25,-.25],[.25,.25],[.25,-.25],[-.25,.25]]
+ const frames=(n,frozen)=>geometry.frame(frozen?37:n)
+ function bilerp(p,u,v,f,w=W,h=H,D=3){
+   let a=clamp(u,0,w-1),b=clamp(v,0,h-1),x=floor(a),y=floor(b),t=a-x,r=b-y
+   let i=D*(y*w+x)+f,j=x===w-1?0:D,k=y===h-1?0:D*w
+   return (p[i]*(1-t)+p[i+j]*t)*(1-r)+(p[i+k]*(1-t)+p[i+k+j]*t)*r
+ }
+ function context(n,opt){
+    let s=frames(n,opt.still)
+    return {s,T:lut.map((_,k)=>geometry.projection(s,k)),n}
+ }
+ function shade(field,x,y,p,k,opt){
+    let {s,n,T}=field,id=geometry.coord(s,x,y),[a,b,z]=T[id],u=(x-a)/z,v=(y-b)/z
+    let color=lut[id],f=1
+    if(id===1)f=.57+.37*y/100+.06*sin(.15*y+.01*u)
+    if(id===3)f=.85+.18*cos(u*.05)
+    if(id===4){
+       f=.74+.49*frac(sin(u*.018+floor(y*.71)*14.745)*13.1)
+       if(sin(u*.86+floor(y*.4)*.59)>.58)color=[.225,.44,.477]
+    }
+    if(id===6)f=.87+.56*cos(v*.45)
+    if(id===5||id===8){
+       let d=frac((u+.23*v)/3.67)
+       f=d<.54?.35:1
+       if(id===5&&opt.flash&&n>=37)color=[.087,.697,.55]
+    }
+    for(let c=0;c<3;c++)p[k+c]+=color[c]*f
+    return id
+ }
+ function low(n,opt){
+    let step=opt.scale||2,w=W/step,h=H/step,src=new Float32Array(3*w*h),id=new Uint8Array(w*h)
+    let phase=(n%4+4)%4,[jx,jy]=opt.jitter?phases[phase]:[0,0],world=context(n,opt)
+    for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+        id[i]=shade(world,(x+.5+jx)*step,(y+.5+jy)*step,src,i*3,opt)
+    }
+    return {src,id,jx,jy,step,w,h,world,n}
+ }
+ function resolve(a,last,opt){
+   let {src,id,jx,jy,step,w,h,world,n}=a,mode=opt.mode
+   let out=new Float32Array(N*3),keep=new Uint8Array(N),visible=new Uint8Array(N),direct=new Uint8Array(N),
+     reason=new Uint8Array(N),current=new Float32Array(N*3),history=new Float32Array(N)
+   let hit=0,propagated=0,reject=0,clipped=0
+   for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+      let u=(x+.5)/step-.5-jx,v=(y+.5)/step-.5-jy
+      let ix=clamp(round(u),0,w-1),iy=clamp(round(v),0,h-1),k=iy*w+ix
+      let j=visible[i]=id[k],loc=world.T[j],old=last?last.world.T[j]:loc
+      let measured=step===1||!opt.jitter||(abs(u-ix)<.01&&abs(v-iy)<.01)
+      if(measured){hit++;direct[i]=1}
+      let sign=mode===1?0:opt.reverse?-1:1
+      let X=x+sign*((x+.5-loc[0])*old[2]/loc[2]+old[0]-.5-x)
+      let Y=y+sign*((y+.5-loc[1])*old[2]/loc[2]+old[1]-.5-y)
+      let valid=!!(last&&mode&&X>=0&&Y>=0&&X<=W-1&&Y<=H-1),idx=round(X)+W*round(Y)
+      if(valid&&mode>=3&&last.visible[idx]!==j)valid=false
+      if(valid&&mode>=3&&opt.reactive&&opt.flash&&n===37&&j===5)valid=false
+      if(!valid&&mode&&last){reason[i]=1;reject++}
+      let use=valid&&last.keep[idx]
+      let hWeight=use?(measured?opt.weight:1):0
+      if(use){propagated++;history[i]=hWeight}
+      keep[i]=measured||use?1:0
+      if(!measured&&use)visible[i]=last.visible[idx]
+      let clippedHere=false
+      for(let t=0;t<3;t++){
+         let base=current[3*i+t]=step===1?src[k*3+t]:bilerp(src,u,v,t,w,h),prior=0
+         if(use){
+           prior=bilerp(last.out,X,Y,t)
+           if(mode===4){
+             let mn=1e5,mx=-1e5
+             for(let b=-1;b<=1;b++)for(let d=-1;d<=1;d++){
+                let value=src[3*(clamp(iy+b,0,h-1)*w+clamp(ix+d,0,w-1))+t]
+                mn=min(mn,value);mx=max(mx,value)
+             }
+             let limited=clamp(prior,mn-.008,mx+.008)
+             if(abs(limited-prior)>.00001)clippedHere=true
+             prior=limited
+           }
+         }
+         out[i*3+t]=base*(1-hWeight)+prior*hWeight
+      }
+      if(clippedHere){clipped++;reason[i]=2}
+   }
+   return {world,out,visible,keep,current,history,reason,direct,n,jx,jy,counts:[hit,propagated,reject,clipped]}
+ }
+ function check(a,opt){
+    // Compare to single high-resolution pixel centres for reconstruction, or 4 samples for native AA.
+    let ref=new Float32Array(N*3),cost=0,area=0,sail=0
+    let points=opt.scale===1?phases:[[0,0]]
+    for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){
+       let id
+       for(let [u,v] of points)id=shade(a.world,x+.5+u,y+.5+v,ref,3*k,opt)
+       for(let j=3*k;j<3*k+3;j++){
+          ref[j]/=points.length
+          let e=abs(ref[j]-a.out[j])
+          cost+=e;if(id===5){area++;sail+=e}
+       }
+    }
+    return Object.assign(a,{ref,error:cost/(N*3),sail:sail/max(1,area)})
+ }
+ function run(n,o={}){
+   let opt={scale:2,mode:4,steps:8,weight:.78,still:false,jitter:true,flash:false,reactive:false,reverse:false,...o}
+   let last=null
+   for(let j=max(0,n-opt.steps+1);j<=n;j++)last=resolve(low(j,opt),last,opt)
+   return check(last,opt)
+ }
+ function picture(a,m=0){
+    let out=new Uint8ClampedArray(N*4)
+    for(let i=0;i<N;i++){
+       for(let c=0;c<3;c++){
+         let k=i*3+c,val=a.out[k]
+         if(m===1)val=a.current[k]
+         if(m===2)val=a.ref[k]
+         if(m===3)val=abs(a.out[k]-a.ref[k])*4
+         if(m===4)val=a.direct[i]?[.97,.49,.08][c]:.025
+         if(m===5)val=a.reason[i]===1?[.94,.123,.017][c]:a.reason[i]===2?[.067,.67,.77][c]:.013
+         if(m===6)val=a.history[i]
+         out[i*4+c]=255*(val<.0031308?12.92*clamp(val):1.055*clamp(val)**(1/2.4)-.055)
+       }
+       out[i*4+3]=255
+    }
+    return out
+ }
+ return {run,picture,resolve,low,check}
+}
+if(typeof module!=='undefined')module.exports=Ferry110
+const $=id=>document.getElementById(id),box=Ferry110(Motion105())
+let last,opts
+function paint(){
+ let v=$('view').selectedIndex
+ $('art').getContext('2d').putImageData(new ImageData(box.picture(last,v),320),0,0)
+ let [fresh,old,bad,cut]=last.counts
+ $('stats').innerHTML='输入 '+(320/opts.scale)+' × '+(180/opts.scale)+'　偏移 ('+last.jx+', '+last.jy+')<br>参与更新 '+fresh+'　有历史 '+old+'　拒绝 '+bad+'　收紧颜色 '+cut+'<br>平均绝对差 '+last.error.toFixed(6)+'　右帆区 '+last.sail.toFixed(6)
+ $('which').textContent=opts.scale===1?'原尺寸以每像素四个偏移的平均值为参照。右帆区域按末相位归属。':'放大用输出尺寸的单点中心作参照。只有四相位、正确对齐且场景不变时才有精确补齐的条件。'
+}
+function update(){
+ opts={scale:2-$('scale').selectedIndex,mode:$('mode').selectedIndex,steps:+$('steps').value,weight:+$('weight').value}
+ for(let k of ['jitter','still','flash','reactive','reverse'])opts[k]=$(k).checked
+ for(let k of ['frame','steps','weight'])$(k+'V').value=$(k).value
+ last=box.run(+$('frame').value,opts);paint()
+}
+for(let e of document.querySelectorAll('select,input'))e.onchange=update
+$('view').onchange=paint
+for(let k of ['frame','steps','weight'])$(k).oninput=()=>$(k+'V').value=$(k).value
+function preset(i){
+ $('view').selectedIndex=0;$('scale').selectedIndex=i>=4?1:0
+ $('mode').selectedIndex=[1,1,4,4,4,3][i]
+ $('frame').value=37;$('steps').value=i===0?4:8;$('weight').value=i===3?0:.78
+ for(let k of ['flash','reactive','reverse'])$(k).checked=false
+ $('still').checked=i===0;$('flash').checked=i===5;$('jitter').checked=true
+ update()
+}
+;['static','leak','reset','replace','native','change'].forEach((k,j)=>$(k).onclick=()=>preset(j))
+$('next').onclick=()=>{$('frame').value=+$('frame').value+1;update()}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=$('art').toDataURL();a.download='四相-'+$('frame').value+'.png';a.click()}
+preset(2)
+</script></html>

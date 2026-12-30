@@ -1,0 +1,207 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>零盏灯 · 看一遍 Forward+</title><script src="A09/Test/Grid.js"></script><style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f3e8;color:#243448;font:15px/1.8 'Microsoft YaHei',sans-serif;width:min(92%,1040px);--sun:#ad451f;--line:#bbb9ab;--song:Georgia,'Songti SC',SimSun,serif}
+header,nav,footer,.record,.numbers{display:flex;align-items:center;justify-content:space-between;gap:23px}header{padding:clamp(20px,4.3vh,56px) 0 20px}h1,b,summary{font:normal 42px/1.3 var(--song);margin:0;letter-spacing:.04em}
+input,select,button,a{color:inherit;cursor:pointer;line-height:inherit;font:inherit;background:transparent;border:0;padding:0}a{text-decoration:none}button:hover,a:hover,summary:hover{color:var(--sun)}:focus-visible{outline:2px solid #934523;outline-offset:4px}
+canvas{width:100%;display:block}.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center}#nums{font:16px/2.15 Consolas,monospace;color:#6c6d6b}
+.group{position:relative}.grid button{display:grid;place-items:center;position:relative;min-height:37px;line-height:1;padding:0;color:#5d6772}
+.grid button:before{content:'';display:block;box-sizing:border-box;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%}
+.grid button[aria-pressed=true]{color:#b44319}
+.grid button[aria-pressed=true]:before{background:currentColor;box-shadow:inset 0 0 0 2px #f7f3e8}
+.grid button:after{content:'';position:absolute;left:calc(50% + 17px);width:calc(100% - 34px);height:1px;background:#d6d2c5}
+.grid button:last-child:after{display:none}.grid button:focus-visible{outline-offset:-3px}
+.group label{position:absolute;right:calc(100% + 12px);font-size:14px;height:37px;display:flex;align-items:center;white-space:nowrap;gap:12px}
+output{font:16px Consolas,monospace;width:28px;text-align:right;color:var(--sun)}p{margin:.82em 0;line-height:1.9}#tip{color:#626662;font-size:14px;text-align:center;margin:9px 0 21px}
+.record{border-top:1px solid var(--line);padding:20px 0 18px;gap:9%;align-items:start}.record>div:first-child{width:55%}.record>div:last-child{flex:1}select{margin-left:10px;border-bottom:1px solid #314052;padding:4px 0}#note{margin:.8em 0 0;font:18px/1.8 var(--song)}.numbers{justify-content:flex-start;gap:15%;color:#4d5762}.numbers span{display:flex;align-items:baseline;gap:.7em}b{font:35px/1.45 var(--mono);color:var(--sun)}#walk{margin:.3em 0 0}
+details{border-top:1px solid var(--line)}summary{padding:17px 0;font-size:19px;cursor:pointer}section{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}section p{margin:0 0 1.2em}#raw{color:#5a615b;font-size:14px}footer{padding:18px 0 40px;color:#626662;border-top:1px solid var(--line);font-size:13px}pre{overflow:auto;font:15px/1.75 Consolas,monospace;background:#162735;color:#f0e2c6;padding:1.4em}
+@media(max-width:1290px){body{width:min(85%,940px);position:relative;left:3.2%}.group label{right:99%;gap:5px}}
+@media(max-width:1050px){body{width:92%;position:static}.group label{position:static;height:auto;justify-content:start;gap:7px;font-size:13px}.grid button{min-height:36px}.group{display:grid;grid-template-columns:1fr;gap:0}.numbers{gap:7%}.record{gap:5%}output{text-align:left;font-size:14px}#nums{font-size:14px}}
+@media(max-width:790px){h1{font-size:33px}header{font-size:14px}nav{gap:16px}.record,section{display:block}.record>div:first-child{width:100%}.record>div:last-child{margin-top:16px}.numbers{gap:15%}#walk{margin:0}#note{font-size:16px}b{font-size:30px}#tip{font-size:13px;margin:5px 0 13px}footer{display:block;font-size:12px}#confirm{display:block}select{margin-left:3px;max-width:100%}.grid button{min-height:40px}.record label{font-size:14px}summary{font-size:18px}.grid button:before{width:21px;height:21px}}
+@media(max-width:365px){nav{gap:10px}header{font-size:13px}.record label{display:block}select{display:block;margin-left:0;margin-top:3px}h1{font-size:31px}.numbers{gap:10%}}
+</style></head><body>
+<header><h1>零盏灯</h1><nav><a href="读源码.html#02-06">读这一行 ↗</a><button id="restore">还原</button></nav></header>
+<main><canvas id="night" width="2080" height="610" aria-label="八盏由两个条件共同筛选的纸灯。亮起表示循环访问该盏灯。"></canvas>
+<div class="grid" id="nums" aria-hidden="true"></div>
+<div class="group">
+<label>屏幕块 <output id="tm"></output></label><div class="grid" id="tile" role="group" aria-label="屏幕候选"></div>
+<label>深度格 <output id="zm"></output></label><div class="grid" id="bin" role="group" aria-label="深度候选"></div>
+</div>
+<p id="tip">点两排圆点改变候选。两边都选中，纸灯才有机会亮。</p>
+<div class="record"><div><label>索引安排 <select id="choose"><option value="0">从第 0 号开始</option><option value="1">前面另有两盏方向灯</option><option value="2">局部编号 28 到 35</option><option value="3">跨字，只取 30 到 33</option></select></label><p id="note"></p></div>
+<div aria-live="polite"><div class="numbers"><span>函数返回<b id="fn"></b></span><span>循环次数<b id="seen"></b></span></div>
+<p id="walk"></p></div></div>
+<details><summary>为什么能走进循环？</summary>
+<section><p>用 13 选出第 0、2、3 位，用 7 选出第 0、1、2 位。两组取交集，只剩第 0 和第 2 位。八盏纸灯向右依次代表低位到高位，方向与常写的二进制数字相反。</p>
+<p>普通桌面前向路径把逐物体数量和管线上限取小，用计数控制循环。这个版本的 Forward+ 会在循环内部根据屏幕块和深度格逐个找候选，因此外面的计数函数直接返回 0。</p>
+<p>有额外方向光时，局部灯索引要让出前面的槽位。后两项还把输入移到 32 位字的交界处。为了看得清，表里每次仍只列连续八位。图上是局部位号，访问索引是加过方向光偏移的索引。</p>
+<p>切到第四项再把两排点满。起止范围还是会拦掉两端各两个位置。这个测试只检查遍历，不考虑层遮罩、混合烘焙、阴影或衰减。亮起只表示进入循环。</p></section>
+<p id="raw"></p></details>
+<details><summary>查看随书测试代码</summary><p>这是自写的 HLSL 测试入口。屏幕横向 256 列对应屏幕候选，正交视深从第 0 格到第 255 格。返回的四个量依次为外部计数、实际进入次数、索引低四位对应的位集、索引和。配套 Python 脚本负责构造表与回读。</p><pre id="example"></pre></details>
+<footer>URP 14.0.12　·　D3D11 WARP　<span id="confirm"></span></footer></main>
+<script>
+const shader9="#define SHADER_API_D3D11 1\n#define UNITY_VERSION 202236\n#define SHADER_TARGET 50\n#define SHADER_STAGE_FRAGMENT 1\n#define _ADDITIONAL_LIGHTS 1\n#include \"Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl\"\n#include \"Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl\"\n\n// One synthetic test fragment per column mask and row mask. No real lights are shaded.\nfloat4 Frag(float4 p : SV_Position) : SV_Target\n{\n    InputData inputData = (InputData)0;\n    inputData.normalizedScreenSpaceUV = float2(p.x / 256.0, 0.5);\n    inputData.positionWS = float3(0, 0, -p.y);\n    uint count = GetAdditionalLightsCount();\n    uint visits = 0, bits = 0, sumIds = 0;\n    LIGHT_LOOP_BEGIN(count)\n        visits += 1;\n        bits |= 1u << (lightIndex & 15u);\n        sumIds += lightIndex;\n    LIGHT_LOOP_END\n    return float4(count, visits, bits, sumIds);\n}"
+function festival(active){
+ const W=1040,H=305,C=$('night'),a=C.getContext('2d')
+ a.setTransform(2,0,0,2,0,0)
+ const pi=Math.PI, x0=65,space=130
+ let seed=3903
+ const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+ const grad=(y,b,c,d)=>{let g=a.createLinearGradient(0,y,0,b);g.addColorStop(0,c);g.addColorStop(1,d);return g}
+ const line=(x,y,u,v,c,w=1)=>{a.strokeStyle=c;a.beginPath();a.moveTo(x,y);a.lineTo(u,v);a.lineWidth=w;a.stroke()}
+ const dot=(x,y,r,c)=>{a.beginPath();a.arc(x,y,r,0,2*pi);a.fillStyle=c;a.fill()}
+ const box=(x,y,w,h,c)=>{a.fillStyle=c;a.fillRect(x,y,w,h)}
+ const fill=(path,c)=>{a.fillStyle=c;a.fill(path)}
+ const yOf=x=>36+26*Math.sin(x*.0042)
+ box(0,0,W,H,grad(0,262,'#101c2b','#48657a'))
+ for(let i=0;i<143;i++)dot(rand()*W,rand()*182,.4+.6*rand(),'#e7dbb977')
+ dot(786,75,29,'#ebdab3');dot(794,68,27,'#203446')
+ for(let i=0;i<3;i++){
+   let y=194+22*i,p=new Path2D()
+   p.moveTo(0,305)
+   let prev=0
+   for(let x=0;x<=1040;x+=2){
+     prev=.85*prev+3*rand()-1.5
+     p.lineTo(x,y+18*Math.sin(x*.012+i*2.3)+9*Math.sin(x*.026+3.9*i)+prev)
+   }
+   p.lineTo(1040,305);p.closePath();fill(p,['#344f65','#2b4255','#213449'][i])
+ }
+ box(0,262,W,43,grad(262,305,'#334e63','#192e40'))
+ for(let i=0;i<360;i++)box(rand()*W,262+rand()*44,1+rand()*30,.4+rand(),'#92b4c42b')
+ for(let x=0;x<1040;){
+   let w=16+rand()*37,h=5+rand()*19,y=261-h
+   if(x>370&&x<860){x+=w;continue}
+   box(x,y,w+2,h,'#172a39')
+   let p=new Path2D()
+   p.moveTo(x-6,y+1);p.lineTo(x+w*.35,y-h*.36);p.lineTo(x+w*.69,y-h*.36);p.lineTo(x+w+5,y+2)
+   p.quadraticCurveTo(x+w*.5,y+9,x-6,y+1);p.closePath();fill(p,'#0e1c2a')
+   if(rand()<.66)for(let i=0;i<3;i++)box(x+5+i*3,y+h*.5,2,h*.32,'#fbc777')
+   x+=w
+ }
+ for(let x=1;x<=W;x++)line(x-1,yOf(x-1),x,yOf(x),'#0e1421',2)
+ function lamp(i,x,w,h,high,lit){
+    let y=yOf(x)+18+high
+    a.save();a.translate(x,y)
+    line(0,-18-high,0,0,'#111827',2.7)
+    let dark=lit?'#82391e':'#102436',light=lit?'#ffce6f':'#304b5a'
+    if(lit){
+      let g=a.createRadialGradient(0,h*.52,0,0,h*.52,129)
+      g.addColorStop(0,'#ffba32b0');g.addColorStop(.55,'#ff9f2d33');g.addColorStop(1,'#ffa92d00')
+      dot(0,h*.52,129,g)
+      for(let j=0;j<22;j++){
+         let u=Math.sin(i*82+j*4.5)*12
+         box(u-5,264-y+(j*7%38),8+(4*j%19),1+(j%3)*.44,'#ffe08b77')
+      }
+    }
+    let trim=lit?'#f7b252':'#536c78'
+    box(-w*.54,-7,w*1.08,10,'#161820');box(-w*.5,-6,w,1.2,trim)
+    dot(0,-10,4.8,lit?'#a74322':'#233544')
+    let p=new Path2D(),e=w*.46
+    if([1,4,7].includes(i)){
+      p.moveTo(-e,0);p.lineTo(-w,h*.28);p.lineTo(-w*.73,h*.87);p.lineTo(-e,h)
+      p.lineTo(e,h);p.lineTo(w*.73,h*.87);p.lineTo(w,h*.28);p.lineTo(e,0)
+    }else{
+      p.moveTo(-e,0);p.bezierCurveTo(-w*1.08,5,-1.21*w,h*.81,-e,h)
+      p.lineTo(e,h);p.bezierCurveTo(w*1.21,h*.81,1.08*w,5,e,0)
+    }
+    p.closePath()
+    a.save();a.clip(p)
+    let silk=a.createRadialGradient(-.09*w,.47*h,0,.05*w,h*.5,1.31*w)
+    silk.addColorStop(0,lit?'#fff7bf':'#3d5a66');silk.addColorStop(.6,light)
+    silk.addColorStop(1,lit?'#ed6225':'#1a3140')
+    box(-w*1.15,0,w*2.3,h,silk)
+    for(let t=-4;t<=4;t++){
+       a.beginPath();a.moveTo(t*e/4,0);a.bezierCurveTo(t*w*.315,3,t*w*.315,h-3,t*e/4,h)
+       a.strokeStyle=lit?'#9c371a48':'#0c172541';a.lineWidth=.84;a.stroke()
+    }
+    for(let t=4;t<h;t+=4)line(-w,t,w,t,lit?'#b6410e25':'#27313b50',.5)
+    for(let j of [5,9,h-9,h-5])box(-w,j,w*2,1.8,dark)
+    let mid=h*.5
+    const motif=lit?'#a0391f':'#1b2e3b'
+    if(i%3===0){
+      let na=5+i%2
+      a.save();a.translate(0,mid)
+      for(let k=0;k<na;k++){
+        a.rotate(2*pi/na);a.beginPath();a.ellipse(0,-11,6,9,0,0,2*pi);a.fillStyle=motif;a.fill()
+        dot(0,-7,1.4,light)
+      }dot(0,0,4.8,light);dot(0,0,2,motif);a.restore()
+    }else if(i%3===1){
+      let p=new Path2D()
+      for(let m of [0,1]){let b=m?8:18;p.moveTo(0,mid-b);p.lineTo(b,mid);p.lineTo(0,mid+b);p.lineTo(-b,mid);p.closePath()}
+      a.fillStyle=motif;a.fill(p,'evenodd');dot(0,mid,4,motif)
+    }else{
+      a.strokeStyle=motif;a.lineWidth=2.4
+      for(let i=0;i<4;i++)for(let j=-2;j<=2;j++){
+         a.beginPath();a.arc(24*j,mid+8,5+i*3,pi,pi*2);a.stroke()
+      }
+    }
+    a.restore()
+    a.strokeStyle=lit?'#c6441e':'#142738';a.lineWidth=1.6;a.stroke(p)
+    box(-e-1,h,2*e+2,7,'#171b20');box(-e,h+4,2*e,1,trim)
+    line(0,h+6,0,h+18,dark,1.2);dot(0,h+16,4,trim)
+    for(let j=-2;j<=2;j++)line(j,h+18,j*2+3,h+38+Math.sin(j*5)*3,dark,1.5)
+    a.restore()
+ }
+ for(let i=0;i<8;i++)lamp(i,x0+i*space,[43,44,50,33,47,35,44,51][i],[89,92,87,110,80,107,91,88][i],[20,6,33,7,30,12,34,10][i],Boolean(active&1<<i))
+}
+const $=id=>document.getElementById(id)
+let xmask=13,zmask=7,grid=null,failed=false
+const variants=[[0,0,0,7],[2,0,0,7],[2,28,0,7],[2,28,2,5]]
+const slots=Array.from({length:8},(_,i)=>i)
+function compare(i,x,z){
+ const [offset,first,lo,hi]=variants[i]
+ const keep=slots.filter(n=>n>=lo&&n<=hi&&(x&z&1<<n))
+ const active=keep.reduce((b,j)=>b|1<<j,0)
+ const ids=keep.map(j=>first+j+offset)
+ const expected=[0,ids.length,ids.reduce((b,j)=>b|1<<(j&15),0),ids.reduce((b,j)=>b+j,0)]
+ let v=4*(z*256+x),measured=grid?[...grid[i].slice(v,v+4)]:null
+ let ok=measured&&measured.every((p,j)=>p===expected[j])
+ return {ids,expected,active,measured,ok}
+}
+function update(){
+ const i=Number($('choose').value),[offset,first,lo,hi]=variants[i]
+ const d=compare(i,xmask,zmask)
+ $('tm').textContent=xmask;$('zm').textContent=zmask
+ for(let n of slots){
+    $('nums').children[n].textContent=first+n
+    for(let which of ['tile','bin']){
+       const group=which==='tile',b=$(which).children[n]
+       b.setAttribute('aria-label',(group?'屏幕块':'深度格')+'，局部第 '+(first+n)+' 位')
+       b.setAttribute('aria-pressed',String(Boolean((group?xmask:zmask)&1<<n)))
+    }
+ }
+ const row=d.measured||d.expected
+ $('fn').textContent=row[0];$('seen').textContent=row[1]
+ $('walk').textContent=d.ids.length?'访问索引　'+d.ids.join('、'):'没有访问局部灯'
+ $('note').textContent=(i===0?'循环每走一步就找下一盏，开始前无须统计总数。':i===1?'先把前两席留给额外方向灯。局部灯的位号要加 2，才是读取时的索引。':i===2?'从第 28 位开始，过了 31 就要到下一个 32 位字里找。前面仍有两盏额外方向灯。':'虽然两排都有八盏灯能选，但起止范围只开放局部第 30 至 33 位。索引还要加 2。')
+ $('confirm').textContent=failed?'当前仅显示推算值，底片无法读取':!grid?'正在核对本地读数':d.ok?'实测与手算相符':'实测与手算有差异'
+ $('raw').textContent='手算四个值为 '+d.expected.join(' / ')+'。'+(d.measured?'制书时 WARP 回读为 '+d.measured.join(' / ')+'。':'')+'采样坐标为 ('+xmask+', '+zmask+')。'
+ festival(d.active)
+}
+for(let i of slots){
+  $('nums').append(document.createElement('span'))
+  for(let name of ['tile','bin']){
+    let b=document.createElement('button')
+    b.onclick=()=>{if(name==='tile')xmask^=1<<i;else zmask^=1<<i;update()}
+    $(name).append(b)
+  }
+}
+$('restore').onclick=()=>{$('choose').value='0';xmask=13;zmask=7;update()}
+$('choose').oninput=update
+$('example').textContent=shader9
+update()
+async function measured9(){
+ try{
+   if(!window.DecompressionStream||typeof rawFP==='undefined')throw Error('No local records')
+   const t=await Promise.all(rawFP.map(async s=>{
+     const raw=Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+     const d=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'))
+     const b=await new Response(d).arrayBuffer()
+     if(b.byteLength!==256*256*16)throw Error('Invalid data')
+     return new Float32Array(b)
+   }))
+   if(t.length!==4)throw Error('Wrong number of records')
+   grid=t
+ }catch(e){failed=true}
+ update()
+}
+measured9()
+</script></body></html>

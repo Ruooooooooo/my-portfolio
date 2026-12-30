@@ -1,0 +1,181 @@
+路线	题目	章号	站	文件	行	检索词	看什么	说明
+01	补光照在墙上，没照到巡灯员	111	01-01	Universal/Runtime/UniversalRenderPipeline.cs	670	Cull	灯有没有进入候选	相机整理可见物体和灯。先找本次相机剔除的结果，后面多次沿用它。镜头、遮挡和灯范围要和抓帧时一致。
+01	补光照在墙上，没照到巡灯员	111	01-02	Universal/Runtime/UniversalRenderPipeline.cs	1620	GetMainLightIndex	主灯到底指谁	先读开头的早退。允许逐像素主灯时，看可见方向光中有没有指定太阳，余下路径比较强度。这里不会让点光靠亮度抢到主灯名额。
+01	补光照在墙上，没照到巡灯员	111	01-03	Universal/Runtime/UniversalRenderPipeline.cs	1490	InitializeLightData	剩余灯能分几路	记录可见数、主灯索引、附加灯模式和每物体上限。禁用附加灯与灯根本不可见会呈现相近结果。
+01	补光照在墙上，没照到巡灯员	111	01-04	Universal/Runtime/ForwardLights.cs	595	SetupPerObjectLightIndices	灯索引是全局的还是局部的	留心函数一开始的 Forward+ 分支。常规前向才继续重排逐物体灯的索引，把主灯从额外列表排除。
+01	补光照在墙上，没照到巡灯员	111	01-05	Universal/Runtime/ForwardLights.cs	400	AdditionalLightsPixel	有没有编译正在走的那条路	对照逐顶点、逐像素和 Forward+ 的开关条件。这里只设置关键字，自写材质还需要保留相应变体。
+01	补光照在墙上，没照到巡灯员	111	01-06	Universal/ShaderLibrary/RealtimeLights.hlsl	296	GetAdditionalLightsCount	物体真正能问多少次	看标准前向分支中两个上限取小。用 4 和 6 试，循环只有四席。先别把这一行移植到 Forward+。
+01	补光照在墙上，没照到巡灯员	111	01-07	Universal/ShaderLibrary/RealtimeLights.hlsl	200	GetPerObjectLightIndex	取第几盏灯	把物体自己的序号映射到附加灯数据。0 代表当前物体表里的第一项。另一个物体的第一项可能不同。
+01	补光照在墙上，没照到巡灯员	111	01-08	Universal/ShaderLibrary/RealtimeLights.hlsl	177	DistanceAttenuation	已经取到，为什么贡献接近零	分别查看距离衰减和聚光锥衰减，保持位置不动只转灯，再试只平移。到这里还没涵盖后续阴影。
+01	补光照在墙上，没照到巡灯员	111	01-09	Universal/ShaderLibrary/Lighting.hlsl	328	IsMatchingLightLayer	在材质累加前再查一道筛选	启用灯光层时，实际灯掩码要和网格掩码有交集。通过后检查 N·L、阴影与高光开关。逐顶点路径在文件前段另有一处。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-01	Universal/Shaders/Lit.shader	147	_FORWARD_PLUS	材质有没有入口	先找前向 Pass 中这条变体声明，再到运行时查看实际选择。只看灯光函数的定义还看不见编译开关。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-02	Universal/ShaderLibrary/Core.hlsl	8	_FORWARD_PLUS	为什么逐像素段还会被编译	顺着这个条件看它打开附加灯逻辑、取消逐顶点分支，并导出内部判断。区分源材质关键字和包含文件内部的宏。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-03	Universal/Runtime/ForwardLights.cs	212	m_LightCount	方向光先拿走哪几项	前段方向灯从局部灯分簇里分开，主光再从方向光数量里扣掉。追踪剩下的额外方向灯数量。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-04	Universal/Runtime/ForwardLights.cs	386	SetGlobalConstantBuffer	谁把候选表送到像素程序	连续看两份掩码缓冲和三组参数。记下每块有几个 32 位字，以及深度索引怎样缩放。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-05	Universal/ShaderLibrary/Input.hlsl	126	URP_FP_ZBIN_SCALE	数字落在哪个通道	把上一步的三个向量解开。区分深度格比例、方向灯计数、横向块数和每块字数。它们并不都表示灯数。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-06	Universal/ShaderLibrary/RealtimeLights.hlsl	296	GetAdditionalLightsCount	为什么读到零	找到第 300 行。在这个编译分支，函数直接给零。下一步读调用它的上下文，观察这个返回值是否真的控制了后面的迭代。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-07	Universal/ShaderLibrary/RealtimeLights.hlsl	44	LIGHT_LOOP_BEGIN	先看熟悉的前向循环	同一个宏在普通桌面前向路径展开为有计数上限的 for 循环。在文件里向上找，Forward+ 那一份用的是另一种写法。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-08	Universal/ShaderLibrary/Lighting.hlsl	307	URP_FP_DIRECTIONAL_LIGHTS_COUNT	谁照顾其余方向光	内置 PBR 路径先单独遍历额外方向光，再进入局部灯循环。只搬下面的宏会少掉前面这一段。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-09	Universal/ShaderLibrary/RealtimeLights.hlsl	36	LIGHT_LOOP_BEGIN	看调用展开之后	本分支取的是名为 inputData 的结构，依赖归一化屏幕坐标与世界位置。使用迭代器，输出序号还要跳过方向光。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-10	Universal/ShaderLibrary/Clustering.hlsl	25	ClusterInit	一列一行怎样定位	找屏幕块的二维编号、视向深度的变换、深度格头。透视与正交的深度坐标选择不同，不能直接把相机深度贴进来。
+02	换成 Forward+，为什么灯数为零却还有光	111	02-11	Universal/ShaderLibrary/Clustering.hlsl	95	ClusterNext	两张候选表相交	先限制起止位，再找集合中一位并清走。读完一个字继续找下一个。拿第 30 与 32 号做一次跨字测试。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-01	Universal/Runtime/UniversalRenderPipeline.cs	370	RenderCameraStack	入口有几类相机	先找普通游戏相机的分支，再看 Scene View 等其他相机走向。编辑器出现的次数不宜直接带进游戏统计。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-02	Universal/Runtime/UniversalRenderPipeline.cs	717	RenderCameraStack	找到真正的相机堆叠	沿着对 Base 的检查，查看渲染器是否支持堆叠、列表里是否有失效或不兼容的相机。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-03	Universal/Runtime/UniversalAdditionalCameraData.cs	517	scriptableRenderer	相机指向哪个 Renderer	对照相机自身索引、默认索引和无效选择的回退。先确认你改的那份数据就是这台相机的。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-04	Universal/Runtime/Data/UniversalRenderPipelineAsset.cs	878	GetRenderer	资源与实例是两件事	从已配置的 Renderer Data 选择运行时实例，观察无效索引和重建路径。脚本持有的旧引用可能已经不对应本帧。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-05	Universal/Runtime/UniversalRenderPipeline.cs	826	InitializeCameraData	先记录基础相机	看初始化时交进来的最终解析标记，注意它取决于本帧是否真的堆叠。后面还有相机专属设置。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-06	Universal/Runtime/UniversalRenderPipeline.cs	914	InitializeAdditionalCameraData	叠加相机改写哪些量	从基础数据复制出来，再覆盖当前相机需要改变的部分。比较相机、矩阵、资源需求和最后一台标记。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-07	Universal/Runtime/UniversalRenderPipelineCore.cs	744	resolveFinalTarget	谁把图交给最终目标	别拿相机类型直接代替该字段。单相机、堆叠最后一台和中间台的职责不同。
+03	堆叠了两台相机，谁真正画了这一遍	112	03-08	Universal/Runtime/UniversalRenderPipeline.cs	601	RenderSingleCamera	每台各走一次	找相机数据里的渲染器、剔除参数与后面的实际绘制。调试时按相机名和事件名一起过滤。
+04	我的 Renderer Feature 为什么没有跑	112	04-01	Universal/Runtime/ScriptableRendererFeature.cs	23	Create	分清资源准备与逐相机执行	可能多次创建。寻找初始化时创建的材质与 Pass，再核对重复初始化和清理策略。
+04	我的 Renderer Feature 为什么没有跑	112	04-02	Universal/Runtime/UniversalRenderPipeline.cs	677	AddRenderPasses	何时给功能入队的机会	这行在相机剔除和整理渲染数据之后，经典路径的渲染器 Setup 之前。此时不能想当然地抓已分配好的目标。
+04	我的 Renderer Feature 为什么没有跑	112	04-03	Universal/Runtime/ScriptableRenderer.cs	1381	AddRenderPasses	功能有没有被跳过	看上方条件以及空项处理。确认 Renderer 选中了该功能、功能处于激活状态，自己的相机过滤也允许它。
+04	我的 Renderer Feature 为什么没有跑	112	04-04	Universal/Runtime/ScriptableRenderer.cs	1278	EnqueuePass	功能究竟添了哪一遍	在自定义功能中查是否真的入队，记录实例身份和事件。只 new 出 Pass 并不会自动绘制。
+04	我的 Renderer Feature 为什么没有跑	112	04-05	Universal/Runtime/UniversalRenderer.cs	597	GetRenderPassInputs	声明需要的输入	按队列反查颜色、深度、法线等输入。把需求放得太晚会让资源决策错过它。
+04	我的 Renderer Feature 为什么没有跑	112	04-06	Universal/Runtime/ScriptableRenderer.cs	1110	SetupRenderPasses	哪一步可以接管已分配的目标	沿当前执行路径查看给 Feature 的第二次回调。在这里获取当台相机有效的附件引用，区分借用与拥有。
+04	我的 Renderer Feature 为什么没有跑	112	04-07	Universal/Runtime/ScriptableRenderer.cs	2094	OnCameraSetup	每台相机要准备什么	在活动队列中逐项准备。临时附件要跟随当前描述符，别把上一台相机的尺寸复制过来。
+04	我的 Renderer Feature 为什么没有跑	112	04-08	Universal/Runtime/ScriptableRenderer.cs	1142	SortStable	入队顺序就是执行顺序吗	先按事件稳定排序。相同事件还要看先后入队，接着分成几个执行区间。
+04	我的 Renderer Feature 为什么没有跑	112	04-09	Universal/Runtime/ScriptableRenderer.cs	1507	Execute	锁定命令真正写出的地方	到单遍检查执行与附件，跟踪它提交的命令。还要记录输入是否被覆盖、输出是否被后续最终合成采用。
+05	同一份网格，无光照能画，Lit 却消失	040	05-01	Universal/Runtime/UniversalRendererData.cs	256	renderingMode	拿到配置值	Renderer Data 的目标路径先作为请求保留。先写明 Forward、Forward+ 或 Deferred，再看本帧的决策。
+05	同一份网格，无光照能画，Lit 却消失	040	05-02	Universal/Runtime/UniversalRenderer.cs	81	renderingModeActual	正在执行哪条路径	调试显示、线框、平台支持和叠加情况可能让延迟请求回退。用帧事件检查有无 G-buffer。
+05	同一份网格，无光照能画，Lit 却消失	040	05-03	Universal/Runtime/UniversalRendererData.cs	204	opaqueLayerMask	排除几何筛选	物件层与照明用的渲染层用途不同。这里先看不透明过滤，再去看邻近的透明过滤。
+05	同一份网格，无光照能画，Lit 却消失	040	05-04	Universal/Runtime/Passes/DrawObjectsPass.cs	103	FilteringSettings	队列和层如何进绘制	层与 RenderQueue 共同筛对象。把目标改成透明队列可能只是把它送去了更晚的绘制。
+05	同一份网格，无光照能画，Lit 却消失	040	05-05	Universal/Runtime/Passes/DrawObjectsPass.cs	133	ShaderTagId	查可接受的标签	看默认构造给出的候选，同时确认当前调用是否用了另一个显式列表。自定义 LightMode 未必落在其中。
+05	同一份网格，无光照能画，Lit 却消失	040	05-06	Universal/Shaders/Lit.shader	99	UniversalForward	从材质另一头对上标签	在 SubShader 下找匹配 Pass。Pass 名、LightMode 标签和编译入口是三个位置，名字好记也不能代替标签匹配。
+05	同一份网格，无光照能画，Lit 却消失	040	05-07	Universal/Runtime/Passes/DrawObjectsPass.cs	227	CreateDrawingSettings	名单怎样交给绘制器	检查排序、标签和覆盖材质。即使物件入选，另一个材质也可能接管输出。
+05	同一份网格，无光照能画，Lit 却消失	040	05-08	Universal/Runtime/Passes/DrawObjectsPass.cs	240	DrawRenderers	这次提交里有它吗	看调试分支与常规提交。若有事件却没有可见样本，转入深度、剔除、裁剪和颜色写掩码检查。
+06	换上一块镜像铜板，凸凹怎么反了	052	06-01	Universal/Shaders/LitForwardPass.hlsl	146	GetVertexNormalInputs	两根输入从哪里来	从对象空间的法线和带符号的切线进入顶点处理。看材质编译时切线是否真的跨阶段传递。
+06	换上一块镜像铜板，凸凹怎么反了	052	06-02	Universal/ShaderLibrary/ShaderVariablesFunctions.hlsl	30	GetVertexNormalInputs	基向量谁决定正反	在带切线的重载里找法线、切线和叉乘结果。拆开看切线第四分量与负尺度的符号，别把它们互相替代。
+06	换上一块镜像铜板，凸凹怎么反了	052	06-03	Core/ShaderLibrary/SpaceTransforms.hlsl	199	TransformObjectToWorldNormal	非均匀缩放的另一路	比较假定均匀缩放与一般情形对逆矩阵的使用。在纸上验证变换后法线仍垂直于切平面。
+06	换上一块镜像铜板，凸凹怎么反了	052	06-04	Universal/ShaderLibrary/SurfaceInput.hlsl	39	SampleNormal	凹凸图何时还原	检查是否编译了法线贴图，贴图如何解包，是否需要强度。测试用真正的中性法线，不要拿纯白填补。
+06	换上一块镜像铜板，凸凹怎么反了	052	06-05	Universal/Shaders/LitInput.hlsl	267	SampleNormal	这条法线还在切线空间	先在表面数据里认出贴图给的方向，继续查是否叠加细节法线。这个值不能直接拿去与世界光向点乘。
+06	换上一块镜像铜板，凸凹怎么反了	052	06-06	Universal/Shaders/LitForwardPass.hlsl	68	InitializeInputData	进片元以后如何重建	看实际关键字下如何组成切线基，并把法线从切线空间转到世界空间。定位归一化发生在插值前还是后。
+06	换上一块镜像铜板，凸凹怎么反了	052	06-07	Universal/Shaders/LitDepthNormalsPass.hlsl	130	SampleNormal	第二条绘制也读到同样法线吗	查看深度法线 Pass 所处的分支。若正面受光正确，描边却错，检查这个 Pass 有没有使用相同法线，是否经过另一种打包。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-01	Universal/Shaders/LitInput.hlsl	134	SampleMetallicSpecGloss	光滑度到底从哪里来	金属工作流、镜面工作流和以基础色 Alpha 存光滑度会选不同输入。先核对材质变体，再决定读 Alpha 的对象。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-02	Universal/Shaders/LitInput.hlsl	249	InitializeStandardLitSurfaceData	材质把哪些量送进片元	沿输出的基础色、金属度、镜面色、光滑度、法线、遮蔽与自发光走一遍。检查常量与贴图的乘积。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-03	Universal/Shaders/LitForwardPass.hlsl	234	UniversalFragmentPBR	到达完整光照入口	上面先构建 SurfaceData 与 InputData。保留这两份输入作分界，之后的问题不一定出在采样。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-04	Universal/ShaderLibrary/Lighting.hlsl	267	InitializeBRDFData	把材质参数改写成计算量	确认进入哪个重载，预乘 Alpha、清漆和高光开关会影响后续。用金属度 0 与 1 校正两端。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-05	Universal/ShaderLibrary/BRDF.hlsl	86	InitializeBRDFData	工作流分岔口	对照镜面工作流直接提供反射色与金属工作流从基色插值。不要在已经乘过扩散系数的地方再扣一次金属度。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-06	Core/ShaderLibrary/CommonMaterial.hlsl	50	PerceptualSmoothnessToPerceptualRoughness	先翻转还是先平方	这里看光滑度与感知粗糙度的关系。同文件再搜 PerceptualRoughnessToRoughness，记两者经过了几次变换。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-07	Universal/ShaderLibrary/BRDF.hlsl	63	roughness	为什么极小值忽然不变	看真实粗糙度与它的平方如何各自设下限。拿两次略低于下限的输入验证是否落在同一结果。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-08	Universal/ShaderLibrary/BRDF.hlsl	183	DirectBRDFSpecular	高光公式给的是哪一部分	固定 NoH 与 LoH，把分母、归一化和精度保护分开读。该函数的标量还不包含整盏灯的颜色。
+07	同一个粗糙度，为什么和手算高光对不上	056	07-09	Universal/ShaderLibrary/Lighting.hlsl	52	DirectBRDFSpecular	镜面色在调用处接回	回到调用者，找镜面颜色和漫反射相加的位置，再找光强、衰减与余弦如何进入辐亮度。对照 A06 的两列。
+08	白球经过红墙，为什么只有一部分染红	067	08-01	Universal/Shaders/LitForwardPass.hlsl	177	OUTPUT_SH	顶点阶段留下了什么	先确认当前变体会不会写 SH，再看输出插值器。带光照贴图的物体可能沿另一条路走。
+08	白球经过红墙，为什么只有一部分染红	067	08-02	Universal/Shaders/LitForwardPass.hlsl	110	SAMPLE_GI	片元从哪条路填 bakedGI	看上一处动态光照贴图分支和这里普通调用的实参差异。不要看到字段名就认定来自某一张贴图。
+08	白球经过红墙，为什么只有一部分染红	067	08-03	Universal/ShaderLibrary/GlobalIllumination.hlsl	132	SAMPLE_GI	宏选择哪份输入	沿是否定义静态、动态光照贴图两组开关，找当前组合。没有光照贴图时还要看 SH 计算分工。
+08	白球经过红墙，为什么只有一部分染红	067	08-04	Universal/ShaderLibrary/GlobalIllumination.hlsl	54	SampleSHPixel	朝向如何改变探针结果	比较全顶点、混合和更多片元计算。法线扰动和探针位置插值描述的是两种变化。
+08	白球经过红墙，为什么只有一部分染红	067	08-05	Core/ShaderLibrary/EntityLighting.hlsl	272	SampleDirectionalLightmap	方向贴图要和哪条法线相遇	在有方向数据的路径检查贴图解码和方向响应。另搜 SampleSingleLightmap，把无方向输入放在旁边。
+08	白球经过红墙，为什么只有一部分染红	067	08-06	Universal/ShaderLibrary/Lighting.hlsl	286	MixRealtimeAndBakedGI	实时主灯和烘焙如何合并	从这里跳到实现，核对此变体有无减去主灯的操作。不要默认所有混合模式都逐项直接相加。
+08	白球经过红墙，为什么只有一部分染红	067	08-07	Universal/ShaderLibrary/GlobalIllumination.hlsl	353	GlobalIllumination	漫反射与镜面分家	给漫反射输入一个常量，角度仍会变化的部分检查镜面反射与菲涅耳。找环境遮蔽在何处乘回。
+08	白球经过红墙，为什么只有一部分染红	067	08-08	Universal/ShaderLibrary/GlobalIllumination.hlsl	280	GlossyEnvironmentReflection	反射方向取哪份环境	看按位置混合、盒投影和环境反射关闭分支。用同一窗口移动探针中心，另测粗糙度层级。
+08	白球经过红墙，为什么只有一部分染红	067	08-09	Universal/ShaderLibrary/BRDF.hlsl	167	EnvironmentBRDF	两路如何重新合成	环境反射与直射的镜面响应在不同函数里。把两份单独输出，避免用一份直射高光公式解释整片环境。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-01	Universal/Runtime/UniversalRenderer.cs	855	m_MainLightShadowCasterPass	这一帧真的安排了主灯投影吗	看入队条件与之前的 Setup 结果。存在空图的兼容路径时，即使有资源也未必画了几何。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-02	Universal/Runtime/Passes/MainLightShadowCasterPass.cs	128	GetShadowCasterBounds	候选里有没有投影物	检查剔除、灯索引、投影开关与范围。第一关没有投影物时，材质内部颜色不会替它生成深度。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-03	Universal/Runtime/Passes/MainLightShadowCasterPass.cs	142	ExtractDirectionalLightMatrix	每一级有哪些视图范围	沿级联循环看视图、投影、分割球和图集切片。级联编号与图集上的像素位置需要映射。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-04	Universal/Runtime/ShadowUtils.cs	278	GetShadowBias	偏移在哪里换算	从灯型、投影和切片分辨率估计纹素尺度。查软影与光源类型分支，不把面板数值直接当作世界距离。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-05	Universal/Shaders/ShadowCasterPass.hlsl	44	ApplyShadowBias	偏移作用在什么位置	检查顶点的世界位置和世界法线，跟着偏移后的坐标进光源投影。风动叶片要送进变形后的位置。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-06	Universal/Shaders/ShadowCasterPass.hlsl	74	Alpha	方块影的首要检查	在阴影片元看裁剪关键字、基础图 Alpha、阈值和 UV。主绘制裁掉叶外部分，投影也要做相应判断。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-07	Universal/Runtime/Passes/MainLightShadowCasterPass.cs	272	SetupMainLightShadowReceiverConstants	接收者怎样找到投影	找世界到阴影矩阵、级联信息与图尺寸如何绑定。矩阵有值还要确认它属于这台相机和这盏灯。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-08	Universal/ShaderLibrary/Shadows.hlsl	305	ComputeCascadeIndex	这里用哪一级	从世界点到分割球判断，再读 TransformWorldToShadowCoord。注意屏幕空间阴影分支的坐标含义不同。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-09	Universal/ShaderLibrary/Shadows.hlsl	335	MainLightRealtimeShadow	屏幕阴影还是光图	先沿宏看是否采实时阴影，再查屏幕纹理与比较采样的条件。确认透明表面的分支。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-10	Universal/ShaderLibrary/Shadows.hlsl	269	SampleShadowmap	滤波与强度何时进入	顺着硬比较、软影质量、强度和出界处理。可见度不准和轮廓几何缺失要在不同位置改。
+09	阳光下栏杆有阴影，叶片却成了方块	063	09-11	Universal/ShaderLibrary/Shadows.hlsl	424	MainLightShadow	实时与烘焙怎么接	检查距离淡出、阴影遮罩与混合。试在远处换级别和越过阴影距离，分别记录两类变化。
+10	点光一多，为什么有几盏不再投影	064	10-01	Universal/Runtime/UniversalRenderer.cs	858	m_AdditionalLightsShadowCasterPass	附加灯投影与主灯分开	确认对应功能和质量档开关，别拿主光的级联图当成所有光源共享的一张。
+10	点光一多，为什么有几盏不再投影	064	10-02	Universal/Runtime/Passes/AdditionalLightsShadowCasterPass.cs	156	GetPunctualLightShadowSlicesCount	每盏灯占几个面	比较点光和聚光。点光需要多个方向的切片，不能把灯数直接当作图块数。
+10	点光一多，为什么有几盏不再投影	064	10-03	Universal/Runtime/Passes/AdditionalLightsShadowCasterPass.cs	314	EstimateScaleFactorNeededToFitAllShadows	分配预算够不够	查可用面积、请求分辨率和缩小因子。面积恰好足够也要看切片布局与最小尺寸约束。
+10	点光一多，为什么有几盏不再投影	064	10-04	Universal/Runtime/Passes/AdditionalLightsShadowCasterPass.cs	331	AtlasLayout	排布如何影响有效分辨率	选一盏实灯，沿它的请求跟到图集坐标。记录被缩小还是没拿到位置。
+10	点光一多，为什么有几盏不再投影	064	10-05	Universal/Runtime/Passes/AdditionalLightsShadowCasterPass.cs	704	GetShadowCasterBounds	有名额还有投影物吗	同一盏灯下先确认剔除结果，把空灯与布局挤掉的灯分开。再看附近的聚光和点光矩阵提取。
+10	点光一多，为什么有几盏不再投影	064	10-06	Universal/Runtime/Passes/AdditionalLightsShadowCasterPass.cs	976	RenderShadowSlice	真正提交哪一面	逐项看切片索引、视图与深度目标。只有一个方向错时，单查对应面的方向与边界。
+10	点光一多，为什么有几盏不再投影	064	10-07	Universal/Runtime/Passes/AdditionalLightsShadowCasterPass.cs	1004	SetupAdditionalLightsShadowReceiverConstants	接收端需要重排信息	追踪灯到阴影数据的索引、偏移和参数布局。不要把 CPU 可见列表序号直接当作图集块号。
+10	点光一多，为什么有几盏不再投影	064	10-08	Universal/ShaderLibrary/RealtimeLights.hlsl	273	AdditionalLightShadow	这次读灯有没有请求阴影	比较几个 GetAdditionalLight 重载。有的先返回默认衰减，带阴影参数的路径才会继续查询。
+10	点光一多，为什么有几盏不再投影	064	10-09	Universal/ShaderLibrary/Shadows.hlsl	350	AdditionalLightRealtimeShadow	最后核对面与比较参数	找到点光面选择、无有效切片时的处理及深度比较。再回调用处区分阴影衰减和距离衰减。
+11	特效要相机深度，为什么多画了一次物体	044	11-01	Universal/Runtime/UniversalAdditionalCameraData.cs	478	requiresDepthTexture	相机要求了什么	先核对使用管线默认还是本相机覆盖。即便相机没主动要，其他功能也能提出要求。
+11	特效要相机深度，为什么多画了一次物体	044	11-02	Universal/Runtime/Passes/ScriptableRenderPass.cs	376	ConfigureInput	功能何时报需求	找到自定义 Pass 声明的输入标记，以及它发生在入队之前还是之后。检查标记合并，别把前一次需求覆盖。
+11	特效要相机深度，为什么多画了一次物体	044	11-03	Universal/Runtime/UniversalRenderer.cs	1459	needsDepth	汇总不止看深度这一项	读队列中的 Depth、Normal、Color 和 Motion。追踪最早的消费者，尤其留意它是在主要绘制之前还是之后。
+11	特效要相机深度，为什么多画了一次物体	044	11-04	Universal/Runtime/UniversalRenderer.cs	687	requiresDepthPrepass	预绘还是复制	从需要深度和当前能否复制两件事读起，继续往下找法线、编辑器、延迟和深度预填对结果的修订。
+11	特效要相机深度，为什么多画了一次物体	044	11-05	Universal/Runtime/UniversalRenderer.cs	1622	CanCopyDepth	平台允许复制吗	在本机目标上核对 MSAA、深度格式、拷贝和解析能力。没有走你期望的分支时，保留这个布尔判断的依据。
+11	特效要相机深度，为什么多画了一次物体	044	11-06	Universal/Runtime/Passes/DepthOnlyPass.cs	15	k_ShaderTagId	预绘会选哪份材质代码	顺着深度专用 Pass 标签，查自写材质是否有匹配绘制。看看过滤范围有没有包含目标透明物件。
+11	特效要相机深度，为什么多画了一次物体	044	11-07	Universal/Shaders/Lit.shader	309	DepthOnly	深度和主绘制的轮廓是否一致	沿材质里的深度专用入口查 Alpha、顶点风动和剔除方式。只在主绘制加位移会导致两次几何不一致。
+11	特效要相机深度，为什么多画了一次物体	044	11-08	Universal/Runtime/Passes/CopyDepthPass.cs	184	BlitTexture	复制路径实际搬了什么	先看源、目标和采样数相关关键字，再看专用拷贝材质。复制已经存在的深度不会补画遗漏的透明表面。
+11	特效要相机深度，为什么多画了一次物体	044	11-09	Universal/ShaderLibrary/DeclareDepthTexture.hlsl	8	SampleSceneDepth	着色器拿到的深度域	按当前视图归一化 UV 采样，留意立体渲染变换。这里的返回值还不能直接当成米。
+11	特效要相机深度，为什么多画了一次物体	044	11-10	Core/ShaderLibrary/Common.hlsl	1327	ComputeWorldSpacePosition	如何反推世界点	对好平台的设备深度约定和逆视投影。挑一个已知平面，用顶点世界点实测重建误差，别仅靠看起来像法线的彩色图。
+12	开 SSAO 才出现一圈黑边	065	12-01	Universal/Runtime/RendererFeatures/ScreenSpaceAmbientOcclusion.cs	124	AddRenderPasses	功能是否为本相机入队	检查材质、设置与 Setup 返回值，再看它何时 Enqueue。以真实帧事件里的名称核对。
+12	开 SSAO 才出现一圈黑边	065	12-02	Universal/Runtime/RendererFeatures/ScreenSpaceAmbientOcclusion.cs	253	AfterOpaque	是在表面受光时参与，还是画完再叠	先分延迟与前向，再看 AfterOpaque 对执行事件的选择。两条路径对颜色和遮蔽的解释不同。
+12	开 SSAO 才出现一圈黑边	065	12-03	Universal/Runtime/RendererFeatures/ScreenSpaceAmbientOcclusion.cs	268	ConfigureInput	从哪里取法线	检查选的是 Depth 还是 Normal。后者会改变渲染器对预绘的判断。看下面的实际分支，不按面板文案推断。
+12	开 SSAO 才出现一圈黑边	065	12-04	Universal/Runtime/Passes/DepthNormalOnlyPass.cs	22	k_DepthNormals	谁参与法线预绘	核对支持的标签列表和过滤条件。有的网格在主绘制可见，深度法线里却缺了一块。
+12	开 SSAO 才出现一圈黑边	065	12-05	Universal/ShaderLibrary/DeclareNormalsTexture.hlsl	8	SampleSceneNormals	贴图中的方向怎样还原	查是否需要解包八面体法线。确认输出空间，避免把显示用的 0～1 颜色直接代入点积。
+12	开 SSAO 才出现一圈黑边	065	12-06	Universal/ShaderLibrary/SSAO.hlsl	342	SampleNormal	深度法线和重建分开读	对照从贴图取与从深度邻域重建。到 ReconstructNormal 找邻居选择，跨深度断层尤其容易出现假斜面。
+12	开 SSAO 才出现一圈黑边	065	12-07	Universal/ShaderLibrary/SSAO.hlsl	355	SSAO	原始遮蔽在这里生成	跟一个中心点进入采样循环，核对半径、投影、权重和过远处的提前退出。先关模糊再判断偏差。
+12	开 SSAO 才出现一圈黑边	065	12-08	Universal/ShaderLibrary/SSAO.hlsl	463	Blur	选择的是哪一种模糊	此处查法线保护，文件下部另有高斯和 Kawase。到 C# 的 GetPassOrder 核对当前质量档真正执行了哪一种。
+12	开 SSAO 才出现一圈黑边	065	12-09	Universal/ShaderLibrary/AmbientOcclusion.hlsl	23	GetScreenSpaceAmbientOcclusion	直接与间接如何分配	看纹理读取被哪些编译条件包围，并分别检查两项系数。若开启后叠加，改走实际合成处，不生搬这条调用链。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-01	Universal/Runtime/UniversalRenderer.cs	844	copyColorPass	不透明色副本何时需要	查相机的 Opaque Texture 与功能的颜色输入要求，并继续看平台和相机条件。相机颜色附件与它的副本是两份资源。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-02	Universal/Runtime/UniversalRenderer.cs	1171	m_CopyColorPass	画面是什么时刻的快照	从 Setup 的源和目标找到复制，核查排序后的事件和后面的透明绘制。不能指望副本反映其生成后才写入的玻璃。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-03	Universal/Runtime/Passes/CopyColorPass.cs	185	BlitCameraTexture	复制是否降采样了	下看几种降采样路径和滤波方式。边界本来就少了一半样本时，调法线强度救不了轮廓。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-04	Universal/ShaderLibrary/DeclareOpaqueTexture.hlsl	8	SampleSceneColor	最终采的是哪张图	核对不透明纹理与 UV 变换。想要前一层玻璃，需设计新的分层绘制或中间副本，并计入带宽。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-05	Core/Runtime/Textures/RTHandleSystem.cs	176	SetReferenceSize	视口变小，分配是否也变小	看尺寸记录、最大分配和本帧有效区域。RTHandle 的物理大小可能大于实际使用的视口。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-06	Universal/Runtime/RenderingUtils.cs	596	ReAllocateIfNeeded	什么变化需要重分配	核查所用重载的描述符、采样、尺寸和过滤。为普通临时颜色贴图去掉不必要的深度与多采样附件。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-07	Universal/Samples~/URPPackageSamples/RendererFeatures/BlitToRTHandle/BlitToRTHandlePass.cs	46	BlitCameraTexture	从包内示例回到自己代码	看输入什么时候设置、输出怎样申请和绑定、材质用第几遍。借来的相机目标由所属方管理，示例的生命周期需逐项核实。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-08	Core/Runtime/Utilities/Blitter.cs	377	BlitCameraTexture	尺度在哪里传给着色器	读这一系列重载，追到实际接受材质和遍号的一条。区分自动求比例与自己传缩放偏移。
+13	折射看不到前一层玻璃，屏幕角落又被拉伸	112	13-09	Core/Runtime/Utilities/Blit.hlsl	58	_BlitScaleBias	最后检查角落坐标	从全屏三角的原始坐标跟到缩放偏移。如果前一步已经换算，自己再乘一遍就会只采到一角。
+14	切到延迟后，定制高光丢了	111	14-01	Universal/Runtime/DeferredLights.cs	428	IsRuntimeSupportedThisFrame	本帧真能跑延迟吗	先与 renderer 的实际模式决策合看，排除不支持、调试与回退。数一数当前所需的颜色附件。
+14	切到延迟后，定制高光丢了	111	14-02	Universal/Runtime/UniversalRenderer.cs	1404	EnqueueDeferred	把阶段排回时间线	找到 G-buffer、可能的深度复制、延迟光照和仅前向绘制。透明物体另外追踪。检验排序后的顺序。
+14	切到延迟后，定制高光丢了	111	14-03	Universal/Runtime/Passes/GBufferPass.cs	132	s_ShaderTagUniversalGBuffer	哪一遍负责填表	查 G-buffer 绘制使用的标签、材质类型与模板状态。这里不会自动执行你写在另一个前向 Pass 的代码。
+14	切到延迟后，定制高光丢了	111	14-04	Universal/Shaders/Lit.shader	231	UniversalGBuffer	对应材质入口	看与前向 Pass 不同的片元入口、编译条件和关键字。不要把两段共享的贴图读取当成完整的共享着色。
+14	切到延迟后，定制高光丢了	111	14-05	Universal/Shaders/LitGBufferPass.hlsl	222	BRDFDataToGbuffer	哪些结果已经在材质阶段算完	沿调用前的表面数据、烘焙项与自发光往下看。某些光照先落在附件里，逐灯阶段还会继续添加。
+14	切到延迟后，定制高光丢了	111	14-06	Universal/ShaderLibrary/UnityGBuffer.hlsl	174	BRDFDataToGbuffer	通道还够用吗	按编译条件画一份打包表。跟踪法线编码、光滑度和标记位。自定义字段不能随手覆盖其他功能占用的分量。
+14	切到延迟后，定制高光丢了	111	14-07	Universal/Runtime/DeferredLights.cs	143	GetGBufferFormat	把通道换成存储成本	按索引检查真实格式，结合可选的阴影、渲染层和深度附件。用有效分辨率估下限，再去抓帧核实际分配。
+14	切到延迟后，定制高光丢了	111	14-08	Universal/Runtime/Passes/DeferredPass.cs	42	ExecuteDeferredPass	材质之后谁负责逐灯	看调用转到 DeferredLights，再按灯型找模板阶段。把点光与方向光分别截一次。
+14	切到延迟后，定制高光丢了	111	14-09	Universal/Shaders/Utils/StencilDeferred.hlsl	307	BRDFDataFromGbuffer	读取方能不能还原	先定位材质分支，再看从几张图恢复 BRDF 与调用光照。封装里没有的信息，读取时不会自己出现。
+14	切到延迟后，定制高光丢了	111	14-10	Universal/Runtime/UniversalRenderer.cs	1434	m_RenderOpaqueForwardOnlyPass	只让特殊材质走前向	查这一路的可接受标签和深度法线要求。少数特殊材质可以单独处理，要检查额外绘制和 SSAO 是否完整。
+15	镜头停下后，衣角为什么还有重影	110	15-01	Universal/Runtime/TemporalAA.cs	382	ValidateAndWarn	先核验 TAA 条件	按本版检查函数看无效条件，去帧事件确认实际执行。面板里选了一项并不保证它生效。
+15	镜头停下后，衣角为什么还有重影	110	15-02	Universal/Runtime/TemporalAA.cs	301	CalculateJitterMatrix	抖动加在什么位置	追踪帧序号、分辨率和投影矩阵。区分采样抖动与物体本身移动，静止几何不能每帧平白增加相同抖动速度。
+15	镜头停下后，衣角为什么还有重影	110	15-03	Universal/Runtime/UniversalRenderer.cs	1486	requiresMotionVectors	谁要求生成运动向量	看 TAA 是否主动提出了速度需求，以及这份需求如何连带深度。与手写功能的 Motion 输入作区分。
+15	镜头停下后，衣角为什么还有重影	110	15-04	Universal/Runtime/Passes/MotionVectorRenderPass.cs	118	DrawCameraMotionVectors	先画镜头，再画物体	先给出相机贡献，再检查下一步的物件覆盖与过滤。镜头正确、披风错误时集中检查后者。
+15	镜头停下后，衣角为什么还有重影	110	15-05	Universal/Shaders/ObjectMotionVectors.shader	80	positionCSNoJitter	上一帧是哪套顶点	查去抖动矩阵、上一帧对象矩阵和上一位置输入。自写风动要确认上一相位有没有被真正使用。
+15	镜头停下后，衣角为什么还有重影	110	15-06	Universal/Shaders/ObjectMotionVectors.shader	135	velocity	速度从哪儿指向哪儿	查裁剪除法、当前减上一帧、Y 方向与 NDC 到 UV 的比例。非均匀光栅分支另看。
+15	镜头停下后，衣角为什么还有重影	110	15-07	Universal/Shaders/PostProcessing/TemporalAA.hlsl	40	GetVelocityWithOffset	还原历史坐标之前变过号吗	这里会对存下的速度取负。若屏幕 x 从 0.3 到 0.4，当前 0.4 往回应查 0.3。
+15	镜头停下后，衣角为什么还有重影	110	15-08	Universal/Shaders/PostProcessing/TemporalAA.hlsl	354	historyUv	查到坐标以后仍要判断可信度	继续检查历史采样、邻域限制与当前帧混合。颜色钳制能掩盖错误，不能证明运动向量正确。
+15	镜头停下后，衣角为什么还有重影	110	15-09	Universal/Runtime/TemporalAA.cs	449	resetHistoryFrames	相机切换为什么只错一帧	对照历史重置计数和当前帧权重，再检查同帧重复绘制、读回历史和下一次更新。额外相机会改变判断。
+16	走进屋里光晕没变，换相机却突然变了	108	16-01	Universal/Runtime/UniversalRenderPipeline.cs	985	UpdateVolumeFramework	此刻是谁在更新体积栈	检查当前相机的数据、更新策略和触发变换。两台相机的位置相同不代表使用了同一组体积。
+16	走进屋里光晕没变，换相机却突然变了	108	16-02	Core/Runtime/Volume/VolumeManager.cs	431	Update	区域、距离和权重从哪儿来	读层过滤、全局与局部分支，再看效果体积与相机触发点的距离。记下实际更新的栈。
+16	走进屋里光晕没变，换相机却突然变了	108	16-03	Core/Runtime/Volume/VolumeManager.cs	320	OverrideData	哪几个属性会被改写	进入有效组件，比较覆盖标记和混合所用的权重。值写进 Profile 不保证每个参数都参与本次混合。
+16	走进屋里光晕没变，换相机却突然变了	108	16-04	Universal/Runtime/UniversalRenderer.cs	657	applyPostProcessing	后处理有没有进入计划	分别查当前相机与整组相机的开关。预览、堆叠和最终输出状态也会影响后续安排。
+16	走进屋里光晕没变，换相机却突然变了	108	16-05	Universal/Runtime/Passes/PostProcessPass.cs	281	GetComponent	拿到哪份 Bloom	在执行处查从哪个栈取组件，再确认是否激活。用本帧值，避免只看资源文件中的默认参数。
+16	走进屋里光晕没变，换相机却突然变了	108	16-06	Universal/Runtime/Passes/PostProcessPass.cs	1064	SetupBloom	亮部金字塔从哪一级开始	追踪预过滤、降采样与回升过程。记源大小、阈值换算、软过渡、迭代次数和实际格式。
+16	走进屋里光晕没变，换相机却突然变了	108	16-07	Universal/Shaders/PostProcessing/Bloom.shader	55	FragPrefilter	同一个亮点能否留进来	检查夹取和阈值处理。用一条宽色块与一个单像素点对比，区分亮度限制和空间稀释。
+16	走进屋里光晕没变，换相机却突然变了	108	16-08	Universal/Shaders/PostProcessing/UberPost.shader	206	BloomTint	光晕以何种顺序合成	看上面如何取纹理、处理强度，并继续看后面的颜色分级。亮部提取时与最后显示时可能已不是同一色域。
+17	截帧里颜色正确，最后的显示却发灰	070	17-01	Universal/Runtime/UniversalRenderer.cs	666	generateColorGradingLUT	会不会先生成查找表	从当前相机到全栈后处理状态，查看本次是否需要颜色分级的中间资源。
+17	截帧里颜色正确，最后的显示却发灰	070	17-02	Universal/Runtime/Passes/ColorGradingLutPass.cs	143	GetComponent	色调映射如何参与分级	与上下文里白平衡、色彩滤镜和曲线一起看。查 HDR 或 LDR LUT 的选择，别给两条路径同时再加一个手写曲线。
+17	截帧里颜色正确，最后的显示却发灰	070	17-03	Universal/Shaders/PostProcessing/UberPost.shader	240	ApplyColorGrading	输入查表前经过了什么	定位曝光补偿、内部查找表和外部表的参数，向上找光晕、向下找输出转换。外部表也要核对编码。
+17	截帧里颜色正确，最后的显示却发灰	070	17-04	Universal/Runtime/UniversalRenderer.cs	1238	applyFinalPostProcessing	后面还有没有一次处理	查看 FXAA、上采样、TAA 锐化与最后一台相机的关系。这里的“最后”还不必然等于 FinalBlit。
+17	截帧里颜色正确，最后的显示却发灰	070	17-05	Universal/Runtime/UniversalRenderer.cs	1245	resolvePostProcessingToCameraTarget	能不能直接交给屏幕	捕获、后续自定义遍和另一段最终处理可能让结果继续留在中间图。
+17	截帧里颜色正确，最后的显示却发灰	070	17-06	Universal/Runtime/Passes/PostProcessPass.cs	1348	RenderFinalPass	后续材质拿到了哪些关键字	记录缩放路径、色彩转换和最终目标类型，确认下一份 Shader 真被执行。
+17	截帧里颜色正确，最后的显示却发灰	070	17-07	Universal/Shaders/PostProcessing/FinalPost.shader	94	_LINEAR_TO_SRGB_CONVERSION	查显式编码	在此变体里需要线性转 sRGB 时，查转换发生在屏幕处理的哪一边。并排看目标自身的格式转换。
+17	截帧里颜色正确，最后的显示却发灰	070	17-08	Universal/Runtime/Passes/FinalBlitPass.cs	206	FinalBlit	还有一次拷贝时才看这里	核对最终视口、源句柄、材质、HDR 与 Y 翻转选择。若帧里没有这一步，回到上游找直接输出。
+18	编辑器里有灯，构建后只有某个质量档不亮	048	18-01	Universal/Shaders/Lit.shader	137	_ADDITIONAL_LIGHTS_VERTEX	材质声明了哪些候选	看多选还是互斥，列出实际需要的逐顶点与逐像素情况。后面的 Forward+ 是另一组声明。
+18	编辑器里有灯，构建后只有某个质量档不亮	048	18-02	Universal/Editor/ShaderBuildPreprocessor.cs	215	OnPreprocessBuild	构建前谁收集需求	沿实际目标和 Development Build 标记向下读。编辑器即时运行与玩家构建的输入并不相同。
+18	编辑器里有灯，构建后只有某个质量档不亮	048	18-03	Universal/Editor/ShaderBuildPreprocessor.cs	238	GatherShaderFeatures	是否启用裁剪	看全局设置、后处理和未使用功能的收集。不要误以为找到一项全局开关就能解释所有变体。
+18	编辑器里有灯，构建后只有某个质量档不亮	048	18-04	Universal/Editor/ShaderBuildPreprocessor.cs	397	GetSupportedShaderFeaturesFromAssets	哪些管线资源参与	查本次构建可见的资源集合，尤其是不同质量档和渲染器组合。确认自写功能怎样表露需求。
+18	编辑器里有灯，构建后只有某个质量档不亮	048	18-05	Universal/Editor/ShaderBuildPreprocessor.cs	885	forwardPlusPrefilteringMode	只用 Forward+ 和混用的区别	沿 Remove、SelectOnly、Select 三个分支各造一个配置，预言哪些关键字组合该进入下一步。
+18	编辑器里有灯，构建后只有某个质量档不亮	048	18-06	Universal/Runtime/Data/UniversalRenderPipelineAssetPrefiltering.cs	99	SelectIf	过滤规则挂在哪里	这个字段附近几项特性描述如何筛选关键字。它是预过滤的一步，不能拿它当成最后编译清单。
+18	编辑器里有灯，构建后只有某个质量档不亮	048	18-07	Universal/Runtime/ForwardLights.cs	402	ForwardPlus	最后看运行时	记录真正设置的关键字、相机与 Pass，和帧调试里的实际变体比较。变体存在而开关错了，重新打包没有针对性。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-01	Universal/Runtime/UniversalRenderPipeline.cs	304	RENDER_GRAPH_ENABLED	先看编译门槛	宏存在时还会读取资源设置。另一支直接关闭。仅看到包内有相关文件，不足以证明你的构建正在走图路径。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-02	Universal/Runtime/UniversalRenderPipeline.cs	679	useRenderGraph	实际决策点	分开跟到记录与执行图，或经典的 renderer.Setup 和 Execute。不要把两个分支串成一帧。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-03	Universal/Runtime/UniversalRenderPipelineRenderGraph.cs	14	RecordAndExecuteRenderGraph	建立一次执行的上下文	找本帧的命令缓冲、相机、上下文与作用域。与 Core 层同名接口对照，认清谁在组织任务。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-04	Universal/Runtime/UniversalRendererRenderGraph.cs	228	OnRecordRenderGraph	把相机画面拆成几个阶段	追进前置、主要和后置三个区域。找到你在经典路径中熟悉的深度、天空、颜色与透明绘制。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-05	Core/Runtime/RenderGraph/RenderGraph.cs	460	ImportTexture	外部资源从哪里来	对照下面的 CreateTexture。导入的目标往往还要被图外使用，生命周期不能按普通临时句柄理解。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-06	Core/Runtime/RenderGraph/RenderGraph.cs	613	AddRenderPass	在记录阶段留下哪些信息	找声明输入与输出的 Builder、PassData 和执行函数。仅创建句柄不足以表达这次谁读谁写。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-07	Core/Runtime/RenderGraph/RenderGraph.cs	1373	CompileRenderGraph	编译图的顺序	追踪资源使用计数、未使用遍裁减和同步分析。不要把它和编译 HLSL 理解成同一个动作。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-08	Core/Runtime/RenderGraph/RenderGraph.cs	895	CullUnusedPasses	什么工作可能消失	从最终被读取或外部可见的结果倒追。没有有效消费者的临时写入可能被裁掉，同时要检查副作用与显式裁剪设置。
+19	找到了 RenderGraph 文件，为什么断点从未停下	113	19-09	Core/Runtime/RenderGraph/RenderGraph.cs	1465	ExecuteCompiledPass	什么时候命令才真的录入	这里核查资源准备和真正的渲染函数调用。对照第 113 章的小图，再画一张删去诊断读取后的版本。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-01	Universal/Runtime/UniversalRenderPipeline.cs	1518	supportsLightLayers	当前后端支持吗	实际支持取决于设备与资源设置。先核对这条门槛，再诊断层掩码。下面聚焦内置 Lit 的前向路径。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-02	Universal/Runtime/UniversalAdditionalLightData.cs	165	renderingLayers	光能照到哪些层	取灯光附加数据中的渲染层。从面板改一位，追踪存下的数值与同步调用。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-03	Universal/Runtime/UniversalAdditionalLightData.cs	297	renderingLayerMask	为什么阴影层能单设	启用自定义阴影层时，底层 Light 的掩码从另一组字段同步。照明的附加数据仍有自己的来源。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-04	Universal/Runtime/Passes/MainLightShadowCasterPass.cs	250	useRenderingLayerMaskTest	太阳的投影筛选	查看主光的 ShadowDrawingSettings。核对光投影剔除和片元接收光照的判断不在同一阶段。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-05	Universal/Runtime/Passes/AdditionalLightsShadowCasterPass.cs	970	useRenderingLayerMaskTest	点光的投影筛选	再核对额外光。即使掩码允许投影，仍要满足投影物范围、阴影开关和图集分配。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-06	Universal/Runtime/ForwardLights.cs	490	renderingLayers	光照着色用哪个掩码	从附加灯数据取渲染层，经过有效位过滤。对照上面同步给底层投影的字段。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-07	Universal/Shaders/Lit.shader	166	renderinglayer	实例化还传了吗	查声明是否允许传递实例渲染层。再核对本批是否用了这种实例化，分开处理不同批处理路径。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-08	Universal/Shaders/LitForwardPass.hlsl	138	UNITY_TRANSFER_INSTANCE_ID	实例序号沿途有没有丢	比较顶点阶段设置与传递、片元阶段恢复。自写材质缺任一步都可能读到别的物体数据。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-09	Core/ShaderLibrary/UnityInstancing.hlsl	342	unity_RenderingLayer	实例值怎样取出	检查当前编译分支里的缓冲布局和宏展开。其他布局可能在附近的分支定义同名字段。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-10	Universal/ShaderLibrary/ShaderVariablesFunctions.hlsl	522	GetMeshRenderingLayer	网格最终报告什么	给两份实例不同的位，单独把取到的掩码画成调试色。确认顶点与片元读到的身份匹配。
+20	灯只照人不照墙，能不能让墙上的物件还投影	072	20-11	Universal/ShaderLibrary/Lighting.hlsl	294	IsMatchingLightLayer	是否参与主灯直射	用 0011 和 0100 比一次，再把第二项换成 0010。光照不相交时，环境光、自发光和别的灯仍可能使它可见。

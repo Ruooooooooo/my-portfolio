@@ -1,0 +1,90 @@
+{
+  "tree": [
+    {
+      "key": "root",
+      "name": "扎桩",
+      "lv": 2,
+      "prev": [],
+      "desc": "体力 +1",
+      "x": 140,
+      "y": 139
+    },
+    {
+      "key": "spark",
+      "name": "引流",
+      "lv": 3,
+      "prev": [
+        "root"
+      ],
+      "desc": "每层雷伤 +1",
+      "x": 350,
+      "y": 68
+    },
+    {
+      "key": "plate",
+      "name": "重锤",
+      "lv": 3,
+      "prev": [
+        "root"
+      ],
+      "desc": "重铸加伤 +1",
+      "x": 350,
+      "y": 213
+    },
+    {
+      "key": "storm",
+      "name": "聚潮",
+      "lv": 4,
+      "prev": [
+        "spark"
+      ],
+      "except": "reserve",
+      "desc": "潮痕上限 +1，时长 +12",
+      "x": 584,
+      "y": 68
+    },
+    {
+      "key": "reserve",
+      "name": "藏锋",
+      "lv": 4,
+      "prev": [
+        "plate"
+      ],
+      "except": "storm",
+      "desc": "初势 +1",
+      "x": 584,
+      "y": 213
+    },
+    {
+      "key": "guide",
+      "name": "掌灯",
+      "lv": 5,
+      "prev": [
+        "storm",
+        "reserve"
+      ],
+      "boards": 3,
+      "desc": "涨潮晚 120 步",
+      "x": 815,
+      "y": 139
+    }
+  ],
+  "gears": {
+    "vest": {
+      "title": "鳞衣",
+      "desc": "体力 +1"
+    },
+    "rod": {
+      "title": "雨篙",
+      "desc": "潮痕时长 +12"
+    }
+  },
+  "needs": [
+    0,
+    40,
+    120,
+    240,
+    400,
+    600
+  ]
+}

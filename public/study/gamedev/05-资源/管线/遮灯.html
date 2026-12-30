@@ -1,0 +1,357 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遮灯　·　轮廓线该画在哪里</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:18px;background:#e9ebe4;color:#162e33;font:15px/1.59 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px}main{display:grid;gap:17px;grid-template-columns:minmax(0,1.86fr) minmax(296px,1fr)}article,aside{background:#fcfaf1;padding:17px}h1{font:600 27px serif;margin:0 0 13px}em{color:#b44921;font:italic 22px Georgia}
+canvas{display:block;width:100%;image-rendering:auto}nav{display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap}button,select{color:inherit;font:inherit;border:1px solid #889997;background:#faf8ec;padding:6px 10px;border-radius:4px;cursor:pointer}button.primary{background:#105a62;color:white}label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin:14px 0}input{accent-color:#176861}input[type=range]{grid-column:1/3;width:100%;margin:0}output{color:#ad4118;font-weight:700}small{color:#415956;font-size:13.5px}#stats{background:#15343a;color:#fdf1d9;padding:13px;line-height:1.95;font-size:14px}footer{margin-top:10px}p{margin:7px 0}
+@media(max-width:820px){body{padding:10px}main{grid-template-columns:minmax(0,1fr);gap:12px}article,aside{padding:10px}label{margin:8px 0}button{padding:6px}}
+.images{display:grid;grid-template-columns:1fr 1fr;gap:9px}.images canvas{image-rendering:pixelated;cursor:crosshair;margin-top:7px}label{margin:10px 0}
+
+:root{--text:#242726;--sub:#626763;--line:#dadcd8;--bg:#fff;--paper:#f4f5f3;--hot:#254f97;--fill:#1e313d;--invert:#fff;--book:"Noto Serif CJK SC","Songti SC","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--num:Consolas,"Cascadia Mono",monospace}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text);font:15px/1.62 var(--ui);max-width:1390px;padding:20px clamp(19px,3.7vw,65px) 46px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}body>h1{display:flex;align-items:baseline;font:650 24px/1.45 var(--ui);gap:16px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--text)}
+body>h1 .no{font:14px var(--num);color:var(--hot);font-style:normal;flex:none}
+body>h1 .note{font:400 14px/1.5 var(--ui);color:var(--sub)}
+main{gap:clamp(12px,2.2vw,38px)}
+article,aside{min-width:0;background:none;padding:0}
+small,footer{font-size:13px;line-height:1.72;color:var(--sub)}
+article>p,aside>p{line-height:1.7}
+button,select,.ui{box-sizing:border-box;letter-spacing:0;font:14px/1.5 var(--ui);border-radius:3px;padding:5px 10px;border:1px solid var(--line);color:var(--text);background:var(--bg);min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover,.ui:hover{border-color:var(--sub);cursor:pointer}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--fill);border-color:var(--fill);color:var(--invert)}
+output{font-family:var(--num);color:var(--hot);font-size:14px;font-variant-numeric:tabular-nums}
+input{accent-color:var(--hot)}
+input,textarea{min-width:0;max-width:100%}
+input[type=range]{height:20px;margin:2px 0}
+input[type=checkbox]{margin-right:4px}
+nav{gap:7px;margin:12px 0}
+aside>label{font:14px/1.58 var(--ui)}
+label:has(input[type=checkbox]){cursor:pointer}
+#stats{border:0;background:var(--paper);color:var(--text);font:14px/1.85 var(--ui);font-variant-numeric:tabular-nums;padding:10px 14px}
+#stats:empty{padding:0}
+em{font:15px/1.4 var(--num);color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+details summary{cursor:pointer}
+@media(min-width:941px){aside:not(:first-child){border-left:1px solid var(--line);padding-left:clamp(16px,1.7vw,28px)}}
+@media(max-width:940px){body{padding:16px}main{grid-template-columns:minmax(0,1fr);gap:20px}body>h1{font-size:21px;gap:10px}article,aside{padding:0}aside{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:620px){body{padding:12px}body>h1{flex-wrap:wrap;gap:6px 11px;padding:0 0 11px;margin:0 0 12px}body>h1 .note{flex-basis:100%;font-size:13px}nav{gap:6px}button,select,nav button,nav select{padding:5px 7px;font-size:13px}#stats{font-size:13px}label{margin:10px 0}}
+
+:root{--track:color-mix(in srgb,var(--text) 23%,var(--bg))}
+input[type=range]{display:block;width:100%;appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;padding:0}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--hot);border:0;width:13px;height:13px;border-radius:50%;margin-top:-5.5px}
+input[type=range]::-moz-range-track{background:var(--track);height:2px}input[type=range]::-moz-range-thumb{background:var(--hot);border:none;width:13px;height:13px;border-radius:100%}
+input[type=range]:disabled{opacity:.45;cursor:default}
+button:active:not([disabled]){border-color:var(--hot)}
+@media (forced-colors:active){input[type=range]{appearance:auto}}
+@media (max-width:650px){html{font-size:15px}input[type=range]{height:26px}button,select,input:not([type=checkbox]){max-width:100%}canvas{max-width:100%}h1 .title{min-width:0}table{font-size:13px}textarea{max-width:100%}thead th,tbody td{padding:4px}}
+:root{--bg:#f3f4f4;--paper:#e7eaec;--line:#cdd1d2;--hot:#22568f;--text:#222629;--sub:#545e66;--fill:#203d52}body{max-width:1700px;padding:0 clamp(14px,2.4vw,45px) 30px}body>h1{align-items:center;margin:0 0 16px;border:0;background:#212326;color:#fafbfc;padding:13px clamp(14px,2.4vw,45px);margin-inline:clamp(-45px,-2.4vw,-14px);font:600 18px/1.3 var(--ui);gap:14px}body>h1 .no{color:#bbd3eb}body>h1 .note{color:#bbbfc6;font-size:13px}body>h1 .note:before{content:"/";color:#6e757c;margin-right:15px}
+article>canvas:first-of-type{background:#24272b}
+aside{padding-block:6px}
+label{margin:11px 0}
+aside>label:has(input[type=range]){padding:6px 0;border-bottom:1px solid var(--line)}
+button,select{background:#fcfcfc}
+#stats{background:#222629;color:#e8edee;font:13px/1.75 var(--ui)}
+@media(min-width:1100px){main:has(>aside){grid-template-columns:minmax(0,1fr) clamp(325px,29vw,444px);gap:20px}}@media(max-width:640px){body>h1 .note{flex-basis:auto}body>h1 .note:before{display:none}body>h1 .no{font-size:12px}body>h1{gap:10px;flex-wrap:wrap}}
+</style>
+<body class="" data-study="optic"><h1><em class="no">114</em><span class="title">遮灯</span><span class="note">轮廓线该画在哪里</span></h1>
+<main><article>
+<section class="images"><section>合成<canvas width="256" height="256" id="scene"></canvas></section>
+<section><span id="title"></span><canvas width="256" height="256" id="inspect"></canvas></section></section>
+<nav><button id="xray">只看编号</button><button id="one">查来源</button><button class="primary" id="both">查两处</button><button id="leak">错一格</button><button id="big">大容差</button></nav>
+<div id="stats"></div><p id="probe"></p>
+<small>点两张图可读该处场景深度、自定义深度与编号。单位 cm，深度图白色较远。模板图中黄为灯 5，绿为扣 9。对照以对齐、查两处、容差 1 的规则为基准。这里是软件实验，不是引擎截图。</small>
+</article><aside>
+<label>右图<select id="view"><option>合成画面</option><option>原色</option><option>场景深度</option><option>自定义深度</option><option selected>模板编号</option><option>最终边线</option><option>多画橙，漏画蓝</option></select></label>
+<label>目标编号<select id="tag"><option>5</option><option>9</option></select></label>
+<label>条件<select id="kind"><option>仅编号</option><option>只查来源</option><option selected>来源与落点</option></select></label>
+<label>横板高度<output id="axisV"></output><input id="axis" type="range" min="46" max="225" value="138"></label>
+<label>横板深度<output id="zV"></output><input id="z" type="range" min="130" max="650" value="215"></label>
+<label>容差<output id="biasV"></output><input id="bias" type="range" min="0" max="250" value="1" step=".5"></label>
+<label>编号与自定深度偏移<output id="shiftV"></output><input id="shift" type="range" min="-3" max="3" value="0"></label>
+<label>横板也写入编号 9<input id="extra" type="checkbox"></label></aside></main>
+<script>
+// 098 • No dependencies. Object is in right-handed space and looks along +Z.
+// The viewer uses an orthographic camera, y points up in raster buffers.
+function Lantern98(){
+const tau=Math.PI*2,{sin,cos,abs,max,min,floor,ceil,sqrt,hypot,PI}=Math
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),unit=a=>a.map(x=>x/max(1e-10,hypot(...a)))
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+const sat=x=>max(0,min(1,x)),rad=t=>t*PI/180
+function model(n=32){
+ const P=[],F=[],E=new Map()
+ const point=v=>P.push(v)-1
+ function tri(a,b,c,id){
+   let r=cross(sub(P[b],P[a]),sub(P[c],P[a])),len=hypot(...r)
+   if(len<1e-8)return
+   let k=F.push({v:[a,b,c],n:unit(r),id})-1
+   for(let [u,v] of [[a,b],[b,c],[c,a]]){
+      let key=min(u,v)+','+max(u,v)
+      if(!E.has(key))E.set(key,{a:u,b:v,f:[]})
+      E.get(key).f.push(k)
+   }
+ }
+ function run(rows,cols,f,id,cap=true){
+   let r=Array.from({length:rows},(_,j)=>Array.from({length:cols},(_,i)=>point(f(i/cols,j))))
+   for(let j=1;j<rows;j++)for(let i=0;i<cols;i++){
+      let a=r[j-1],b=r[j],k=(i+1)%cols
+      tri(a[i],a[k],b[k],id);tri(a[i],b[k],b[i],id)
+   }
+   if(cap)for(let j of [0,rows-1]){
+      let v=r[j],m=point([0,1,2].map(t=>v.reduce((s,k)=>s+P[k][t]/cols,0)))
+      v.forEach((a,i)=>{let b=v[(i+1)%cols];if(j===0)tri(m,b,a,id);else tri(m,a,b,id)})
+   }
+ }
+ function lathe(profile,id,cols=n,x=0,z=0){
+  run(profile.length,cols,(u,j)=>[x+sin(tau*u)*profile[j][0],profile[j][1],z+cos(tau*u)*profile[j][0]],id)
+ }
+ // Plinth, dark inset, brass ring, milk glass and cap.
+ lathe([[.306,-.75],[.344,-.729],[.349,-.672],[.306,-.648],[.298,-.591],[.265,-.527],[.258,-.49]],0)
+ lathe([[.301,-.634],[.321,-.626],[.321,-.599],[.301,-.593]],1)
+ lathe([[.263,-.534],[.318,-.514],[.318,-.476],[.282,-.457]],1)
+ let glass=Array.from({length:14},(_,i)=>[.228+.037*sin(PI*i/13),-.46+.702*i/13])
+ lathe(glass,2)
+ for(let y of [-.361,-.164,.067,.205])lathe([[.26,y-.013],[.276,y-.007],[.276,y+.007],[.26,y+.013]],1)
+ lathe([[.275,.229],[.324,.242],[.324,.277],[.309,.299],[.17,.363],[.159,.396]],0)
+ lathe([[.135,.364],[.143,.47],[.192,.485],[.193,.512],[.136,.54],[.111,.591],[.071,.616]],1)
+ lathe([[.142,.405],[.148,.417],[.148,.441],[.142,.452]],3)
+ lathe([[.065,.615],[.069,.634],[.044,.658],[.023,.684]],0,16)
+ for(let i=0;i<4;i++){let u=(i+.5)/4*tau
+    lathe([[.016,-.482],[.025,-.456],[.016,-.388],[.016,.188],[.025,.223],[.02,.245]],0,10,.27*sin(u),.27*cos(u))
+ }
+ // The handle is swept around a semicircle. A shared angular index closes each tube.
+ run(43,10,(u,j)=>{
+    let angle=(j/42*1.15-.075)*PI
+    let w=.382+.018*cos(tau*u)
+    return [w*cos(angle),.322+w*sin(angle)*1.33,.018*sin(tau*u)]
+ },1)
+ for(let s of [-1,1])lathe([[.048,.186],[.048,.293],[.033,.333]],1,10,.348*s,0)
+ // Each side of the switch has a distinct material identity.
+ lathe([[.04,-.678],[.054,-.639],[.04,-.568]],3,12,.084,.306)
+ const edges=[...E.values()]
+ let counts=[0,0,0,0]
+ for(let e of edges){
+    counts[min(e.f.length,3)]++
+    if(e.f.length===2){
+      let a=F[e.f[0]],b=F[e.f[1]]
+      e.cos=min(1,max(-1,dot(a.n,b.n)));e.angle=Math.acos(e.cos)*180/PI
+    }
+ }
+ return {P,F,edges,counts}
+}
+function render(mesh,{side=640,yaw=23,pitch=15,cut=32,width=2.8,mode=0,bias=.002,hide=true,precise=true,zoom=.55}={}){
+ let m=side*zoom,{P,F,edges}=mesh
+ let c=cos(rad(yaw)),s=sin(rad(yaw)),a=cos(rad(pitch)),b=sin(rad(pitch))
+ function rotate([x,y,z]){let w=x*s+z*c;return [x*c-z*s,a*y-b*w,b*y+a*w]}
+ let screen=P.map(p=>{let [x,y,z]=rotate(sub(p,[0,.025,0]));return [side*.5+m*x,side*.5+m*y,z]})
+ let fs=F.map(f=>rotate(f.n)),ori=fs.map(n=>n[2]),size=side*side
+ let z=new Float32Array(size).fill(-2),idx=new Int32Array(size).fill(-1)
+ const cells=ceil(side/8),lists=Array.from({length:cells*cells},()=>[]),planes=[]
+ function nearer(X,Y,Z,i,j){
+   for(let k of lists[(X>>3)+cells*(Y>>3)]){
+     if(k===i||k===j)continue
+     let {p,e,f,det}=planes[k]
+     let u=X-p[0],v=Y-p[1]
+     let l=(u*f[1]-v*f[0])/det,h=(v*e[0]-u*e[1])/det
+     if(l<0||h<0||l+h>1)continue
+     if(p[2]+l*e[2]+h*f[2]>Z+bias)return true
+   }
+   return false
+ }
+ // Rasterize at pixel centres. Larger view z means nearer.
+ for(let k=0;k<F.length;k++){
+  if(ori[k]<=1e-6)continue
+  let [p,q,r]=F[k].v.map(v=>screen[v]),e=sub(q,p),f=sub(r,p),det=e[0]*f[1]-e[1]*f[0]
+  if(det<=1e-7)continue
+  let x0=max(0,floor(min(p[0],q[0],r[0]))),x1=min(side-1,ceil(max(p[0],q[0],r[0])))
+  let y0=max(0,floor(min(p[1],q[1],r[1]))),y1=min(side-1,ceil(max(p[1],q[1],r[1])))
+  if(precise){
+    planes[k]={p,e,f,det}
+    for(let j=y0>>3;j<=(y1>>3);j++)for(let i=x0>>3;i<=(x1>>3);i++)lists[i+j*cells].push(k)
+  }
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    let u=x+.5-p[0],v=y+.5-p[1]
+    let l=(u*f[1]-v*f[0])/det,h=(v*e[0]-u*e[1])/det
+    if(l<0||h<0||l+h>1)continue
+    let d=p[2]+l*e[2]+h*f[2],t=x+side*y
+    if(d>z[t]){z[t]=d;idx[t]=k}
+  }
+ }
+ let lines=[],counts=[0,0,0,0],pass=0,tested=0
+ for(let e of edges){
+    if(e.f.length>2)continue
+    let [i,j]=e.f,A=ori[i]>1e-6,B=j!=null&&ori[j]>1e-6
+    let t=j==null?2:A!==B?0:(A&&e.angle>=cut)?1:3
+    if(t===3&&mode!==2)continue
+    if(t===1&&mode===1)continue
+    counts[t]++
+    let p=screen[e.a],d=sub(screen[e.b],p),L=hypot(d[0],d[1])
+    if(L<.01)continue
+    let steps=max(1,ceil(L*1.55)),start=-1
+    const segment=(u,v)=>lines.push({a:[p[0]+d[0]*u,side-p[1]-d[1]*u],b:[p[0]+d[0]*v,side-p[1]-d[1]*v],t,w:width*[1,.56,.83,.19][t]})
+    for(let k=0;k<steps;k++){
+       let u=(k+.5)/steps,X=p[0]+d[0]*u,Y=p[1]+d[1]*u,Z=p[2]+d[2]*u
+       let x=floor(X),y=floor(Y),visible=false
+       if(x>=0&&x<side&&y>=0&&y<side){
+         let h=x+y*side
+         // Edges bordering the first-hit face are kept even when the sample centre is slightly off the edge.
+         visible=!hide||(precise?!nearer(X,Y,Z,i,j):(idx[h]===i||idx[h]===j||Z+bias>=z[h]))
+       }
+       if(visible&&start<0)start=k
+       if(!visible&&start>=0){segment(start/steps,k/steps);start=-1}
+       pass+=+visible;tested++
+    }
+    if(start>=0)segment(start/steps,1)
+ }
+ const colors=[[.09,.157,.183],[.67,.306,.086],[1.,.763,.368],[.661,.062,.024]]
+ const light=unit([-.68,.78,.65])
+ let shades=fs.map((n,k)=>{
+    let id=F[k].id,bright=max(0,dot(light,n)),glow=id===2
+    let l=glow?.89+.1*bright:.263+.756*bright
+    let spec=glow?0:.46*Math.pow(max(0,dot(n,unit([-.372,.43,1]))),42)
+    return colors[id].map((x,i)=>sat(x*l+spec))
+ })
+ let enc=c=>Math.round(255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055))
+ function pixel(x,y,what=0){
+    let h=x+side*y,k=idx[h],valid=k>=0
+    if(what===1){let v=valid?Math.round((.5+.45*z[h])*255):0;return [v,v,v,255]}
+    if(what===2)return valid?[...fs[k].map(q=>Math.round((q*.5+.5)*255)),255]:[128,128,128,255]
+    if(what===3)return [valid?(F[k].id+1)*51:0,0,0,255]
+    if(!valid)return [241,233,211,255]
+    let t=.95+.095*sin(y*.21+x*.015)
+    return [...shades[k].map(q=>enc(min(1,q*t))),255]
+ }
+ return {z,idx,lines,counts,pass,tested,pixel,side}
+}
+const inks=['#152a36','#8f412d','#1b8078','#8e9693']
+function svg(result,mono=false){
+ let {lines,side}=result,paths=new Map()
+ for(let e of lines){
+   let t=e.t
+   if(!paths.has(t))paths.set(t,{d:'',w:e.w})
+   let pair=p=>p.map(v=>v.toFixed(2)).join(' ')
+   paths.get(t).d+='M'+pair(e.a)+'L'+pair(e.b)
+ }
+ let a='<svg xmlns="http://www.w3.org/2000/svg" width="'+side+'" height="'+side+'" viewBox="0 0 '+side+' '+side+'">'
+ for(let t of [3,1,2,0])if(paths.has(t)){
+    let p=paths.get(t)
+    a+='<path id="class'+t+'" fill="none" stroke="'+inks[mono?0:t]+'" stroke-width="'+p.w.toFixed(3)+'" stroke-linecap="round" d="'+p.d+'"/>'
+ }
+ return a+'</svg>'
+}
+return {model,render,svg,inks}
+}
+if(typeof module!=="undefined")module.exports=Lantern98
+// 114. Software model of the depth/stencil decision. Not an Unreal Engine capture.
+function Pier114(model,n=256){
+ const {min,max,round,abs,sin,cos,floor}=Math,geo=model.render(model.model(32),{side:n,cut:32}),N=n*n
+ const at=(x,y)=>min(n-1,max(0,y))*n+max(0,min(n-1,x)),ids=[5,9]
+ const src=new Uint8ClampedArray(N*3),lamp=new Float32Array(N)
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    let v=(n-1-y)*n+x,j=y*n+x
+    if(geo.idx[v]!==-1){
+       lamp[j]=415-133*geo.z[v]
+       let rgb=geo.pixel(x,n-1-y)
+       for(let i=0;i<3;i++)src[j*3+i]=rgb[i]
+    }
+ }
+ function frame(o={}){
+    let {tag=5,bias=1,kind=2,axis=138,z=215,extra=false,shift=0}=o
+    const field=new Float32Array(N*4),color=new Uint8ClampedArray(N*4),board=new Uint8Array(N),mask=new Uint8Array(N),test=new Uint8Array(N)
+    let paint=(k,r,g,b)=>{color[4*k]=r;color[4*k+1]=g;color[4*k+2]=b;color[4*k+3]=255}
+    for(let y=0,k=0;y<n;y++)for(let x=0;x<n;x++,k++){
+       let f=1+.046*cos(x*.31+y*.11)+.076*sin(x*.83),X=x*256/n,Y=y*256/n
+       let s=890,c=2000,t=0
+       let wave=((x+y*.14)%28<2)?.75:1
+       paint(k,22*f*wave,46*f*wave,54*f*wave)
+       if(lamp[k]){
+          t=5;c=s=lamp[k]
+          paint(k,src[k*3],src[k*3+1],src[k*3+2])
+       }
+       // A second tagged prop partly overlaps the same screen pixels.
+       if((X-179)**2+(Y-191)**2<18**2){
+          if(302<c){t=9;c=302}
+          if(302<s){
+             s=302;paint(k,27,134,128)
+             if((X-179)**2+(Y-191)**2>14**2||abs(Y-191)<2)paint(k,222,171,81)
+          }
+       }
+       let v=Y-axis+.143*(X-128)
+       if(abs(v)<23&&X<225){
+          if(extra&&z<c){c=z;t=9}
+          if(z<s){
+             board[k]=1;s=z
+             let q=1+.102*sin(.86*v+1.16*cos(X*.06))+.039*sin(X*.75)
+             if(v< -19)q=1.52
+             if(v>15&&v<17||v>21)q=.42
+             paint(k,87*q,51*q,36*q)
+             if((X-203)**2+(v-1)**2<3**2)paint(k,206,142,62)
+          }
+       }
+       field[4*k]=s;field[4*k+1]=c;field[4*k+2]=t;field[4*k+3]=1
+    }
+    let drawn=0,onBoard=0,miss=0,leaked=0
+    for(let y=0,k=0;y<n;y++)for(let x=0;x<n;x++,k++){
+       let s=field[4*k],visible=false,ideal=false,mid=false,right=false
+       for(let [u,v] of [[0,0],[-1,0],[1,0],[0,-1],[0,1]]){
+          let j=4*at(x+u,y+v),m=4*at(x+u+shift,y+v),d=field[m+1],id=field[m+2],ok=id===tag
+          let pass=ok&&(kind===0||d<=field[j]+bias&&(kind===1||d<=s+bias))
+          let expected=field[j+2]===tag&&field[j+1]<=field[j]+1&&field[j+1]<=s+1
+          if(!u&&!v){mid=pass;right=expected}
+          else{visible ||= pass;ideal ||= expected}
+       }
+       let show=visible&&!mid,gold=ideal&&!right
+       if(show){drawn++;onBoard+=board[k]}
+       if(show&&!gold)leaked++
+       if(!show&&gold)miss++
+       mask[k]=show;test[k]=gold
+    }
+    return {field,color,mask,board,test,stats:{drawn,onBoard,miss,leaked}}
+ }
+ function picture(a,view=0){
+    let col=new Uint8ClampedArray(a.color)
+    for(let k=0;k<N;k++)for(let j=0;j<3;j++){
+       let c=col[4*k+j]
+       if(!view&&a.mask[k])c=[255,219,93][j]
+       if(view===2)c=255*min(1,a.field[k*4]/900)
+       if(view===3)c=255*min(1,a.field[k*4+1]/900)
+       if(view===4)c=a.field[k*4+2]===5?[249,174,59][j]:a.field[k*4+2]===9?[51,185,188][j]:16
+       if(view===5)c=a.mask[k]?255:8
+       if(view===6)c=a.mask[k]&&!a.test[k]?[255,74,20][j]:!a.mask[k]&&a.test[k]?[27,194,226][j]:16
+       col[k*4+j]=c
+    }
+    return col
+ }
+ return {n,frame,picture}
+}
+if(typeof module!=='undefined')module.exports=Pier114
+const $=id=>document.getElementById(id),lab=Pier114(Lantern98())
+let x=128,y=138,a
+function probe(){
+ let i=y*256+x
+ $('probe').textContent='('+x+', '+y+')　场景 '+a.field[i*4].toFixed(1)+'　自定义 '+a.field[i*4+1].toFixed(1)+'　编号 '+a.field[i*4+2]+'　'+(a.mask[i]?'描线':'留原色')
+}
+function run(){
+ let cfg={tag:+$('tag').value,kind:$('kind').selectedIndex,extra:$('extra').checked}
+ for(let k of ['axis','z','bias','shift']){cfg[k]=+$(k).value;$(k+'V').value=$(k).value}
+ a=lab.frame(cfg)
+ for(let [id,m] of [['scene',0],['inspect',$('view').selectedIndex]]){
+   $(id).getContext('2d').putImageData(new ImageData(lab.picture(a,m),256),0,0)
+ }
+ $('title').textContent=$('view').selectedOptions[0].text
+ let {drawn,onBoard,miss,leaked}=a.stats
+ $('stats').innerHTML='描线 '+drawn+'　落在横板上 '+onBoard+'　多画 '+leaked+'　漏画 '+miss
+ probe()
+}
+function reset(i){
+ x=128;y=138;$('kind').selectedIndex=Math.min(2,i);$('tag').value='5';$('axis').value=138;$('z').value=215
+ $('bias').value=i===4?160:1;$('extra').checked=false;$('shift').value=i===3?1:0
+ $('view').selectedIndex=i>2?6:4;run()
+}
+for(let e of document.querySelectorAll('input,select'))e.oninput=run
+;['xray','one','both','leak','big'].forEach((k,i)=>$(k).onclick=()=>reset(i))
+for(let k of ['scene','inspect'])$(k).onclick=e=>{
+ let r=e.target.getBoundingClientRect();x=Math.min(255,Math.floor(256*(e.clientX-r.left)/r.width));y=Math.min(255,Math.floor(256*(e.clientY-r.top)/r.height));probe()
+}
+reset(2)
+</script></html>

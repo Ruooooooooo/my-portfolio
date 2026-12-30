@@ -1,0 +1,181 @@
+{
+ "Again": {
+  "result": {
+   "points": [
+    0,
+    1,
+    100
+   ],
+   "states": 12,
+   "tested": 36,
+   "best": [
+    {
+     "type": "tap",
+     "n": 4
+    },
+    {
+     "type": "set",
+     "n": 100
+    },
+    {
+     "type": "set",
+     "n": 0
+    },
+    {
+     "type": "set",
+     "n": 100
+    }
+   ],
+   "conflict": null,
+   "complete": true,
+   "quiet": [],
+   "blocked": []
+  },
+  "all": {
+   "states": 404,
+   "count": 42420,
+   "bad": false,
+   "go": 4,
+   "blocked": []
+  }
+ },
+ "Welcome": {
+  "result": {
+   "points": [
+    0,
+    1,
+    100
+   ],
+   "states": 9,
+   "tested": 27,
+   "best": [
+    {
+     "type": "tap",
+     "n": 4
+    },
+    {
+     "type": "set",
+     "n": 100
+    }
+   ],
+   "conflict": null,
+   "complete": true,
+   "quiet": [],
+   "blocked": []
+  },
+  "all": {
+   "states": 303,
+   "count": 31815,
+   "bad": false,
+   "go": 2,
+   "blocked": []
+  }
+ },
+ "Dark": {
+  "result": {
+   "points": [
+    0,
+    1,
+    60,
+    100
+   ],
+   "states": 28,
+   "tested": 112,
+   "best": [
+    {
+     "type": "tap",
+     "n": 4
+    },
+    {
+     "type": "set",
+     "n": 60
+    },
+    {
+     "type": "set",
+     "n": 100
+    }
+   ],
+   "conflict": null,
+   "complete": true,
+   "quiet": [],
+   "blocked": []
+  },
+  "all": {
+   "states": 726,
+   "count": 76230,
+   "bad": false,
+   "go": 3,
+   "blocked": []
+  }
+ },
+ "Miss": {
+  "result": {
+   "points": [
+    0,
+    1,
+    100
+   ],
+   "states": 6,
+   "tested": 18,
+   "best": null,
+   "conflict": null,
+   "complete": true,
+   "quiet": [],
+   "blocked": [
+    2,
+    3
+   ]
+  },
+  "all": {
+   "states": 202,
+   "count": 21210,
+   "bad": false,
+   "go": null,
+   "blocked": [
+    2,
+    3
+   ]
+  }
+ },
+ "Two": {
+  "result": {
+   "points": [
+    0,
+    1,
+    100
+   ],
+   "states": 6,
+   "tested": 18,
+   "best": null,
+   "conflict": {
+    "path": [
+     {
+      "type": "tap",
+      "n": 4
+     },
+     {
+      "type": "set",
+      "n": 100
+     }
+    ],
+    "msg": "第 2 号和 4 号接线同时要求相反的结果。"
+   },
+   "complete": true,
+   "quiet": [],
+   "blocked": [
+    2,
+    3
+   ]
+  },
+  "all": {
+   "states": 202,
+   "count": 21210,
+   "bad": true,
+   "go": null,
+   "blocked": [
+    2,
+    3
+   ]
+  }
+ }
+}
